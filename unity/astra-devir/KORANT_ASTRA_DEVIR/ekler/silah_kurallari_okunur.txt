@@ -1,0 +1,395 @@
+// Oyunun C# kural kodundan OTOMATİK okunur çeviri. Başvuru içindir, çalıştırılmaz; sözdizimi yaklaşıktır.
+// Fonksiyon içindeki "return;" o fonksiyondan çıkıldığını gösterir.
+// "D(3)" gibi sarmalar kaldırıldı; Olur/Yazi gibi yardımcılar sadeleştirildi. Görsel alanlar çıkarıldı.
+// Yetenek ve eşya DEĞERLERİ için bu dosyaya değil veri/ klasörüne bak: kullanıcının son değişiklikleri veri/ içindedir.
+
+// Silah ve kalkan değerlerinin (EsyaTablosu) kurallara bağlandığı yer: değer kaydı, ganimet, tezgâh ve yerel rakip silahı.
+namespace Korant.Motor
+{
+    internal sealed partial class Kurallar
+    {
+static readonly string[] direncler={"rSword","rAxe","rSpear","rDagger","rMace","rBow","rStaff","rFire","rBolt","rPoison","rMagic","ccRes","dodge","rep"};
+static V Sayilar(double[] n)
+{
+    var l=new List<V>(n.Length);
+    foreach(double x in n) l.Add(x);
+    return [l];
+}
+/// <summary>Tablodaki her silah ve kalkanın değerlerini eşya kaydına yazar.</summary>
+void SilahTablosu()
+{
+    foreach(var s in EsyaTablosu.Satirlar.Values)
+    {
+        V x={req: (double)s.Seviye, vt: (double)EsyaTablosu.Kademe(s.Seviye)},res={},rq={};
+        bool resVar=false,rqVar=false;
+        foreach(var d in s.Degerler)
+        {
+            V n=Sayilar(d.Value);
+            if(Array.IndexOf(EsyaTablosu.Elementler,d.Key)>=0) { x.el = d.Key; x.ed = n; }
+            else if(Array.IndexOf(direncler,d.Key)>=0) { res[d.Key] = n; resVar=true; }
+            else if(d.Key.StartsWith("rq.",StringComparison.Ordinal)) { rq[d.Key.Substring(3)] = n; rqVar=true; }
+            else x[d.Key] = n;
+        }
+        if(resVar) x.res = res;
+        if(rqVar) x.rq = rq;
+        SPECIAL[s.Kimlik] = x;
+        // Çark, eşsizin seviyesini kendi kaydından okur.
+        if(s.Kimlik.StartsWith("u:",StringComparison.Ordinal)) UNIQUES[s.Kimlik.Substring(2)].req = (double)s.Seviye;
+    }
+}
+// Eşyadaki 1 Dayanıklılığın (Health Bonus) can karşılığı: kullanıcının tablosu. Aralığın iki ucu verilir, arası doğrusaldır.
+static readonly int[] saglikSeviye={1,20, 21,35, 36,50, 51,58, 59,65};
+static readonly Dictionary<string,double[]> saglikCan=new Dictionary<string,double[]>
+{
+    ["warrior"]=new double[]{3,7, 7,12, 12,17, 16,19, 18,22},
+    ["rogue"]=new double[]{2,5, 5,9, 9,13, 12,15, 14,18},
+    ["priest"]=new double[]{2,5, 5,9, 9,13, 12,15, 14,18},
+    ["mage"]=new double[]{1.5,4, 4,7, 7,10, 9,11, 10,13},
+};
+/// <summary>Sınıfa ve seviyeye göre eşyadaki 1 Dayanıklılığın verdiği can. Aralık değişiminde seviye atlamak canı düşürmez.</summary>
+internal static double SaglikCani(string sinif,int seviye)
+{
+    if(sinif==null||!saglikCan.TryGetValue(sinif,out var c)) return 15;
+    double en=0;
+    for(int i=0;i<c.Length;i+=2)
+    {
+        if(seviye<saglikSeviye[i]) break;
+        double son=System.Math.Min(seviye,saglikSeviye[i+1]);
+        en=System.Math.Max(en,c[i]+(c[i+1]-c[i])*(son-saglikSeviye[i])/(saglikSeviye[i+1]-saglikSeviye[i]));
+    }
+    return en>0?en:c[0];
+}
+// Savaşçıda 1 Güç (dağıtılan, eşyadan gelen ya da Güç Artışı), silahın AP'sinin bu payı kadar saldırı ekler (kullanıcının kuralı).
+internal const double GucSilahPayi=0.03156;
+/// <summary>Savaşçının elindeki silahın eşyada yazan AP'si; ikinci eldeki silah saldırıya girdiği oranda sayılır. Başka sınıfa alan eklenmez.</summary>
+V SilahAp(V p,V id)
+{
+    if(!clsOf(p, id) === "warrior") return {};
+    V eq=p.heroes[srcId(p, id)].eq;
+    double ap=0;
+    foreach(string el in new[]{"wr","wl"})
+    {
+        V it=itemOf(p, eq[el]);
+        if(it.C!=Cins.Nesne || !gearActive(p, id, it)) continue;
+        V b=itemBase(it.b);
+        if(b.C!=Cins.Nesne || !b.kind === "weapon") continue;
+        V n=itemStats(it).atk;
+        if(n.C==Cins.Sayi) ap+=n.Sayi*(el=="wl" ? OFF_ATK.Sayi : 1);
+    }
+    return {wap: ap};
+}
+/// <summary>Dağıtılan ve eşyadan gelen 1 Gücün saldırısı. Savaşçıda silahın AP'sine bağlıdır; Denge Atölyesi'ndeki Güç katsayısı (olağanı 3) bunu orantılar.</summary>
+V GucSaldirisi(V p,V id,V katsayi)
+{
+    V ap=SilahAp(p,id).wap;
+    return ap.C==Cins.Sayi && katsayi.C==Cins.Sayi ? (V)(ap.Sayi*GucSilahPayi*katsayi.Sayi/3) : katsayi;
+}
+/// <summary>Fiziksel saldırının durum çarpanı: Saldırı Artışı ("apUp", olağanı +%20) yükseltir, Atak Kırığı düşürür. Büyüye işlemez.</summary>
+V SaldiriPayi(V birim)
+    => (1+stv(birim, "apUp", 0.2))*(1-stv(birim, "weakP", 0.2));
+/// <summary>
+/// Körlük ("blind"): tek hedefli yetenek, seçilen dışında aynı taraftan rastgele birine gider; başka kimse yoksa seçilene.
+/// Toplu ve yalnız kendine işleyen yetenekte hedef değişmez. Her yetenek körlüğün bir hakkını harcar.
+/// </summary>
+V KorHedef(V savas,V birim,V beceri,V hedef)
+{
+    V kor=undef;
+    foreach(V x in Gez(birim.st)) if(x.s === "blind") kor=x;
+    if(kor.C!=Cins.Nesne) return hedef;
+    kor.t = kor.t-1;
+    if(!kor.t > 0)
+    {
+        var kalan=new List<V>();
+        foreach(V x in Gez(birim.st)) if(!x.s === "blind") kalan.Add(x);
+        birim.st = [kalan.ToArray()];
+    }
+    V tur=beceri.target,taraf=tur === "enemy" ? Secilebilen(birim,savas.foesFor(birim, beceri))
+        : tur === "ally" ? savas.allies(birim) : tur === "dead" ? savas.dead(birim) : [];
+    var aday=new List<V>();
+    foreach(V x in Gez(taraf)) if(!x.id === hedef) aday.Add(x.id);
+    if(aday.Count==0) return hedef;
+    return aday[Math.Min(aday.Count-1,(int)(savas.rand().Sayi*aday.Count))];
+}
+/// <summary>
+/// Görünmezlik ("invis"): Görüş'ü ("see") olmayan rakip onu tek hedef olarak seçemez. Topluca ya da rastgele vuran yetenek yine değer.
+/// Durum yokken liste olduğu gibi döner; eski savaşların gidişi değişmez.
+/// </summary>
+V Gorulen(V birim,V rakipler)
+{
+    bool gizli=false;
+    foreach(V x in Gez(rakipler)) gizli|=Gizli(birim,x);
+    if(!gizli) return rakipler;
+    var acik=new List<V>();
+    foreach(V x in Gez(rakipler)) if(!Gizli(birim,x)) acik.Add(x);
+    return [acik.ToArray()];
+}
+bool Gizli(V birim,V rakip)
+    => has(rakip, "invis") && !birim.side === rakip.side && !has(birim, "see");
+/// <summary>Tek hedef seçilebilen rakipler. Hiçbiri görünmüyorsa hepsi seçilebilir ama yetenek boşa gider (BosaGitti).</summary>
+V Secilebilen(V birim,V rakipler)
+{
+    V acik=Gorulen(birim,rakipler);
+    return acik.length.Sayi>0 ? acik : rakipler;
+}
+/// <summary>Rakibe yönelen yetenek, kullananın görünmezliğini bozar.</summary>
+void GorunmezlikBoz(V birim,V beceri)
+{
+    if(!has(birim, "invis")) return;
+    V tur=beceri.target;
+    bool rakibe=tur === "enemy" || tur === "enemies" || tur === "random";
+    foreach(V x in Gez(beceri.fx)) rakibe|=x.to === "foes";
+    if(!rakibe) return;
+    var kalan=new List<V>();
+    foreach(V x in Gez(birim.st)) if(!x.s === "invis") kalan.Add(x);
+    birim.st = [kalan.ToArray()];
+}
+/// <summary>Göremediği rakibe vuran tek hedefli yetenek kimseye değmez.</summary>
+V HedefBirim(V birim,V hedef,V olay)
+{
+    if(!Gizli(birim,hedef)) return [hedef];
+    olay.fx.push({k: "ward", u: hedef.id, s: "invis"});
+    return [];
+}
+/// <summary>Karakterin azami manası.</summary>
+V AzamiMana(V p,V id)
+{
+    V h=p.heroes[srcId(p, id)],g=gearStats(p, id);
+    V mana=maxMpOf(clsOf(p, id), p.lvl, (h.pts?x=>x.int || 0)+(g.int || 0));
+    // Eşyanın mana cezası karakterin kendi manasını en çok yarıya indirir. Azami manası sıfıra düşen
+    // birim manasız sayılır ve becerilerini bedava kullanır; iki Kıymık Hançer bunu yapıyordu.
+    return Math.max(Math.ceil(mana*0.5), mana+(g.mana || 0));
+}
+/// <summary>Becerinin mana bedeli. "mpPct" varsa bedel azami mananın o payıdır, yoksa seviyeyle büyüyen temel manadır.</summary>
+V BeceriManasi(V s,V seviye,V azami)
+    => s.mpPct ? Math.max(1, Math.ceil(azami*s.mpPct)) : mpCost(mpBase(s), seviye);
+/// <summary>Güç Artışı'nın o birimde eklediği saldırı. Silah AP'si taşımayan birimde değer olduğu gibi eklenir.</summary>
+V GucArtisi(V birim,V guc)
+{
+    V ap=birim.wap;
+    return ap.C==Cins.Sayi && guc.C==Cins.Sayi ? r4(guc.Sayi*ap.Sayi*GucSilahPayi) : guc;
+}
+/// <summary>Büyü Gücü statı büyü saldırısı veren sınıfta (Büyücü) 1 puanın verdiği büyü saldırısı. Başka sınıfa alan eklenmez.</summary>
+V BuyuPuani(V katsayi,V carpan)
+    => katsayi.C==Cins.Sayi && katsayi.Sayi>0 ? {mpk: r4(katsayi*carpan)} : {};
+/// <summary>Büyü Kırığı ("mpDown") o birimde kaç büyü saldırısı düşürür. Bu statı kullanmayan birimde değer olduğu gibi düşer.</summary>
+V BuyuKaybi(V birim,V puan)
+{
+    V k=birim.mpk;
+    return k.C==Cins.Sayi && puan.C==Cins.Sayi ? r4(puan.Sayi*k.Sayi) : puan;
+}
+/// <summary>Büyü Kırığı süren birim yeteneğini düşük büyü saldırısıyla kullanır (hasar, şifa, kalkan). 0'ın altına inmez; yetenek bitince özgün değer geri konur.</summary>
+V BuyuKirigi(V islev)=>(V kendi,V[] g)=>
+{
+    V u=Girdi(g,0),m=u.C==Cins.Nesne ? u.mag : undef;
+    double kayip=m.C==Cins.Sayi && m.Sayi>0 ? stv(u, "mpDown", 30d).Sayi : 0;
+    if(!(kayip>0)) return Bagli(islev,kendi,g);
+    u.mag = Math.Max(0,m.Sayi-kayip);
+    try { return Bagli(islev,kendi,g); }
+    finally { u.mag = m; }
+};
+/// <summary>
+/// Canlanan birimin manası ("mp" oranı verilmişse) ve sırası. Bekleme süreleri ölüyken durur, olduğu gibi kalır.
+/// Canlandığı turda oynayamaz: sıra çubuğu boş başlar, Sancak Savaşı'nda da o turun kalanlarından çıkar.
+/// </summary>
+V DirilisManasi(V savas,V birim,V etki)
+{
+    V kalan=savas.bdw || {}.remaining;
+    if(kalan.C==Cins.Dizi)
+    {
+        var yeni=new List<V>();
+        foreach(V x in Gez(kalan)) if(!x === birim.id) yeni.Add(x);
+        savas.bdw.remaining = [yeni.ToArray()];
+    }
+    V oran=etki.mp,azami=birim.maxMp;
+    if(oran.C!=Cins.Sayi || azami.C!=Cins.Sayi || !(azami.Sayi>0)) return {};
+    birim.mp = Math.Floor(azami.Sayi*oran.Sayi+0.5);
+    return {mp: birim.mp};
+}
+/// <summary>Hasar etkisi kendi türünü ("sc": atk = fiziksel, mag = büyü) verirse o vuruş yeteneğin türü yerine onunla hesaplanır.</summary>
+V EtkiTuru(V yetenek,V etki)
+    => etki.k === "dmg" && etki.sc && !etki.sc === yetenek.sc
+        ? {...yetenek, sc: etki.sc} : yetenek;
+static string DirencDurumu(V element)
+    => element.C!=Cins.Metin ? null : element.AsString()=="fire" ? "fireRes" : element.AsString()=="bolt" ? "boltRes" : null;
+/// <summary>
+/// Ateş ve Yıldırım Direnci ("fireRes", "boltRes"): 20 direnç o elementin hasarını %7 azaltır (1 direnç %0,35).
+/// Yıldırım Direnci, yıldırım yeteneklerinin kilitleme şansını da aynı oranda düşürür: %5, 20 dirençte %4,65 olur.
+/// Eşya direncinin en çok %40 sınırına girmez; eşyadan sonra kalan hasara ayrıca işler.
+/// </summary>
+V DirencEkle(V kesinti,V hedef,V element)
+{
+    string s=DirencDurumu(element);
+    double p=s==null ? 0 : stv(hedef, s, 0d).Sayi;
+    return p>0 ? 1-(1-kesinti.Sayi)*(1-DirencOrani(p)) : kesinti;
+}
+static double DirencOrani(double p) => Math.Min(100,Math.Max(0,p)*35/100)/100;
+/// <summary>Eşyadaki ateş, buz, yıldırım, zehir ve büyü direnci puandır (kayıtta 0,20 = 20 puan). Silah savunmaları yüzde kalır.</summary>
+static bool PuanliDirenc(V k)
+    => k.C==Cins.Metin && k.AsString() is "fire" or "ice" or "bolt" or "poison" or "magic" or "rFire" or "rIce" or "rBolt" or "rPoison" or "rMagic";
+static V EsyaDirenci(V k,V deger) => PuanliDirenc(k) && deger.C==Cins.Sayi ? deger.Sayi*0.35 : deger;
+static string DirencPuani(V v) => Math.Round(v.Sayi*100,1).ToString("0.#",System.Globalization.CultureInfo.InvariantCulture).Replace('.',',');
+internal static string DirencYuzdesi(V p)
+    => Math.Round(DirencOrani(p.Sayi)*100,2).ToString("0.##",System.Globalization.CultureInfo.InvariantCulture).Replace('.',',');
+/// <summary>Yıldırım yeteneğinin kilitleme şansı, oyuncu karakterinin eşyadan ve yetenekten gelen Yıldırım Direnci kadar düşer.</summary>
+V KilitSansi(V sans,V durum,V yetenek,V element,V hedef)
+{
+    if(durum.C!=Cins.Metin || durum.AsString()!="stun") return sans;
+    double kalan=1-DirencOrani(stv(hedef, "boltRes", 0d).Sayi);
+    V esya=hedef.cls && hedef.res ? hedef.res.bolt : undef;
+    if(esya.C==Cins.Sayi) kalan*=1-esya.Sayi;
+    if(kalan>=1) return sans;
+    bool simsek=element.C==Cins.Metin && element.AsString()=="bolt";
+    foreach(V g in Gez(yetenek.fx)) simsek|=DirencDurumu(g.el)=="boltRes";
+    return simsek ? sans.Sayi*kalan : sans;
+}
+/// <summary>Otomatik savaş, yalnız direnç veren yeteneği rakipte o elementle vuran yoksa kullanmaz.</summary>
+bool DirencGereksiz(V yetenek,V rakipler)
+{
+    bool direnc=false;
+    foreach(V f in Gez(yetenek.fx))
+    {
+        string s=f.s.C==Cins.Metin ? f.s.AsString() : "";
+        if(s!="fireRes" && s!="boltRes") return false;
+        direnc=true;
+        foreach(V r in Gez(rakipler))
+        {
+            if(r.wfx.C==Cins.Metin && DirencDurumu(WFX_RES[r.wfx])==s) return false;
+            foreach(V y in Gez(r.skills))
+                foreach(V g in Gez(SKILLS[y.id].fx || []))
+                    if(DirencDurumu(g.el)==s) return false;
+        }
+    }
+    return direnc;
+}
+/// <summary>Asanın element gücü vuruşa eklenmez, büyüye katılır; elindeki ışığı yine de o elementin rengindedir.</summary>
+V AsaParlamasi(V it)
+{
+    var s=it.C==Cins.Nesne ? EsyaTablosu.Bul(it.b.AsString()) : null;
+    if(s==null || s.Tur!="staff" || it.p.Sayi<1) return Bos;
+    foreach(var d in s.Degerler)
+    {
+        if(d.Key=="fire") return "flame";
+        if(d.Key=="bolt") return "lightning";
+        if(d.Key=="elx") return "element";
+    }
+    return Bos;
+}
+// ---- Kaçınma ve yansıtma ----
+/// <summary>Kuşanılan eşyaların kaçınma ve hasar yansıtma payı; pasif yeteneğin kaçınması eşyanınkine eklenir. İkisi de yoksa birime hiçbir alan eklenmez.</summary>
+V KacinmaYansitma(V p,V id,V pasif)
+{
+    V pk=pasif.dodge; double kac=pk.C==Cins.Sayi?pk.Sayi:0,yan=0;
+    foreach(V it in Gez(gearItems(p, id)))
+    {
+        var s=it.C==Cins.Nesne && it.b.IsString() ? EsyaTablosu.Bul(it.b.AsString()) : null;
+        if(s==null) continue;
+        foreach(var d in s.Degerler)
+        {
+            if(d.Key!="dodge" && d.Key!="rep") continue;
+            V n=mainStats(it)[d.Key];
+            if(n.C!=Cins.Sayi) continue;
+            if(d.Key=="dodge") kac+=n.Sayi; else yan+=n.Sayi;
+        }
+    }
+    V o={};
+    if(kac>0) o.dodge = r4(kac);
+    if(yan>0) o.rep = r4(yan);
+    return o;
+}
+static bool Fiziksel(V f)=>!f.magic && !f.el;
+/// <summary>Fiziksel vuruş kaçınan hedefe değmez. Statı olmayan hedefte zar atılmaz, savaşın gidişi değişmez.</summary>
+bool Kacindi(V savas,V u,V t,V f,V ev)
+{
+    V d=t.dodge;
+    if(d.C!=Cins.Sayi || !Fiziksel(f) || u.side === t.side) return false;
+    if(savas.rand().Sayi>=d.Sayi) return false;
+    ev.fx.push({k: "ward", u: t.id, s: "dodge"});
+    return true;
+}
+/// <summary>Aynı hamlede hedefe hiç vuruş değmediyse vuruşun taşıdığı zararlı durum da işlemez.</summary>
+bool VurusKacti(V ev,V t)
+{
+    bool kacti=false; V id=t.id;
+    if(t.dodge.C!=Cins.Sayi) return false;
+    foreach(V x in Gez(ev.fx))
+    {
+        if(!x.u === id) continue;
+        if(x.k === "dmg") return false;
+        if(x.k === "ward" && x.s === "dodge") kacti=true;
+    }
+    return kacti;
+}
+/// <summary>Alınan fiziksel hasarın payı vurana döner; vuranı 1 canın altına düşürmez.</summary>
+void Yansit(V u,V t,V f,V alinan,V ev)
+{
+    V r=t.rep;
+    if(r.C!=Cins.Sayi || !Fiziksel(f) || !(alinan.Sayi>0) || !u.alive || u.side === t.side) return;
+    double can=u.hp.Sayi,n=Math.Min(can-1,Math.Floor(alinan.Sayi*r.Sayi+.5));
+    if(n<1) return;
+    u.hp = can-n;
+    ev.fx.push({k: "dmg", u: u.id, amt: n, abs: 0d, crit: Yanlis, killed: Yanlis, hp: can-n, weak: Yanlis, el: "yansima", efx: Dogru, rep: t.id});
+}
+// ---- Eşya gücü ----
+/// <summary>
+/// Eşya gücündeki nadirlik payı. Silah ve kalkanda kademe değil gerçek güç sayılır: listedeki eşyaların ortalaması 8, dolgu eşya buna oranla.
+/// </summary>
+V EsyaDegeri(V it)
+{
+    V g=gi(it);
+    var s=EsyaTablosu.Bul(it.b.AsString());
+    if(s==null) return IL.rarity[g];
+    double pay=8*s.Guc/EsyaTablosu.OrtalamaGuc(s.Tur)/(EsyaTablosu.Kademe(s.Seviye)+1);
+    return pay*(s.Listede ? IL.rarity[g].Sayi : 1);
+}
+// ---- Ganimet ----
+/// <summary>
+/// Türlerin o kademede düşen silahları. Üst kademede aynı elin listedeki silahları da düşer; dolgu silah iki kademeden geride kalmaz.
+/// </summary>
+V GanimetSilahlari(V turler,V kademe)
+{
+    int k=(int)kademe.Sayi;
+    var l=new List<V>();
+    foreach(V t in Gez(turler))
+    {
+        int en=-1;
+        foreach(var s in EsyaTablosu.Satirlar.Values)
+            if(Duser(s,t.AsString(),k)) en=Math.Max(en,EsyaTablosu.Kademe(s.Seviye));
+        foreach(var s in EsyaTablosu.Satirlar.Values)
+            if(Duser(s,t.AsString(),k) && (EsyaTablosu.Kademe(s.Seviye)==en || (s.Listede && s.Seviye>1 && k-EsyaTablosu.Kademe(s.Seviye)<=(k>=5 ? 7 : 2)))) l.Add(s.Kimlik);
+    }
+    return [l];
+}
+static bool Duser(EsyaTablosu.Satir s,string tur,int kademe)
+    => s.Tur==tur && s.Kimlik.StartsWith("w:",StringComparison.Ordinal) && EsyaTablosu.Kademe(s.Seviye)<=kademe
+       && (s.Listede && s.Seviye>1 || kademe-EsyaTablosu.Kademe(s.Seviye)<=2);
+// Silah çeşitlerinin seviyesi ayrı olduğundan her biri kendi başına düşer; zırhın çeşitleri eskisi gibi birlikte.
+V GanimetCesitleri(V b) => b.AsString().StartsWith("w:",StringComparison.Ordinal) ? [b] : variantIds(b);
+    }
+    public static partial class EsyaTablosu
+    {
+/// <summary>Eşyanın kademesi seviyesinden gelir: 1-9 → 0, 10-19 → 1 …</summary>
+public static int Kademe(int seviye)=>Math.Min(7,seviye/10);
+static readonly Dictionary<string,double> ortalama=new Dictionary<string,double>(StringComparer.Ordinal);
+/// <summary>Aynı elde aynı işi gören türler.</summary>
+internal static string Grup(string tur)=>tur switch
+{
+    "sword" or "axe1" or "spear1" or "club1" => "tek",
+    "sword2" or "axe2" or "spear" or "lance" or "mace2" => "cift",
+    "bow" or "xbow" => "yay",
+    "mace" or "pclub" or "pstaff" => "rahip",
+    _ => tur
+};
+internal static double OrtalamaGuc(string tur)
+{
+    string g=Grup(tur);
+    lock(ortalama)
+    {
+        if(ortalama.TryGetValue(g,out double o)) return o;
+        double t=0; int n=0;
+        foreach(var s in satirlar.Values) if(s.Listede && Grup(s.Tur)==g) { t+=s.Guc; n++; }
+        return ortalama[g]=t/n;
+    }
+}
+    }
+}
+

@@ -1,0 +1,57 @@
+{
+ "gift": {
+  "energy": 20,
+  "yakut": 11
+ },
+ "well": {
+  "waves": 10,
+  "stonePerWave": 1,
+  "daily": 2,
+  "deepBonus": 1
+ },
+ "depth": {
+  "floors": 60,
+  "energy": 8,
+  "bossEvery": 5,
+  "bossYakut": 5
+ },
+ "rift": {
+  "waves": 3,
+  "shards": [
+   3,
+   5
+  ],
+  "daily": 3
+ },
+ "seal": {
+  "unique": 3
+ },
+ "arena": {
+  "san": [
+   30,
+   8
+  ],
+  "firstWinYakut": 5
+ },
+ "live": {
+  "san": [
+   45,
+   12
+  ],
+  "timer": 15
+ },
+ "akin": {
+  "waves": 12,
+  "turnCap": 130,
+  "perKill": 10,
+  "win": 200,
+  "stoneAt": 300,
+  "emberAt": 500
+ },
+ "siege": {
+  "waves": 4,
+  "perWave": 250,
+  "win": 500
+ },
+ "weak": 25
+}

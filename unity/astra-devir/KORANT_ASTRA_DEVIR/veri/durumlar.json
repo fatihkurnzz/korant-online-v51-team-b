@@ -1,0 +1,460 @@
+[
+ {
+  "kod": "atkUp",
+  "ad": "Güçlenme",
+  "tur": "yararlı",
+  "kilit": false,
+  "aciklama": "Saldırı ve büyü +%30",
+  "kural": "saldırı ve büyü x1,30",
+  "verenOyuncuYetenekleri": [],
+  "verenYaratikYetenekleri": [
+   "Akın Çığlığı",
+   "Kan Öfkesi"
+  ]
+ },
+ {
+  "kod": "armorUp",
+  "ad": "Zırh",
+  "tur": "yararlı",
+  "kilit": false,
+  "aciklama": "Fiziksel hasara karşı düz savunma (zırh gibi). Birikmez; Kırık Zırh gelince silinir, temizlemeyle geri gelmez",
+  "kural": "v kadar düz savunma (yalnız fizikselde)",
+  "verenOyuncuYetenekleri": [
+   "Güçlenme",
+   "korunma 1",
+   "Korunma 2",
+   "Zırh Mührü",
+   "Üstün Zırh",
+   "Demir Kalkan",
+   "Çelik Zırh",
+   "Kutlu Siper",
+   "Taş Duruş"
+  ],
+  "verenYaratikYetenekleri": []
+ },
+ {
+  "kod": "defUp",
+  "ad": "Sağlamlık",
+  "tur": "yararlı",
+  "kilit": false,
+  "aciklama": "Savunma +%40 (yalnız fiziksel hasara karşı; büyü hasarında işlemez)",
+  "kural": "savunma x(1+v), v yoksa 0,40 (yalnız fizikselde)",
+  "verenOyuncuYetenekleri": [
+   "Kışkırtma",
+   "Buz Kesme"
+  ],
+  "verenYaratikYetenekleri": [
+   "Kemik Siperi"
+  ]
+ },
+ {
+  "kod": "spdUp",
+  "ad": "Çabukluk",
+  "tur": "yararlı",
+  "kilit": false,
+  "aciklama": "Hız +%25 (hız askıda: şu an sırayı etkilemez)",
+  "kural": "etkisiz (hız askıda)",
+  "verenOyuncuYetenekleri": [],
+  "verenYaratikYetenekleri": []
+ },
+ {
+  "kod": "critUp",
+  "ad": "Keskinlik",
+  "tur": "yararlı",
+  "kilit": false,
+  "aciklama": "Kritik şansı +%25",
+  "kural": "kritik şansına +0,25",
+  "verenOyuncuYetenekleri": [
+   "Gölge Pusu",
+   "Kurt Gözü"
+  ],
+  "verenYaratikYetenekleri": [
+   "Kan Öfkesi"
+  ]
+ },
+ {
+  "kod": "regen",
+  "ad": "Yenilenme",
+  "tur": "yararlı",
+  "kilit": false,
+  "aciklama": "Her tur can yeniler",
+  "kural": "tur başında v can",
+  "verenOyuncuYetenekleri": [
+   "Yenileme"
+  ],
+  "verenYaratikYetenekleri": []
+ },
+ {
+  "kod": "shield",
+  "ad": "Kalkan",
+  "tur": "yararlı",
+  "kilit": false,
+  "aciklama": "Hasarı emer",
+  "kural": "v kadar hasar emer",
+  "verenOyuncuYetenekleri": [],
+  "verenYaratikYetenekleri": [
+   "Tuğ Gölgesi"
+  ]
+ },
+ {
+  "kod": "taunt",
+  "ad": "Meydan Okuma",
+  "tur": "yararlı",
+  "kilit": false,
+  "aciklama": "Düşmanlar bu hedefe saldırmak zorunda",
+  "kural": "rakip tek hedef yeteneklerini buna atmak zorunda",
+  "verenOyuncuYetenekleri": [
+   "Bağlama"
+  ],
+  "verenYaratikYetenekleri": []
+ },
+ {
+  "kod": "provoked",
+  "ad": "Kışkırtılmış",
+  "tur": "zararlı",
+  "kilit": false,
+  "aciklama": "Yalnız onu kışkırtana saldırabilir",
+  "kural": "yalnız kışkırtana saldırabilir",
+  "verenOyuncuYetenekleri": [
+   "Kışkırtma"
+  ],
+  "verenYaratikYetenekleri": []
+ },
+ {
+  "kod": "atkDown",
+  "ad": "Zayıflık",
+  "tur": "zararlı",
+  "kilit": false,
+  "aciklama": "Saldırı ve büyü −%30",
+  "kural": "saldırı ve büyü x0,70",
+  "verenOyuncuYetenekleri": [
+   "Kör Etme",
+   "Ezici Vuruş"
+  ],
+  "verenYaratikYetenekleri": [
+   "Yıldıran Nara"
+  ]
+ },
+ {
+  "kod": "defDown",
+  "ad": "Kırık Zırh",
+  "tur": "zararlı",
+  "kilit": false,
+  "aciklama": "Savunma −%30",
+  "kural": "savunma x0,70; gelince armorUp silinir",
+  "verenOyuncuYetenekleri": [
+   "Zırh Kırma",
+   "Toplu Zırh Kır"
+  ],
+  "verenYaratikYetenekleri": [
+   "Bey Yumruğu",
+   "Kem Göz"
+  ]
+ },
+ {
+  "kod": "spdDown",
+  "ad": "Yavaşlık",
+  "tur": "zararlı",
+  "kilit": false,
+  "aciklama": "Hız −%25 (hız askıda: şu an sırayı etkilemez)",
+  "kural": "etkisiz (hız askıda)",
+  "verenOyuncuYetenekleri": [
+   "Yavaşlatma",
+   "Üşütme",
+   "Don Isırığı"
+  ],
+  "verenYaratikYetenekleri": [
+   "Mezar Soğuğu",
+   "Sazlık Fırtınası",
+   "Ayaz Oku",
+   "Yayla Tipisi"
+  ]
+ },
+ {
+  "kod": "mark",
+  "ad": "Nişan",
+  "tur": "zararlı",
+  "kilit": false,
+  "aciklama": "Alınan hasar +%20",
+  "kural": "aldığı hasar x1,20",
+  "verenOyuncuYetenekleri": [],
+  "verenYaratikYetenekleri": [
+   "Kem Göz"
+  ]
+ },
+ {
+  "kod": "rot",
+  "ad": "Çürüme",
+  "tur": "zararlı",
+  "kilit": false,
+  "aciklama": "Alınan şifa yarıya iner",
+  "kural": "aldığı şifa, yenilenme, can çalma ve can iksiri x0,50",
+  "verenOyuncuYetenekleri": [],
+  "verenYaratikYetenekleri": []
+ },
+ {
+  "kod": "burn",
+  "ad": "Yanık",
+  "tur": "zararlı",
+  "kilit": false,
+  "aciklama": "Her tur ateş hasarı",
+  "kural": "tur başında v can kaybı",
+  "verenOyuncuYetenekleri": [
+   "Ateş Oku",
+   "Patlayıcı Ok",
+   "Yakma",
+   "Alev Dikeni",
+   "Ateş Duvarı"
+  ],
+  "verenYaratikYetenekleri": [
+   "Kor Topu",
+   "Lav Dalgası",
+   "Kül Fırtınası"
+  ]
+ },
+ {
+  "kod": "poison",
+  "ad": "Zehir",
+  "tur": "zararlı",
+  "kilit": false,
+  "aciklama": "Her tur zehir hasarı",
+  "kural": "tur başında v can kaybı",
+  "verenOyuncuYetenekleri": [
+   "Zehirli Ok",
+   "Engerek Oku"
+  ],
+  "verenYaratikYetenekleri": [
+   "Bataklık Bedduası"
+  ]
+ },
+ {
+  "kod": "stun",
+  "ad": "Sersemleme",
+  "tur": "zararlı",
+  "kilit": true,
+  "aciklama": "Sırasını kaybeder",
+  "kural": "turunu kaybeder (kilit)",
+  "verenOyuncuYetenekleri": [
+   "Vuruş",
+   "Bacak Biçme",
+   "Sersemletme",
+   "Yıldırım Oku",
+   "Uyutma",
+   "Yıldırım",
+   "Elektrik Şoku",
+   "Şimşek Oku",
+   "Karşı Büyü",
+   "Felç Etme",
+   "Gök Gürültüsü",
+   "Şimşek Dikeni",
+   "Yıldırım Halkası",
+   "Zincir Yıldırım",
+   "Gök Patlaması",
+   "Yıldırım Çarpması"
+  ],
+  "verenYaratikYetenekleri": [
+   "Yer Sarsıntısı"
+  ]
+ },
+ {
+  "kod": "freeze",
+  "ad": "Donma",
+  "tur": "zararlı",
+  "kilit": true,
+  "aciklama": "Sırasını kaybeder",
+  "kural": "turunu kaybeder (kilit)",
+  "verenOyuncuYetenekleri": [
+   "Buzul Işını",
+   "Buzul Halkası"
+  ],
+  "verenYaratikYetenekleri": [
+   "Buz Kesen"
+  ]
+ },
+ {
+  "kod": "bleed",
+  "ad": "Kanama",
+  "tur": "zararlı",
+  "kilit": false,
+  "aciklama": "Her tur kanama hasarı",
+  "kural": "tur başında v can kaybı",
+  "verenOyuncuYetenekleri": [
+   "Kesik Atma"
+  ],
+  "verenYaratikYetenekleri": []
+ },
+ {
+  "kod": "guard",
+  "ad": "Himaye",
+  "tur": "yararlı",
+  "kilit": false,
+  "aciklama": "Aldığı hasarın bir kısmını onu koruyan üstlenir",
+  "kural": "aldığı hasarın v oranını koruyan üstlenir",
+  "verenOyuncuYetenekleri": [],
+  "verenYaratikYetenekleri": []
+ },
+ {
+  "kod": "hpUp",
+  "ad": "Can Artışı",
+  "tur": "yararlı",
+  "kilit": false,
+  "aciklama": "Azami can artar (süre bitince geri iner)",
+  "kural": "azami can +v (v 1 ve üstüyse düz, altıysa oran); can da aynı kadar artar",
+  "verenOyuncuYetenekleri": [
+   "Dirilik Mührü",
+   "Can Artışı",
+   "Ulu Can Mührü",
+   "Ölümsüz Mühür",
+   "Dev Can Mührü",
+   "Party Buff"
+  ],
+  "verenYaratikYetenekleri": []
+ },
+ {
+  "kod": "apUp",
+  "ad": "Saldırı Artışı",
+  "tur": "yararlı",
+  "kilit": false,
+  "aciklama": "Fiziksel saldırı +%20 (büyüye işlemez)",
+  "kural": "fiziksel hasar x(1+v), v yoksa 0,20",
+  "verenOyuncuYetenekleri": [
+   "Kurt Gücü"
+  ],
+  "verenYaratikYetenekleri": []
+ },
+ {
+  "kod": "strUp",
+  "ad": "Güç Artışı",
+  "tur": "yararlı",
+  "kilit": false,
+  "aciklama": "Saldırıyı artırır. Savaşçıda her Güç, elindeki silahın saldırısının %3,156’sı kadar ekler",
+  "kural": "saldırıya +v (v işlenirken Güç payına çevrilir)",
+  "verenOyuncuYetenekleri": [
+   "Güç Toplama",
+   "Güç Mührü"
+  ],
+  "verenYaratikYetenekleri": []
+ },
+ {
+  "kod": "resUp",
+  "ad": "Büyü Direnci",
+  "tur": "yararlı",
+  "kilit": false,
+  "aciklama": "Ateş ve yıldırım hasarı azalır; yıldırım kilidi %25 az tutar",
+  "kural": "ateş ve yıldırım hasarı x(1-v), v yoksa 0,20; yıldırım elementli sersemletme şansı x0,75",
+  "verenOyuncuYetenekleri": [
+   "Direnç Mührü"
+  ],
+  "verenYaratikYetenekleri": []
+ },
+ {
+  "kod": "invis",
+  "ad": "Görünmezlik",
+  "tur": "yararlı",
+  "kilit": false,
+  "aciklama": "Düşmanlar onu göremez ve tek hedef olarak vuramaz; düşmana yetenek kullanınca biter",
+  "kural": "göremeyen rakip tek hedef seçemez",
+  "verenOyuncuYetenekleri": [
+   "Saklanma"
+  ],
+  "verenYaratikYetenekleri": []
+ },
+ {
+  "kod": "fireRes",
+  "ad": "Ateş Direnci",
+  "tur": "yararlı",
+  "kilit": false,
+  "aciklama": "Ateş hasarı azalır: 20 dirençte %7. Eşya direncinden sonra ayrıca işler",
+  "kural": "v puan ateş direnci",
+  "verenOyuncuYetenekleri": [
+   "Ateş Direnci I",
+   "Ateş Direnci II",
+   "Ateş Direnci III"
+  ],
+  "verenYaratikYetenekleri": []
+ },
+ {
+  "kod": "boltRes",
+  "ad": "Yıldırım Direnci",
+  "tur": "yararlı",
+  "kilit": false,
+  "aciklama": "Yıldırım hasarı ve yıldırımla kilitlenme şansı azalır: 20 dirençte %7. Eşya direncinden sonra ayrıca işler",
+  "kural": "v puan yıldırım direnci",
+  "verenOyuncuYetenekleri": [
+   "Yıldırım Direnci I",
+   "Yıldırım Direnci II",
+   "Yıldırım Direnci III"
+  ],
+  "verenYaratikYetenekleri": []
+ },
+ {
+  "kod": "see",
+  "ad": "Görüş",
+  "tur": "yararlı",
+  "kilit": false,
+  "aciklama": "Görünmez düşmanları görür ve onlara vurabilir",
+  "kural": "görünmezleri görür",
+  "verenOyuncuYetenekleri": [
+   "Kurt Gözü"
+  ],
+  "verenYaratikYetenekleri": []
+ },
+ {
+  "kod": "blind",
+  "ad": "Körlük",
+  "tur": "zararlı",
+  "kilit": false,
+  "aciklama": "Sıradaki tek hedefli yeteneği, seçtiği dışında rastgele birine gider",
+  "kural": "sıradaki tek hedefli yetenek rastgele hedefe gider",
+  "verenOyuncuYetenekleri": [],
+  "verenYaratikYetenekleri": []
+ },
+ {
+  "kod": "mpDown",
+  "ad": "Büyü Kırığı",
+  "tur": "zararlı",
+  "kilit": false,
+  "aciklama": "Büyü Gücü azalır; büyü hasarı, şifası ve kalkanı düşer",
+  "kural": "büyü gücü niteliği -v (yoksa 30)",
+  "verenOyuncuYetenekleri": [
+   "Zihin Bulandırma"
+  ],
+  "verenYaratikYetenekleri": []
+ },
+ {
+  "kod": "weakP",
+  "ad": "Atak Kırığı",
+  "tur": "zararlı",
+  "kilit": false,
+  "aciklama": "Fiziksel saldırı hasarı azalır",
+  "kural": "fiziksel hasar x(1-v), v yoksa 0,20",
+  "verenOyuncuYetenekleri": [
+   "Atak Kır"
+  ],
+  "verenYaratikYetenekleri": []
+ },
+ {
+  "kod": "hpDown",
+  "ad": "Can Kaybı",
+  "tur": "zararlı",
+  "kilit": false,
+  "aciklama": "Azami can azalır; süre bitince azami can geri gelir, kaybedilen can gelmez",
+  "kural": "azami can -v (oran); bitince azami can döner, can dönmez",
+  "verenOyuncuYetenekleri": [
+   "Can Sömürüsü"
+  ],
+  "verenYaratikYetenekleri": []
+ },
+ {
+  "kod": "ward",
+  "ad": "Sakınma",
+  "tur": "yararlı",
+  "kilit": false,
+  "aciklama": "Bir sonraki zararlı etkiyi savuşturur",
+  "kural": "sıradaki bir zararlı etkiyi savuşturur ve biter",
+  "verenOyuncuYetenekleri": [
+   "Saklanma"
+  ],
+  "verenYaratikYetenekleri": []
+ }
+]

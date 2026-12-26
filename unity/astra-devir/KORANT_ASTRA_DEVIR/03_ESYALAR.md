@@ -1,0 +1,249 @@
+# 3. Eşyalar
+
+## 3.1 Dosyalar
+| Dosya | İçinde |
+|---|---|
+| `veri/esyalar.json` | 349 eşyanın her derecesi, her artısı, su verilmiş ve verilmemiş hâli: 10.216 satır |
+| `tablolar/esyalar/silahlar.csv`, `kalkanlar.csv`, `zirhlar.csv`, `takilar.csv` | Aynı bilgi tablo olarak |
+| `tablolar/esyalar/*_KATALOG.md` | Okunur katalog (su verilmemiş hâl) |
+| `tablolar/esyalar/esya_kaynaklari.csv` | Her eşyanın nereden düştüğü ve şansı |
+| `veri/yan_statlar.json`, `veri/takim_bonuslari.json`, `veri/yukseltme.json` | Yan stat aralıkları, takım bonusları, yükseltme sabitleri |
+
+Sayım: 107 silah, 14 kalkan, 160 zırh parçası, 68 takı. **Değerleri formülden yeniden üretmeye çalışma; tablodaki sayıyı kullan.** Formüller yalnız açıklama içindir.
+
+## 3.2 Kimlikler
+- `w:tür:n` silah, `s:tür` başlangıç silahı ve kalkanı, `a:sınıf:kademe:parça` zırh, `j:tür:n` takı, `u:ad` eşsiz (beyden ya da özel yaratıktan).
+- Tek bir eşya nesnesi şunları taşır: kimlik, derece (0 Standart, 1 Nadir, 2 Eşsiz), artı, su verilmiş mi (0/1), yan stat zarının sayısı.
+
+## 3.3 Yuvalar ve kuşanma
+| Yuva | Ne takılır |
+|---|---|
+| Sağ el | Her silah |
+| Sol el | Kalkan ya da ikinci tek el silah |
+| Baş, gövde, omuz, el, ayak | Zırh parçaları |
+| 2 küpe, kolye, 2 yüzük, kemer | Takılar |
+
+- **Çift el silah** sol eli kapatır.
+- **Tek el silah ve sol el boş:** sağ elin saldırısı ve büyüsü x1,5 (ek element hasarı büyümez). Sol eldeki eşyanın şartı tutmuyorsa sol el boş sayılır, çarpan yine geçer.
+- **Sol elde ikinci silah:** Savaşçı ve Şifacı saldırının, büyünün ve ek element hasarının yarısını alır. Suikastçı saldırının tamamını, ek element hasarının yarısını alır.
+- **Kuşanma seviyesi** karakter seviyesidir. Takıların kuşanma seviyesi 1'dir; "düşme seviyesi" yalnız nereden düştüğünü anlatır.
+- **Kuşanma şartı** (Güç ya da Çeviklik) artıyla birlikte büyür. Sayılan değer: sınıfın taban niteliği + dağıtılan puan + şartsız eşyaların verdiği nitelik. Şartı olan eşyaların niteliği şarta sayılmaz.
+- Şartı tutmayan eşya takılı kalabilir ama **hiçbir değer vermez**.
+
+## 3.4 Silah türleri
+| Tür | Sınıf | El | Hangi silah savunmasına takılır |
+|---|---|---|---|
+| Tek el kılıç | Savaşçı | 1 | Kılıç savunması |
+| Tek el balta | Savaşçı | 1 | Balta savunması |
+| Tek el mızrak | Savaşçı | 1 | Mızrak savunması |
+| Tek el gürz | Savaşçı | 1 | Topuz savunması |
+| Çift el kılıç | Savaşçı | 2 | Kılıç savunması |
+| Çift el balta (teber) | Savaşçı | 2 | Balta savunması |
+| Çift el mızrak | Savaşçı | 2 | Mızrak savunması |
+| Uzun mızrak | Savaşçı | 2 | Mızrak savunması |
+| Çift el gürz | Savaşçı | 2 | Topuz savunması |
+| Hançer | Suikastçı | 1 | Hançer savunması |
+| Yay | Suikastçı | 2 | Ok savunması |
+| Arbalet | Suikastçı | 2 | Ok savunması |
+| Topuz | Şifacı / Şaman | 1 | Topuz savunması |
+| Şifacı gürzü | Şifacı / Şaman | 1 | Topuz savunması |
+| Şifacı asası | Şifacı / Şaman | 1 | Topuz savunması |
+| Asa | Büyücü | 2 | Asa savunması |
+
+Kalkan (Savaşçı, Şifacı) savunma, silah savunmaları ve direnç verir.
+
+## 3.5 Statların anlamı
+| Stat | Birim | Etkisi |
+|---|---|---|
+| Saldırı | düz | Fiziksel hasarın temeli |
+| Büyü Gücü (büyü saldırısı) | düz | Büyü hasarı, şifa ve kalkanın temeli |
+| Savunma | düz | K / (K + savunma) ile hasarı düşürür |
+| Can, Mana | düz | Azami değere eklenir |
+| Güç, Dayanıklılık, Çeviklik, Zekâ, Büyü Gücü niteliği | puan | `04_SINIFLAR_VE_YETENEKLER.md` 4.3 |
+| Vuruş başına ek element hasarı | düz | Her değen vuruştan sonra ek hasar; efektin elementine göre dirence takılır |
+| Alev Hasarı, Yıldırım Hasarı, Element gücü | düz | Aynı elementli ağacın büyü gücüne eklenir; Yanık ve kilit şansını da büyütür |
+| Kılıç, balta, mızrak, hançer, ok, topuz savunması (**anti-def**) | yüzde | O silah sınıfıyla gelen vuruşu azaltır |
+| Ateş, yıldırım, zehir, büyü direnci | **puan** | 1 puan = %0,35 (20 puan = %7) |
+| Kilit direnci | yüzde | Sersemleme ve Donma şansını azaltır |
+| Kaçınma, yansıtma | yüzde | Yalnız fiziksel ve elementsiz vuruş |
+| Can çalma, saldırı yüzdesi | yüzde | |
+| İsabet | yüzde | Zararlı durumların şansına eklenir |
+| Hız | düz | **Askıda, etkisiz** |
+
+Hiçbir eşya buz direnci, asa savunması ya da savunma delme vermez. Kurallarda yerleri vardır, ileride eşya eklenirse çalışır.
+
+**Veri dosyasında yazım:** dirençler 0,20 = 20 puan olarak durur. `direncPuani` ve `direncGercekYuzde` alanları çevrilmiş hâlidir. Silah savunmalarında 0,20 = %20'dir.
+
+**Tavanlar:** her direnç ve her silah savunması tek tek en çok %40. Bir vuruşta toplanan kesinti de en çok %40. Savunma delme ve hasar azaltma en çok %50.
+
+## 3.6 Silah efektleri
+| Efekt | Element | Not |
+|---|---|---|
+| Alev | Ateş | Ateşe zayıf yaratığa düz vuruş da x1,25 |
+| Şimşek | Yıldırım | Yıldırıma zayıf yaratığa düz vuruş da x1,25 |
+| Zehir | Zehir | Zayıflığı olan yaratık yok |
+| Karışık element | yok | Dirence takılmaz |
+
+Efektin ek hasarı artıyla büyür: örneğin Sancak Palası +1'de 10, +10'da 100. Hesabı `02_SAVAS_KURALLARI.md` 2.8'dedir. Efekt silahın kendisine aittir; artı yükselince yeni efekt kazanılmaz.
+
+## 3.7 Dereceler ve yan statlar
+| Derece | Zırhta değer çarpanı | Yan stat adedi |
+|---|---|---|
+| Standart | 1 | 0 |
+| Nadir | 1,3 (katsayılar 1,5) | 2 |
+| Eşsiz | 1 | 3 |
+
+Silah, kalkan, takı ve eşsizlerde değer tablodan gelir, derece ana değeri değiştirmez; yalnız yan stat adedini değiştirir.
+
+Yan stat havuzu: hız (kapalı), kritik, kritik hasarı, isabet, kilit direnci, güç yüzdesi (saldırı ve büyü), can yüzdesi, savunma yüzdesi. Bir eşyada aynı yan stat iki kez çıkmaz. **Hız askıda olduğu için yeni eşyada hiçbir kademede hız çıkmaz**; havuz fiilen 7 stattır. Değer = orta x (0,8 - 1,2). Eşya +3, +6 ve +9'a ulaşınca taşıdığı yan statlardan rastgele biri yeni bir zar kadar artar. Zarlar eşyanın kendi sayısından üretilir; aynı eşya her açılışta aynı değerleri gösterir.
+
+Orta değerler (kademe 0-7):
+
+| Yan stat | Kademe 0 | Kademe 1 | Kademe 2 | Kademe 3 | Kademe 4 | Kademe 5 | Kademe 6 | Kademe 7 |
+|---|---|---|---|---|---|---|---|---|
+| Hız (askıda) | 2 | 2 | 3 | 3 | 4 | 5 | 5 | 6 |
+| Kritik şansı | %2 | %2,3 | %2,6 | %2,9 | %3,2 | %3,5 | %3,8 | %4,1 |
+| Kritik hasarı | %5 | %6 | %7 | %8 | %9 | %10 | %11 | %12 |
+| Kilit direnci | %3 | %3,6 | %4,2 | %4,8 | %5,4 | %6 | %6,6 | %7,2 |
+| İsabet (zararlı etki şansı) | %3 | %3,6 | %4,2 | %4,8 | %5,4 | %6 | %6,6 | %7,2 |
+| Güç yüzdesi (saldırı ve büyü) | %3 | %3,4 | %3,8 | %4,2 | %4,6 | %5 | %5,4 | %5,8 |
+| Can yüzdesi | %3 | %3,5 | %4 | %4,5 | %5 | %5,5 | %6 | %6,5 |
+| Savunma yüzdesi | %3 | %3,5 | %4 | %4,5 | %5 | %5,5 | %6 | %6,5 |
+
+
+## 3.8 Takım bonusları
+Aynı sınıf ve kademenin zırhından 2, 4 ve 5 parça takınca bonus gelir; üçü birikir.
+- 2 parça: Savaşçı ve Suikastçı saldırı, Şifacı can, Büyücü büyü yüzdesi: %4 + kademe başına %1.
+- 4 parça: kademe ve sınıfa göre can çalma, kritik hasarı, hasar azaltma, iyileştirme, kritikte yanık, hız, isabet ya da kilit direnci.
+- 5 parça: can ve savunma yüzdesi: %5 + kademe başına %0,8.
+
+| 4 parça bonusu | Kademe 0 | Kademe 1 | Kademe 2 | Kademe 3 | Kademe 4 | Kademe 5 | Kademe 6 | Kademe 7 |
+|---|---|---|---|---|---|---|---|---|
+| Savaşçı | Can çalma %5 | Kritik hasarı %14 | Hasar azaltma %5 | İyileştirme %12,5 | Kritikte yanık şansı %42 | Hız 9 | İsabet %14 | Direnç %15 |
+| Suikastçı | İyileştirme %8 | Kritikte yanık şansı %33 | Hız 6 | İsabet %11 | Direnç %12 | Can çalma %8 | Kritik hasarı %24 | Hasar azaltma %7,5 |
+| Şifacı / Şaman | İsabet %8 | Direnç %9 | Can çalma %6,2 | Kritik hasarı %18 | Hasar azaltma %6 | İyileştirme %15,5 | Kritikte yanık şansı %48 | Hız 11 |
+| Büyücü | Kritik hasarı %12 | Hasar azaltma %4,5 | İyileştirme %11 | Kritikte yanık şansı %39 | Hız 8 | İsabet %13 | Direnç %14 | Can çalma %9,2 |
+
+
+## 3.9 Yükseltme
+En çok artı: silah, kalkan ve zırhta **+10**, takıda **+3**. Silah, kalkan ve zırh +1'den, takı +0'dan başlar.
+
+| Hedef artı | Temel şans | Tav Közü ile | Taş adedi | Başarısız olursa |
+|---|---|---|---|---|
+| +1 | %100 | %100 | 1 | artı aynı kalır |
+| +2 | %100 | %100 | 1 | artı aynı kalır |
+| +3 | %100 | %100 | 1 | artı aynı kalır |
+| +4 | %90 | %100 | 1 | artı aynı kalır |
+| +5 | %85 | %100 | 1 | artı aynı kalır |
+| +6 | %60 | %72 | 2 | artı aynı kalır |
+| +7 | %45 | %54 | 3 | artı 1 düşer (muska korur) |
+| +8 | %35 | %42 | 5 | artı 1 düşer (muska korur) |
+| +9 | %25 | %30 | 8 | artı 1 düşer (muska korur) |
+| +10 | %15 | %18 | 12 | artı 1 düşer (muska korur) |
+
+- Tav Közü şansı 1,2 ile çarpar (en çok %100). Şans zaten %100 ise köz kullanılamaz.
+- Muska, başarısızlıkta artının düşmesini önler. Şimdiki artısı +5 ve altında olan eşyada kullanılamaz, çünkü o denemede düşme yoktur. Eşya hiçbir zaman kırılmaz.
+- Taş, akçe, muska ve köz **her denemede** harcanır; başarısız olunca geri gelmez.
+- **Sis havasında** (dünyanın hava durumu; savaş durumu değildir) şans, kendisinin %5'i kadar artar; artış en çok 3 puandır.
+- Ücret = yuvarla(40 x (kademe + 1) x (şimdiki artı + 1)² x derece payı (1 / 2 / 6)). Ork halkında (Kragmir) %10 indirim vardır. Her satırın ücreti `sonrakiArti.ucretAkce` alanındadır.
+- Taş türü eşyanın **derecesine** göredir: Standart Kaba, Nadir İnce, Eşsiz Usta bileği taşı ister. Taş yalnız parçalamadan, ganimetten, ödülden ve tüccardan gelir; **tozdan taş yapımı kaldırıldı**, oyunda toz diye bir malzeme yoktur.
+- `a:` zırhında ana değerlerin artı çarpanı: +0 dan +10'a 1 · 1,06 · 1,12 · 1,18 · 1,26 · 1,34 · 1,44 · 1,58 · 1,78 · 2,05 · 2,40. Öbür eşyalarda her artının değeri tabloda ayrı yazar.
+
+**Su verme kaldırıldı.** Oyuncu artık hiçbir eşyaya su veremez; bu işlemi **kurma**. Eskiden su verilmiş eşyalar değerlerini korur, bu yüzden veride `suVerilmis: true` satırları durur (ana değerleri x1,6; tablo değerli eşyalarda yalnız saldırı ya da büyü, savunma, zekâ ve element gücü, `a:` zırhında savunma ve büyü). Yeni oyuncuda böyle bir satır hiç kullanılmaz.
+
+**Satış** = 10 x (kademe + 1) x derece payı (1 / 4 / 40) x (1 + eklenen artı).
+
+**Parçalama** eşyanın kendi derecesindeki bileği taşından verir. Beklenen adet = yuvarla((2 + kademe) x derece payı (1 / 4 / 40) x (1 + eklenen artı x 0,5)) ÷ (Standart 10, Nadir 30, Eşsiz 90). Tam kısmı kesin gelir, küsuratı bir taş daha gelme şansıdır. Yanında satış fiyatının %20'si kadar akçe gelir (en az 1). Her satırın sonucu `parcalama` alanındadır.
+
+## 3.10 Düşme
+| | Olağan | Azılı | Yüzbaşı | Bey |
+|---|---|---|---|---|
+| Eşya | %3 | %25 | %100 | %100 |
+| Eşya düşünce Nadir olma | %22 | %40 | %55 | %100 |
+| Kaba taş | %1,2 | %10 | %50 | %100 |
+| İnce taş | %0,3 | %3 | %20 | %30 |
+| Usta taş | - | %0,2 | %2 | %5 |
+| Ek Kaba taş (ayrı zar) | yaklaşık %1,2 | yaklaşık %12 | kesin 1 | kesin 1 |
+| Tav Közü | - | %0,2 | %3 | %5 |
+| Mühür | %0,4 | %3 | %10 | - |
+
+- Ek Kaba taş üstteki "Kaba taş" satırından ayrı atılır, ikisi birden gelebilir. Yüzbaşı ve beyde yaklaşık %10 şansla bir taş daha gelir.
+- Beyden ayrıca eşsiz %1 (beyin birden çok eşsizi varsa pay aralarında bölünür), muska %8 ve bir bey nişanı. Belirli eşsizler belirli yaratıklardan ayrıca düşer; azılısında şans 5 kattır. Tam liste `esya_kaynaklari.csv`.
+- **Hangi eşya:** önce yaratığın seviyesinden kademe bulunur (3.13). Sonra eşit şansla bir grup seçilir: 7 silah ve kalkan ailesi, her sınıfın her zırh parçası (4 x 5) ve her takı türü ayrı birer gruptur. Grubun içinden de eşit şansla bir eşya seçilir. Hazır şanslar `esya_kaynaklari.csv` içindedir.
+- **Çetin** turda eşya x1,5, ince taş x2, usta taş x3, köz x2, eşsiz x2, bey nişanı 2. **Yaman** turda x2, x3, x6, x4, x4, bey nişanı 3. Kaba taş, mühür ve muska değişmez.
+- Düşen eşyanın Nadir olma şansı da artar: Çetin'de olağan %45, azılı %65, yüzbaşı ve bey %100; Yaman'da olağan %65, öbürleri %100.
+- 60 bey nişanı biriktiren, o beyin eşsizlerinden birini **seçerek** alır; nişanlar harcanır.
+- 42 silah ve 4 kalkan **listededir** (`listede: true`); öbür silah ve kalkanlar dolgudur. Listedekiler tüccarda satılmaz (1. seviye olanı hariç), yalnız düşer ve takas edilir. Listedeki silah kendi kademesinden iki kademe üstüne kadar düşer; 50. seviye ve üstü yaratıklardan her kademesi düşer. Dolgu silahın yalnız o kademedeki en yükseği düşer ve en çok iki kademe geride kalır.
+
+## 3.11 Eşsiz eşyalar: kullanıcının kuralı
+Kullanıcının sözüyle kural şudur:
+
+1. Bazı eşyalar eşsizdir ve **oyunun başında da takılabilir**. Kuşanma seviyesinin düşük olması hata değildir, yükseltme.
+2. **Çok nadirdir.** Ancak oyuna çok emek veren oyuncular bulabilir.
+3. **Yükseltmesi zordur**, bu yüzden artısı düşük kalır. Ölçü: bir oyuncu normal silahını +7 yapmışken eşsizini **+5** yapabilmiş olmalıdır (örnek: Sancak Palası +5, 43. seviye normal kılıç +7).
+4. Seviyesi düşük ama gücü yüksek eşyalar **eşsiz sayılır**.
+
+**Bugünkü veri bu kuralı henüz sağlamıyor:** eşsizin yükseltme şansları normal eşyayla aynıdır (3.9), yalnız taşı pahalıdır; erken eşsizlerin düşme şansı da %1'dir. Yeni şansları kullanıcı belirleyecek (`07_ACIK_SORULAR.md`). O zamana kadar tablodaki sayıları kullan.
+
+### Kural 4'e göre eşsiz sayılanlar
+Bu 17 silahın kaydında `essiz: false` yazar; `essizKarari` alanı "eşsiz sayılır" der. Statları, dereceleri ve fiyatları **değişmedi**. Sayılar Nadir +7 değeridir; ikinci sayı vuruş başına ek element hasarı ya da büyünün element gücüdür.
+
+| Eşya | Kimlik | Sınıf | Tür | Kuşanma Sv | Ana değer (+7) | Ek (+7) |
+|---|---|---|---|---|---|---|
+| Öz Asası | `w:staff:5` | Büyücü | Asa | 21 | Büyü Gücü (büyü saldırısı) 86 | Alev Hasarı (büyünün ateş gücü) 50, Yıldırım Hasarı (büyünün yıldırım gücü) 50 |
+| Kor Kertenkele | `w:staff:6` | Büyücü | Asa | 35 | Büyü Gücü (büyü saldırısı) 91 | Alev Hasarı (büyünün ateş gücü) 78 |
+| Mabet Asası | `w:pstaff:4` | Şifacı / Şaman | Şifacı asası | 17 | Saldırı 64 | - |
+| Güneş Asası | `w:pstaff:6` | Şifacı / Şaman | Şifacı asası | 20 | Saldırı 60 | - |
+| Bileşik Yay | `w:bow:5` | Suikastçı | Yay | 10 | Saldırı 105 | Vuruş başına ek element hasarı 70 |
+| Boynuz Arbalet | `w:xbow:5` | Suikastçı | Arbalet | 15 | Saldırı 87 | Vuruş başına ek element hasarı 70 |
+| Boynuz Yay | `w:bow:6` | Suikastçı | Yay | 15 | Saldırı 116 | Vuruş başına ek element hasarı 70 |
+| Çelik Arbalet | `w:xbow:7` | Suikastçı | Arbalet | 25 | Saldırı 105 | Vuruş başına ek element hasarı 70 |
+| Av Bıçağı | `w:dagger:1` | Suikastçı | Hançer | 29 | Saldırı 76 | Vuruş başına ek element hasarı 70 |
+| Kıymık Hançer | `w:dagger:7` | Suikastçı | Hançer | 34 | Saldırı 88 | Vuruş başına ek element hasarı 90 |
+| Eğri Pala | `w:sword:2` | Savaşçı | Tek el kılıç | 20 | Saldırı 89 | Vuruş başına ek element hasarı 90 |
+| Satır Balta | `w:axe1:5` | Savaşçı | Tek el balta | 20 | Saldırı 108 | Vuruş başına ek element hasarı 70 |
+| Derin Yara Balta | `w:axe1:7` | Savaşçı | Tek el balta | 20 | Saldırı 79 | Vuruş başına ek element hasarı 100 |
+| Yalman Balta | `w:axe2:7` | Savaşçı | Çift el balta (teber) | 27 | Saldırı 149 | Vuruş başına ek element hasarı 100 |
+| Ocak Yaran Gürz | `w:mace2:7:1` | Savaşçı | Çift el gürz | 30 | Saldırı 169 | Vuruş başına ek element hasarı 140 |
+| Başbuğ Topuzu | `w:club1:7` | Savaşçı | Tek el gürz | 35 | Saldırı 106 | Vuruş başına ek element hasarı 70 |
+| Örs Darbesi | `w:mace2:7` | Savaşçı | Çift el gürz | 35 | Saldırı 170 | Vuruş başına ek element hasarı 70 |
+
+
+### Aday olanlar (kullanıcıya sor)
+Bu 8 eşya da yaşıtı normallerden belirgin güçlüdür, ama seviyeleri düşük değildir. `essizKarari` alanı "aday" der.
+
+| Eşya | Kimlik | Sınıf | Tür | Kuşanma Sv | Ana değer (+7) | Ek (+7) |
+|---|---|---|---|---|---|---|
+| İksir Rün Asası | `w:staff:7` | Büyücü | Asa | 47 | Büyü Gücü (büyü saldırısı) 121 | Alev Hasarı (büyünün ateş gücü) 40 |
+| Sarsan Topuz | `w:pclub:7` | Şifacı / Şaman | Şifacı gürzü | 55 | Saldırı 100 | Vuruş başına ek element hasarı 70 |
+| Çelik Yay | `w:bow:7` | Suikastçı | Yay | 40 | Saldırı 113 | Vuruş başına ek element hasarı 70 |
+| Serap Hançeri | `w:dagger:6` | Suikastçı | Hançer | 41 | Saldırı 84 | Vuruş başına ek element hasarı 70 |
+| Eğri Hançer | `w:dagger:5` | Suikastçı | Hançer | 45 | Saldırı 93 | Vuruş başına ek element hasarı 70 |
+| Sancak Muhafızı | `w:shield:6:1` | Savaşçı, Şifacı / Şaman | Kalkan | 41 | Savunma 365 | - |
+| Partizan Mızrak | `w:spear1:6` | Savaşçı | Tek el mızrak | 47 | Saldırı 111 | Vuruş başına ek element hasarı 70 |
+| Karanlık Tırpan | `w:lance:4` | Savaşçı | Uzun mızrak | 54 | Saldırı 175 | Vuruş başına ek element hasarı 70 |
+
+
+## 3.12 Tüccar
+Tüccar Halvor akçeyle satar. Her maldan günde en çok 3 tane alınır (Kaba taş 5).
+
+| Raf | Ne satar |
+|---|---|
+| Silah ve kalkan | Her türün, oyuncunun kuşanabildiği en yüksek seviyeli **dolgu** silahı. Seviyenin 30'dan çok gerisinde kalan tür rafta olmaz |
+| Zırh | Oyuncunun kademesindeki (en çok 5) `a:` zırhlarından her gün rastgele 12 parça |
+| Kitin takımı | 55. seviyeden sonra `u:set7_` kimlikli 20 parçanın hepsi, her gün |
+| Bileği taşı | Kaba taş, 1.500 akçe |
+| İksir | Can ve mana iksiri, 1, 5 ya da 10 tane |
+| Parşömen | Enerji (+20, günde 2, 60 + 8 x seviye akçe), Meydan hakkı (+1, günde 1, 120 + 10 x seviye akçe) |
+
+- Satılan eşya hep Standart derecededir ve en düşük artısındadır (kitin takımı kendi derecesinde).
+- **Fiyat** = satış fiyatı x 6 x 1,4 x parça payı, 5'in katına yuvarlanır, en az 10. Parça payı: silah 1; gövde 0,9, omuz 0,72, baş 0,54, el ve ayak 0,45.
+- **İksir fiyatı** = (10 + 2,6 x seviye + 0,1 x seviye²), manada x0,9; 5'in katına yuvarlanır, en az 10.
+- Tüccar her eşyayı 3.9'daki satış fiyatından alır. Takılı eşya satılamaz.
+
+## 3.13 Kademe ve eşya seviyesi
+- **Kademe:** silah ve kalkanda kuşanma seviyesinin onlar basamağı (en çok 7). Zırhta 0-5 arası, kuşanma seviyeleri 1, 10, 20, 30, 40, 50. Yaratığın düşürdüğü kademe de aynı ölçüyle seviyesinden bulunur.
+- **Eşya puanı** = yuvarla(10 x (kademe + 1) x pay x (1 + 0,08 x artı)); su verilmişse ayrıca x1,3.
+  - Zırh ve takıda pay, derecedir: Standart 1, Nadir 1,25, Eşsiz 1,6.
+  - Silah ve kalkanda pay = 8 x (eşyanın gücü / grubun ortalama gücü) / (kademe + 1). Listedeki eşyada ayrıca derece payıyla çarpılır. Güç, +1'deki saldırı (kalkanda savunma) ile element hasarının toplamıdır. Ortalama, aynı gruptaki listedeki eşyalardan alınır. Gruplar: tek el (kılıç, balta, mızrak, gürz), çift el (kılıç, balta, mızrak, uzun mızrak, gürz), yay ve arbalet, Şifacı silahları (topuz, asa), kalan her tür kendi başına.
+- **Eşya seviyesi** = yuvarla(takılı eşyaların puan toplamı / 13). Çift el silahın puanı iki kez sayılır. Yalnız güç göstergesi ve birkaç kip çarpanında kullanılır (`05`, `06`); savaş hesabına girmez.

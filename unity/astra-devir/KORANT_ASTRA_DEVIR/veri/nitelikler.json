@@ -1,0 +1,22 @@
+{
+ "str": {
+  "ad": "Güç",
+  "aciklama": "Savaşçı ve Şifacı/Şaman saldırısı. Öbür sınıflara etkisi yok."
+ },
+ "vit": {
+  "ad": "Dayanıklılık",
+  "aciklama": "Bütün sınıflara azami can (ve biraz savunma)."
+ },
+ "dex": {
+  "ad": "Çeviklik",
+  "aciklama": "Yalnız Suikastçıya: saldırı, hız ve kritik. Öbür sınıflara etkisi yok."
+ },
+ "int": {
+  "ad": "Zekâ",
+  "aciklama": "Bütün sınıflara mana; Şifacı/Şaman ayrıca büyü gücü."
+ },
+ "mp": {
+  "ad": "Büyü Gücü",
+  "aciklama": "Yalnız Büyücüye: büyü saldırısı."
+ }
+}

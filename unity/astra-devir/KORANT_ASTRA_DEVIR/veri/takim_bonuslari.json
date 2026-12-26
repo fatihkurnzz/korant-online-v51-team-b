@@ -1,0 +1,1029 @@
+{
+ "aciklama": "Aynı sınıf ve kademedeki zırhtan 2, 4 ve 5 parça kuşanınca işler; bonuslar birikir (5 parçada üçü birden).",
+ "satirlar": [
+  {
+   "sinif": "warrior",
+   "kademe": 0,
+   "parca": {
+    "2": [
+     {
+      "stat": "atkPct",
+      "ad": "Saldırı",
+      "deger": 0.04
+     }
+    ],
+    "4": [
+     {
+      "stat": "steal",
+      "ad": "Can çalma",
+      "deger": 0.05
+     }
+    ],
+    "5": [
+     {
+      "stat": "hpPct",
+      "ad": "Can",
+      "deger": 0.05
+     },
+     {
+      "stat": "defPct",
+      "ad": "Savunma",
+      "deger": 0.05
+     }
+    ]
+   }
+  },
+  {
+   "sinif": "warrior",
+   "kademe": 1,
+   "parca": {
+    "2": [
+     {
+      "stat": "atkPct",
+      "ad": "Saldırı",
+      "deger": 0.05
+     }
+    ],
+    "4": [
+     {
+      "stat": "critDmg",
+      "ad": "Kritik hasarı",
+      "deger": 0.14
+     }
+    ],
+    "5": [
+     {
+      "stat": "hpPct",
+      "ad": "Can",
+      "deger": 0.058
+     },
+     {
+      "stat": "defPct",
+      "ad": "Savunma",
+      "deger": 0.058
+     }
+    ]
+   }
+  },
+  {
+   "sinif": "warrior",
+   "kademe": 2,
+   "parca": {
+    "2": [
+     {
+      "stat": "atkPct",
+      "ad": "Saldırı",
+      "deger": 0.06
+     }
+    ],
+    "4": [
+     {
+      "stat": "dr",
+      "ad": "Hasar azaltma",
+      "deger": 0.05
+     }
+    ],
+    "5": [
+     {
+      "stat": "hpPct",
+      "ad": "Can",
+      "deger": 0.066
+     },
+     {
+      "stat": "defPct",
+      "ad": "Savunma",
+      "deger": 0.066
+     }
+    ]
+   }
+  },
+  {
+   "sinif": "warrior",
+   "kademe": 3,
+   "parca": {
+    "2": [
+     {
+      "stat": "atkPct",
+      "ad": "Saldırı",
+      "deger": 0.07
+     }
+    ],
+    "4": [
+     {
+      "stat": "healPct",
+      "ad": "İyileştirme",
+      "deger": 0.125
+     }
+    ],
+    "5": [
+     {
+      "stat": "hpPct",
+      "ad": "Can",
+      "deger": 0.074
+     },
+     {
+      "stat": "defPct",
+      "ad": "Savunma",
+      "deger": 0.074
+     }
+    ]
+   }
+  },
+  {
+   "sinif": "warrior",
+   "kademe": 4,
+   "parca": {
+    "2": [
+     {
+      "stat": "atkPct",
+      "ad": "Saldırı",
+      "deger": 0.08
+     }
+    ],
+    "4": [
+     {
+      "stat": "critBurn",
+      "ad": "Kritikte yanık şansı",
+      "deger": 0.42
+     }
+    ],
+    "5": [
+     {
+      "stat": "hpPct",
+      "ad": "Can",
+      "deger": 0.082
+     },
+     {
+      "stat": "defPct",
+      "ad": "Savunma",
+      "deger": 0.082
+     }
+    ]
+   }
+  },
+  {
+   "sinif": "warrior",
+   "kademe": 5,
+   "parca": {
+    "2": [
+     {
+      "stat": "atkPct",
+      "ad": "Saldırı",
+      "deger": 0.09
+     }
+    ],
+    "4": [
+     {
+      "stat": "spd",
+      "ad": "Hız",
+      "deger": 9
+     }
+    ],
+    "5": [
+     {
+      "stat": "hpPct",
+      "ad": "Can",
+      "deger": 0.09
+     },
+     {
+      "stat": "defPct",
+      "ad": "Savunma",
+      "deger": 0.09
+     }
+    ]
+   }
+  },
+  {
+   "sinif": "warrior",
+   "kademe": 6,
+   "parca": {
+    "2": [
+     {
+      "stat": "atkPct",
+      "ad": "Saldırı",
+      "deger": 0.1
+     }
+    ],
+    "4": [
+     {
+      "stat": "acc",
+      "ad": "İsabet",
+      "deger": 0.14
+     }
+    ],
+    "5": [
+     {
+      "stat": "hpPct",
+      "ad": "Can",
+      "deger": 0.098
+     },
+     {
+      "stat": "defPct",
+      "ad": "Savunma",
+      "deger": 0.098
+     }
+    ]
+   }
+  },
+  {
+   "sinif": "warrior",
+   "kademe": 7,
+   "parca": {
+    "2": [
+     {
+      "stat": "atkPct",
+      "ad": "Saldırı",
+      "deger": 0.11
+     }
+    ],
+    "4": [
+     {
+      "stat": "ccRes",
+      "ad": "Direnç",
+      "deger": 0.15
+     }
+    ],
+    "5": [
+     {
+      "stat": "hpPct",
+      "ad": "Can",
+      "deger": 0.106
+     },
+     {
+      "stat": "defPct",
+      "ad": "Savunma",
+      "deger": 0.106
+     }
+    ]
+   }
+  },
+  {
+   "sinif": "rogue",
+   "kademe": 0,
+   "parca": {
+    "2": [
+     {
+      "stat": "atkPct",
+      "ad": "Saldırı",
+      "deger": 0.04
+     }
+    ],
+    "4": [
+     {
+      "stat": "healPct",
+      "ad": "İyileştirme",
+      "deger": 0.08
+     }
+    ],
+    "5": [
+     {
+      "stat": "hpPct",
+      "ad": "Can",
+      "deger": 0.05
+     },
+     {
+      "stat": "defPct",
+      "ad": "Savunma",
+      "deger": 0.05
+     }
+    ]
+   }
+  },
+  {
+   "sinif": "rogue",
+   "kademe": 1,
+   "parca": {
+    "2": [
+     {
+      "stat": "atkPct",
+      "ad": "Saldırı",
+      "deger": 0.05
+     }
+    ],
+    "4": [
+     {
+      "stat": "critBurn",
+      "ad": "Kritikte yanık şansı",
+      "deger": 0.33
+     }
+    ],
+    "5": [
+     {
+      "stat": "hpPct",
+      "ad": "Can",
+      "deger": 0.058
+     },
+     {
+      "stat": "defPct",
+      "ad": "Savunma",
+      "deger": 0.058
+     }
+    ]
+   }
+  },
+  {
+   "sinif": "rogue",
+   "kademe": 2,
+   "parca": {
+    "2": [
+     {
+      "stat": "atkPct",
+      "ad": "Saldırı",
+      "deger": 0.06
+     }
+    ],
+    "4": [
+     {
+      "stat": "spd",
+      "ad": "Hız",
+      "deger": 6
+     }
+    ],
+    "5": [
+     {
+      "stat": "hpPct",
+      "ad": "Can",
+      "deger": 0.066
+     },
+     {
+      "stat": "defPct",
+      "ad": "Savunma",
+      "deger": 0.066
+     }
+    ]
+   }
+  },
+  {
+   "sinif": "rogue",
+   "kademe": 3,
+   "parca": {
+    "2": [
+     {
+      "stat": "atkPct",
+      "ad": "Saldırı",
+      "deger": 0.07
+     }
+    ],
+    "4": [
+     {
+      "stat": "acc",
+      "ad": "İsabet",
+      "deger": 0.11
+     }
+    ],
+    "5": [
+     {
+      "stat": "hpPct",
+      "ad": "Can",
+      "deger": 0.074
+     },
+     {
+      "stat": "defPct",
+      "ad": "Savunma",
+      "deger": 0.074
+     }
+    ]
+   }
+  },
+  {
+   "sinif": "rogue",
+   "kademe": 4,
+   "parca": {
+    "2": [
+     {
+      "stat": "atkPct",
+      "ad": "Saldırı",
+      "deger": 0.08
+     }
+    ],
+    "4": [
+     {
+      "stat": "ccRes",
+      "ad": "Direnç",
+      "deger": 0.12
+     }
+    ],
+    "5": [
+     {
+      "stat": "hpPct",
+      "ad": "Can",
+      "deger": 0.082
+     },
+     {
+      "stat": "defPct",
+      "ad": "Savunma",
+      "deger": 0.082
+     }
+    ]
+   }
+  },
+  {
+   "sinif": "rogue",
+   "kademe": 5,
+   "parca": {
+    "2": [
+     {
+      "stat": "atkPct",
+      "ad": "Saldırı",
+      "deger": 0.09
+     }
+    ],
+    "4": [
+     {
+      "stat": "steal",
+      "ad": "Can çalma",
+      "deger": 0.08
+     }
+    ],
+    "5": [
+     {
+      "stat": "hpPct",
+      "ad": "Can",
+      "deger": 0.09
+     },
+     {
+      "stat": "defPct",
+      "ad": "Savunma",
+      "deger": 0.09
+     }
+    ]
+   }
+  },
+  {
+   "sinif": "rogue",
+   "kademe": 6,
+   "parca": {
+    "2": [
+     {
+      "stat": "atkPct",
+      "ad": "Saldırı",
+      "deger": 0.1
+     }
+    ],
+    "4": [
+     {
+      "stat": "critDmg",
+      "ad": "Kritik hasarı",
+      "deger": 0.24
+     }
+    ],
+    "5": [
+     {
+      "stat": "hpPct",
+      "ad": "Can",
+      "deger": 0.098
+     },
+     {
+      "stat": "defPct",
+      "ad": "Savunma",
+      "deger": 0.098
+     }
+    ]
+   }
+  },
+  {
+   "sinif": "rogue",
+   "kademe": 7,
+   "parca": {
+    "2": [
+     {
+      "stat": "atkPct",
+      "ad": "Saldırı",
+      "deger": 0.11
+     }
+    ],
+    "4": [
+     {
+      "stat": "dr",
+      "ad": "Hasar azaltma",
+      "deger": 0.075
+     }
+    ],
+    "5": [
+     {
+      "stat": "hpPct",
+      "ad": "Can",
+      "deger": 0.106
+     },
+     {
+      "stat": "defPct",
+      "ad": "Savunma",
+      "deger": 0.106
+     }
+    ]
+   }
+  },
+  {
+   "sinif": "priest",
+   "kademe": 0,
+   "parca": {
+    "2": [
+     {
+      "stat": "hpPct",
+      "ad": "Can",
+      "deger": 0.04
+     }
+    ],
+    "4": [
+     {
+      "stat": "acc",
+      "ad": "İsabet",
+      "deger": 0.08
+     }
+    ],
+    "5": [
+     {
+      "stat": "hpPct",
+      "ad": "Can",
+      "deger": 0.05
+     },
+     {
+      "stat": "defPct",
+      "ad": "Savunma",
+      "deger": 0.05
+     }
+    ]
+   }
+  },
+  {
+   "sinif": "priest",
+   "kademe": 1,
+   "parca": {
+    "2": [
+     {
+      "stat": "hpPct",
+      "ad": "Can",
+      "deger": 0.05
+     }
+    ],
+    "4": [
+     {
+      "stat": "ccRes",
+      "ad": "Direnç",
+      "deger": 0.09
+     }
+    ],
+    "5": [
+     {
+      "stat": "hpPct",
+      "ad": "Can",
+      "deger": 0.058
+     },
+     {
+      "stat": "defPct",
+      "ad": "Savunma",
+      "deger": 0.058
+     }
+    ]
+   }
+  },
+  {
+   "sinif": "priest",
+   "kademe": 2,
+   "parca": {
+    "2": [
+     {
+      "stat": "hpPct",
+      "ad": "Can",
+      "deger": 0.06
+     }
+    ],
+    "4": [
+     {
+      "stat": "steal",
+      "ad": "Can çalma",
+      "deger": 0.062
+     }
+    ],
+    "5": [
+     {
+      "stat": "hpPct",
+      "ad": "Can",
+      "deger": 0.066
+     },
+     {
+      "stat": "defPct",
+      "ad": "Savunma",
+      "deger": 0.066
+     }
+    ]
+   }
+  },
+  {
+   "sinif": "priest",
+   "kademe": 3,
+   "parca": {
+    "2": [
+     {
+      "stat": "hpPct",
+      "ad": "Can",
+      "deger": 0.07
+     }
+    ],
+    "4": [
+     {
+      "stat": "critDmg",
+      "ad": "Kritik hasarı",
+      "deger": 0.18
+     }
+    ],
+    "5": [
+     {
+      "stat": "hpPct",
+      "ad": "Can",
+      "deger": 0.074
+     },
+     {
+      "stat": "defPct",
+      "ad": "Savunma",
+      "deger": 0.074
+     }
+    ]
+   }
+  },
+  {
+   "sinif": "priest",
+   "kademe": 4,
+   "parca": {
+    "2": [
+     {
+      "stat": "hpPct",
+      "ad": "Can",
+      "deger": 0.08
+     }
+    ],
+    "4": [
+     {
+      "stat": "dr",
+      "ad": "Hasar azaltma",
+      "deger": 0.06
+     }
+    ],
+    "5": [
+     {
+      "stat": "hpPct",
+      "ad": "Can",
+      "deger": 0.082
+     },
+     {
+      "stat": "defPct",
+      "ad": "Savunma",
+      "deger": 0.082
+     }
+    ]
+   }
+  },
+  {
+   "sinif": "priest",
+   "kademe": 5,
+   "parca": {
+    "2": [
+     {
+      "stat": "hpPct",
+      "ad": "Can",
+      "deger": 0.09
+     }
+    ],
+    "4": [
+     {
+      "stat": "healPct",
+      "ad": "İyileştirme",
+      "deger": 0.155
+     }
+    ],
+    "5": [
+     {
+      "stat": "hpPct",
+      "ad": "Can",
+      "deger": 0.09
+     },
+     {
+      "stat": "defPct",
+      "ad": "Savunma",
+      "deger": 0.09
+     }
+    ]
+   }
+  },
+  {
+   "sinif": "priest",
+   "kademe": 6,
+   "parca": {
+    "2": [
+     {
+      "stat": "hpPct",
+      "ad": "Can",
+      "deger": 0.1
+     }
+    ],
+    "4": [
+     {
+      "stat": "critBurn",
+      "ad": "Kritikte yanık şansı",
+      "deger": 0.48
+     }
+    ],
+    "5": [
+     {
+      "stat": "hpPct",
+      "ad": "Can",
+      "deger": 0.098
+     },
+     {
+      "stat": "defPct",
+      "ad": "Savunma",
+      "deger": 0.098
+     }
+    ]
+   }
+  },
+  {
+   "sinif": "priest",
+   "kademe": 7,
+   "parca": {
+    "2": [
+     {
+      "stat": "hpPct",
+      "ad": "Can",
+      "deger": 0.11
+     }
+    ],
+    "4": [
+     {
+      "stat": "spd",
+      "ad": "Hız",
+      "deger": 11
+     }
+    ],
+    "5": [
+     {
+      "stat": "hpPct",
+      "ad": "Can",
+      "deger": 0.106
+     },
+     {
+      "stat": "defPct",
+      "ad": "Savunma",
+      "deger": 0.106
+     }
+    ]
+   }
+  },
+  {
+   "sinif": "mage",
+   "kademe": 0,
+   "parca": {
+    "2": [
+     {
+      "stat": "magPct",
+      "ad": "Büyü",
+      "deger": 0.04
+     }
+    ],
+    "4": [
+     {
+      "stat": "critDmg",
+      "ad": "Kritik hasarı",
+      "deger": 0.12
+     }
+    ],
+    "5": [
+     {
+      "stat": "hpPct",
+      "ad": "Can",
+      "deger": 0.05
+     },
+     {
+      "stat": "defPct",
+      "ad": "Savunma",
+      "deger": 0.05
+     }
+    ]
+   }
+  },
+  {
+   "sinif": "mage",
+   "kademe": 1,
+   "parca": {
+    "2": [
+     {
+      "stat": "magPct",
+      "ad": "Büyü",
+      "deger": 0.05
+     }
+    ],
+    "4": [
+     {
+      "stat": "dr",
+      "ad": "Hasar azaltma",
+      "deger": 0.045
+     }
+    ],
+    "5": [
+     {
+      "stat": "hpPct",
+      "ad": "Can",
+      "deger": 0.058
+     },
+     {
+      "stat": "defPct",
+      "ad": "Savunma",
+      "deger": 0.058
+     }
+    ]
+   }
+  },
+  {
+   "sinif": "mage",
+   "kademe": 2,
+   "parca": {
+    "2": [
+     {
+      "stat": "magPct",
+      "ad": "Büyü",
+      "deger": 0.06
+     }
+    ],
+    "4": [
+     {
+      "stat": "healPct",
+      "ad": "İyileştirme",
+      "deger": 0.11
+     }
+    ],
+    "5": [
+     {
+      "stat": "hpPct",
+      "ad": "Can",
+      "deger": 0.066
+     },
+     {
+      "stat": "defPct",
+      "ad": "Savunma",
+      "deger": 0.066
+     }
+    ]
+   }
+  },
+  {
+   "sinif": "mage",
+   "kademe": 3,
+   "parca": {
+    "2": [
+     {
+      "stat": "magPct",
+      "ad": "Büyü",
+      "deger": 0.07
+     }
+    ],
+    "4": [
+     {
+      "stat": "critBurn",
+      "ad": "Kritikte yanık şansı",
+      "deger": 0.39
+     }
+    ],
+    "5": [
+     {
+      "stat": "hpPct",
+      "ad": "Can",
+      "deger": 0.074
+     },
+     {
+      "stat": "defPct",
+      "ad": "Savunma",
+      "deger": 0.074
+     }
+    ]
+   }
+  },
+  {
+   "sinif": "mage",
+   "kademe": 4,
+   "parca": {
+    "2": [
+     {
+      "stat": "magPct",
+      "ad": "Büyü",
+      "deger": 0.08
+     }
+    ],
+    "4": [
+     {
+      "stat": "spd",
+      "ad": "Hız",
+      "deger": 8
+     }
+    ],
+    "5": [
+     {
+      "stat": "hpPct",
+      "ad": "Can",
+      "deger": 0.082
+     },
+     {
+      "stat": "defPct",
+      "ad": "Savunma",
+      "deger": 0.082
+     }
+    ]
+   }
+  },
+  {
+   "sinif": "mage",
+   "kademe": 5,
+   "parca": {
+    "2": [
+     {
+      "stat": "magPct",
+      "ad": "Büyü",
+      "deger": 0.09
+     }
+    ],
+    "4": [
+     {
+      "stat": "acc",
+      "ad": "İsabet",
+      "deger": 0.13
+     }
+    ],
+    "5": [
+     {
+      "stat": "hpPct",
+      "ad": "Can",
+      "deger": 0.09
+     },
+     {
+      "stat": "defPct",
+      "ad": "Savunma",
+      "deger": 0.09
+     }
+    ]
+   }
+  },
+  {
+   "sinif": "mage",
+   "kademe": 6,
+   "parca": {
+    "2": [
+     {
+      "stat": "magPct",
+      "ad": "Büyü",
+      "deger": 0.1
+     }
+    ],
+    "4": [
+     {
+      "stat": "ccRes",
+      "ad": "Direnç",
+      "deger": 0.14
+     }
+    ],
+    "5": [
+     {
+      "stat": "hpPct",
+      "ad": "Can",
+      "deger": 0.098
+     },
+     {
+      "stat": "defPct",
+      "ad": "Savunma",
+      "deger": 0.098
+     }
+    ]
+   }
+  },
+  {
+   "sinif": "mage",
+   "kademe": 7,
+   "parca": {
+    "2": [
+     {
+      "stat": "magPct",
+      "ad": "Büyü",
+      "deger": 0.11
+     }
+    ],
+    "4": [
+     {
+      "stat": "steal",
+      "ad": "Can çalma",
+      "deger": 0.092
+     }
+    ],
+    "5": [
+     {
+      "stat": "hpPct",
+      "ad": "Can",
+      "deger": 0.106
+     },
+     {
+      "stat": "defPct",
+      "ad": "Savunma",
+      "deger": 0.106
+     }
+    ]
+   }
+  }
+ ]
+}

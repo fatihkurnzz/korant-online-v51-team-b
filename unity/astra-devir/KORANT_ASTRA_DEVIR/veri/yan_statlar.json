@@ -1,0 +1,517 @@
+{
+ "aciklama": "Standart 0, Nadir 2, Eşsiz 3 yan stat taşır. Değer = orta x (0,8 ile 1,2 arası zar). +3, +6 ve +9 olunca yan statlardan biri yeniden zar atılarak artar. Hız askıda olduğu için yeni eşyada hiçbir kademede hız çıkmaz; hız satırları yalnız eski kayıtlar içindir.",
+ "satirlar": [
+  {
+   "stat": "spd",
+   "ad": "Hız",
+   "kademe": 0,
+   "orta": 2,
+   "enAz": 2,
+   "enCok": 2
+  },
+  {
+   "stat": "spd",
+   "ad": "Hız",
+   "kademe": 1,
+   "orta": 2,
+   "enAz": 2,
+   "enCok": 2
+  },
+  {
+   "stat": "spd",
+   "ad": "Hız",
+   "kademe": 2,
+   "orta": 3,
+   "enAz": 2,
+   "enCok": 4
+  },
+  {
+   "stat": "spd",
+   "ad": "Hız",
+   "kademe": 3,
+   "orta": 3,
+   "enAz": 2,
+   "enCok": 4
+  },
+  {
+   "stat": "spd",
+   "ad": "Hız",
+   "kademe": 4,
+   "orta": 4,
+   "enAz": 3,
+   "enCok": 5
+  },
+  {
+   "stat": "spd",
+   "ad": "Hız",
+   "kademe": 5,
+   "orta": 5,
+   "enAz": 4,
+   "enCok": 6
+  },
+  {
+   "stat": "spd",
+   "ad": "Hız",
+   "kademe": 6,
+   "orta": 5,
+   "enAz": 4,
+   "enCok": 6
+  },
+  {
+   "stat": "spd",
+   "ad": "Hız",
+   "kademe": 7,
+   "orta": 6,
+   "enAz": 5,
+   "enCok": 7
+  },
+  {
+   "stat": "crit",
+   "ad": "Kritik",
+   "kademe": 0,
+   "orta": 0.02,
+   "enAz": 0.016,
+   "enCok": 0.024
+  },
+  {
+   "stat": "crit",
+   "ad": "Kritik",
+   "kademe": 1,
+   "orta": 0.023,
+   "enAz": 0.0184,
+   "enCok": 0.0276
+  },
+  {
+   "stat": "crit",
+   "ad": "Kritik",
+   "kademe": 2,
+   "orta": 0.026,
+   "enAz": 0.0208,
+   "enCok": 0.0312
+  },
+  {
+   "stat": "crit",
+   "ad": "Kritik",
+   "kademe": 3,
+   "orta": 0.029,
+   "enAz": 0.0232,
+   "enCok": 0.0348
+  },
+  {
+   "stat": "crit",
+   "ad": "Kritik",
+   "kademe": 4,
+   "orta": 0.032,
+   "enAz": 0.0256,
+   "enCok": 0.0384
+  },
+  {
+   "stat": "crit",
+   "ad": "Kritik",
+   "kademe": 5,
+   "orta": 0.035,
+   "enAz": 0.028,
+   "enCok": 0.042
+  },
+  {
+   "stat": "crit",
+   "ad": "Kritik",
+   "kademe": 6,
+   "orta": 0.038,
+   "enAz": 0.0304,
+   "enCok": 0.0456
+  },
+  {
+   "stat": "crit",
+   "ad": "Kritik",
+   "kademe": 7,
+   "orta": 0.041,
+   "enAz": 0.0328,
+   "enCok": 0.0492
+  },
+  {
+   "stat": "critDmg",
+   "ad": "Kritik hasarı",
+   "kademe": 0,
+   "orta": 0.05,
+   "enAz": 0.04,
+   "enCok": 0.06
+  },
+  {
+   "stat": "critDmg",
+   "ad": "Kritik hasarı",
+   "kademe": 1,
+   "orta": 0.06,
+   "enAz": 0.048,
+   "enCok": 0.072
+  },
+  {
+   "stat": "critDmg",
+   "ad": "Kritik hasarı",
+   "kademe": 2,
+   "orta": 0.07,
+   "enAz": 0.056,
+   "enCok": 0.084
+  },
+  {
+   "stat": "critDmg",
+   "ad": "Kritik hasarı",
+   "kademe": 3,
+   "orta": 0.08,
+   "enAz": 0.064,
+   "enCok": 0.096
+  },
+  {
+   "stat": "critDmg",
+   "ad": "Kritik hasarı",
+   "kademe": 4,
+   "orta": 0.09,
+   "enAz": 0.072,
+   "enCok": 0.108
+  },
+  {
+   "stat": "critDmg",
+   "ad": "Kritik hasarı",
+   "kademe": 5,
+   "orta": 0.1,
+   "enAz": 0.08,
+   "enCok": 0.12
+  },
+  {
+   "stat": "critDmg",
+   "ad": "Kritik hasarı",
+   "kademe": 6,
+   "orta": 0.11,
+   "enAz": 0.088,
+   "enCok": 0.132
+  },
+  {
+   "stat": "critDmg",
+   "ad": "Kritik hasarı",
+   "kademe": 7,
+   "orta": 0.12,
+   "enAz": 0.096,
+   "enCok": 0.144
+  },
+  {
+   "stat": "acc",
+   "ad": "İsabet",
+   "kademe": 0,
+   "orta": 0.03,
+   "enAz": 0.024,
+   "enCok": 0.036
+  },
+  {
+   "stat": "acc",
+   "ad": "İsabet",
+   "kademe": 1,
+   "orta": 0.036,
+   "enAz": 0.0288,
+   "enCok": 0.0432
+  },
+  {
+   "stat": "acc",
+   "ad": "İsabet",
+   "kademe": 2,
+   "orta": 0.042,
+   "enAz": 0.0336,
+   "enCok": 0.0504
+  },
+  {
+   "stat": "acc",
+   "ad": "İsabet",
+   "kademe": 3,
+   "orta": 0.048,
+   "enAz": 0.0384,
+   "enCok": 0.0576
+  },
+  {
+   "stat": "acc",
+   "ad": "İsabet",
+   "kademe": 4,
+   "orta": 0.054,
+   "enAz": 0.0432,
+   "enCok": 0.0648
+  },
+  {
+   "stat": "acc",
+   "ad": "İsabet",
+   "kademe": 5,
+   "orta": 0.06,
+   "enAz": 0.048,
+   "enCok": 0.072
+  },
+  {
+   "stat": "acc",
+   "ad": "İsabet",
+   "kademe": 6,
+   "orta": 0.066,
+   "enAz": 0.0528,
+   "enCok": 0.0792
+  },
+  {
+   "stat": "acc",
+   "ad": "İsabet",
+   "kademe": 7,
+   "orta": 0.072,
+   "enAz": 0.0576,
+   "enCok": 0.0864
+  },
+  {
+   "stat": "ccRes",
+   "ad": "Direnç",
+   "kademe": 0,
+   "orta": 0.03,
+   "enAz": 0.024,
+   "enCok": 0.036
+  },
+  {
+   "stat": "ccRes",
+   "ad": "Direnç",
+   "kademe": 1,
+   "orta": 0.036,
+   "enAz": 0.0288,
+   "enCok": 0.0432
+  },
+  {
+   "stat": "ccRes",
+   "ad": "Direnç",
+   "kademe": 2,
+   "orta": 0.042,
+   "enAz": 0.0336,
+   "enCok": 0.0504
+  },
+  {
+   "stat": "ccRes",
+   "ad": "Direnç",
+   "kademe": 3,
+   "orta": 0.048,
+   "enAz": 0.0384,
+   "enCok": 0.0576
+  },
+  {
+   "stat": "ccRes",
+   "ad": "Direnç",
+   "kademe": 4,
+   "orta": 0.054,
+   "enAz": 0.0432,
+   "enCok": 0.0648
+  },
+  {
+   "stat": "ccRes",
+   "ad": "Direnç",
+   "kademe": 5,
+   "orta": 0.06,
+   "enAz": 0.048,
+   "enCok": 0.072
+  },
+  {
+   "stat": "ccRes",
+   "ad": "Direnç",
+   "kademe": 6,
+   "orta": 0.066,
+   "enAz": 0.0528,
+   "enCok": 0.0792
+  },
+  {
+   "stat": "ccRes",
+   "ad": "Direnç",
+   "kademe": 7,
+   "orta": 0.072,
+   "enAz": 0.0576,
+   "enCok": 0.0864
+  },
+  {
+   "stat": "pwrPct",
+   "ad": "Güç",
+   "kademe": 0,
+   "orta": 0.03,
+   "enAz": 0.024,
+   "enCok": 0.036
+  },
+  {
+   "stat": "pwrPct",
+   "ad": "Güç",
+   "kademe": 1,
+   "orta": 0.034,
+   "enAz": 0.0272,
+   "enCok": 0.0408
+  },
+  {
+   "stat": "pwrPct",
+   "ad": "Güç",
+   "kademe": 2,
+   "orta": 0.038,
+   "enAz": 0.0304,
+   "enCok": 0.0456
+  },
+  {
+   "stat": "pwrPct",
+   "ad": "Güç",
+   "kademe": 3,
+   "orta": 0.042,
+   "enAz": 0.0336,
+   "enCok": 0.0504
+  },
+  {
+   "stat": "pwrPct",
+   "ad": "Güç",
+   "kademe": 4,
+   "orta": 0.046,
+   "enAz": 0.0368,
+   "enCok": 0.0552
+  },
+  {
+   "stat": "pwrPct",
+   "ad": "Güç",
+   "kademe": 5,
+   "orta": 0.05,
+   "enAz": 0.04,
+   "enCok": 0.06
+  },
+  {
+   "stat": "pwrPct",
+   "ad": "Güç",
+   "kademe": 6,
+   "orta": 0.054,
+   "enAz": 0.0432,
+   "enCok": 0.0648
+  },
+  {
+   "stat": "pwrPct",
+   "ad": "Güç",
+   "kademe": 7,
+   "orta": 0.058,
+   "enAz": 0.0464,
+   "enCok": 0.0696
+  },
+  {
+   "stat": "hpPct",
+   "ad": "Can",
+   "kademe": 0,
+   "orta": 0.03,
+   "enAz": 0.024,
+   "enCok": 0.036
+  },
+  {
+   "stat": "hpPct",
+   "ad": "Can",
+   "kademe": 1,
+   "orta": 0.035,
+   "enAz": 0.028,
+   "enCok": 0.042
+  },
+  {
+   "stat": "hpPct",
+   "ad": "Can",
+   "kademe": 2,
+   "orta": 0.04,
+   "enAz": 0.032,
+   "enCok": 0.048
+  },
+  {
+   "stat": "hpPct",
+   "ad": "Can",
+   "kademe": 3,
+   "orta": 0.045,
+   "enAz": 0.036,
+   "enCok": 0.054
+  },
+  {
+   "stat": "hpPct",
+   "ad": "Can",
+   "kademe": 4,
+   "orta": 0.05,
+   "enAz": 0.04,
+   "enCok": 0.06
+  },
+  {
+   "stat": "hpPct",
+   "ad": "Can",
+   "kademe": 5,
+   "orta": 0.055,
+   "enAz": 0.044,
+   "enCok": 0.066
+  },
+  {
+   "stat": "hpPct",
+   "ad": "Can",
+   "kademe": 6,
+   "orta": 0.06,
+   "enAz": 0.048,
+   "enCok": 0.072
+  },
+  {
+   "stat": "hpPct",
+   "ad": "Can",
+   "kademe": 7,
+   "orta": 0.065,
+   "enAz": 0.052,
+   "enCok": 0.078
+  },
+  {
+   "stat": "defPct",
+   "ad": "Savunma",
+   "kademe": 0,
+   "orta": 0.03,
+   "enAz": 0.024,
+   "enCok": 0.036
+  },
+  {
+   "stat": "defPct",
+   "ad": "Savunma",
+   "kademe": 1,
+   "orta": 0.035,
+   "enAz": 0.028,
+   "enCok": 0.042
+  },
+  {
+   "stat": "defPct",
+   "ad": "Savunma",
+   "kademe": 2,
+   "orta": 0.04,
+   "enAz": 0.032,
+   "enCok": 0.048
+  },
+  {
+   "stat": "defPct",
+   "ad": "Savunma",
+   "kademe": 3,
+   "orta": 0.045,
+   "enAz": 0.036,
+   "enCok": 0.054
+  },
+  {
+   "stat": "defPct",
+   "ad": "Savunma",
+   "kademe": 4,
+   "orta": 0.05,
+   "enAz": 0.04,
+   "enCok": 0.06
+  },
+  {
+   "stat": "defPct",
+   "ad": "Savunma",
+   "kademe": 5,
+   "orta": 0.055,
+   "enAz": 0.044,
+   "enCok": 0.066
+  },
+  {
+   "stat": "defPct",
+   "ad": "Savunma",
+   "kademe": 6,
+   "orta": 0.06,
+   "enAz": 0.048,
+   "enCok": 0.072
+  },
+  {
+   "stat": "defPct",
+   "ad": "Savunma",
+   "kademe": 7,
+   "orta": 0.065,
+   "enAz": 0.052,
+   "enCok": 0.078
+  }
+ ]
+}

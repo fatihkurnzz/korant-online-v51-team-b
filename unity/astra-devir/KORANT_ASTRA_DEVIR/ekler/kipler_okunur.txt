@@ -1,0 +1,4218 @@
+// Oyunun C# kural kodundan OTOMATİK okunur çeviri. Başvuru içindir, çalıştırılmaz; sözdizimi yaklaşıktır.
+// Fonksiyon içindeki "return;" o fonksiyondan çıkıldığını gösterir.
+// "D(3)" gibi sarmalar kaldırıldı; Olur/Yazi gibi yardımcılar sadeleştirildi. Görsel alanlar çıkarıldı.
+// Yetenek ve eşya DEĞERLERİ için bu dosyaya değil veri/ klasörüne bak: kullanıcının son değişiklikleri veri/ içindedir.
+
+// ======== Kiplerin kuruluşu ve ödülleri ========
+// Korant Online V51  ·  Vahran Destanı
+namespace Korant.Motor
+{
+    internal sealed partial class Kurallar
+    {
+V _modes_P28;
+V _modes_need;
+V _modes_clamp;
+V _modes_seedOf;
+V _modes_ticketsLeft;
+V _modes_seasonScore;
+V _modes_FEUD_MAX;
+V _modes_feudNote;
+V _modes_ITEM_MODES;
+V _modes_bagFull;
+V _modes_needBagRoom;
+V _modes_withMod;
+V _modes_modXp;
+V _modes_modBonus;
+V _modes_addXp;
+V _modes_codexKills;
+V _modes_killRewards;
+V _modes_buffed;
+V _modes_base;
+V _modes_eventPersonalCredit;
+V _modes_battleAkce;
+V _modes_finish;
+V _modes_wave;
+V _modes_scaled;
+V _modes_botTeam;
+V _modes_SIEGE_DAMP;
+V _modes_groupBot;
+V _modes_groupTeam;
+V _modes_bossFor;
+V _modes_repeatXpRate;
+V _modes_repeatStageXp;
+V _modes_MODES;
+V _modes_PVP;
+V _modes_talim;
+V _modes_farmRuns;
+V _modes_FARM_MODES;
+V _modes_startBattle;
+V _modes_setupOf;
+void Bagla_modes()
+{
+    _modes_seasonScore = Kural_modes_seasonScore;
+    _modes_feudNote = Kural_modes_feudNote;
+    _modes_needBagRoom = Kural_modes_needBagRoom;
+    _modes_modBonus = Kural_modes_modBonus;
+    _modes_addXp = Kural_modes_addXp;
+    _modes_codexKills = Kural_modes_codexKills;
+    _modes_killRewards = Kural_modes_killRewards;
+    _modes_wave = Kural_modes_wave;
+    _modes_repeatStageXp = Kural_modes_repeatStageXp;
+    _modes_startBattle = Kural_modes_startBattle;
+}
+void Kur_modes()
+{
+    Kur_modes_0();
+    Kur_modes_1();
+    Kur_modes_2();
+}
+void Kur_modes_0()
+{
+    // modes · 18
+    _modes_P28 = Bos;
+    // modes · 46
+    _modes_need = fn
+    { p=arg0; key=arg1;
+        if (p.lvl < UNLOCK[key])
+        {
+            fail("locked", Metin("", UNLOCK[key], ". seviyede açılır."));
+        }
+        return;
+    };
+    // modes · 47
+    _modes_clamp = fn
+    { v=arg0; a=arg1; b=arg2;
+        return Math.max(a, Math.min(b, v));
+    };
+    // modes · 48
+    _modes_seedOf = fn
+    { env=arg0;
+        return Sagsiz(Math.floor((env.rand() * 4294967296)), 0);
+    };
+    // modes · 49
+    _modes_ticketsLeft = fn
+    { p=arg0; now=arg1;
+        return (((ARENA.tickets + (p.daily.arenaBonus || 0)) + perks(p, now).tickets) - used(p, "arena"));
+    };
+    // modes · 60
+    _modes_FEUD_MAX = 10;
+    // modes · 75
+    _modes_ITEM_MODES = Yeni(Set, ["stage", "depth", "seal", "kule"]);
+    // modes · 76
+    _modes_bagFull = fn
+    { p=arg0;
+        return p.items.length >= BAG_LIMIT;
+    };
+    // modes · 82
+    _modes_withMod = fn
+    { waves=arg0; env=arg1;
+        M = modNow(env.now);
+        return {waves: waves.map(fn
+        { w=arg0;
+            return w.map(fn
+            { u=arg0;
+                return modUnit(u, M);
+            });
+        }), mod: M.id};
+        return;
+    };
+    // modes · 83
+    _modes_modXp = fn
+    { b=arg0; win=arg1; xp=arg2;
+        M = (win ? modById(b.opts.mod) : Bos);
+        return (M?varsa => varsa.xp ? Math.round(withPct(xp, M.xp)) : xp);
+    };
+    // modes · 126
+    _modes_buffed = fn
+    { p=arg0; n=arg1;
+        phase = Ilk(Girdi(girdi, 2), ()=>"wave");
+        return partyUnits(p).map(fn
+        { u=arg0;
+            b = (n > 0 ? {...u, atk: Math.round((u.atk * (1 + (_nobet_NOBET.buff * n)))), mag: Math.round(((u.mag || 0) * (1 + (_nobet_NOBET.buff * n)))), def: Math.round((u.def * (1 + (_nobet_NOBET.buff * n))))} : u);
+            return nobetUnit(b, p.heroes?varsa => varsa[u.key]?varsa => varsa.path, Yanlis, phase);
+        });
+    };
+    // modes · 127
+    _modes_base = fn
+    { sum=arg0; extra=arg1;
+        return {win: sum.winner === "A", turns: sum.turns, deaths: sum.deaths, stars: 0, xp: 0, akce: 0, loot: [], levels: 0, ...extra};
+    };
+    // modes · 130
+    _modes_eventPersonalCredit = fn
+    { damage=arg0; reference=arg1;
+        if ((!(reference > 0) || damage <= 0))
+        {
+            return Math.max(0, Math.round(damage));
+        }
+        x = Math.max(0, Math.min(1, (((damage / reference) - 0.1) / 0.5)));
+        weight = ((x * x) * (3 - (2 * x)));
+        return Math.round((damage + ((0.5 * (reference - damage)) * weight)));
+    };
+    // modes · 136
+    _modes_battleAkce = fn
+    { p=arg0; n=arg1;
+        return Math.round(withPct(n, (factionBonus(p.faction).battleAkce + blessAkcePct(p))));
+    };
+    // modes · 137
+    _modes_finish = fn
+    { p=arg0; out=arg1;
+        out.akce = battleAkce(p, out.akce);
+        if (_modes_P28?varsa => varsa.akcePct)
+        {
+            out.akce = Math.round(((out.akce * (100 + _modes_P28.akcePct)) / 100));
+        }
+        p.akce = (p.akce + out.akce);
+        if (out.win)
+        {
+            SonraArtir(p.stats, "wins");
+            bump(p, "win");
+        }
+        return out;
+    };
+    // modes · 144
+    _modes_scaled = fn
+    { u=arg0; hp=arg1; atk=arg2;
+        return {...u, maxHp: Math.round((u.maxHp * hp)), atk: Math.round((u.atk * atk)), mag: Math.round((u.mag * atk))};
+    };
+    // modes · 146
+    _modes_botTeam = fn
+    { env=arg0; lvl=arg1; q=arg2; faction=arg3; classes=arg4;
+        return classes.map(fn
+        { c=arg0;
+            s = seedOf(env);
+            (s = ((s - (s % 4)) + CLASS_KEYS.indexOf(c)));
+            return botParty(Sagsiz(s, 0), lvl, q, faction).units[0];
+        });
+    };
+    // modes · 148
+    _modes_SIEGE_DAMP = [12, 24];
+    // modes · 149
+    _modes_groupBot = fn
+    { seed=arg0; lvl=arg1; q=arg2; faction=arg3; mode=arg4;
+        p = botPlayer(seed, lvl, q, faction);
+        id = mainId(p);
+        return grupUnit(heroUnit(p, id), mode, (p.heroes[id].path ?? Bos));
+    };
+    // modes · 150
+    _modes_groupTeam = fn
+    { env=arg0; lvl=arg1; q=arg2; faction=arg3; classes=arg4; mode=arg5;
+        return classes.map(fn
+        { c=arg0;
+            s = seedOf(env);
+            (s = ((s - (s % 4)) + CLASS_KEYS.indexOf(c)));
+            return groupBot(Sagsiz(s, 0), lvl, q, faction, mode);
+        });
+    };
+    // modes · 151
+    _modes_bossFor = fn
+    { rand=arg0; lvl=arg1;
+        ok = allBosses().filter(fn
+        { b=arg0;
+            return (ZONES[(MOBS[b].zone - 1)].lv[0] <= lvl && !(MOBS[b].event));
+        });
+        return pickFrom(rand, (ok.length ? ok : [allBosses()[0]]));
+    };
+    // modes · 154
+    _modes_repeatXpRate = Yeni(Map);
+}
+void Kur_modes_1()
+{
+    // modes · 170
+    _modes_MODES = {stage: {build: fn
+    { p=arg0;
+        V ayir = Girdi(girdi, 1);
+        stage = ayir.stage;
+        tier = Ilk(ayir.tier, ()=>0); env=arg2;
+        if (!(validTier(tier)))
+        {
+            fail("bad-tier");
+        }
+        def = (Tur(stage) === "string" ? stageDef(stage, tier) : Bos);
+        if (!(def))
+        {
+            fail("bad-stage");
+        }
+        if (((tier > 0 && p.lvl < 65) && !(p.p35TierLegacy?varsa => varsa[(tier - 1)])))
+        {
+            fail("stage-locked", "Üst kademe 65. seviyede açılır.");
+        }
+        if (!(stageOpen(p, def.id, tier)))
+        {
+            fail("stage-locked", ((tier && def.id === "1-1") ? Metin("", STAGE_TIERS[tier].name, " kademe, ", STAGE_TIERS[(tier - 1)].name, " kademenin son Boss’u geçilince açılır.") : "Önce bir önceki aşama geçilmeli."));
+        }
+        key = tierKey(def.id, tier);
+        st = starsOf(p, tier);
+        if (def.kind === "boss")
+        {
+            if (st[def.id])
+            {
+                if (p.daily.boss[key])
+                {
+                    fail("boss-done", "Bu Boss için bugünkü hakkın bitti.");
+                }
+                p.daily.boss[key] = Dogru;
+            }
+            bump(p, "boss");
+        }
+        if (p.energy < def.energy)
+        {
+            fail("no-energy", "Yeterli enerji yok.");
+        }
+        if (p.energy >= ENERGY.max)
+        {
+            p.energyAt = env.now;
+        }
+        p.energy = (p.energy - def.energy);
+        if (!(tier))
+        {
+            p.lastStage = def.id;
+        }
+        return {ref: def.id, waves: def.waves, enrageTurn: def.enrageTurn, title: def.title, opts: (tier ? (def.kind === "boss" ? {tier: tier, race: Dogru} : {tier: tier}) : {})};
+    }, settle: fn
+    { p=arg0; b=arg1; sum=arg2; env=arg3;
+        tier = (b.opts.tier || 0);
+        T = STAGE_TIERS[tier];
+        def = stageDef(b.ref, tier);
+        out = base(sum, {stage: def.id, tier: tier, first: Yanlis, bossDamage: sum.bossDamage});
+        zb = zoneBonusFor(p, def.zone, env.now);
+        xp = killRewards(p, sum.kills, env, out, {xp: out.win, drops: out.win, drop: {tier: tier, ...(zb === "drop" ? {gearMult: zoneMult()} : {})}});
+        if (tier)
+        {
+            out.akce = Math.round((out.akce * T.akce));
+        }
+        if (zb)
+        {
+            out.zone = zb;
+        }
+        if (zb === "akce")
+        {
+            out.akce = Math.round((out.akce * zoneMult()));
+        }
+        if (((((!(tier) && out.win) && def.kind === "mob") && p.stages[def.id]) && !(b.opts?varsa => varsa.tut)))
+        {
+            (xp = Math.round((repeatStageXp(def) * (1 + perks(p, env.now).xp))));
+        }
+        (xp = Math.round(withPct(xp, stageXpPct(env.now))));
+        if (stageAkcePct(env.now))
+        {
+            out.akce = Math.round(withPct(out.akce, stageAkcePct(env.now)));
+        }
+        st = (tier ? ((p.tstages || p.tstages = {})[tier] || (p.tstages || p.tstages = {})[tier] = {}) : p.stages);
+        if (!(out.win))
+        {
+            out.akce = (Math.round((out.akce * 0.25)) + (def.kind === "boss" ? Math.round(((mobAkce(def.lvl, "b") * sum.bossDamage) * 0.5)) : 0));
+            if ((def.kind === "boss" && !(lossPaid(p, tierKey(def.id, tier)))))
+            {
+                out.akce = 0;
+            }
+            return finish(p, out);
+        }
+        out.stars = ((sum.hpFrac ?? 0) > 0.5 ? 3 : ((sum.hpFrac ?? 0) > 0.25 ? 2 : 1));
+        out.first = !(st[def.id]);
+        if (out.first)
+        {
+            out.akce = (out.akce + ((50 * def.lvl) * (tier + 1)));
+            if (def.kind !== "mob")
+            {
+                grant(p, out.loot, {t: "yakut", n: (tier ? T.first[def.kind] : (def.kind === "boss" ? 20 : 5))});
+                if (!(tier))
+                {
+                    grant(p, out.loot, {t: "stone", g: (def.kind === "boss" ? 1 : 0), n: 1});
+                }
+            }
+        }
+        st[def.id] = Math.max((st[def.id] || 0), out.stars);
+        p.pend.war = (p.pend.war + (def.kind === "boss" ? 5 : 1));
+        count(p, "terr", terrWin(p, def, env.now));
+        addXp(p, xp, out);
+        return finish(p, out);
+    }}, well: {build: fn
+    {
+        return AvSavasi(Girdi(girdi, 0), Girdi(girdi, 2));
+    }, settle: fn
+    { p=arg0; b=arg1; sum=arg2; env=arg3;
+        if (!AvSavasBilgisi(b).BosMu)
+        {
+            return AvSavasSonu(p, b, sum, env);
+        }
+        out = base(sum, {cleared: (sum.winner === "A" ? RULES.well.waves : sum.wave)});
+        addXp(p, modXp(b, out.cleared > 0, killRewards(p, sum.kills, env, out, {drops: Yanlis})), out);
+        {
+            i = 0;
+            for (; i < out.cleared; SonraArtir(ref i))
+            {
+                grant(p, out.loot, {t: "stone", g: (i < 4 ? 0 : (i < 8 ? 1 : 2)), n: RULES.well.stonePerWave});
+            }
+        }
+        if (((b.opts?varsa => varsa.avci?varsa => varsa.route?varsa => varsa[2] === 1 && b.opts.avci.v === _avci_AVCI_VERSION) && out.cleared >= RULES.well.waves))
+        {
+            grant(p, out.loot, {t: "stone", g: 2, n: RULES.well.deepBonus});
+        }
+        p.wellBest = Math.max(p.wellBest, out.cleared);
+        out.win = out.cleared > 0;
+        out.stars = (out.cleared >= 10 ? 3 : (out.cleared >= 6 ? 2 : (out.cleared ? 1 : 0)));
+        modBonus(p, b, out);
+        return finish(p, out);
+    }}, depth: {build: fn
+    { p=arg0; _=arg1; env=arg2;
+        need(p, "depth");
+        f = (p.depth + 1);
+        if (f > CLIMB.floors)
+        {
+            fail("depth-done", "Bu dönemin en derin katına ulaştın. Ocak sezon başında sıfırlanır.");
+        }
+        if (p.energy < CLIMB.energy)
+        {
+            fail("no-energy", "Yeterli enerji yok.");
+        }
+        if (p.energy >= ENERGY.max)
+        {
+            p.energyAt = env.now;
+        }
+        p.energy = (p.energy - CLIMB.energy);
+        lvl = climbLevel(f);
+        bossFloor = (f % CLIMB.bossEvery) === 0;
+        deep = climbScale(f);
+        raw = (bossFloor ? [wave(env.rand, lvl, 3, 1), [mobUnit(pickFrom(env.rand, zoneNormals(zoneForLevel(lvl))), lvl), scaled(mobUnit(bossFor(env.rand, lvl), lvl), 0.6, 0.9), mobUnit(pickFrom(env.rand, zoneNormals(zoneForLevel(lvl))), lvl)]] : [wave(env.rand, lvl, 4, 1), wave(env.rand, lvl, 4, 2)]);
+        W = withMod((deep ? raw.map(fn
+        { w=arg0; wi=arg1;
+            return w.map(fn
+            { u=arg0;
+                s = scaled(u, deep.hp, deep.atk);
+                if (!(bossFloor))
+                {
+                    return s;
+                }
+                if (wi === 0)
+                {
+                    return scaled(s, 0.76, 0.69);
+                }
+                return (u.boss ? scaled(s, 0.92, 0.81) : scaled(s, 0.58, 0.55));
+            });
+        }) : raw), env);
+        return {ref: String(f), waves: W.waves, enrageTurn: (bossFloor ? (deep ? 180 : 110) : 0), title: Metin("Yeraltı Ocağı · ", f, ". kat"), opts: {mod: W.mod}};
+    }, settle: fn
+    { p=arg0; b=arg1; sum=arg2; env=arg3;
+        f = Sayiya(b.ref);
+        out = base(sum, {floor: f});
+        xp = killRewards(p, sum.kills, env, out, {xp: out.win, drops: Yanlis});
+        if (out.win)
+        {
+            p.depth = f;
+            p.depthBest = Math.max((p.depthBest || 0), f);
+            out.stars = (sum.deaths ? 2 : 3);
+            foreach (V oge in Gez(climbRewards(f)))
+            {
+                V d = oge;
+                {
+                    grant(p, out.loot, (d.t === "gear" ? {t: "item", b: pickGear(env.rand, tierForLevel(p.lvl)), g: _drops_REWARD_GRADE, key: "gear"} : d));
+                }
+            }
+            addXp(p, modXp(b, Dogru, xp), out);
+        }
+        else 
+        {
+            out.akce = Math.round((out.akce * 0.25));
+        }
+        modBonus(p, b, out);
+        return finish(p, out);
+    }}, kule: {build: fn
+    { p=arg0; _=arg1; env=arg2;
+        if (p.lvl < KULE.unlock)
+        {
+            fail("locked", Metin("", KULE.unlock, ". seviyede açılır."));
+        }
+        f = ((p.kule || 0) + 1);
+        if (p.energy < KULE.energy)
+        {
+            fail("no-energy", "Yeterli enerji yok.");
+        }
+        if (p.energy >= ENERGY.max)
+        {
+            p.energyAt = env.now;
+        }
+        p.energy = (p.energy - KULE.energy);
+        return {ref: String(f), waves: kuleWaves(env.rand, f), enrageTurn: (isBossFloor(f) ? 160 : 0), title: Metin("Kül Kulesi · ", f, ". kat")};
+    }, settle: fn
+    { p=arg0; b=arg1; sum=arg2; env=arg3;
+        f = Sayiya(b.ref);
+        out = base(sum, {floor: f});
+        xp = killRewards(p, sum.kills, env, out, {xp: out.win, drops: out.win});
+        if ((out.win && f === ((p.kule || 0) + 1)))
+        {
+            p.kule = f;
+            out.stars = (sum.deaths ? 2 : 3);
+            foreach (V oge in Gez(kuleRewards(f)))
+            {
+                V d = oge;
+                {
+                    grant(p, out.loot, (d.t === "gear" ? {t: "item", b: pickGear(env.rand, tierForLevel(p.lvl)), g: _drops_REWARD_GRADE, key: "gear"} : d));
+                }
+            }
+            addXp(p, xp, out);
+        }
+        else if (!(out.win))
+        {
+            out.akce = Math.round((out.akce * 0.25));
+        }
+        return finish(p, out);
+    }}, yemin: {build: fn
+    { p=arg0; _=arg1; env=arg2;
+        if (p.lvl < _yemin_YEMIN.unlock)
+        {
+            fail("locked", Metin("", _yemin_YEMIN.unlock, ". seviyede açılır."));
+        }
+        wk = weekKey(env.now);
+        if (yeminDone(p, wk))
+        {
+            fail("yemin-done", "Bu haftanın Taş Yemini tutuldu. Pazartesi yenilenir.");
+        }
+        id = mainId(p);
+        cls = clsOf(p, id);
+        rest = CLASS_KEYS.filter(fn
+        { c=arg0;
+            return c !== cls;
+        });
+        other = (p.faction === "ocak" ? "sancak" : "ocak");
+        lvl = yeminLevel(p);
+        tag = fn
+        { u=arg0;
+            return {...u, ai: Dogru, name: Metin("", u.name, " (yemin)")};
+        };
+        allies = [...botTeam(env, lvl, _yemin_YEMIN.allyQ, other, rest.slice(0, _yemin_YEMIN.allies.other)), ...botTeam(env, lvl, _yemin_YEMIN.allyQ, p.faction, rest.slice(_yemin_YEMIN.allies.other, (_yemin_YEMIN.allies.other + _yemin_YEMIN.allies.own)))].map(tag);
+        return {ref: String(wk), waves: yeminWaves(env.rand, lvl), party: [heroUnit(p, id), ...allies], turnCap: 300, enrageTurn: 140, title: "Taş Yemini", solo: Yanlis};
+        return;
+    }, settle: fn
+    { p=arg0; b=arg1; sum=arg2; env=arg3;
+        out = base(sum, {});
+        if ((!(out.win) || (Number.isInteger(p.yemin?varsa => varsa.w) && p.yemin.w >= Sayiya(b.ref))))
+        {
+            return out;
+        }
+        xp = killRewards(p, sum.kills, env, out, {drops: Yanlis});
+        {
+            first = !(rkOf(p).fr.includes(_yemin_YEMIN.frame));
+            p.yemin = {w: Sayiya(b.ref), n: ((p.yemin?varsa => varsa.n || 0) + 1)};
+            foreach (V oge in Gez(yeminRewards(yeminLevel(p))))
+            {
+                V d = oge;
+                {
+                    grant(p, out.loot, d);
+                }
+            }
+            if (first)
+            {
+                rkOf(p).fr.push(_yemin_YEMIN.frame);
+                out.frame = _yemin_YEMIN.frame;
+            }
+            out.stars = (sum.deaths ? 2 : 3);
+            addXp(p, xp, out);
+        }
+        return finish(p, out);
+    }}, destan: {build: fn
+    { p=arg0; a=arg1; env=arg2;
+        C = _destan_DESTAN_BY[Sayiya(a.ch)];
+        if ((!(C) || !(needsBattle(C))))
+        {
+            fail("bad-chapter", "Bu bölüm savaşla oynanmaz.");
+        }
+        if (!(chapterOpen(p, C.id)))
+        {
+            fail("locked", Metin("Bu bölüm ", C.lvl, ". seviyede ve bir önceki bölümden sonra açılır."));
+        }
+        if ((C.kind === "runes" && !(destanOf(p).pz[C.id])))
+        {
+            fail("need-puzzle", "Önce taşın iki yüzünü oku.");
+        }
+        id = mainId(p);
+        S = destanSetup(p, C, env, {hero: heroUnit(p, id), botTeam: _modes_botTeam});
+        return {ref: String(C.id), waves: S.waves, party: S.party, solo: Yanlis, turnCap: 320, enrageTurn: 150, title: S.title, opts: (S.opts || {})};
+        return;
+    }, settle: fn
+    { p=arg0; b=arg1; sum=arg2; env=arg3;
+        C = _destan_DESTAN_BY[Sayiya(b.ref)];
+        out = base(sum, {chapter: C.id});
+        out.first = !(chapterDone(p, C.id));
+        if (!(out.win))
+        {
+            return out;
+        }
+        out.stars = (sum.deaths ? 2 : 3);
+        if (!(out.first))
+        {
+            return out;
+        }
+        valid = sum.kills.filter(fn
+        { k=arg0;
+            return ((((Object.hasOwn(MOBS, k.mob) && ["n", "e", "c", "b"].includes(k.rank)) && Number.isInteger(k.lvl)) && k.lvl >= 1) && k.lvl <= GAME.maxLevel);
+        });
+        soldiers = sum.kills.filter(fn
+        { k=arg0;
+            return ((((Es(k.mob, Bos) && Es(k.rank, Bos)) && Number.isInteger(k.lvl)) && k.lvl >= 1) && k.lvl <= GAME.maxLevel);
+        });
+        P = perks(p, env.now);
+        xp = (killRewards(p, valid, env, out, {drops: Yanlis}) + Math.round((soldiers.reduce(fn
+        { a=arg0; k=arg1;
+            return (a + mobXp(k.lvl, "n"));
+        }, 0) * (1 + P.xp))));
+        out.akce = (out.akce + Math.round((soldiers.reduce(fn
+        { a=arg0; k=arg1;
+            return (a + mobAkce(k.lvl, "n"));
+        }, 0) * (1 + P.akce))));
+        finishChapter(p, C, out);
+        addXp(p, xp, out);
+        return finish(p, out);
+    }}, rift: {build: fn
+    { p=arg0; _=arg1; env=arg2;
+        need(p, "rift");
+        if ((weekDay(env.now) < 5 && !(env.dev)))
+        {
+            fail("closed", "Gök Yarığı yalnızca cumartesi ve pazar açılır.");
+        }
+        useDaily(p, "rift", RULES.rift.daily);
+        W = withMod([wave(env.rand, p.lvl, 4, 1), wave(env.rand, p.lvl, 4, 2), wave(env.rand, clamp((p.lvl + 1), 1, GAME.maxLevel), 5, 2)], env);
+        return {ref: "rift", waves: W.waves, title: "Gök Yarığı", party: partyUnits(p).map(fn
+        { u=arg0;
+            return lowGearHero(u, "rift", p.heroes?varsa => varsa[u.key]?varsa => varsa.path, heroItemLevel(p, u.key));
+        }), opts: {mod: W.mod}};
+        return;
+    }, settle: fn
+    { p=arg0; b=arg1; sum=arg2; env=arg3;
+        out = base(sum);
+        addXp(p, modXp(b, out.win, killRewards(p, sum.kills, env, out, {xp: out.win, drops: Yanlis})), out);
+        n = (out.win ? (RULES.rift.shards[0] + Math.floor((env.rand() * ((RULES.rift.shards[1] - RULES.rift.shards[0]) + 1)))) : sum.wave);
+        {
+            i = 0;
+            for (; i < n; SonraArtir(ref i))
+            {
+                grant(p, out.loot, {t: "shard", k: pickFrom(env.rand, ["kor", "ayaz", "simsek"]), n: 1});
+            }
+        }
+        if (out.win)
+        {
+            out.stars = (sum.deaths ? 2 : 3);
+        }
+        modBonus(p, b, out);
+        return finish(p, out);
+    }}, worm: {build: fn
+    { p=arg0;
+        T = p.tut;
+        if ((((!(T) || T.end) || !(["worm", "child"].includes(TUT_STEPS[T.s]))) || T.f.worm))
+        {
+            fail("locked", "Bu görev artık yok.");
+        }
+        return {ref: "devsolucan", waves: [[mobUnit("devsolucan", Math.max(2, p.lvl))]], title: "Dev Solucan"};
+    }, settle: fn
+    { p=arg0; b=arg1; sum=arg2;
+        out = base(sum, {bossDamage: sum.bossDamage});
+        if (out.win)
+        {
+            out.stars = 3;
+            p.tut.f.worm = 1;
+            grant(p, out.loot, {t: "akce", n: 600});
+            grant(p, out.loot, {t: "stone", g: 0, n: 3});
+            addXp(p, 120, out);
+        }
+        return finish(p, out);
+    }}, seal: {build: fn
+    { p=arg0; _=arg1; env=arg2;
+        need(p, "seal");
+        if (p.seals < 1)
+        {
+            fail("no-seal", "Mühür Taşı yok.");
+        }
+        SonraEksilt(p, "seals");
+        boss = bossFor(env.rand, p.lvl);
+        Z = ZONES[(MOBS[boss].zone - 1)];
+        lvl = clamp(p.lvl, Z.lv[0], Z.lv[1]);
+        add = Z.blocks[4].mob;
+        W = withMod([[mobUnit(add, lvl, "e"), mobUnit(boss, lvl), mobUnit(add, lvl, "e")]], env);
+        return {ref: boss, waves: W.waves, enrageTurn: 110, title: Metin("Mühürlü Oda · ", MOBS[boss].name, ""), opts: {mod: W.mod, ...(env.localRunes ? {runes: 1} : {})}};
+    }, settle: fn
+    { p=arg0; b=arg1; sum=arg2; env=arg3;
+        out = base(sum, {bossDamage: sum.bossDamage});
+        xp = killRewards(p, sum.kills, env, out, {xp: out.win, drops: out.win, drop: {uniqueMult: _drops_SEAL_UNIQUE, noMark: Dogru}});
+        if (out.win)
+        {
+            out.stars = 3;
+            grant(p, out.loot, {t: "stone", g: 1, n: 1});
+            addXp(p, modXp(b, Dogru, xp), out);
+        }
+        else 
+        {
+            out.akce = Math.round((out.akce * 0.25));
+        }
+        modBonus(p, b, out);
+        return finish(p, out);
+    }}, arena: {build: fn
+    { p=arg0;
+        V ayir = Girdi(girdi, 1);
+        opp = ayir.opp; env=arg2;
+        need(p, "arena");
+        o = (int(opp, 0, (p.arena.opp.length - 1)) ? p.arena.opp[opp] : Bos);
+        if (!(o))
+        {
+            fail("no-opponent", "Rakip listesini yenile.");
+        }
+        if (sameRace(o.faction, p.faction))
+        {
+            fail("same-race", "Meydan’da yalnızca karşı ırktan rakiple dövüşülür.");
+        }
+        if (ticketsLeft(p, env.now) < 1)
+        {
+            fail("no-ticket", "Bugünkü meydan hakkın bitti.");
+        }
+        countVs(p, o);
+        p.daily.arena = (used(p, "arena") + 1);
+        p.arena.opp.splice(opp, 1);
+        return {ref: {name: o.name, rating: o.rating, faction: o.faction, id: (o.id ?? Bos)}, waves: [soloUnits(o.units)], turnCap: ARENA.turnCap, title: Metin("Meydan · ", o.name, ""), opts: {drawOnCap: Dogru}};
+    }, settle: fn
+    { p=arg0; b=arg1; sum=arg2; env=arg3;
+        out = base(sum, {opp: b.ref.name, vs: (b.ref.id ?? Bos), defFac: (b.ref.faction || Bos)});
+        A = p.arena;
+        if (sum.winner === "D")
+        {
+            out.draw = Dogru;
+            out.rating = 0;
+            A.draws = ((A.draws || 0) + 1);
+            raceMark(p, env.now);
+            bump(p, "arena");
+            return finish(p, out);
+        }
+        e = (1 / (1 + Math.pow(10, ((b.ref.rating - A.rating) / 400))));
+        out.rating = (out.win ? ARENA_PTS.win : Math.round((-ARENA_PTS.kLoss * e)));
+        raceMark(p, env.now);
+        seasonScore(p, b.ref.id, out, "rating");
+        A.rating = Math.max(0, (A.rating + out.rating));
+        A.peak = Math.max((A.peak || 0), A.rating);
+        (out.win ? SonraArtir(A, "wins") : SonraArtir(A, "losses"));
+        feudNote(p, b.ref, out.win, b.at);
+        grant(p, out.loot, {t: "san", n: RULES.arena.san[(out.win ? 0 : 1)]});
+        if (out.win)
+        {
+            out.stars = 3;
+            p.pend.war = (p.pend.war + 2);
+            if (!(p.daily.arenaWin))
+            {
+                p.daily.arenaWin = Dogru;
+                grant(p, out.loot, {t: "yakut", n: RULES.arena.firstWinYakut});
+            }
+        }
+        bump(p, "arena");
+        return finish(p, out);
+    }}, live: {build: fn
+    { p=arg0; _=arg1; env=arg2;
+        need(p, "live");
+        h = hourOf(env.now);
+        if (((h !== 13 && h !== 21) && !(env.dev)))
+        {
+            fail("closed", "Canlı Meydan 13:00 ve 21:00 pencerelerinde açılır.");
+        }
+        o = p.arena.liveOpp;
+        if (!(o))
+        {
+            fail("no-opponent", "Önce eşleşme ara.");
+        }
+        if (sameRace(o.faction, p.faction))
+        {
+            p.arena.liveOpp = Bos;
+            fail("same-race", "Meydan’da yalnızca karşı ırktan rakiple dövüşülür.");
+        }
+        if (ticketsLeft(p, env.now) < 1)
+        {
+            fail("no-ticket", "Bugünkü meydan hakkın bitti.");
+        }
+        countVs(p, o);
+        p.daily.arena = (used(p, "arena") + 1);
+        p.arena.liveOpp = Bos;
+        return {ref: {name: o.name, rating: o.rating, faction: o.faction, id: (o.id ?? Bos)}, waves: [soloUnits(o.units)], turnCap: ARENA.turnCap, title: Metin("Canlı Meydan · ", o.name, ""), opts: {timer: RULES.live.timer, drawOnCap: Dogru}};
+    }, settle: fn
+    { p=arg0; b=arg1; sum=arg2; env=arg3;
+        out = base(sum, {opp: b.ref.name, vs: (b.ref.id ?? Bos), defFac: (b.ref.faction || Bos)});
+        r0 = (p.arena.live ?? 1000);
+        if (sum.winner === "D")
+        {
+            out.draw = Dogru;
+            out.rating = 0;
+            p.arena.liveDraws = ((p.arena.liveDraws || 0) + 1);
+            raceMark(p, env.now);
+            bump(p, "arena");
+            return finish(p, out);
+        }
+        e = (1 / (1 + Math.pow(10, ((b.ref.rating - r0) / 400))));
+        out.rating = (out.win ? ARENA_PTS.win : Math.round((-ARENA_PTS.kLive * e)));
+        raceMark(p, env.now);
+        seasonScore(p, b.ref.id, out, "live");
+        p.arena.live = Math.max(0, (r0 + out.rating));
+        grant(p, out.loot, {t: "san", n: RULES.live.san[(out.win ? 0 : 1)]});
+        if (out.win)
+        {
+            out.stars = 3;
+            p.pend.war = (p.pend.war + 3);
+        }
+        feudNote(p, b.ref, out.win, b.at);
+        bump(p, "arena");
+        return finish(p, out);
+    }}, clanboss: {build: fn
+    { p=arg0; _=arg1; env=arg2;
+        need(p, "clan");
+        if (!(p.clan))
+        {
+            fail("no-clan", "Önce bir klana katıl.");
+        }
+        useDaily(p, "clanboss", 1);
+        diff = huntDiffOf(p, env.now);
+        D = HUNT_DIFF[diff];
+        u = (diff ? scaled(mobUnit("tepegoz", p.lvl), D.hp, D.atk) : mobUnit("tepegoz", p.lvl));
+        return {ref: "tepegoz", waves: [[u]], turnCap: CLAN.bossTurns, title: Metin("Oba Avı · Tepegöz", (diff ? Metin(" (", D.name, ")") : ""), ""), opts: {diff: diff}};
+    }, settle: fn
+    { p=arg0; b=arg1; sum=arg2; env=arg3;
+        out = base(sum);
+        D = HUNT_DIFF[(b.opts.diff || 0)];
+        hp = b.waves[0][0].maxHp;
+        out.damage = Math.round(((((sum.bossDamage * hp) * D.credit) * SOLO.event.credit) / 100));
+        p.pend.clan = (p.pend.clan + out.damage);
+        out.akce = Math.round(withPct((eventPersonalCredit(out.damage, ((((hp * D.credit) * SOLO.event.credit) / 100) * [0.26, 0.15, 0.09][(b.opts.diff || 0)])) / 20), (p.clan ? clanLevel(p.clanTag?varsa => varsa.lvl).huntAkce : 0)));
+        grant(p, out.loot, {t: "san", n: 20});
+        p.codex.tepegoz = (p.codex.tepegoz || {k: 0, d: {}});
+        out.win = Dogru;
+        out.stars = 0;
+        return finish(p, out);
+    }}, nobet: {build: fn
+    { p=arg0; _=arg1; env=arg2;
+        N = p.nobet;
+        now = env.now;
+        if ((!(N) || N.left))
+        {
+            fail("not-joined", Metin("", _nobet_NOBET.name, "'ne kayıtlı değilsin."));
+        }
+        if (now < N.start)
+        {
+            fail("wait", "Nöbet henüz başlamadı.");
+        }
+        if ((now >= (N.start + (_nobet_NOBET.runMin * 60000)) || N.over))
+        {
+            fail("closed", "Nöbet bitti.");
+        }
+        m = minuteOf(N.start, now);
+        z = (N.br === "high" ? 4 : 3);
+        i = N.n = ((N.n || 0) + 1);
+        pick = fn
+        { k=arg0;
+            n = ((z === 3 ? 10 : 1) + (((i * 3) + k) % (z === 3 ? 15 : 24)));
+            if ((n % 5) === 0)
+            {
+                SonraArtir(ref n);
+            }
+            return stageDef(Metin("", z, "-", n, "")).waves;
+        };
+        lvl = Math.min(65, Math.max(p.lvl, _nobet_NOBET.brackets[N.br].min));
+        if (N.boss)
+        {
+            return {ref: N.key, waves: [[pick(0)[0][0], mobUnit(_nobet_NOBET.boss, lvl), pick(1)[0][1]]], title: Metin("", _nobet_NOBET.name, " · ", MOBS[_nobet_NOBET.boss].name, ""), party: buffed(p, N.buffs, "boss")};
+        }
+        W = pick(0).slice(0, 3);
+        guardDue = _nobet_NOBET.buffAt.some(fn
+        { at=arg0; k=arg1;
+            return (m >= at && (N.buffs || 0) <= k);
+        });
+        if (guardDue)
+        {
+            W[2] = [W[2][0], mobUnit(_nobet_NOBET.guard, lvl), W[2][(W[2].length - 1)]];
+        }
+        return {ref: N.key, waves: W, title: Metin("", _nobet_NOBET.name, " · ", (Math.floor(m) + 1), ". dakika"), party: buffed(p, N.buffs, (guardDue ? "guard" : "wave")), opts: {guard: (guardDue ? 1 : 0)}};
+    }, settle: fn
+    { p=arg0; b=arg1; sum=arg2;
+        out = base(sum);
+        won = sum.winner === "A";
+        n = (won ? b.waves.length : sum.wave);
+        hpOf = fn
+        { w=arg0;
+            return w.reduce(fn
+            { a=arg0; u=arg1;
+                return (a + (u.maxHp || 0));
+            }, 0);
+        };
+        d = b.waves.slice(0, n).reduce(fn
+        { a=arg0; w=arg1;
+            return (a + hpOf(w));
+        }, 0);
+        boss = b.waves.flat().find(fn
+        { u=arg0;
+            return u.boss;
+        });
+        if ((!(won) && boss))
+        {
+            (d = (d + Math.round((sum.bossDamage * boss.maxHp))));
+        }
+        out.nobet = {w: (boss ? (won ? 1 : 0) : n), d: d, lost: (won ? 0 : 1), guard: ((won && b.opts?varsa => varsa.guard) ? 1 : 0), boss: ((won && boss) ? 1 : 0)};
+        out.akce = Math.round((d / 40));
+        codexKills(p, sum.kills);
+        out.win = won;
+        out.stars = 0;
+        return finish(p, out);
+    }}, baskin: {build: fn
+    { p=arg0; _=arg1; env=arg2;
+        if (p.lvl < _baskin_BASKIN.lvl)
+        {
+            fail("locked", Metin("", _baskin_BASKIN.lvl, ". seviyede açılır."));
+        }
+        if (!(raidOpen(env.now)))
+        {
+            fail("closed", "Dünya Baskını yalnızca cumartesi ve pazar açılır.");
+        }
+        useDaily(p, "baskin", _baskin_BASKIN.tries, "Bugünkü baskın hakkın bitti.");
+        O = baskinOfke(p.lvl);
+        boss = mobUnit(_baskin_BASKIN.boss, p.lvl);
+        return {ref: weekKey(env.now), waves: [[(O ? {...boss, ofke: {s: O.s, c: O.c, h: O.h}} : boss)]], turnCap: _baskin_BASKIN.turns, title: Metin("Dünya Baskını · ", MOBS[_baskin_BASKIN.boss].name, ""), opts: {kz: 1}, ...(O ? {enrageTurn: O.e} : {})};
+        return;
+    }, settle: fn
+    { p=arg0; b=arg1; sum=arg2; env=arg3; kat=arg4;
+        out = base(sum);
+        hp = b.waves[0][0].maxHp;
+        (p.codex[_baskin_BASKIN.boss] || p.codex[_baskin_BASKIN.boss] = {k: 0, d: {}});
+        codexKills(p, sum.kills);
+        out.raid = {w: b.ref, d: Math.round(((sum.bossDamage * hp) * SOLO.event.credit))};
+        out.akce = Math.round((eventPersonalCredit(out.raid.d, ((hp * SOLO.event.credit) * 0.21)) / 25));
+        grant(p, out.loot, {t: "san", n: 15});
+        if ((b.opts?varsa => varsa.kz === 1 && kat))
+        {
+            K = kozPay(kat);
+            credit = kozCredit(p.kozp, p.kozr, K.payUnits);
+            p.kozp = credit.kozp;
+            p.kozr = credit.kozr;
+            if (credit.ember > 0)
+            {
+                grant(p, out.loot, {t: "ember", n: credit.ember});
+            }
+            out.katki = {...kat, ...K, kozp: p.kozp, kozr: p.kozr};
+        }
+        else if (sum.bossDamage >= 0.5)
+        {
+            grant(p, out.loot, {t: "ember", n: 1});
+        }
+        out.win = Dogru;
+        out.stars = 0;
+        return finish(p, out);
+    }}, banner: {build: fn
+    { p=arg0; a=arg1; env=arg2;
+        need(p, "banner");
+        id = mainId(p);
+        cls = clsOf(p, id);
+        useDaily(p, "banner", 5);
+        allies = groupTeam(env, p.lvl, 0.5, p.faction, CLASS_KEYS.filter(fn
+        { c=arg0;
+            return c !== cls;
+        }), "banner").map(fn
+        { u=arg0;
+            return {...u, ai: Dogru, name: (u.name + " (müttefik)")};
+        });
+        foe = (p.faction === "ocak" ? "sancak" : "ocak");
+        waves = [0, 1, 2].map(fn
+        { i=arg0;
+            return groupTeam(env, p.lvl, (0.35 + (0.1 * i)), foe, CLASS_KEYS, "banner");
+        });
+        return {ref: cls, waves: waves, party: [grupUnit(heroUnit(p, id), "banner", (p.heroes[id].path ?? Bos), heroItemLevel(p, id)), ...allies], turnCap: 240, title: "Sancak Savaşı", opts: {restoreOnWave: Dogru, bannerRounds: Dogru}};
+        return;
+    }, settle: fn
+    { p=arg0; b=arg1; sum=arg2;
+        out = base(sum, {points: (sum.bannerResults ? sum.bannerResults.filter(fn
+        { x=arg0;
+            return x === "A";
+        }).length : (sum.winner === "A" ? 3 : sum.wave)), ...(sum.bannerResults ? {pointResults: sum.bannerResults, draw: sum.winner === "D"} : {})});
+        grant(p, out.loot, {t: "san", n: (10 + (20 * out.points))});
+        p.pend.war = (p.pend.war + (3 * out.points));
+        out.win = out.points >= 2;
+        out.stars = out.points;
+        return finish(p, out);
+    }}, siege: {build: fn
+    { p=arg0; _=arg1; env=arg2;
+        need(p, "siege");
+        if (!(p.clan))
+        {
+            fail("no-clan", "Önce bir klana katıl.");
+        }
+        hw = hisarOpen(env.now);
+        if (Aykiri(hw, Bos))
+        {
+            if ((p.weekly.hisar || 0) >= HISAR.tries)
+            {
+                fail("weekly-limit", "Bu kuşatma penceresindeki hakkın bitti.");
+            }
+            p.weekly.hisar = ((p.weekly.hisar || 0) + 1);
+        }
+        else 
+        {
+            if ((p.weekly.siege || 0) >= 3)
+            {
+                fail("weekly-limit", "Bu haftaki kuşatma hakkın bitti.");
+            }
+            p.weekly.siege = ((p.weekly.siege || 0) + 1);
+        }
+        waves = Array.from({length: RULES.siege.waves}, fn
+        { _=arg0; i=arg1;
+            return i;
+        }).map(fn
+        { i=arg0;
+            return botParty(seedOf(env), clamp(((p.lvl + i) - 1), 1, GAME.maxLevel), (0.3 + (0.15 * i))).units.map(fn
+            { u=arg0;
+                return {...u, name: ("Hisar " + u.name)};
+            });
+        });
+        return {ref: (Aykiri(hw, Bos) ? Metin("hisar:", hw, "") : "siege"), waves: waves, party: partyUnits(p).map(fn
+        { u=arg0;
+            return grupUnit(u, "siege");
+        }), turnCap: 300, title: "Hisar Kuşatması", opts: {damp: _modes_SIEGE_DAMP}};
+        return;
+    }, settle: fn
+    { p=arg0; b=arg1; sum=arg2; env=arg3;
+        out = base(sum);
+        cleared = (sum.winner === "A" ? RULES.siege.waves : sum.wave);
+        out.score = ((cleared * RULES.siege.perWave) + (out.win ? (RULES.siege.win + Math.max(0, (200 - sum.turns))) : 0));
+        p.pend.siege = (p.pend.siege + out.score);
+        p.pend.war = (p.pend.war + cleared);
+        hw = ((Tur(b.ref) === "string" && b.ref.startsWith("hisar:")) ? Sayiya(b.ref.slice(6)) : Bos);
+        if (((Aykiri(hw, Bos) && env.now < hisarWin(hw).resolveAt) && out.score > 0))
+        {
+            p.pend.hisar = ((p.pend.hw === hw ? (p.pend.hisar || 0) : 0) + out.score);
+            p.pend.hw = hw;
+        }
+        grant(p, out.loot, {t: "san", n: (15 * cleared)});
+        out.stars = (out.win ? 3 : (cleared >= 2 ? 1 : 0));
+        return finish(p, out);
+    }}, anit: {build: fn
+    { p=arg0; _=arg1; env=arg2;
+        if (p.lvl < _anit_ANIT.minLevel)
+        {
+            fail("locked", Metin("", _anit_ANIT.name, " ", _anit_ANIT.minLevel, ". seviyede açılır."));
+        }
+        useDaily(p, "anit", _anit_ANIT.daily, Metin("Bugünkü ", _anit_ANIT.name, " hakkın bitti (", _anit_ANIT.daily, ")."));
+        id = mainId(p);
+        cls = clsOf(p, id);
+        br = bracketOf(p.lvl);
+        seed = seedOf(env);
+        foe = (p.faction === "ocak" ? "sancak" : "ocak");
+        team = fn
+        { off=arg0; faction=arg1; classes=arg2; q=arg3;
+            return classes.map(fn
+            { c=arg0;
+                sd = Sagsiz((seed + off), 0);
+                (sd = ((sd - (sd % 4)) + CLASS_KEYS.indexOf(c)));
+                return groupBot(Sagsiz(sd, 0), p.lvl, q, faction, "anit");
+            });
+        };
+        allyCls = CLASS_KEYS.filter(fn
+        { c=arg0;
+            return c !== cls;
+        }).sort(fn
+        { a=arg0; b=arg1;
+            return (b === "priest" - a === "priest");
+        }).slice(0, (_anit_ANIT.side - 1));
+        allies = team(0, p.faction, allyCls, 0.5).map(fn
+        { u=arg0;
+            return {...u, ai: Dogru};
+        });
+        foes = team(4096, foe, CLASS_KEYS.slice(0, _anit_ANIT.side), 0.5);
+        me = grupUnit(heroUnit(p, id), "anit", (p.heroes[id].path ?? Bos));
+        mon = monUnit(p.lvl, [me, ...allies, ...foes]);
+        return {ref: (br ? Metin("", br.min, "-", br.max, "") : String(p.lvl)), waves: [foes], party: [me, ...allies], solo: Yanlis, turnCap: 100000, title: _anit_ANIT.name, opts: {bdw: {mon: mon, rounds: _anit_ANIT.rounds, respawn: _anit_ANIT.respawn, regenEvery: _anit_ANIT.regenEvery, regenPct: _anit_ANIT.regenPct, monPick: _anit_ANIT.monPick}}};
+        return;
+    }, settle: fn
+    { p=arg0; b=arg1; sum=arg2;
+        B = (sum.bdw || {pts: {A: 0, B: 0}, dmg: {A: 0, B: 0}});
+        R = _anit_ANIT.reward[(sum.winner === "A" ? "win" : "lose")];
+        tot = (B.dmg.A + B.dmg.B);
+        share = (tot ? (B.dmg.A / tot) : 0);
+        out = base(sum, {anit: {pts: B.pts, dmg: B.dmg, share: (Math.round((share * 1000)) / 10), monDown: !(!(B.monDown)), round: B.round}});
+        out.akce = (p.lvl * R.akcePer);
+        grant(p, out.loot, {t: "san", n: (R.san + (_anit_ANIT.reward.perKill * B.pts.A))});
+        out.stars = (out.win ? (B.monDown ? 3 : 2) : 1);
+        p.pend.war = (p.pend.war + (out.win ? 3 : 1));
+        return finish(p, out);
+    }}, akin: {build: fn
+    { p=arg0; _=arg1; env=arg2;
+        need(p, "arena");
+        if (((hourOf(env.now) % 4) !== 0 && !(env.dev)))
+        {
+            fail("closed", "Akın 4 saatte bir, bir saatliğine açılır.");
+        }
+        useDaily(p, "akin", 3);
+        waves = Array.from({length: RULES.akin.waves}, fn
+        {
+            return wave(env.rand, clamp((p.lvl - 2), 1, GAME.maxLevel), 5, 0).map(fn
+            { u=arg0;
+                return scaled(u, 0.7, 1.15);
+            });
+        });
+        return {ref: String(Math.floor((env.now / 14400000))), waves: waves, turnCap: RULES.akin.turnCap, title: "Akın", opts: {race: Dogru}};
+    }, settle: fn
+    { p=arg0; b=arg1; sum=arg2; env=arg3;
+        out = base(sum);
+        addXp(p, killRewards(p, sum.kills, env, out, {drops: Yanlis}), out);
+        out.score = ((sum.kills.length * RULES.akin.perKill) + (sum.winner === "A" ? RULES.akin.win : 0));
+        if (((!(p.pend.akin) || p.pend.akin.w !== b.ref) || p.pend.akin.s < out.score))
+        {
+            p.pend.akin = {w: b.ref, s: out.score};
+        }
+        grant(p, out.loot, {t: "san", n: Math.floor((out.score / 20))});
+        if (out.score >= RULES.akin.stoneAt)
+        {
+            grant(p, out.loot, {t: "stone", g: 1, n: 1});
+        }
+        if (out.score >= RULES.akin.emberAt)
+        {
+            grant(p, out.loot, {t: "ember", n: 1});
+        }
+        out.win = out.score > 0;
+        out.stars = (out.score >= 500 ? 3 : (out.score >= 300 ? 2 : 1));
+        p.pend.war = (p.pend.war + Math.floor((out.score / 100)));
+        return finish(p, out);
+    }}};
+}
+void Kur_modes_2()
+{
+    // modes · 670
+    _modes_PVP = Yeni(Set, ["arena", "live", "banner", "siege", "anit"]);
+    // modes · 672
+    foreach (V oge in Gez(Object.entries(_modes_MODES)))
+    {
+        V ayir = oge;
+        V k = ayir[0];
+        V M = ayir[1];
+        {
+            if (!(_modes_PVP.has(k)))
+            {
+                settle = M.settle;
+                M.settle = fn
+                { p=arg0; b=arg1; sum=arg2; env=arg3; kat=arg4;
+                    prev = _modes_P28;
+                    (_modes_P28 = p28Bonus(p, env.now));
+                    try
+                    {
+                        return settle.call(kendi, p, b, sum, env, kat);
+                    }
+                    finally
+                    {
+                        (_modes_P28 = prev);
+                        if (!AvSeferdeyiz(p, b))
+                        {
+                            p28AfterBattle(p, env.now);
+                        }
+                    }
+                    return;
+                };
+            }
+        }
+    }
+    // modes · 677
+    _modes_talim = fn
+    { p=arg0; mode=arg1; party=arg2;
+        k = (_modes_PVP.has(mode) ? 0 : hqPct(p, "talim"));
+        return (k > 0 ? party.map(fn
+        { u=arg0;
+            return (u.cls ? {...u, atk: Math.round(((u.atk * (100 + k)) / 100)), mag: Math.round(((u.mag * (100 + k)) / 100))} : u);
+        }) : party);
+        return;
+    };
+    // modes · 682
+    _modes_farmRuns = fn
+    { p=arg0;
+        return Math.max(0, (Number.isSafeInteger(p.daily?varsa => varsa.farmRuns) ? p.daily.farmRuns : 0));
+    };
+    // modes · 683
+    _modes_FARM_MODES = Yeni(Set, ["stage", "depth", "kule"]);
+    // modes · 702
+    _modes_setupOf = fn
+    { b=arg0;
+        return {...((b.mode === "seal" && b.opts.runes === 1) ? {runes: 1} : {}), party: b.party, waves: b.waves, seed: b.seed, enrageTurn: b.enrageTurn, turnCap: b.turnCap, restoreOnWave: !(!(b.opts.restoreOnWave)), lead: !(!(b.lead)), v: (b.eng || 1), bdw: (b.opts.bdw || Bos), drawOnCap: b.opts.drawOnCap === Dogru, bannerRounds: b.opts.bannerRounds === Dogru, ...(b.opts.race === Dogru ? {race: Dogru} : {}), ...(b.opts.kz === 1 ? {kz: Dogru} : {}), ...(Array.isArray(b.opts.damp) ? {damp: b.opts.damp} : {}), ...DamgaAl(b)};
+    };
+}
+// modes · 52
+V Kural_modes_seasonScore(V kendi, V[] girdi)
+{ p=arg0; opp=arg1; out=arg2; kind=arg3;
+    A = p.arena;
+    real = ((opp !== Bos && opp !== undef) && !(isBot(opp)));
+    vs = ((A.vs && Tur(A.vs) === "object") ? A.vs : A.vs = {});
+    prev = ((real && Object.hasOwn(vs, String(opp))) ? vs[String(opp)] : 0);
+    if (((out.win && real) && (prev || Object.keys(vs).length < SEASON.vsMax)))
+    {
+        vs[String(opp)] = (prev + 1);
+    }
+    if (kind === "rating")
+    {
+        if (out.win)
+        {
+            A.sw = ((A.sw || 0) + 1);
+        }
+        else 
+        {
+            A.sl = ((A.sl || 0) + 1);
+        }
+    }
+    return;
+}
+// modes · 61
+V Kural_modes_feudNote(V kendi, V[] girdi)
+{ p=arg0; ref=arg1; win=arg2; at=arg3;
+    if ((!(ref) || Es(ref.id, Bos)))
+    {
+        return;
+    }
+    id = String(ref.id);
+    L = (Array.isArray(p.feud) ? p.feud : p.feud = []);
+    old = L.find(fn
+    { x=arg0;
+        return x.id === id;
+    });
+    if (win)
+    {
+        if (old)
+        {
+            old.ok = 1;
+        }
+        return;
+    }
+    if (old)
+    {
+        old.at = at;
+        old.n = ((old.n || 1) + 1);
+        Sil(old, "ok");
+    }
+    else 
+    {
+        L.unshift({id: id, name: String((ref.name || "?")).slice(0, 24), faction: (ref.faction || Bos), at: at, n: 1});
+    }
+    L.sort(fn
+    { a=arg0; b=arg1;
+        return (b.at - a.at);
+    });
+    L.length = Math.min(L.length, _modes_FEUD_MAX);
+    return;
+}
+// modes · 77
+V Kural_modes_needBagRoom(V kendi, V[] girdi)
+{ p=arg0;
+    if (bagFull(p))
+    {
+        fail("bag-full", Metin("Çanta dolu (", BAG_LIMIT, "/", BAG_LIMIT, "). Önce eşya sat ya da parçala."));
+    }
+    return;
+}
+// modes · 84
+V Kural_modes_modBonus(V kendi, V[] girdi)
+{ p=arg0; b=arg1; out=arg2;
+    M = modById(b.opts.mod);
+    if (!(M))
+    {
+        return;
+    }
+    out.mod = M.id;
+    if (!(out.win))
+    {
+        return;
+    }
+    if (M.akce)
+    {
+        out.akce = Math.round(withPct(out.akce, M.akce));
+    }
+    if (M.loot)
+    {
+        grant(p, out.loot, M.loot);
+    }
+    return;
+}
+// modes · 93
+V Kural_modes_addXp(V kendi, V[] girdi)
+{ p=arg0; xp=arg1; out=arg2;
+    if (_modes_P28?varsa => varsa.xpPct)
+    {
+        (xp = Math.round(((xp * (100 + _modes_P28.xpPct)) / 100)));
+    }
+    (xp = blessXp(p, xp));
+    p.xp = (p.xp + xp);
+    out.xp = ((out.xp || 0) + xp);
+    n = 0;
+    while ((p.lvl < GAME.maxLevel && p.xp >= xpNeed(p.lvl)))
+    {
+        p.xp = (p.xp - xpNeed(p.lvl));
+        SonraArtir(p, "lvl");
+        SonraArtir(ref n);
+        p.energy = (p.energy + ENERGY.levelUpBonus);
+    }
+    if (p.lvl >= GAME.maxLevel)
+    {
+        p.xp = Math.min(p.xp, xpNeed(p.lvl));
+    }
+    if (n)
+    {
+        foreach (V oge in Gez(heroIds(p)))
+        {
+            V id = oge;
+            {
+                fixLoadout(p, id);
+            }
+        }
+    }
+    out.levels = ((out.levels || 0) + n);
+    return;
+}
+// modes · 105
+V Kural_modes_codexKills(V kendi, V[] girdi)
+{ p=arg0; kills=arg1;
+    foreach (V oge in Gez((kills || [])))
+    {
+        V k = oge;
+        {
+            if ((Tur(k.mob) === "string" && Object.hasOwn(MOBS, k.mob)))
+            {
+                SonraArtir((p.codex[k.mob] || p.codex[k.mob] = {k: 0, d: {}}), "k");
+            }
+        }
+    }
+    return;
+}
+// modes · 109
+V Kural_modes_killRewards(V kendi, V[] girdi)
+{ p=arg0; kills=arg1; env=arg2; out=arg3;
+    V ayir = Ilk(Girdi(girdi, 4), ()=>{});
+    xp = Ilk(ayir.xp, ()=>Dogru);
+    drops = Ilk(ayir.drops, ()=>Dogru);
+    drop = Ilk(ayir.drop, ()=>{});
+    P = perks(p, env.now);
+    opt = {...drop, gearMult: ((((drop.gearMult || 1) * (p.war.buffUntil > env.now ? withPct(1, WAR_BONUS.drop) : 1)) * (1 + P.drop)) * withPct(1, upkeepDrop(p, env.now)))};
+    gain = 0;
+    akce = 0;
+    if (P.id)
+    {
+        out.premium = P.id;
+    }
+    foreach (V oge in Gez(kills))
+    {
+        V k = oge;
+        {
+            c = (p.codex[k.mob] || p.codex[k.mob] = {k: 0, d: {}});
+            SonraArtir(c, "k");
+            xr = (k.xr > 0 ? k.xr : 1);
+            (akce = (akce + (mobAkce(k.lvl, k.rank) * xr)));
+            if (xp)
+            {
+                (gain = (gain + (mobXp(k.lvl, k.rank) * xr)));
+            }
+            if (drops)
+            {
+                foreach (V oge in Gez(rollKill(env.rand, k.mob, k.rank, k.lvl, (xr === 1 ? opt : {...opt, gearMult: (opt.gearMult * xr)}))))
+                {
+                    V d = oge;
+                    {
+                        c.d[d.key] = ((c.d[d.key] || 0) + 1);
+                        grant(p, out.loot, d);
+                    }
+                }
+            }
+        }
+    }
+    out.akce = (out.akce + Math.round((akce * (1 + P.akce))));
+    return Math.round((gain * (1 + P.xp)));
+}
+// modes · 140
+V Kural_modes_wave(V kendi, V[] girdi)
+{ rand=arg0; lvl=arg1; n=arg2;
+    elite = Ilk(Girdi(girdi, 3), ()=>1);
+    pool = zoneNormals(zoneForLevel(lvl));
+    return Array.from({length: n}, fn
+    { _=arg0; i=arg1;
+        return mobUnit(pickFrom(rand, pool), lvl, (i < elite ? "e" : "n"));
+    });
+    return;
+}
+// modes · 155
+V Kural_modes_repeatStageXp(V kendi, V[] girdi)
+{ def=arg0;
+    if (!(_modes_repeatXpRate.has(def.zone)))
+    {
+        total = 0;
+        energy = 0;
+        {
+            n = 1;
+            for (; n <= STAGES_PER_ZONE; SonraArtir(ref n))
+            {
+                d = stageDef(stageId(def.zone, n));
+                if ((d.kind !== "mob" || d.energy <= 0))
+                {
+                    continue;
+                }
+                (total = (total + Math.round(soloWaves(d.waves, "stage").flat().reduce(fn
+                { a=arg0; k=arg1;
+                    return (a + (mobXp(k.lvl, k.rank) * (k.xr || 1)));
+                }, 0))));
+                (energy = (energy + d.energy));
+            }
+        }
+        _modes_repeatXpRate.set(def.zone, (energy > 0 ? (total / energy) : 0));
+    }
+    zMult = (def.zone === 3 ? 1.14 : (def.zone === 4 ? 0.98 : 1));
+    return Math.round(((_modes_repeatXpRate.get(def.zone) * def.energy) * zMult));
+}
+// modes · 684
+V Kural_modes_startBattle(V kendi, V[] girdi)
+{ p=arg0; args=arg1; env=arg2;
+    mode = (args.mode || "stage");
+    M = ((Tur(mode) === "string" && Object.hasOwn(_modes_MODES, mode)) ? _modes_MODES[mode] : fail("bad-mode"));
+    if (p.battle)
+    {
+        fail("in-battle", "Önce devam eden savaşı bitir veya terk et.");
+    }
+    if (_modes_ITEM_MODES.has(mode))
+    {
+        needBagRoom(p);
+    }
+    if ((mode !== "nobet" && nobetLocked(p, env.now)))
+    {
+        fail("nobet", Metin("", _nobet_NOBET.name, "'ne kayıtlısın: nöbet bitene kadar başka savaşa giremezsin."));
+    }
+    if (kesifActive(p, env.now))
+    {
+        fail("kesif", _kesif_KESIF.lockMsg);
+    }
+    if ((mode === "stage" && havCd(p, env.now) > 0))
+    {
+        fail("hav-cd", "Hızlı Av beklemesi sürüyor: sefer savaşı bekleme bitince açılır.");
+    }
+    farm = _modes_FARM_MODES.has(mode);
+    if ((farm && farmRuns(p) >= ENERGY.dailyBattleCap))
+    {
+        fail("farm-daily-cap", Metin("Bugünkü ", ENERGY.dailyBattleCap, " sefer giriş hakkın bitti."));
+    }
+    s = M.build(p, args, env);
+    if (farm)
+    {
+        p.daily.farmRuns = (farmRuns(p) + 1);
+    }
+    SonraArtir(p.stats, "battles");
+    yaman = (((mode === "stage" && s.opts?varsa => varsa.race === Dogru) && s.opts.tier === 2) ? yamanBossHero : fn
+    { u=arg0;
+        return u;
+    });
+    scaledWaves = (s.solo === Yanlis ? s.waves : soloWaves(s.waves, mode, s.solo));
+    waves = (mode === "well" ? AvDalgasi(s, scaledWaves) : scaledWaves);
+    p.battle = {id: SonraArtir(p, "nextBattle"), mode: (args.mode || "stage"), ref: s.ref, seed: seedOf(env), party: (_modes_PVP.has(mode) ? fn
+    { x=arg0;
+        return x;
+    } : fn
+    { x=arg0;
+        return tavernUnits(p, env.now, x);
+    })(talim(p, mode, (s.party || partyUnits(p)).map(fn
+    { u=arg0;
+        return (u.ai ? u : yaman(soloHero(u, mode, p.heroes?varsa => varsa[u.key]?varsa => varsa.path), p.heroes?varsa => varsa[u.key]?varsa => varsa.path));
+    }))), lead: (_modes_PVP.has(mode) ? 0 : 1), eng: ENGINE_V, waves: waves, enrageTurn: (s.enrageTurn || 0), turnCap: (s.turnCap || TURN_CAP), opts: (s.opts || {}), title: s.title, at: env.now};
+    Damgala(p.battle);
+    return p.battle;
+}
+    }
+}
+
+
+
+// ======== Avcı Seferi ========
+// Avcı Seferi: uçurumun üstünde on adımlık taş yolu. Oyuncu her adımda önündeki bağlı taşlardan birine geçer.
+// Harita, kartlar ve olaylar sefer tohumundan yeniden kurulur; kayda yalnız oyuncunun ilerleyişi (p.av) yazılır.
+// Kayıt sefer başlayınca doğar. Hiç sefere çıkmamış oyuncunun kaydında bu alan bulunmaz.
+namespace Korant.Motor
+{
+    internal sealed partial class Kurallar
+    {
+V _avciSefer_ISLEMLER;
+const int AvSurum=4, AvAdim=10, AvTamCan=1000;
+// Pusudaki yaratıkların kazancı. Yol kısa olduğu için eski on dalgalık avın toplamına denk tutulur.
+const double AvPusuPayi=1.4, AvKaptanPayi=1.8;
+// P pusu, R rün sunağı, O gizemli olay. Satırların içi her seferde karılır, onuncu adımda tek taş vardır.
+static readonly string[] avSatir={"POP","PRP","PPO","PRO","PPP","PRO","POP","PRP","ROP"};
+// Günün özellikleri: yalnız sefer boyunca geçerlidir ve her biri bir kez alınır.
+static readonly string[][] avOzellik=
+{
+    new[]{"saldiri","Keskin Ağız","+%20 Saldırı","Saldırı ve büyü gücün %20 artar."},
+    new[]{"calma","Kan Kadehi","+%15 Can Çalma","Verdiğin hasarın %15’i sana can olarak döner."},
+    new[]{"savunma","Taş Deri","+%25 Savunma","Savunman %25 artar."},
+    new[]{"can","Dev Yüreği","+%20 Azami Can","Azami canın %20 artar."},
+    new[]{"kritik","Şahin Gözü","+%12 Kritik","Kritik vuruş şansın %12 artar."},
+    new[]{"yikim","Kıyım","+%35 Kritik Hasar","Kritik vuruşların %35 daha ağır iner."},
+    new[]{"kalkan","Kalkan Rünü","−%12 Alınan Hasar","Aldığın bütün hasar %12 azalır."},
+    new[]{"delme","Zırh Kıran","+%15 Zırh Delme","Vuruşların yaratığın zırhından %15 daha çok geçer."},
+    new[]{"hiz","Rüzgâr Adımı","+%12 Hız","Sıra sana daha çabuk gelir."},
+    new[]{"kacinma","Gölge Adımı","+%12 Kaçınma","Fiziksel vuruşların %12’si seni ıskalar."},
+    new[]{"diken","Diken Zırhı","+%20 Yansıtma","Aldığın fiziksel hasarın %20’si vurana döner."},
+    new[]{"dua","Şifa Duası","Zaferde +%10 Can","Kazandığın her savaştan sonra canının %10’u dolar."},
+    new[]{"tuzak","Pusucu","Yaratıklar −%12 Can","Yaratıklar savaşa %12 eksik canla başlar."},
+    new[]{"talih","Talihli","+%40 Akçe","Bu seferde kazandığın Akçe %40 artar."},
+    new[]{"yanik","Yanık Rünü","Kritikte Yakma","Kritik vuruşlarının yarısı yaratığı yakar."},
+};
+// Olaylardan gelen etkiler. Sunakta kart olarak çıkmaz.
+static readonly string[][] avOlayEtkisi=
+{
+    new[]{"su","Kaynak Suyu","+%10 Savunma","Savunman %10 artar."},
+    new[]{"soz","Uçurumun Sözü","+%25 Saldırı · −%12 Azami Can","Saldırın %25 artar, azami canın %12 azalır."},
+};
+// Kimlik, ad, anlatı, birinci seçenek ve etkisi, ikinci seçenek ve etkisi.
+static readonly string[][] avOlay=
+{
+    new[]{"sandik","Kilitli Sandık","Taşın üstünde demir kuşaklı bir sandık duruyor. Kilidi paslı, tuzağı belli.","Zorla aç","Çok Akçe · −%12 can","Dikkatle aç","Akçe"},
+    new[]{"pinar","Şifa Pınarı","Kayanın yarığından ışıyan bir su sızıyor.","Kana kana iç","+%35 can","Zırhını yıka","+%15 can · +%10 savunma"},
+    new[]{"sunak","Kırık Sunak","Sunaktaki rün hâlâ sıcak. Karşılığında kan istiyor.","Kan ada","−%20 can · rastgele bir özellik","Dokunmadan geç","Az Akçe"},
+    new[]{"kamp","Avcı Kampı","Ateş sönmemiş. Avcılar ayak izlerini bırakıp gitmiş.","Ateş başında dinlen","+%22 can","İzleri oku","Sonraki savaşta yaratıklar −%25 can"},
+    new[]{"sans","Dikili Taş","Taşın yüzünde tek bir işaret var. Altından belli belirsiz bir ışık sızıyor.","Taşa dokun","Hazine, şifa ya da lanet","Uzak dur","Az Akçe"},
+    new[]{"golge","Uçurumun Sesi","Aşağıdan bir ses yükseliyor: “Kolunu güçlendiririm. Bedeli canından.”","Sözü kabul et","+%25 saldırı · −%12 azami can","Kulak asma","+%10 can"},
+};
+static double AvYuvarla(double x) => Math.Floor(x+.5);
+static int AvTam(V v) { double n=DeSayi(v); return n>-1e9 && n<1e9 ? (int)n : 0; }
+static V AvSeferi(V p) => DeOku(p,"av");
+/// <summary>Komuttan gelen sayı: tam ve sınır içinde değilse komut reddedilir.</summary>
+int AvSayi(V istek,string alan,int en,int boy)
+{
+    V n=DeOku(istek,alan);
+    if(!int(n, (double)en, (double)boy)) fail("bad-step", "Bu taşa buradan geçilmiyor.");
+    return AvTam(n);
+}
+static string AvDurum(V av) => DeYazi(DeOku(av,"durum"));
+static bool AvSuruyor(V av) => av.C==Cins.Nesne && AvTam(DeOku(av,"v"))==AvSurum && AvDurum(av)!="bitti";
+static bool AvVar(V av,string kimlik)
+{
+    V oz=DeOku(av,"oz");
+    if(oz.IsArray()) foreach(V x in Gez(oz)) if(DeYazi(x)==kimlik) return true;
+    return false;
+}
+static string[] AvBul(string[][] liste,string kimlik)
+{
+    foreach(var x in liste) if(x[0]==kimlik) return x;
+    return null;
+}
+static string[] AvEtkiBilgisi(string kimlik) => AvBul(avOzellik,kimlik) ?? AvBul(avOlayEtkisi,kimlik);
+/// <summary>Taşın kademesi: ilk dört adım kaba, sonraki dört ince, son ikisi usta bileği taşı verir.</summary>
+static double AvTasi(int adim) => adim<=4?0d:adim<=8?1d:2d;
+// Aynı seferin aynı taşı her açılışta aynı zarı atar. Oyunu kapatıp açmak sonucu değiştirmez.
+V AvZar(V av,int yer)
+{
+    uint t=unchecked((uint)(long)DeSayi(DeOku(av,"tohum")));
+    t=unchecked((t^(uint)(yer*7919+17))*2654435761u);
+    return rng((double)(t^(t>>15)));
+}
+static double AvAt(V zar) => zar().Sayi;
+/// <summary>On satır, satır başına üç taş. Onuncu satırda yalnız ortadaki taş vardır.</summary>
+string[] AvHarita(V av)
+{
+    V zar=AvZar(av,1);
+    var cikti=new string[AvAdim];
+    for(int i=0;i<avSatir.Length;i++)
+    {
+        var c=avSatir[i].ToCharArray();
+        for(int k=c.Length-1;k>0;k--)
+        {
+            int j=(int)(AvAt(zar)*(k+1));
+            (c[k],c[j])=(c[j],c[k]);
+        }
+        cikti[i]=new string(c);
+    }
+    cikti[AvAdim-1]=" B ";
+    return cikti;
+}
+static int AvSerit(V av,int adim) => adim<1?-1:AvTam(DeOku(DeOku(av,"yol"),(double)(adim-1)));
+/// <summary>Durulan taştan geçilebilen şeritler.</summary>
+static List<int> AvYollar(V av)
+{
+    int adim=AvTam(DeOku(av,"adim")),yer=AvSerit(av,adim);
+    var l=new List<int>();
+    if(adim>=AvAdim) return l;
+    if(adim==AvAdim-1) { l.Add(1); return l; }
+    for(int s=0;s<3;s++) if(yer<0 || Math.Abs(s-yer)<2) l.Add(s);
+    return l;
+}
+// Taştaki yaratık öbeği. Önder ilk sıradadır, beşinci adımdan sonra iki azılı vardır.
+V AvObek(V av,int adim,int serit,bool yalnizOnder)
+{
+    V zar=AvZar(av,adim*16+serit),sv=DeOku(av,"sv"),i=(double)(adim-1);
+    V dal=serit==0?0d:serit==2?1d:(double)(adim%2);
+    V havuz=poolAt(sv, i, dal),lv=levelAt(sv, i);
+    var l=new List<V>();
+    int sayi=yalnizOnder?1:4,azili=adim>5?2:1;
+    for(int k=0;k<sayi;k++) l.Add(mobUnit(pickFrom(zar, havuz), lv, k<azili?"e":"n"));
+    return [l];
+}
+List<string[]> AvKartlar(V av)
+{
+    var kalan=new List<string[]>();
+    foreach(var x in avOzellik) if(!AvVar(av,x[0])) kalan.Add(x);
+    V zar=AvZar(av,400+AvTam(DeOku(av,"adim")));
+    var cikti=new List<string[]>();
+    while(cikti.Count<3 && kalan.Count>0)
+    {
+        int j=(int)(AvAt(zar)*kalan.Count);
+        cikti.Add(kalan[j]);
+        kalan.RemoveAt(j);
+    }
+    return cikti;
+}
+/// <summary>Taştaki olay. Bir seferde aynı olay iki kez çıkmaz.</summary>
+string[] AvOlayi(V av,int adim,int serit)
+{
+    V zar=AvZar(av,2);
+    var sira=new List<int>();
+    for(int i=0;i<avOlay.Length;i++) sira.Insert((int)(AvAt(zar)*(sira.Count+1)),i);
+    var h=AvHarita(av);
+    int no=0;
+    for(int i=0;i<h.Length;i++) for(int s=0;s<3;s++)
+    {
+        if(h[i][s]!='O') continue;
+        if(i==adim-1 && s==serit) return avOlay[sira[no%sira.Count]];
+        no++;
+    }
+    return avOlay[sira[0]];
+}
+// Olaylardaki Akçe, o seviyede bir yaratık öbeğinin değerine göre biçilir.
+double AvOlayAkcesi(V p,V av,double kat)
+{
+    double n=mobAkce(DeOku(av,"sv"), "n").Sayi*8*kat;
+    if(AvVar(av,"talih")) n*=1.4;
+    return battleAkce(p, AvYuvarla(n)).Sayi;
+}
+static void AvTopla(V av,string alan,double n) { V top=av.top; top[alan] = DeSayi(DeOku(top,alan))+n; }
+static void AvCan(V av,double fark,double enAz=50) => av.can = Math.Max(enAz,Math.Min(AvTamCan,DeSayi(DeOku(av,"can"))+fark));
+// Geçilen her adım bir bileği taşı verir.
+void AvTasVer(V p,V av,V ganimet,int adim)
+{
+    double g=AvTasi(adim),n=DeSayi(DeOku(RULES.well,"stonePerWave"));
+    grant(p, ganimet, {t: "stone", g: g, n: n});
+    AvTopla(av,"t"+g.ToString(Degismez),n);
+}
+void AvGecildi(V p,V av,int adim)
+{
+    p.wellBest = Math.Max(DeSayi(DeOku(p,"wellBest")),adim);
+    av.durum = "yol";
+}
+static void AvBitir(V av,string sonuc) { av.durum = "bitti"; av.sonuc = sonuc; }
+void AvKilitler(V p,V env)
+{
+    need(p, "well");
+    busy(p);
+    V an=DeOku(env,"now");
+    if(kesifActive(p, an)) fail("kesif", _kesif_KESIF.lockMsg);
+    if(nobetLocked(p, an)) fail("nobet", Metin(_nobet_NOBET.name,"'ne kayıtlısın: nöbet bitene kadar sefere çıkamazsın."));
+}
+V AvBaslat(V p,V istek,V env)
+{
+    AvKilitler(p,env);
+    V eski=AvSeferi(p);
+    if(AvSuruyor(eski)) fail("avci-acik", "Yarım kalan bir seferin var. Önce onu bitir ya da çekil.");
+    useDaily(p, "well", RULES.well.daily, "Bugünkü sefer hakkın bitti.");
+    p.av = {v: (double)AvSurum, no: DeSayi(DeOku(eski,"no"))+1, tohum: seedOf(env), sv: p.lvl, adim: 0d, yol: [], can: (double)AvTamCan, durum: "yol", oz: [], top: {t0: 0d, t1: 0d, t2: 0d, akce: 0d, xp: 0d}};
+    return {durum: "yol"};
+}
+V AvIlerle(V p,V istek,V env)
+{
+    V av=AvSeferi(p);
+    if(!AvSuruyor(av)) fail("avci-yok", "Süren bir seferin yok.");
+    AvKilitler(p,env);
+    int adim=AvTam(DeOku(av,"adim")),istenen=AvSayi(istek,"a",1,AvAdim),serit=AvSayi(istek,"s",0,2);
+    string durum=AvDurum(av);
+    // Savaşı kapanmış ama sonucu yazılmamış taş yeniden oynanır.
+    if(durum=="savas" && istenen==adim && serit==AvSerit(av,adim)) return AvSavasaGir(p,env);
+    if(durum!="yol") fail("avci-bekliyor", durum=="secim"?"Önce sunaktan bir özellik seç.":"Önce bu taştaki olayı sonuçlandır.");
+    if(istenen!=adim+1 || !AvYollar(av).Contains(serit)) fail("bad-step", "Bu taşa buradan geçilmiyor.");
+    av.yol.push((double)serit);
+    av.adim = (double)istenen;
+    char tur=AvHarita(av)[istenen-1][serit];
+    av.durum = tur=='R'?"secim":tur=='O'?"olay":"savas";
+    return tur=='P' || tur=='B' ? AvSavasaGir(p,env) : {durum: av.durum};
+}
+V AvSavasaGir(V p,V env) => _game_HANDLERS["battle.start"](p, {type: "battle.start", mode: "well"}, env);
+V AvSec(V p,V istek,V env)
+{
+    V av=AvSeferi(p);
+    if(!AvSuruyor(av)) fail("avci-yok", "Süren bir seferin yok.");
+    busy(p);
+    string durum=AvDurum(av);
+    int adim=AvTam(DeOku(av,"adim")),serit=AvSerit(av,adim),no=AvSayi(istek,"i",0,2);
+    if(durum!="secim" && durum!="olay" || AvSayi(istek,"a",1,AvAdim)!=adim) fail("bad-step", "Bu taşta bekleyen bir seçim yok.");
+    V ganimet=[],cikti;
+    if(durum=="secim")
+    {
+        var kart=AvKartlar(av);
+        if(no>=kart.Count) fail("bad-step", "Geçersiz seçim.");
+        av.oz.push(kart[no][0]);
+        cikti={tur: "ozellik", kimlik: kart[no][0], ad: kart[no][1], metin: kart[no][2]};
+    }
+    else
+    {
+        if(no>1) fail("bad-step", "Geçersiz seçim.");
+        cikti=AvOlaySonucu(p,av,AvOlayi(av,adim,serit),adim,no);
+    }
+    AvGecildi(p,av,adim);
+    AvTasVer(p,av,ganimet,adim);
+    cikti.tas = AvTasi(adim);
+    cikti.loot = ganimet;
+    return cikti;
+}
+V AvOlaySonucu(V p,V av,string[] olay,int adim,int no)
+{
+    double akce=0,once=DeSayi(DeOku(av,"can"));
+    string metin,ozellik="";
+    V zar=AvZar(av,600+adim);
+    switch(olay[0]+no)
+    {
+        case "sandik0": akce=AvOlayAkcesi(p,av,2); AvCan(av,-120); metin="Kapak parçalandı, iğne elini deldi."; break;
+        case "sandik1": akce=AvOlayAkcesi(p,av,1); metin="Kilit tık diye açıldı."; break;
+        case "pinar0": AvCan(av,350); metin="Su boğazından geçerken yaraların kapandı."; break;
+        case "pinar1": AvCan(av,150); ozellik="su"; metin="Su zırhında ince bir kabuk bıraktı."; break;
+        case "sunak0":
+        {
+            AvCan(av,-200);
+            var kalan=AvKartlar(av);
+            if(kalan.Count>0) ozellik=kalan[(int)(AvAt(zar)*kalan.Count)][0];
+            metin="Rün kanı içti ve parladı.";
+            break;
+        }
+        case "kamp0": AvCan(av,220); metin="Ateşin başında soluklandın."; break;
+        case "kamp1": av.iz = 1d; metin="İzler taze. Yaratıklar uykuda yakalanacak."; break;
+        case "sans0":
+        {
+            double r=AvAt(zar);
+            if(r<.5) { akce=AvOlayAkcesi(p,av,3); metin="Taş yarıldı, içinden akçe döküldü."; }
+            else if(r<.8) { AvCan(av,300); metin="Taştan sıcak bir ışık yayıldı."; }
+            else { AvCan(av,-150); metin="Taş soğuk bir lanet üfledi."; }
+            break;
+        }
+        case "golge0": ozellik="soz"; metin="Kolların demir gibi ağırlaştı."; break;
+        case "golge1": AvCan(av,100); metin="Ses sustu. İçin rahatladı."; break;
+        default: akce=AvOlayAkcesi(p,av,.5); metin="Yerde birkaç akçe buldun."; break;
+    }
+    if(akce>0) { p.akce = p.akce+akce; AvTopla(av,"akce",akce); }
+    V cikti={tur: "olay", kimlik: olay[0], ad: olay[1], metin: metin, akce: akce, can: DeSayi(DeOku(av,"can"))-once};
+    if(ozellik.Length>0)
+    {
+        av.oz.push(ozellik);
+        var e=AvEtkiBilgisi(ozellik);
+        cikti.ozellik = e[1]; cikti.etki = e[2];
+    }
+    return cikti;
+}
+V AvCekil(V p,V istek,V env)
+{
+    V av=AvSeferi(p);
+    if(!AvSuruyor(av)) fail("avci-yok", "Süren bir seferin yok.");
+    busy(p);
+    AvCekildi(p,av,DeOku(env,"now"));
+    return {durum: "bitti"};
+}
+void AvCekildi(V p,V av,V an)
+{
+    // Han içeceğinin savaş hakkı sefer başına bir kez düşer; savaşmadan dönen harcamaz.
+    if(DeOku(av,"ilk")) p28AfterBattle(p, an);
+    AvBitir(av,"cekildi");
+}
+// ---- Savaş ----
+/// <summary>Yarım kalan savaş kartı: karşıdaki önder yaratık ve varsa Avcı Seferi’nin adımı.</summary>
+V SavasDonusu(V b,V kurulum)
+{
+    V dalgalar=DeOku(kurulum,"waves"),son=undef;
+    foreach(V dalga in Gez(dalgalar)) if(DeSayi(DeOku(dalga,"length"))>0) son=dalga[0d];
+    string kimlik=DeYazi(DeOku(son,"mob")),ad=DeYazi(DeOku(son,"name"));
+    if(kimlik.Length==0 || ad.Length==0) return undef;
+    return {rakip: ad, simge: kimlik, adim: (double)AvTam(DeOku(AvSavasBilgisi(b),"adim")), boy: (double)AvAdim};
+}
+V AvSavasBilgisi(V b)
+{
+    V a=DeOku(DeOku(b,"opts"),"avci");
+    return DeOku(b,"mode") === "well" && AvTam(DeOku(a,"v"))==AvSurum ? a : undef;
+}
+/// <summary>Savaş, kayıttaki seferin durduğu taşa ait mi?</summary>
+bool AvSavasiBizim(V p,V bilgi)
+{
+    V av=AvSeferi(p);
+    return !bilgi.BosMu && AvSuruyor(av) && AvDurum(av)=="savas" && DeSayi(DeOku(av,"no"))==DeSayi(DeOku(bilgi,"no")) && DeSayi(DeOku(av,"adim"))==DeSayi(DeOku(bilgi,"adim"));
+}
+/// <summary>Sefer sürerken içeceğin savaş hakkı düşmez.</summary>
+bool AvSeferdeyiz(V p,V b) => !AvSavasBilgisi(b).BosMu && AvSuruyor(AvSeferi(p));
+/// <summary>Taştaki pusunun ya da Av Kaptanı’nın savaşı. Hak sefer başlarken düşmüştür.</summary>
+V AvSavasi(V p,V env)
+{
+    need(p, "well");
+    V av=AvSeferi(p);
+    if(!AvSuruyor(av) || AvDurum(av)!="savas") fail("avci-yol", "Avcı Seferi’ne taş yolundan çıkılır.");
+    int adim=AvTam(DeOku(av,"adim")),serit=AvSerit(av,adim);
+    V dalga=withMod([AvObek(av,adim,serit,false)], env);
+    var ekip=new List<V>();
+    foreach(V u in Gez(partyUnits(p)))
+    {
+        V k=u.key,yol=DeOku(DeOku(DeOku(p,"heroes"),k),"path");
+        ekip.Add(AvGucu(av,lowGearHero(u, "well", yol, heroItemLevel(p, k))));
+    }
+    double eksik=(DeOku(av,"iz")?250:0)+(AvVar(av,"tuzak")?120:0);
+    return {ref: "well", waves: dalga.waves, title: adim==AvAdim?"Avcı Seferi · Av Kaptanı":"Avcı Seferi · Adım "+adim, party: [ekip], opts: {mod: dalga.mod, avci: {v: (double)AvSurum, no: av.no, adim: (double)adim, serit: (double)serit, lvl: av.sv, eksik: eksik}}};
+}
+// Seferde toplanan özellikler ve taşınan can yalnız bu savaşın birimine işlenir.
+V AvGucu(V av,V u)
+{
+    if(!DeOku(u,"cls") || DeOku(u,"ai")) return u;
+    V y={...u},m={...u.mods};
+    void Kat(string alan,double k) { V n=y[alan]; if(n.IsNumber()) y[alan] = AvYuvarla(n.Sayi*k); }
+    void Arti(V o,string alan,double n,double en=99) => o[alan] = r4(Math.Min(en,DeSayi(DeOku(o,alan))+n));
+    foreach(V x in Gez(av.oz)) switch(DeYazi(x))
+    {
+        case "saldiri": Kat("atk",1.2); Kat("mag",1.2); break;
+        case "calma": Arti(m,"steal",.15); break;
+        case "savunma": Kat("def",1.25); break;
+        case "can": Kat("maxHp",1.2); break;
+        case "kritik": Arti(y,"crit",.12); break;
+        case "yikim": Arti(y,"critDmg",.35); break;
+        case "kalkan": Arti(m,"dr",.12,.5); break;
+        case "delme": Arti(y,"pen",.15,COEF.penCap.Sayi); break;
+        case "hiz": Kat("spd",1.12); break;
+        case "kacinma": Arti(y,"dodge",.12); break;
+        case "diken": Arti(y,"rep",.2); break;
+        case "yanik": Arti(m,"critBurn",.5); break;
+        case "su": Kat("def",1.1); break;
+        case "soz": Kat("atk",1.25); Kat("mag",1.25); Kat("maxHp",.88); break;
+    }
+    y.mods = m;
+    y.bas = DeOku(av,"can");
+    return y;
+}
+/// <summary>
+/// Ölçeklenmiş dalgaya son biçimi verir. Eski on dalgalık savaşta son dalgayı, yeni seferde yalnız onuncu adımı Av Kaptanı yönetir.
+/// </summary>
+V AvDalgasi(V kurulum,V dalgalar)
+{
+    V a=DeOku(DeOku(kurulum,"opts"),"avci");
+    if(AvTam(DeOku(a,"v"))!=AvSurum) return avciFinalCaptain(dalgalar);
+    bool kaptan=AvTam(DeOku(a,"adim"))==AvAdim;
+    if(kaptan) dalgalar=avciFinalCaptain(dalgalar);
+    double eksik=DeSayi(DeOku(a,"eksik")),pay=kaptan?AvKaptanPayi:AvPusuPayi;
+    var l=new List<V>();
+    foreach(V dalga in Gez(dalgalar))
+    {
+        var yeni=new List<V>();
+        foreach(V u in Gez(dalga))
+        {
+            double xr=DeSayi(DeOku(u,"xr"));
+            V y={...u, xr: AvYuvarla((xr>0?xr:1)*pay*100)/100};
+            if(eksik>0) y.bas = AvTamCan-eksik;
+            yeni.Add(y);
+        }
+        l.Add([yeni]);
+    }
+    return [l];
+}
+/// <summary>Can savaştan savaşa taşınır: birimde "bas" (binde) varsa savaşa o canla girer.</summary>
+static V BaslangicCani(V birim)
+{
+    V tam=birim.maxHp,bas=birim.bas;
+    return bas.IsNumber() && tam.IsNumber() ? Math.Max(1,Math.Min(tam.Sayi,AvYuvarla(tam.Sayi*bas.Sayi/AvTamCan))) : tam;
+}
+V AvSavasSonu(V p,V b,V ozet,V env)
+{
+    V bilgi=AvSavasBilgisi(b),av=AvSeferi(p);
+    int adim=AvTam(DeOku(bilgi,"adim"));
+    bool kazandi=ozet.winner === "A",bizim=AvSavasiBizim(p,bilgi),ilk=kazandi && bizim && !DeOku(av,"ilk");
+    V cikti=base(ozet, {cleared: (double)(kazandi?adim:adim-1)});
+    addXp(p, modXp(b, kazandi, killRewards(p, ozet.kills, env, cikti, {drops: Yanlis})), cikti);
+    if(bizim && AvVar(av,"talih")) cikti.akce = AvYuvarla(DeSayi(cikti.akce)*1.4);
+    // Haftanın düzeninin eşyası ve günlük galibiyet sayımı sefer başına bir kezdir. Akçe payı her savaşa işler.
+    V duzen=modById(DeOku(DeOku(b,"opts"),"mod"));
+    if(ilk) modBonus(p, b, cikti);
+    else if(duzen)
+    {
+        cikti.mod = duzen.id;
+        if(kazandi && DeOku(duzen,"akce")) cikti.akce = AvYuvarla(withPct(cikti.akce, duzen.akce).Sayi);
+    }
+    cikti.win = ilk;
+    finish(p, cikti);
+    cikti.win = kazandi;
+    double can=AvYuvarla(DeSayi(DeOku(ozet,"hpFrac"))*AvTamCan);
+    cikti.stars = kazandi?can>=700?3d:can>=350?2d:1d:0d;
+    if(!bizim) return cikti;
+    av.can = kazandi?Math.Max(1,can):0d;
+    Sil(av,"iz");
+    if(ilk) av.ilk = 1d;
+    AvTopla(av,"akce",DeSayi(cikti.akce));
+    AvTopla(av,"xp",DeSayi(cikti.xp));
+    if(kazandi)
+    {
+        AvGecildi(p,av,adim);
+        AvTasVer(p,av,cikti.loot,adim);
+        if(AvVar(av,"dua")) AvCan(av,100,1);
+        if(adim==AvAdim)
+        {
+            double ek=DeSayi(DeOku(RULES.well,"deepBonus"));
+            if(ek>0) { grant(p, cikti.loot, {t: "stone", g: 2d, n: ek}); AvTopla(av,"t2",ek); }
+            AvBitir(av,"zafer");
+        }
+    }
+    else AvBitir(av,"maglup");
+    cikti.sefer = {adim: (double)adim, can: av.can, sonuc: AvDurum(av)=="bitti"?av.sonuc:(V)""};
+    return cikti;
+}
+/// <summary>Savaştan çekilen avcı seferi de bırakır.</summary>
+void AvSavasBirakildi(V p,V b,V env)
+{
+    if(AvSavasiBizim(p,AvSavasBilgisi(b))) AvCekildi(p,AvSeferi(p),DeOku(env,"now"));
+}
+void Kur_avciSefer()
+{
+    _avciSefer_ISLEMLER={avci.start: (V o,V[] g)=>AvBaslat(Girdi(g,0),Girdi(g,1),Girdi(g,2)), avci.step: (V o,V[] g)=>AvIlerle(Girdi(g,0),Girdi(g,1),Girdi(g,2)), avci.pick: (V o,V[] g)=>AvSec(Girdi(g,0),Girdi(g,1),Girdi(g,2)), avci.leave: (V o,V[] g)=>AvCekil(Girdi(g,0),Girdi(g,1),Girdi(g,2))};
+}
+// ---- Sayfa ----
+static V AvKart(string[] x) => {kimlik: x[0], ad: x[1], kisa: x[2], metin: x[3]};
+static string AvTasAdi(char tur) => tur=='R'?"Rün Sunağı":tur=='O'?"Gizemli Olay":tur=='B'?"Av Kaptanı":"Yaratık Pususu";
+/// <summary>Taş yolu sayfası: komutlar satırlara, haritanın görünümü dönen kayda yazılır.</summary>
+V AvSayfasi(V p,V key,V an,V satir)
+{
+    V kural=RULES.well,av=AvSeferi(p),duzen=modNow(an);
+    if(DeSayi(DeOku(p,"lvl"))<DeSayi(DeOku(UNLOCK,"well"))) return Bos;
+    if(DeBas(DeYazi(key),"avciBilgi:")) { AvBilgisi(p,duzen,kural,satir); return Bos; }
+    bool sefer=av.C==Cins.Nesne && AvTam(DeOku(av,"v"))==AvSurum,suren=AvSuruyor(av);
+    double gunluk=DeSayi(kural.daily),kalan=Math.Max(0,gunluk-DeSayi(used(p, "well")));
+    string engel=DeOku(p,"battle")?"Savaş sürüyor":kesifActive(p, an)?"Keşif sürüyor":nobetLocked(p, an)?"Nöbet sürüyor":"";
+    string durum=sefer?AvDurum(av):"bos";
+    int adim=sefer?AvTam(DeOku(av,"adim")):0,serit=AvSerit(av,adim);
+    V taslar=[],ozellikler=[],kartlar=[],olay=undef,yol=[];
+    if(sefer)
+    {
+        var h=AvHarita(av);
+        var acik=durum=="yol"?AvYollar(av):new List<int>();
+        for(int i=1;i<=AvAdim;i++) for(int s=0;s<3;s++)
+        {
+            char tur=h[i-1][s];
+            if(tur==' ') continue;
+            string ad=AvTasAdi(tur),kimlik="",yaratik="";
+            if(tur=='P' || tur=='B')
+            {
+                V onder=AvObek(av,i,s,true)[0d];
+                kimlik=DeYazi(onder.mob); yaratik=DeYazi(DeOku(DeOku(MOBS,kimlik),"name"));
+            }
+            bool secilir=i==adim+1 && acik.Contains(s);
+            taslar.push({adim: (double)i, serit: (double)s, tur: tur.ToString(), ad: ad, kimlik: kimlik, yaratik: yaratik, acik: secilir});
+            if(secilir && engel.Length==0) satir(yaratik.Length>0?ad+" · "+yaratik:ad, "İlerle", {type: "avci.step", s: (double)s, a: (double)i});
+        }
+        foreach(V x in Gez(av.yol)) yol.push(x);
+        foreach(V x in Gez(av.oz)) { var e=AvEtkiBilgisi(DeYazi(x)); if(e!=null) ozellikler.push(AvKart(e)); }
+        if(durum=="secim")
+        {
+            int no=0;
+            foreach(var k in AvKartlar(av))
+            {
+                kartlar.push(AvKart(k));
+                satir(k[1]+" · "+k[2], "Seç", {type: "avci.pick", i: (double)no++, a: (double)adim});
+            }
+        }
+        else if(durum=="olay")
+        {
+            var o=AvOlayi(av,adim,serit);
+            olay={kimlik: o[0], ad: o[1], metin: o[2], a: o[3], aMetin: o[4], b: o[5], bMetin: o[6]};
+            for(int no=0;no<2;no++) satir(o[3+no*2]+" · "+o[4+no*2], "Seç", {type: "avci.pick", i: (double)no, a: (double)adim});
+        }
+        else if(durum=="savas" && engel.Length==0) satir(adim==AvAdim?"Av Kaptanı":"Yaratık Pususu", "Savaşa gir", {type: "avci.step", s: (double)serit, a: (double)adim});
+    }
+    if(suren) satir("Seferi bırak", "Çekil", engel=="Savaş sürüyor"?Bos:{type: "avci.leave"}, "", "Sefer burada biter. Topladıkların sende kalır, bugünkü hak geri gelmez.\nÇekilmek istiyor musun?");
+    else
+    {
+        string dur=engel.Length>0?engel:kalan<1?"Hak bitti":"";
+        satir("Avcı Seferi", dur.Length>0?dur:"Sefere başla", dur.Length>0?Bos:{type: "avci.start"});
+    }
+    satir("Sefer bilgisi", "Bilgi", Bos, "avciBilgi:000");
+    V top=sefer?av.top:{};
+    return {durum: durum, engel: engel, adim: (double)adim, adimlar: (double)AvAdim, can: sefer?av.can:(V)(double)AvTamCan, kalan: kalan, gunluk: gunluk, rekor: DeSayi(DeOku(p,"wellBest")), duzen: DeYazi(DeOku(duzen,"name")), iz: sefer && DeOku(av,"iz"), taslar: taslar, yol: yol, ozellikler: ozellikler, kartlar: kartlar, olay: olay, sonuc: sefer?DeYazi(DeOku(av,"sonuc")):"", tas0: DeSayi(DeOku(top,"t0")), tas1: DeSayi(DeOku(top,"t1")), tas2: DeSayi(DeOku(top,"t2")), akce: DeSayi(DeOku(top,"akce")), xp: DeSayi(DeOku(top,"xp"))};
+}
+void AvBilgisi(V p,V duzen,V kural,V satir)
+{
+    void Yazi(string s) => satir(s);
+    Yazi("Taş yolunda "+AvAdim+" adım vardır. Her adımda önündeki bağlı taşlardan birine geçersin, geride kalan taş uçuruma düşer.");
+    Yazi("Yaratık Pususu · Savaş, XP ve Akçe");
+    Yazi("Rün Sunağı · Üç özellikten birini seç, sefer bitene kadar geçerli");
+    Yazi("Gizemli Olay · Hazine, şifa ya da pazarlık");
+    Yazi(AvAdim+". adımda Av Kaptanı bekler. Yenersen +"+DeYazi(kural.deepBonus)+" Usta Bileği Taşı.");
+    Yazi("Canın bir savaştan öbürüne taşınır. Sefer yarım kalırsa kaldığın taştan sürer.");
+    Yazi("Her adım 1 Bileği Taşı verir · İlk 4 kaba, sonraki 4 ince, son 2 usta. Topladıkların yenilince de sende kalır.");
+    Yazi("Günde "+DeYazi(kural.daily)+" hak · Rekorun "+DeYazi(DeOku(p,"wellBest"))+"/"+AvAdim+" adım");
+    Yazi("Haftanın düzeni · "+DeYazi(DeOku(duzen,"name")));
+    foreach(V x in Gez(modLines(duzen))) Yazi(DeYazi(x));
+    foreach(V x in Gez(modBonusLines(duzen))) Yazi(DeYazi(x));
+}
+/// <summary>Savaş sonucu ekranının Avcı Seferi satırları.</summary>
+V AvSonucYazisi(V p,V data)
+{
+    V s=DeOku(data,"sefer");
+    int adim=AvTam(DeOku(s,"adim"));
+    string son=DeYazi(DeOku(s,"sonuc"));
+    string ek=son=="zafer"?"On adım tamam":son=="maglup"?"Sefer bitti · "+DeYazi(DeOku(data,"cleared"))+" adım geçildi":"Kalan can %"+Math.Max(1,AvYuvarla(DeSayi(DeOku(s,"can"))/10));
+    return {puan: "Avcı Seferi · Adım "+adim+"/"+AvAdim, ayrinti: ek+" · Rekor "+DeYazi(DeOku(p,"wellBest")), kazanan: DeOku(data,"win")?"A":"B"};
+}
+    }
+}
+
+
+
+// ======== Kül Kulesi ========
+// Korant Online V51  ·  Vahran Destanı
+namespace Korant.Motor
+{
+    internal sealed partial class Kurallar
+    {
+V KULE;
+V lerpK;
+V kuleCcRes;
+V ADSIZ;
+V ROMAN;
+V adsizName;
+V isBossFloor;
+V kuleScale;
+V kuleStones;
+V kuleRewards;
+V CULT;
+V sc;
+V kuleWaves;
+void Bagla_kule()
+{
+    kuleStones = Kural_kule_kuleStones;
+    kuleWaves = Kural_kule_kuleWaves;
+}
+void Kur_kule()
+{
+    // kule · 9
+    KULE = Veri_kule_KULE_1();
+    // kule · 36
+    lerpK = fn
+    { pts=arg0; x=arg1;
+        if (x <= pts[0][0])
+        {
+            return pts[0][1];
+        }
+        {
+            i = 1;
+            for (; i < pts.length; SonraArtir(ref i))
+            {
+                if (x <= pts[i][0])
+                {
+                    V ayir = pts[(i - 1)];
+                    a = ayir[0];
+                    ya = ayir[1];
+                    V ayir = pts[i];
+                    b = ayir[0];
+                    yb = ayir[1];
+                    return (ya + (((yb - ya) * (x - a)) / (b - a)));
+                }
+            }
+        }
+        return pts.at(-1)[1];
+    };
+    // kule · 38
+    kuleCcRes = fn
+    { f=arg0;
+        return Math.max(KULE.ccRes, (KULE.ccResKat?varsa => varsa.length ? Sayiya(lerpK(KULE.ccResKat, f).toFixed(4)) : 0));
+    };
+    // kule · 40
+    ADSIZ = ["Kül Dilli", "Sönmüş Ocak", "Yemin Yiyen", "Gölge Kâtibi", "Kırık Mühür", "Soğuk Kazan", "Sisli Gözcü", "Kör Rün", "Taş Yarığı", "Son Kül"];
+    // kule · 41
+    ROMAN = ["", " II", " III", " IV", " V", " VI", " VII", " VIII", " IX", " X"];
+    // kule · 42
+    adsizName = fn
+    { f=arg0;
+        k = ((f / KULE.bossEvery) - 1);
+        return Metin("Adsız · ", ADSIZ[(k % ADSIZ.length)], "", (ROMAN[Math.floor((k / ADSIZ.length))] || Metin(" ", (Math.floor((k / ADSIZ.length)) + 1), "")), "");
+    };
+    // kule · 43
+    isBossFloor = fn
+    { f=arg0;
+        return (f % KULE.bossEvery) === 0;
+    };
+    // kule · 44
+    kuleScale = fn
+    { f=arg0;
+        return {hp: (KULE.hp0 * (1 + (KULE.hpStep * (f - 1)))), atk: (KULE.atk0 * (1 + (KULE.atkStep * (f - 1))))};
+    };
+    // kule · 55
+    kuleRewards = fn
+    { f=arg0;
+        return [{t: "akce", n: (KULE.akce[0] + (KULE.akce[1] * f))}, ...kuleStones(f), ...(isBossFloor(f) ? [{t: "yakut", n: KULE.bossYakut}, {t: "gear"}] : [])];
+    };
+    // kule · 57
+    CULT = fn
+    {
+        return Object.entries(MOBS).filter(fn
+        {
+            V ayir = Girdi(girdi, 0);
+            m = ayir[1];
+            return ((m.cult && !(m.boss)) && !(m.event));
+        }).map(fn
+        {
+            V ayir = Girdi(girdi, 0);
+            id = ayir[0];
+            return id;
+        });
+    };
+    // kule · 58
+    sc = fn
+    { u=arg0; hp=arg1; atk=arg2;
+        return {...u, maxHp: Math.round((u.maxHp * hp)), atk: Math.round((u.atk * atk)), mag: Math.round((u.mag * atk))};
+    };
+}
+// kule · 48
+V Kural_kule_kuleStones(V kendi, V[] girdi)
+{ f=arg0;
+    n = (KULE.stone[0] + Math.floor((f / KULE.stone[1])));
+    out = [];
+    if (f >= 100)
+    {
+        k = Math.floor((n / 15));
+        if (k)
+        {
+            out.push({t: "stone", g: 2, n: k});
+            (n = (n - (15 * k)));
+        }
+    }
+    if (f >= 50)
+    {
+        k = Math.floor((n / 4));
+        if (k)
+        {
+            out.push({t: "stone", g: 1, n: k});
+            (n = (n - (4 * k)));
+        }
+    }
+    if (n)
+    {
+        out.push({t: "stone", g: 0, n: n});
+    }
+    return out;
+}
+// kule · 60
+V Kural_kule_kuleWaves(V kendi, V[] girdi)
+{ rand=arg0; f=arg1;
+    lvl = GAME.maxLevel;
+    S = kuleScale(f);
+    pool = CULT();
+    cr = kuleCcRes(f);
+    mob = fn
+    {
+        rank = Ilk(Girdi(girdi, 0), ()=>"n");
+        return {...sc(mobUnit(pickFrom(rand, pool), lvl, rank), S.hp, S.atk), ccRes: cr};
+    };
+    if (!(isBossFloor(f)))
+    {
+        return [[mob("e"), mob(), mob(), mob()], [mob("e"), mob("e"), mob(), mob()]];
+    }
+    boss = {...sc(mobUnit("bozdag", lvl), (KULE.bossHp * S.hp), (KULE.bossAtk * S.atk)), name: adsizName(f), cult: Dogru, weak: Bos, res: {}, ccRes: cr};
+    return [[sc(mob("e"), 0.92, 0.88), sc(mob(), 0.92, 0.88), sc(mob(), 0.92, 0.88)], [sc(mob(), 0.92, 0.88), boss, sc(mob(), 0.92, 0.88)]];
+}
+V Veri_kule_KULE_1() => JsonOku("{\"unlock\":65,\"energy\":8,\"bossEvery\":10,\"hp0\":0.6,\"atk0\":0.7,\"hpStep\":0.04,\"atkStep\":0.025,\"bossHp\":0.81,\"bossAtk\":0.76,\"akce\":[2400,180],\"stone\":[2,10],\"bossYakut\":15,\"ccRes\":0.85,\"ccResKat\":[[80,0.85],[100,0.95]]}");
+    }
+}
+
+
+
+// ======== Kristal Nöbeti ========
+// Korant Online V51  ·  Vahran Destanı
+namespace Korant.Motor
+{
+    internal sealed partial class Kurallar
+    {
+V _nobet_MIN;
+V _nobet_HOUR;
+V _nobet_NOBET;
+V _nobet_nLerp;
+V _nobet_NOBET_ROLE;
+V _nobet_NOBET_PHASE;
+V _nobet_NOBET_CLS;
+V _nobet_nobetUnit;
+V _nobet_brOf;
+V _nobet_PER;
+V _nobet_REG;
+V _nobet_RUN;
+V _nobet_slotAt;
+V _nobet_slotOf;
+V _nobet_minuteOf;
+V _nobet_nobetLocked;
+V _nobet_newDoc;
+V _nobet_botsOf;
+V _nobet_people;
+V _nobet_partiesOf;
+V _nobet_botFrac;
+V _nobet_stateOf;
+V _nobet_partyOf;
+V _nobet_view;
+V _nobet_chestFor;
+V _nobet_credit;
+V _nobet_nobetWeekUsed;
+V _nobet_nobetWeekLeft;
+V _nobet_getNobet;
+V _nobet_nobetWorld;
+void Bagla_nobet()
+{
+    _nobet_nobetUnit = Kural_nobet_nobetUnit;
+    _nobet_slotOf = Kural_nobet_slotOf;
+    _nobet_botsOf = Kural_nobet_botsOf;
+    _nobet_people = Kural_nobet_people;
+    _nobet_partiesOf = Kural_nobet_partiesOf;
+    _nobet_stateOf = Kural_nobet_stateOf;
+    _nobet_view = Kural_nobet_view;
+    _nobet_chestFor = Kural_nobet_chestFor;
+    _nobet_credit = Kural_nobet_credit;
+    _nobet_nobetWorld = Kural_nobet_nobetWorld;
+}
+void Kur_nobet()
+{
+    // nobet · 21
+    _nobet_MIN = 60000;
+    _nobet_HOUR = 3600000;
+    // nobet · 22
+    _nobet_NOBET = Veri_nobet_NOBET_1();
+    // nobet · 42
+    _nobet_nLerp = fn
+    { pts=arg0; x=arg1;
+        if (x <= pts[0][0])
+        {
+            return pts[0][1];
+        }
+        {
+            i = 1;
+            for (; i < pts.length; SonraArtir(ref i))
+            {
+                if (x <= pts[i][0])
+                {
+                    V ayir = pts[(i - 1)];
+                    a = ayir[0];
+                    ya = ayir[1];
+                    V ayir = pts[i];
+                    b = ayir[0];
+                    yb = ayir[1];
+                    return (ya + (((yb - ya) * (x - a)) / (b - a)));
+                }
+            }
+        }
+        return pts.at(-1)[1];
+    };
+    // nobet · 43
+    _nobet_NOBET_ROLE = Veri_nobet_NOBET_ROLE_2();
+    // nobet · 60
+    _nobet_NOBET_PHASE = Veri_nobet_NOBET_PHASE_3();
+    // nobet · 111
+    _nobet_NOBET_CLS = Veri_nobet_NOBET_CLS_4();
+    // nobet · 133
+    _nobet_brOf = fn
+    { lvl=arg0;
+        return (lvl >= _nobet_NOBET.brackets.high.min ? "high" : (lvl >= _nobet_NOBET.brackets.low.min ? "low" : Bos));
+    };
+    // nobet · 134
+    _nobet_PER = (_nobet_NOBET.every * _nobet_MIN);
+    _nobet_REG = (_nobet_NOBET.regMin * _nobet_MIN);
+    _nobet_RUN = (_nobet_NOBET.runMin * _nobet_MIN);
+    // nobet · 135
+    _nobet_slotAt = fn
+    { br=arg0; start=arg1; now=arg2;
+        return {br: br, start: start, key: Metin("", br, ":", start, ""), regAt: (start - _nobet_REG), end: (start + _nobet_RUN), phase: (now < (start - _nobet_REG) ? "wait" : (now < start ? "reg" : (now < (start + _nobet_RUN) ? "run" : "done")))};
+    };
+    // nobet · 142
+    _nobet_minuteOf = fn
+    { start=arg0; now=arg1;
+        return Math.max(0, ((now - start) / _nobet_MIN));
+    };
+    // nobet · 143
+    _nobet_nobetLocked = fn
+    { p=arg0; now=arg1;
+        return ((((!(!(p.nobet)) && !(p.nobet.left)) && !(p.nobet.over)) && now >= (p.nobet.start - _nobet_REG)) && now < (p.nobet.start + _nobet_RUN));
+    };
+    // nobet · 144
+    _nobet_newDoc = fn
+    { br=arg0; start=arg1;
+        return {br: br, start: start, reg: {}, by: {}, pw: {}, pl: {}, buffs: 0, boss: 0, end: 0};
+    };
+    // nobet · 179
+    _nobet_botFrac = fn
+    { m=arg0; sp=arg1;
+        return Math.min(1, ((m * sp) / 12.5));
+    };
+    // nobet · 210
+    _nobet_partyOf = fn
+    { S=arg0; pid=arg1;
+        return (S.P.find(fn
+        { g=arg0;
+            return g.members.some(fn
+            { x=arg0;
+                return x.id === String(pid);
+            });
+        }) || Bos);
+    };
+    // nobet · 249
+    _nobet_nobetWeekUsed = fn
+    { p=arg0; now=arg1;
+        return ((p.nobetW && p.nobetW.wk === weekKey(now)) ? Veya(p.nobetW.n, 0) : 0);
+    };
+    // nobet · 250
+    _nobet_nobetWeekLeft = fn
+    { p=arg0; now=arg1;
+        return Math.max(0, (_nobet_NOBET.weeklyChests - nobetWeekUsed(p, now)));
+    };
+    // nobet · 252
+    _nobet_getNobet = fn
+    { ctx=arg0; slot=arg1;
+        r = ctx.store.get("nobet", slot.key);
+        return (r ? {doc: r.doc, ver: r.ver} : {doc: newDoc(slot.br, slot.start), ver: Bos});
+    };
+}
+// nobet · 117
+V Kural_nobet_nobetUnit(V kendi, V[] girdi)
+{ u=arg0; path=arg1;
+    isCoop = Ilk(Girdi(girdi, 2), ()=>Yanlis);
+    phase = Ilk(Girdi(girdi, 3), ()=>"wave");
+    if ((!(path) || !(u?varsa => varsa.cls)))
+    {
+        return u;
+    }
+    lvl = (u.lvl || 50);
+    base = _nobet_NOBET_ROLE[(isCoop ? "coop" : "solo")]?varsa => varsa[path];
+    f0 = (base ? nLerp(base, lvl) : 1);
+    hpF = f0;
+    atkF = f0;
+    defF = (1 + ((f0 - 1) * 0.5));
+    ph = _nobet_NOBET_PHASE[(isCoop ? "coop" : "solo")]?varsa => varsa[phase]?varsa => varsa[path];
+    if (ph)
+    {
+        if (Array.isArray(ph))
+        {
+            fp = nLerp(ph, lvl);
+            (hpF = (hpF * fp));
+            (atkF = (atkF * fp));
+            (defF = (defF * (1 + ((fp - 1) * 0.5))));
+        }
+        else 
+        {
+            (hpF = (hpF * nLerp(ph.hp, lvl)));
+            (atkF = (atkF * nLerp(ph.atk, lvl)));
+            (defF = (defF * nLerp(ph.def, lvl)));
+        }
+    }
+    cf = _nobet_NOBET_CLS[(isCoop ? "coop" : "solo")]?varsa => varsa[u.cls]?varsa => varsa[phase];
+    if (cf)
+    {
+        fc = nLerp(cf, lvl);
+        (hpF = (hpF * fc));
+        (defF = (defF * (1 + ((fc - 1) * 0.5))));
+    }
+    if (((hpF === 1 && atkF === 1) && defF === 1))
+    {
+        return u;
+    }
+    return {...u, maxHp: Math.max(1, Math.round((u.maxHp * hpF))), atk: Math.round((u.atk * atkF)), mag: Math.round(((u.mag || 0) * atkF)), def: Math.round((u.def * defF))};
+}
+// nobet · 137
+V Kural_nobet_slotOf(V kendi, V[] girdi)
+{ br=arg0; now=arg1;
+    if (!(br))
+    {
+        return Bos;
+    }
+    k = (Math.floor((now / _nobet_PER)) * _nobet_PER);
+    start = (now < (k + _nobet_RUN) ? k : (k + _nobet_PER));
+    return slotAt(br, start, now);
+}
+// nobet · 148
+V Kural_nobet_botsOf(V kendi, V[] girdi)
+{ doc=arg0;
+    r = rng(((Math.floor((doc.start / _nobet_MIN)) * 13) + (doc.br === "high" ? 7 : 3)));
+    f = Object.keys(FACTIONS);
+    lv = _nobet_NOBET.brackets[doc.br];
+    others = CLASS_KEYS.filter(fn
+    { c=arg0;
+        return c !== "priest";
+    });
+    return Array.from({length: _nobet_NOBET.bots}, fn
+    { _=arg0; i=arg1;
+        return {id: Metin("bot:", (9100 + i), ""), nm: botName(r), f: f[(i % 2)], cls: ([2, 3, 8, 13, 14].includes(i) ? "priest" : others[Math.floor((r() * others.length))]), lvl: Math.min(65, (lv.min + Math.floor((r() * ((Math.min(65, lv.max) - lv.min) + 1))))), sp: (0.6 + (r() * 0.6)), bot: 1};
+    });
+    return;
+}
+// nobet · 153
+V Kural_nobet_people(V kendi, V[] girdi)
+{ doc=arg0; bots=arg1;
+    return [...Object.entries(doc.reg).map(fn
+    {
+        V ayir = Girdi(girdi, 0);
+        id = ayir[0];
+        x = ayir[1];
+        return {id: id, nm: x.nm, f: x.f, cls: (x.cls || "warrior"), lvl: x.lvl};
+    }), ...(bots ? botsOf(doc) : [])];
+    return;
+}
+// nobet · 157
+V Kural_nobet_partiesOf(V kendi, V[] girdi)
+{ doc=arg0; bots=arg1;
+    out = [];
+    foreach (V oge in Gez(Object.keys(FACTIONS)))
+    {
+        V f = oge;
+        {
+            L = people(doc, bots).filter(fn
+            { x=arg0;
+                return x.f === f;
+            }).sort(fn
+            { a=arg0; b=arg1;
+                return kimlikSira(a.id, b.id);
+            });
+            if (!(L.length))
+            {
+                continue;
+            }
+            pr = L.filter(fn
+            { x=arg0;
+                return x.cls === "priest";
+            });
+            rest = L.filter(fn
+            { x=arg0;
+                return x.cls !== "priest";
+            });
+            P = (pr.length ? pr : [Bos]).map(fn
+            { x=arg0;
+                return {f: f, members: (x ? [x] : [])};
+            });
+            i = 0;
+            foreach (V oge in Gez(rest))
+            {
+                V x = oge;
+                {
+                    g = P[(i % P.length)];
+                    if (g.members.length >= _nobet_NOBET.partyMax)
+                    {
+                        (g = (P.find(fn
+                        { q=arg0;
+                            return q.members.length < _nobet_NOBET.partyMax;
+                        }) || Sonuncu(P.push({f: f, members: []}), P.at(-1))));
+                    }
+                    g.members.push(x);
+                    SonraArtir(ref i);
+                }
+            }
+            out.push(AcikDizi(...P.filter(fn
+            { g=arg0;
+                return g.members.length;
+            })));
+        }
+    }
+    return out.map(fn
+    { g=arg0; i=arg1;
+        return {...g, id: i, name: Metin("", (i + 1), ". Parti")};
+    });
+    return;
+}
+// nobet · 180
+V Kural_nobet_stateOf(V kendi, V[] girdi)
+{ doc=arg0; now=arg1; bots=arg2;
+    m = Math.min(_nobet_NOBET.runMin, minuteOf(doc.start, (doc.end ? Math.min(now, doc.end) : now)));
+    P = partiesOf(doc, bots);
+    total = (_nobet_NOBET.waves - 1);
+    base = Math.min((total * _nobet_NOBET.share), (total / Math.max(1, P.length)));
+    allBot = P.filter(fn
+    { g=arg0;
+        return g.members.every(fn
+        { x=arg0;
+            return x.bot;
+        });
+    });
+    doomed = ((bots && allBot.length > 1) ? allBot.at(-1).id : -1);
+    foreach (V oge in Gez(P))
+    {
+        V g = oge;
+        {
+            g.lost = 0;
+            g.hw = 0;
+            g.dmg = 0;
+            g.allBot = g.members.every(fn
+            { x=arg0;
+                return x.bot;
+            });
+            g.sp = ((g.members.filter(fn
+            { x=arg0;
+                return x.bot;
+            }).reduce(fn
+            { a=arg0; x=arg1;
+                return (a + x.sp);
+            }, 0) / Math.max(1, g.members.filter(fn
+            { x=arg0;
+                return x.bot;
+            }).length)) || 1);
+            foreach (V oge in Gez(g.members))
+            {
+                V x = oge;
+                {
+                    if (!(x.bot))
+                    {
+                        B = (doc.by[x.id] || {});
+                        x.w = (B.w || 0);
+                        x.d = (B.d || 0);
+                    }
+                }
+            }
+            g.hw = (doc.pw?varsa => varsa[g.id] || 0);
+            g.lost = (doc.pl?varsa => varsa[g.id] || 0);
+            if ((g.id === doomed && m >= 8))
+            {
+                g.lost = Math.max(g.lost, _nobet_NOBET.partyFail);
+            }
+            g.failed = g.lost >= _nobet_NOBET.partyFail;
+        }
+    }
+    botPart = fn
+    { g=arg0; q=arg1; mm=arg2;
+        return (((g.allBot ? 1 : (g.members.some(fn
+        { x=arg0;
+            return x.bot;
+        }) ? 0.5 : 0)) * q) * botFrac(mm, g.sp));
+    };
+    foreach (V oge in Gez(P.filter(fn
+    { x=arg0;
+        return x.failed;
+    })))
+    {
+        V g = oge;
+        {
+            g.quota = base;
+            g.done = Math.min(base, (g.hw + botPart(g, base, (g.allBot ? 8 : m))));
+        }
+    }
+    alive = P.filter(fn
+    { g=arg0;
+        return !(g.failed);
+    });
+    n = Math.max(1, alive.length);
+    extra = ((Math.max(0, (total - (base * P.length))) + P.filter(fn
+    { g=arg0;
+        return g.failed;
+    }).reduce(fn
+    { a=arg0; g=arg1;
+        return (a + (base - g.done));
+    }, 0)) / n);
+    foreach (V oge in Gez(alive))
+    {
+        V g = oge;
+        {
+            g.quota = (base + extra);
+            g.done = Math.min(g.quota, (g.hw + botPart(g, g.quota, m)));
+        }
+    }
+    foreach (V oge in Gez(P))
+    {
+        V g = oge;
+        {
+            if (g.failed)
+            {
+                g.quota = g.done;
+            }
+            g.pct = (g.quota ? Math.min(100, Math.floor((((100 * g.done) / g.quota) + 0.000001))) : 0);
+            g.ok = (!(g.failed) && g.done >= (g.quota - 0.000001));
+            foreach (V oge in Gez(g.members))
+            {
+                V x = oge;
+                {
+                    if (x.bot)
+                    {
+                        x.w = (botPart(g, g.quota, (g.failed ? 8 : m)) / Math.max(1, g.members.filter(fn
+                        { y=arg0;
+                            return y.bot;
+                        }).length));
+                        x.d = Math.round((((x.w * 3) * 2600) * (doc.br === "high" ? 1.5 : 1)));
+                    }
+                }
+            }
+            g.dmg = g.members.reduce(fn
+            { a=arg0; x=arg1;
+                return (a + (x.d || 0));
+            }, 0);
+        }
+    }
+    waves = (Math.min(total, Math.floor((P.reduce(fn
+    { a=arg0; g=arg1;
+        return (a + g.done);
+    }, 0) + 0.000001))) + (doc.boss ? 1 : 0));
+    buffs = Math.max(doc.buffs, (bots ? _nobet_NOBET.buffAt.filter(fn
+    { t=arg0;
+        return m >= (t + 0.75);
+    }).length : 0));
+    quotasDone = (alive.length > 0 && alive.every(fn
+    { g=arg0;
+        return g.ok;
+    }));
+    won = (!(!(doc.boss)) && quotasDone);
+    lost = (!(won) && (alive.length === 0 || now >= (doc.start + _nobet_RUN)));
+    return {m: m, P: P, waves: waves, buffs: buffs, quotasDone: quotasDone, bossReady: (!(doc.boss) && (quotasDone || m >= _nobet_NOBET.bossAt)), won: won, lost: lost, over: (won || lost)};
+    return;
+}
+// nobet · 211
+V Kural_nobet_view(V kendi, V[] girdi)
+{ doc=arg0; now=arg1; pid=arg2; bots=arg3; slot=arg4;
+    S = stateOf(doc, now, bots);
+    my = partyOf(S, pid);
+    regN = (Object.keys(doc.reg).length + (bots ? Math.round((_nobet_NOBET.bots * Math.min(1, Math.max(0.3, (1 - ((slot.start - now) / _nobet_REG)))))) : 0));
+    r1 = fn
+    { x=arg0;
+        return (Math.round((x * 10)) / 10);
+    };
+    pv = fn
+    { g=arg0;
+        return {id: g.id, name: g.name, f: g.f, n: g.members.length, quota: r1(g.quota), done: r1(g.done), pct: g.pct, failed: g.failed, ok: g.ok, lost: g.lost, dmg: g.dmg, members: g.members.map(fn
+        { x=arg0;
+            return {name: x.nm, cls: x.cls, lvl: x.lvl, dmg: x.d, me: (x.id === String(pid) || undef)};
+        })};
+    };
+    return {...slot, minute: S.m, waves: S.waves, of: _nobet_NOBET.waves, buffs: S.buffs, boss: !(!(doc.boss)), bossReady: S.bossReady, won: S.won, lost: S.lost, over: S.over, joined: !(!(doc.reg[String(pid)])), regN: regN, parties: ((slot.phase === "wait" || slot.phase === "reg") ? [] : S.P.map(pv)), mine: (my ? my.id : Bos), failAt: _nobet_NOBET.partyFail};
+    return;
+}
+// nobet · 221
+V Kural_nobet_chestFor(V kendi, V[] girdi)
+{ doc=arg0; now=arg1; pid=arg2; bots=arg3;
+    S = stateOf(doc, now, bots);
+    g = partyOf(S, pid);
+    me = doc.by[String(pid)];
+    if (!(S.over))
+    {
+        return {why: "Nöbet sürüyor."};
+    }
+    if (!(S.won))
+    {
+        return {why: "Nöbet başarısız oldu."};
+    }
+    if ((!(g) || g.failed))
+    {
+        return {why: "Partin nöbette düştü: sandık ayakta kalan partilere verilir."};
+    }
+    if ((!(me) || !((me.wins ?? (me.w > 0 ? 1 : 0)) > 0)))
+    {
+        return {why: "Ödül için nöbette en az bir savaş kazanmalısın."};
+    }
+    L = S.P.filter(fn
+    { x=arg0;
+        return !(x.failed);
+    }).sort(fn
+    { a=arg0; b=arg1;
+        return (b.dmg - a.dmg);
+    });
+    i = L.indexOf(g);
+    return {chest: (i < Math.ceil((L.length / 2)) ? "blue" : "green"), rank: (i + 1), of: L.length};
+}
+// nobet · 234
+V Kural_nobet_credit(V kendi, V[] girdi)
+{ d=arg0; ctx=arg1; partyId=arg2; pids=arg3; R=arg4;
+    if ((d.end || (R.boss && d.boss)))
+    {
+        return Yanlis;
+    }
+    (d.pw || d.pw = {});
+    (d.pl || d.pl = {});
+    if (Aykiri(partyId, Bos))
+    {
+        d.pw[partyId] = ((d.pw[partyId] || 0) + (R.boss ? 0 : R.w));
+        if (R.lost)
+        {
+            d.pl[partyId] = ((d.pl[partyId] || 0) + 1);
+        }
+    }
+    foreach (V oge in Gez(pids))
+    {
+        V k = oge;
+        {
+            me = (d.by[k] || d.by[k] = {d: 0, w: 0, lost: 0, wins: 0});
+            (me.wins ?? me.wins = (me.w > 0 ? 1 : 0));
+            me.d = (me.d + Math.round((R.d / pids.length)));
+            me.w = (me.w + R.w);
+            if (R.lost)
+            {
+                SonraArtir(me, "lost");
+            }
+            else if (R.w > 0)
+            {
+                SonraArtir(me, "wins");
+            }
+        }
+    }
+    if (R.guard)
+    {
+        d.buffs = Math.max(d.buffs, Math.min(_nobet_NOBET.buffAt.filter(fn
+        { at=arg0;
+            return minuteOf(d.start, ctx.now) >= at;
+        }).length, (stateOf(d, ctx.now, ctx.bots).buffs + 1)));
+    }
+    if (R.boss)
+    {
+        d.boss = 1;
+    }
+    return Dogru;
+}
+// nobet · 253
+V Kural_nobet_nobetWorld(V kendi, V[] girdi)
+{
+    V ayir = Girdi(girdi, 0);
+    put = ayir.put;
+    closeDeadline = ayir.closeDeadline;
+    after = fn
+    { ctx=arg0; p=arg1; action=arg2; result=arg3;
+        if ((((action?varsa => varsa.type !== "battle.finish" || result?varsa => varsa.mode !== "nobet") || !(result.nobet)) || !(p.nobet)))
+        {
+            return;
+        }
+        R = result.nobet;
+        G = get(ctx, {key: p.nobet.key, br: p.nobet.br, start: p.nobet.start});
+        d = G.doc;
+        R.battleLost = R.lost === 1;
+        if ((d.end || ctx.now >= (d.start + _nobet_RUN)))
+        {
+            return;
+        }
+        g0 = partyOf(stateOf(d, ctx.now, ctx.bots), ctx.pid);
+        credit(d, ctx, g0?varsa => varsa.id, [String(ctx.pid)], R);
+        S = stateOf(d, ctx.now, ctx.bots);
+        g = partyOf(S, ctx.pid);
+        if ((S.won || S.lost))
+        {
+            d.end = ctx.now;
+        }
+        put(ctx, "nobet", p.nobet.key, d, G.ver);
+        p.nobet.buffs = S.buffs;
+        p.nobet.over = ((S.over || g?varsa => varsa.failed) ? 1 : 0);
+        p.nobet.boss = (S.bossReady ? 1 : 0);
+        Object.assign(R, {total: S.waves, buffs: S.buffs, won: S.won, lost: S.lost, party: (g ? {name: g.name, pct: g.pct, failed: g.failed, lost: g.lost, quota: (Math.round((g.quota * 10)) / 10), done: (Math.round((g.done * 10)) / 10)} : Bos)});
+        return;
+    };
+    get = fn
+    { ctx=arg0; slot=arg1;
+        r = ctx.store.get("nobet", slot.key);
+        return (r ? {doc: r.doc, ver: r.ver} : {doc: newDoc(slot.br, slot.start), ver: Bos});
+    };
+    finalize = fn
+    { ctx=arg0; key=arg1; G=arg2;
+        if ((Es(G.ver, Bos) || G.doc.end))
+        {
+            return;
+        }
+        if (ctx.now >= (G.doc.start + _nobet_RUN))
+        {
+            if (closeDeadline(ctx, key, G.doc))
+            {
+                put(ctx, "nobet", key, G.doc, G.ver);
+            }
+        }
+        else if (stateOf(G.doc, ctx.now, ctx.bots).over)
+        {
+            G.doc.end = ctx.now;
+            put(ctx, "nobet", key, G.doc, G.ver);
+        }
+        return;
+    };
+    mySlot = fn
+    { p=arg0; now=arg1;
+        N = p.nobet;
+        if (((N && !(N.left)) && now < ((N.start + _nobet_RUN) + (6 * _nobet_HOUR))))
+        {
+            return slotAt(N.br, N.start, now);
+        }
+        return slotOf(brOf(p.lvl), now);
+    };
+    HANDLERS = {nobet.view: fn
+    { ctx=arg0; p=arg1;
+        slot = mySlot(p, ctx.now);
+        if (!(slot))
+        {
+            return {br: Bos, min: _nobet_NOBET.brackets.low.min};
+        }
+        G = get(ctx, slot);
+        finalize(ctx, slot.key, G);
+        V = view(G.doc, ctx.now, ctx.pid, ctx.bots, slot);
+        C = ((V.over && V.joined) ? chestFor(G.doc, ctx.now, ctx.pid, ctx.bots) : Bos);
+        return {...V, fee: _nobet_NOBET.fee, weekLeft: nobetWeekLeft(p, ctx.now), weekMax: _nobet_NOBET.weeklyChests, got: (p.nobet?varsa => varsa.key === slot.key ? !(!(p.nobet.got)) : Yanlis), left: (p.nobet?varsa => varsa.key === slot.key ? !(!(p.nobet.left)) : Yanlis), chest: (C?varsa => varsa.chest ? {...C, full: nobetWeekLeft(p, slot.start) > 0} : C)};
+        return;
+    }, nobet.sync: fn
+    { ctx=arg0; p=arg1;
+        V ayir = Ilk(Girdi(girdi, 2), ()=>{});
+        forStart = Ilk(ayir.forStart, ()=>Yanlis);
+        if (!(p.nobet))
+        {
+            fail("not-joined", "Kayıtlı değilsin.");
+        }
+        G = get(ctx, {key: p.nobet.key, br: p.nobet.br, start: p.nobet.start});
+        S = stateOf(G.doc, ctx.now, ctx.bots);
+        g = partyOf(S, ctx.pid);
+        if ((forStart && g))
+        {
+            I = ctx.store.get("coopidx", Metin("", p.nobet.key, ":", g.id, ""));
+            R = (I && ctx.store.get("coop", I.doc.room));
+            room = R?varsa => varsa.doc;
+            if ((((room?varsa => varsa.key === p.nobet.key && room.party === g.id) && ["lobby", "run"].includes(room.status)) && room.humans[String(ctx.pid)]))
+            {
+                fail("in-battle", "Önce ortak nöbet savaşını bitir veya lobiden ayrıl.");
+            }
+        }
+        p.nobet.boss = (S.bossReady ? 1 : 0);
+        p.nobet.buffs = S.buffs;
+        p.nobet.over = ((S.over || g?varsa => varsa.failed) ? 1 : 0);
+        return {boss: !(!(p.nobet.boss)), over: !(!(p.nobet.over)), failed: !(!(g?varsa => varsa.failed))};
+    }, nobet.join: fn
+    { ctx=arg0; p=arg1;
+        br = brOf(p.lvl);
+        if (!(br))
+        {
+            fail("locked", Metin("", _nobet_NOBET.name, " ", _nobet_NOBET.brackets.low.min, ". seviyede açılır."));
+        }
+        slot = slotOf(br, ctx.now);
+        if (slot.phase !== "reg")
+        {
+            fail("closed", "Kayıt, nöbetten 5 dakika önce açılır.");
+        }
+        G = get(ctx, slot);
+        k = String(ctx.pid);
+        if (G.doc.reg[k])
+        {
+            fail("joined", "Bu nöbete zaten kayıtlısın.");
+        }
+        if (p.akce < _nobet_NOBET.fee)
+        {
+            fail("no-akce", Metin("Kayıt için ", _nobet_NOBET.fee.toLocaleString("tr-TR"), " akçe gerekir."));
+        }
+        p.akce = (p.akce - _nobet_NOBET.fee);
+        G.doc.reg[k] = {nm: p.name, f: p.faction, lvl: p.lvl, cls: (clsOf(p, mainId(p)) || "warrior"), path: (p.heroes?varsa => varsa[mainId(p)]?varsa => varsa.path ?? Bos), u: heroUnit(p, mainId(p))};
+        put(ctx, "nobet", slot.key, G.doc, G.ver);
+        p.nobet = {key: slot.key, br: br, start: slot.start, buffs: 0};
+        return {ok: 1, start: slot.start};
+    }, nobet.leave: fn
+    { ctx=arg0; p=arg1;
+        if (!(p.nobet))
+        {
+            fail("not-joined", "Kayıtlı değilsin.");
+        }
+        if (ctx.now < (p.nobet.start + _nobet_RUN))
+        {
+            G = get(ctx, {key: p.nobet.key, br: p.nobet.br, start: p.nobet.start});
+            g = partyOf(stateOf(G.doc, ctx.now, ctx.bots), ctx.pid);
+            if (g)
+            {
+                I = ctx.store.get("coopidx", Metin("", p.nobet.key, ":", g.id, ""));
+                R = (I && ctx.store.get("coop", I.doc.room));
+                room = R?varsa => varsa.doc;
+                if ((((room?varsa => varsa.key === p.nobet.key && room.party === g.id) && ["lobby", "run"].includes(room.status)) && room.humans[String(ctx.pid)]))
+                {
+                    fail("in-battle", "Önce ortak nöbet savaşını bitir veya lobiden ayrıl.");
+                }
+            }
+        }
+        p.nobet.left = 1;
+        return {ok: 1};
+    }, nobet.claim: fn
+    { ctx=arg0; p=arg1;
+        if (!(p.nobet))
+        {
+            fail("not-joined", "Bu nöbete katılmadın.");
+        }
+        if (p.nobet.got)
+        {
+            fail("claimed", "Sandığını aldın.");
+        }
+        G = get(ctx, {key: p.nobet.key, br: p.nobet.br, start: p.nobet.start});
+        finalize(ctx, p.nobet.key, G);
+        C = chestFor(G.doc, ctx.now, ctx.pid, ctx.bots);
+        if (!(C.chest))
+        {
+            fail("no-chest", C.why);
+        }
+        p.nobet.got = 1;
+        at = p.nobet.start;
+        full = nobetWeekLeft(p, at) > 0;
+        give = _nobet_NOBET.chests[C.chest].give;
+        if (full)
+        {
+            p.nobetW = {wk: weekKey(at), n: (nobetWeekUsed(p, at) + 1)};
+        }
+        return {chest: C.chest, name: _nobet_NOBET.chests[C.chest].name, rank: C.rank, of: C.of, capped: !(full), weekLeft: nobetWeekLeft(p, ctx.now), loot: grantAll(p, (full ? give : give.filter(fn
+        { x=arg0;
+            return x.t === "akce";
+        })))};
+        return;
+    }};
+    return {HANDLERS: HANDLERS, after: after, READ_ONLY: ["nobet.view"]};
+}
+V Veri_nobet_NOBET_1() => JsonOku("{\"name\":\"Kristal Nöbeti\",\"place\":\"Sönmüş Mabet\",\"crystal\":\"Kül Kristali\",\"npc\":\"Şaman Yashka\",\"fee\":100000,\"regMin\":5,\"runMin\":15,\"every\":20,\"waves\":55,\"brackets\":{\"low\":{\"name\":\"Sv. 46–59\",\"min\":46,\"max\":59},\"high\":{\"name\":\"Sv. 60+\",\"min\":60,\"max\":999}},\"share\":0.1,\"partyMax\":8,\"partyFail\":3,\"buffAt\":[5,10],\"buff\":0.15,\"bossAt\":12,\"boss\":\"lavyurek\",\"guard\":\"kristalbekci\",\"bots\":18,\"weeklyChests\":1,\"chests\":{\"blue\":{\"name\":\"Altın Sandık\",\"give\":[{\"t\":\"akce\",\"n\":60000},{\"t\":\"yakut\",\"n\":40},{\"t\":\"stone\",\"g\":2,\"n\":2},{\"t\":\"ember\",\"n\":3},{\"t\":\"seal\",\"n\":1}]},\"green\":{\"name\":\"Mavi Sandık\",\"give\":[{\"t\":\"akce\",\"n\":30000},{\"t\":\"yakut\",\"n\":15},{\"t\":\"stone\",\"g\":1,\"n\":3},{\"t\":\"ember\",\"n\":1}]}}}");
+V Veri_nobet_NOBET_ROLE_2() => JsonOku("{\"solo\":{\"otaci\":[[46,0.84],[50,0.74],[59,0.81],[60,0.81],[65,0.84]],\"bozan\":[[46,1.16],[50,1.29],[59,1.19],[60,1.19],[65,1.17]],\"agu\":[[46,1.17],[50,1.22],[59,1.24],[60,1.2],[65,1.14]],\"nisanci\":[[46,0.95],[50,0.93],[59,0.93],[60,0.95],[65,0.96]],\"alaz\":[[46,1.04],[50,1.03],[59,0.99],[60,1],[65,1.02]],\"boran\":[[46,0.97],[50,0.98],[59,1.01],[60,1],[65,0.99]],\"sur\":[[46,1],[50,1.05],[59,0.98],[60,1.02],[65,0.98]],\"yaran\":[[46,1],[50,0.96],[59,1.02],[60,0.98],[65,1.02]]},\"coop\":{\"otaci\":[[46,0.62],[50,0.62],[60,0.78],[65,0.82]],\"bozan\":[[46,1.72],[50,1.72],[60,1.3],[65,1.24]]}}");
+V Veri_nobet_NOBET_PHASE_3() => JsonOku("{\"solo\":{\"wave\":{\"otaci\":[[46,1],[50,1.06],[59,1],[60,0.9],[65,1]],\"bozan\":[[46,1],[50,0.95],[59,1],[60,1.11],[65,1]],\"agu\":[[46,1],[50,1.03],[59,1],[60,1],[65,1]],\"nisanci\":[[46,1],[50,0.98],[59,1],[60,1],[65,1]],\"alaz\":[[46,1],[50,1],[59,1],[60,0.92],[65,1]],\"boran\":[[46,1],[50,1],[59,1],[60,1.08],[65,1]],\"sur\":[[46,1],[50,0.97],[59,0.98],[60,1],[65,1.04]],\"yaran\":[[46,1],[50,1.03],[59,1.02],[60,1],[65,0.97]]},\"guard\":{\"otaci\":[[46,1.12],[50,1],[59,1],[60,1],[65,0.94]],\"bozan\":[[46,0.89],[50,1],[59,1],[60,1],[65,1.07]],\"alaz\":[[46,1],[50,0.97],[59,1],[60,1.05],[65,1]],\"boran\":[[46,1],[50,1.03],[59,1],[60,0.96],[65,1]],\"sur\":[[46,1],[50,1],[59,1],[60,1],[65,0.93]],\"yaran\":[[46,1],[50,1],[59,1],[60,1],[65,1.08]]},\"boss\":{\"otaci\":[[46,1],[50,0.95],[59,1.04],[60,1.08],[65,1]],\"bozan\":[[46,1],[50,1.06],[59,0.96],[60,0.92],[65,1]],\"agu\":[[46,1],[50,1],[59,0.97],[60,1],[65,1]],\"nisanci\":[[46,1],[50,1],[59,1.03],[60,1],[65,1]],\"alaz\":[[46,1.06],[50,1],[59,1],[60,1],[65,1]],\"boran\":[[46,0.96],[50,1],[59,1],[60,1],[65,1]],\"sur\":[[46,1],[50,1.03],[59,1],[60,1],[65,1]],\"yaran\":[[46,1],[50,0.98],[59,1],[60,1],[65,1]]}},\"coop\":{\"wave\":{\"otaci\":{\"hp\":[[46,0.78],[50,0.78],[60,1],[65,1]],\"atk\":[[46,0.8],[50,0.8],[60,1],[65,1]],\"def\":[[46,0.75],[50,0.75],[60,1],[65,1]]},\"bozan\":{\"hp\":[[46,1.25],[50,1.25],[60,1],[65,1]],\"atk\":[[46,1.45],[50,1.45],[60,1],[65,1]],\"def\":[[46,1.15],[50,1.15],[60,1],[65,1]]}},\"guard\":{\"otaci\":{\"hp\":[[46,0.8],[50,0.8],[60,1],[65,1]],\"atk\":[[46,0.82],[50,0.82],[60,1],[65,1]],\"def\":[[46,0.78],[50,0.78],[60,1],[65,1]]},\"bozan\":{\"hp\":[[46,1.22],[50,1.22],[60,1],[65,1]],\"atk\":[[46,1.38],[50,1.38],[60,1],[65,1]],\"def\":[[46,1.12],[50,1.12],[60,1],[65,1]]}},\"boss\":{\"otaci\":{\"hp\":[[46,1],[50,1],[60,0.88],[65,0.85]],\"atk\":[[46,1],[50,1],[60,0.88],[65,0.85]],\"def\":[[46,1],[50,1],[60,0.88],[65,0.85]]},\"bozan\":{\"hp\":[[46,1],[50,1],[60,1.18],[65,1.22]],\"atk\":[[46,1],[50,1],[60,1.22],[65,1.28]],\"def\":[[46,1],[50,1],[60,1.12],[65,1.15]]}}}}");
+V Veri_nobet_NOBET_CLS_4() => JsonOku("{\"solo\":{\"warrior\":{\"wave\":[[46,0.92],[50,0.85],[59,0.85],[60,1],[65,1]],\"guard\":[[46,1],[50,0.93],[59,0.96],[60,0.92],[65,0.85]],\"boss\":[[46,1.14],[50,1],[59,1],[60,1],[65,1]]},\"rogue\":{\"wave\":[[46,1],[50,1],[59,0.85],[60,1],[65,1]],\"guard\":[[46,1.06],[50,1],[59,1],[60,1.13],[65,1.13]],\"boss\":[[46,0.9],[50,1],[59,0.88],[60,1],[65,1]]},\"priest\":{\"wave\":[[46,1],[50,0.85],[59,0.85],[60,0.85],[65,1]],\"guard\":[[46,0.87],[50,0.85],[59,0.85],[60,0.85],[65,0.85]],\"boss\":[[46,1.16],[50,1],[59,0.85],[60,1],[65,0.85]]},\"mage\":{\"wave\":[[46,1.07],[50,1.22],[59,1.22],[60,1.24],[65,1]],\"guard\":[[46,1],[50,1.34],[59,1.4],[60,1.28],[65,1.17]],\"boss\":[[46,0.85],[50,1],[59,1.16],[60,1],[65,1.19]]}}}");
+    }
+}
+
+
+
+// ======== Dünya Baskını ========
+// Korant Online V51  ·  Vahran Destanı
+namespace Korant.Motor
+{
+    internal sealed partial class Kurallar
+    {
+V _baskin_DAY;
+V _baskin_HOUR;
+V _baskin_BASKIN;
+V _baskin_baskinOfke;
+V _baskin_ofkeMetni;
+V _baskin_fName;
+V _baskin_weekStart;
+V _baskin_raidOpen;
+V _baskin_raidWindow;
+V _baskin_raidTarget;
+V _baskin_tierOf;
+V _baskin_giftsUpTo;
+V _baskin_newRaid;
+V _baskin_addHit;
+V _baskin_total;
+V _baskin_botShare;
+V _baskin_raidView;
+V _baskin_payout;
+V _baskin_baskinWorld;
+void Bagla_baskin()
+{
+    _baskin_baskinOfke = Kural_baskin_baskinOfke;
+    _baskin_ofkeMetni = Kural_baskin_ofkeMetni;
+    _baskin_addHit = Kural_baskin_addHit;
+    _baskin_botShare = Kural_baskin_botShare;
+    _baskin_raidView = Kural_baskin_raidView;
+    _baskin_payout = Kural_baskin_payout;
+    _baskin_baskinWorld = Kural_baskin_baskinWorld;
+}
+void Kur_baskin()
+{
+    // baskin · 13
+    _baskin_DAY = 86400000;
+    _baskin_HOUR = 3600000;
+    // baskin · 14
+    _baskin_BASKIN = Veri_baskin_BASKIN_1();
+    // baskin · 51
+    _baskin_fName = fn
+    { f=arg0;
+        return (FACTIONS[f]?varsa => varsa.name || f);
+    };
+    // baskin · 53
+    _baskin_weekStart = fn
+    { w=arg0;
+        return ((((w * 7) - 3) * _baskin_DAY) - (3 * _baskin_HOUR));
+    };
+    // baskin · 54
+    _baskin_raidOpen = fn
+    { now=arg0;
+        return weekDay(now) >= 5;
+    };
+    // baskin · 55
+    _baskin_raidWindow = fn
+    { now=arg0;
+        w = weekKey(now);
+        s = (weekStart(w) + (5 * _baskin_DAY));
+        return {week: w, start: s, end: weekStart((w + 1)), open: raidOpen(now)};
+    };
+    // baskin · 57
+    _baskin_raidTarget = fn
+    { pop=arg0;
+        return Math.round((_baskin_BASKIN.perPlayer * Math.max(_baskin_BASKIN.minPop, Math.min(_baskin_BASKIN.maxPop, (pop || 0)))));
+    };
+    // baskin · 58
+    _baskin_tierOf = fn
+    { total=arg0; target=arg1;
+        return _baskin_BASKIN.bars.filter(fn
+        { b=arg0;
+            return total >= ((target * b) / 100);
+        }).length;
+    };
+    // baskin · 59
+    _baskin_giftsUpTo = fn
+    { tier=arg0;
+        return _baskin_BASKIN.gifts.slice(0, tier).flat();
+    };
+    // baskin · 60
+    _baskin_newRaid = fn
+    { week=arg0; pop=arg1;
+        return {week: week, pop: pop, target: raidTarget(pop), dmg: Object.fromEntries(Object.keys(FACTIONS).map(fn
+        { f=arg0;
+            return [f, 0];
+        })), n: Object.fromEntries(Object.keys(FACTIONS).map(fn
+        { f=arg0;
+            return [f, 0];
+        })), by: {}, paid: 0};
+    };
+    // baskin · 72
+    _baskin_total = fn
+    { doc=arg0; extra=arg1;
+        return Object.keys(FACTIONS).reduce(fn
+        { a=arg0; f=arg1;
+            return ((a + (doc.dmg[f] || 0)) + (extra?varsa => varsa[f] || 0));
+        }, 0);
+    };
+}
+// baskin · 39
+V Kural_baskin_baskinOfke(V kendi, V[] girdi)
+{ lvl=arg0;
+    K = Ilk(Girdi(girdi, 1), ()=>_baskin_BASKIN.ofke);
+    if (!(K))
+    {
+        return Bos;
+    }
+    w = Math.max(0, Math.min(1, ((lvl - K.from) / (K.full - K.from))));
+    s = (Math.round(((K.step * w) * 10000)) / 10000);
+    return (s > 0 ? {e: K.turn, s: s, c: K.cap, h: K.hit} : Bos);
+}
+// baskin · 46
+V Kural_baskin_ofkeMetni(V kendi, V[] girdi)
+{ bossName=arg0;
+    K = Ilk(Girdi(girdi, 1), ()=>_baskin_BASKIN.ofke);
+    if (!(K))
+    {
+        return "";
+    }
+    pct = fn
+    { x=arg0;
+        return String((Math.round((x * 1000)) / 10)).replace(".", ",");
+    };
+    return Metin("Kül Öfkesi: ", K.from, ". seviyenin üstündeki kahramanlara karşı ", bossName, " savaşın ", K.turn, ". turundan sonra her kendi turunda bir basamak öfkelenir. Basamak başına hasarı ", K.full, ". seviyede %", pct(K.step), " artar (", K.from, ". ve ", K.full, ". seviye arasında seviyeyle orantılı), en çok ", K.cap, " basamak sayılır; öfkeyle büyüyen tek bir vuruş azami canının en çok %", pct(K.hit), " kadarı olabilir. Savunma, kalkan ve şifa bu hasara da işler. Ölürsen savaş biter, o ana kadarki katkın aynen sayılır; ek kayıp yoktur. ", K.from, ". seviye ve altında Kül Öfkesi yoktur.");
+}
+// baskin · 63
+V Kural_baskin_addHit(V kendi, V[] girdi)
+{ doc=arg0; pid=arg1; name=arg2; faction=arg3; d=arg4;
+    if (!(Object.hasOwn(FACTIONS, faction)))
+    {
+        fail("bad-faction");
+    }
+    (d = Math.max(0, Math.round((Sayiya(d) || 0))));
+    was = tierOf(total(doc), doc.target);
+    k = String(pid);
+    me = (doc.by[k] || doc.by[k] = {nm: name, f: faction, d: 0, a: 0});
+    if (!(me.a))
+    {
+        doc.n[faction] = ((doc.n[faction] || 0) + 1);
+    }
+    me.nm = name;
+    me.d = (me.d + d);
+    SonraArtir(me, "a");
+    doc.dmg[faction] = ((doc.dmg[faction] || 0) + d);
+    return {was: was, tier: tierOf(total(doc), doc.target)};
+}
+// baskin · 76
+V Kural_baskin_botShare(V kendi, V[] girdi)
+{ doc=arg0; now=arg1;
+    W = raidWindow((weekStart(doc.week) + (5 * _baskin_DAY)));
+    frac = Math.max(0, Math.min(1, ((now - W.start) / (W.end - W.start))));
+    r = rng(((doc.week * 31) + 7));
+    split = (0.42 + (r() * 0.16));
+    all = ((doc.target * 0.95) * frac);
+    V ayir = Object.keys(FACTIONS);
+    a = ayir[0];
+    b = ayir[1];
+    dmg = {a: Math.round((all * split)), b: Math.round((all * (1 - split)))};
+    ppl = [];
+    {
+        i = 0;
+        for (; i < 14; SonraArtir(ref i))
+        {
+            f = ((i % 2) ? b : a);
+            w = (0.4 + (r() * 1.2));
+            ppl.push({id: Metin("bot:", (8800 + i), ""), nm: botName(r), f: f, w: w});
+        }
+    }
+    foreach (V oge in Gez([a, b]))
+    {
+        V f = oge;
+        {
+            L = ppl.filter(fn
+            { x=arg0;
+                return x.f === f;
+            });
+            s = L.reduce(fn
+            { x=arg0; y=arg1;
+                return (x + y.w);
+            }, 0);
+            foreach (V oge in Gez(L))
+            {
+                V x = oge;
+                {
+                    x.d = Math.round((((dmg[f] * 0.35) * x.w) / s));
+                }
+            }
+        }
+    }
+    k = Math.round((19 * Math.min(1, (frac * 4))));
+    return {dmg: dmg, n: {a: k, b: k}, top: ppl.filter(fn
+    { x=arg0;
+        return x.d > 0;
+    }).map(fn
+    { x=arg0;
+        return {id: x.id, nm: x.nm, f: x.f, d: x.d, bot: 1};
+    })};
+    return;
+}
+// baskin · 88
+V Kural_baskin_raidView(V kendi, V[] girdi)
+{ doc=arg0; now=arg1; pid=arg2; bots=arg3;
+    W = raidWindow(now);
+    B = (bots ? botShare(doc, now) : Bos);
+    sum = total(doc, B?varsa => varsa.dmg);
+    dmg = Object.fromEntries(Object.keys(FACTIONS).map(fn
+    { f=arg0;
+        return [f, ((doc.dmg[f] || 0) + (B?varsa => varsa.dmg[f] || 0))];
+    }));
+    n = Object.fromEntries(Object.keys(FACTIONS).map(fn
+    { f=arg0;
+        return [f, ((doc.n[f] || 0) + (B?varsa => varsa.n[f] || 0))];
+    }));
+    rows = [...Object.entries(doc.by).map(fn
+    {
+        V ayir = Girdi(girdi, 0);
+        id = ayir[0];
+        x = ayir[1];
+        return {id: id, nm: x.nm, f: x.f, d: x.d};
+    }), ...(B?varsa => varsa.top || [])].sort(fn
+    { x=arg0; y=arg1;
+        return (y.d - x.d);
+    });
+    mine = doc.by[String(pid)];
+    myRank = (mine ? (rows.findIndex(fn
+    { x=arg0;
+        return x.id === String(pid);
+    }) + 1) : 0);
+    return {week: doc.week, open: W.open, start: W.start, end: W.end, target: doc.target, total: sum, tier: tierOf(sum, doc.target), bars: _baskin_BASKIN.bars, dmg: dmg, n: n, top: rows.slice(0, _baskin_BASKIN.top).map(fn
+    { x=arg0;
+        return {name: x.nm, faction: x.f, dmg: x.d, me: (x.id === String(pid) || undef)};
+    }), me: (mine ? {dmg: mine.d, hits: mine.a, rank: myRank} : Bos), tries: _baskin_BASKIN.tries};
+    return;
+}
+// baskin · 103
+V Kural_baskin_payout(V kendi, V[] girdi)
+{ doc=arg0; bots=arg1;
+    B = (bots ? botShare(doc, weekStart((doc.week + 1))) : Bos);
+    sum = total(doc, B?varsa => varsa.dmg);
+    tier = tierOf(sum, doc.target);
+    if (!(tier))
+    {
+        return {tier: tier, mails: []};
+    }
+    give = giftsUpTo(tier);
+    names = Object.keys(FACTIONS).map(_baskin_fName).join(" ve ");
+    mails = Object.entries(doc.by).filter(fn
+    {
+        V ayir = Girdi(girdi, 0);
+        id = ayir[0];
+        x = ayir[1];
+        return (x.a > 0 && !(String(id).startsWith("bot:")));
+    }).map(fn
+    {
+        V ayir = Girdi(girdi, 0);
+        id = ayir[0];
+        x = ayir[1];
+        return {to: (Desen("^\\d+$", "").test(id) ? Sayiya(id) : id), text: Metin("Dünya Baskını: ", names, " birlikte Küllerin Tarikatı'nın ", tier, "/", _baskin_BASKIN.bars.length, " barajını geçti (ortak hasar %", Math.floor(((100 * sum) / doc.target)), "). Katkın: ", x.d.toLocaleString("tr-TR"), " hasar."), give: give};
+    });
+    return {tier: tier, mails: mails};
+}
+// baskin · 117
+V Kural_baskin_baskinWorld(V kendi, V[] girdi)
+{
+    V ayir = Girdi(girdi, 0);
+    put = ayir.put;
+    mail = ayir.mail;
+    settlePrev = fn
+    { ctx=arg0;
+        w = (weekKey(ctx.now) - 1);
+        r = ctx.store.get("baskin", String(w));
+        if ((!(r) || r.doc.paid))
+        {
+            return;
+        }
+        P = payout(r.doc, ctx.bots);
+        foreach (V oge in Gez(P.mails))
+        {
+            V m = oge;
+            {
+                mail(ctx, m.to, m.text, m.give);
+            }
+        }
+        put(ctx, "baskin", String(w), {...r.doc, paid: ctx.now, ptier: P.tier}, r.ver);
+        return;
+    };
+    after = fn
+    { ctx=arg0; p=arg1; action=arg2; result=arg3;
+        if (action?varsa => varsa.type === "ping")
+        {
+            return settlePrev(ctx);
+        }
+        if (((action?varsa => varsa.type !== "battle.finish" || result?varsa => varsa.mode !== "baskin") || !(result.raid)))
+        {
+            return;
+        }
+        R = result.raid;
+        G = get(ctx, R.w);
+        if (G.doc.paid)
+        {
+            return;
+        }
+        t = addHit(G.doc, ctx.pid, p.name, p.faction, R.d);
+        put(ctx, "baskin", String(R.w), G.doc, G.ver);
+        v = raidView(G.doc, ctx.now, ctx.pid, ctx.bots);
+        R.total = v.total;
+        R.target = v.target;
+        R.tier = v.tier;
+        R.was = Math.min(t.was, v.tier);
+        R.rank = (v.me?varsa => varsa.rank || 0);
+        return;
+    };
+    get = fn
+    { ctx=arg0; week=arg1;
+        r = ctx.store.get("baskin", String(week));
+        if (r)
+        {
+            return {doc: r.doc, ver: r.ver};
+        }
+        N = Dene(()=>nufusStatus(ctx.store, ctx), fn
+        {
+            return Bos;
+        });
+        act = (N ? Object.values(N.act).reduce(fn
+        { a=arg0; b=arg1;
+            return (a + b);
+        }, 0) : 0);
+        pop = (act || (ctx.store.count ? ctx.store.count() : 0));
+        return {doc: newRaid(week, pop), ver: Bos};
+    };
+    HANDLERS = {baskin.view: fn
+    { ctx=arg0; p=arg1;
+        settlePrev(ctx);
+        G = get(ctx, weekKey(ctx.now));
+        return {...raidView(G.doc, ctx.now, ctx.pid, ctx.bots), used: (p.daily.baskin || 0), day: dayKey(ctx.now)};
+    }};
+    return {HANDLERS: HANDLERS, after: after, READ_ONLY: ["baskin.view"]};
+}
+V Veri_baskin_BASKIN_1() => JsonOku("{\"boss\":\"karaduman\",\"tries\":3,\"turns\":60,\"lvl\":15,\"perPlayer\":80000,\"minPop\":40,\"maxPop\":20000,\"bars\":[33,66,100],\"gifts\":[[{\"t\":\"akce\",\"n\":2500},{\"t\":\"stone\",\"g\":1,\"n\":2},{\"t\":\"ember\",\"n\":2}],[{\"t\":\"akce\",\"n\":5000},{\"t\":\"stone\",\"g\":1,\"n\":3},{\"t\":\"seal\",\"n\":1}],[{\"t\":\"akce\",\"n\":8000},{\"t\":\"stone\",\"g\":2,\"n\":1},{\"t\":\"seal\",\"n\":2},{\"t\":\"ember\",\"n\":5}]],\"top\":10,\"ofke\":{\"from\":50,\"full\":65,\"turn\":36,\"step\":0.1,\"cap\":10,\"hit\":0.3}}");
+    }
+}
+
+
+
+// ======== Taş Yemini ========
+// Korant Online V51  ·  Vahran Destanı
+namespace Korant.Motor
+{
+    internal sealed partial class Kurallar
+    {
+V _yemin_YEMIN;
+V _yemin_CULT;
+V _yemin_sc;
+V _yemin_yeminLevel;
+V _yemin_yeminK;
+V _yemin_yeminWaves;
+V _yemin_yeminDone;
+V _yemin_yeminRewards;
+void Bagla_yemin()
+{
+    _yemin_yeminWaves = Kural_yemin_yeminWaves;
+}
+void Kur_yemin()
+{
+    // yemin · 10
+    _yemin_YEMIN = Veri_yemin_YEMIN_1();
+    // yemin · 20
+    _yemin_CULT = fn
+    {
+        return Object.entries(MOBS).filter(fn
+        {
+            V ayir = Girdi(girdi, 0);
+            m = ayir[1];
+            return ((m.cult && !(m.boss)) && !(m.event));
+        }).map(fn
+        {
+            V ayir = Girdi(girdi, 0);
+            id = ayir[0];
+            return id;
+        });
+    };
+    // yemin · 21
+    _yemin_sc = fn
+    { u=arg0; hp=arg1; atk=arg2;
+        return {...u, maxHp: Math.round((u.maxHp * hp)), atk: Math.round((u.atk * atk)), mag: Math.round((u.mag * atk))};
+    };
+    // yemin · 22
+    _yemin_yeminLevel = fn
+    { p=arg0;
+        return Math.max(_yemin_YEMIN.unlock, Math.min(GAME.maxLevel, p.lvl));
+    };
+    // yemin · 25
+    _yemin_yeminK = fn
+    { lvl=arg0;
+        k = Math.max(0, Math.min(1, ((lvl - 30) / 30)));
+        return {hp: (0.6 + (0.4 * k)), atk: (0.66 + (0.34 * k))};
+    };
+    // yemin · 31
+    _yemin_yeminDone = fn
+    { p=arg0; wk=arg1;
+        return p.yemin?varsa => varsa.w === wk;
+    };
+    // yemin · 32
+    _yemin_yeminRewards = fn
+    { lvl=arg0;
+        return [{t: "akce", n: (_yemin_YEMIN.akce[0] + (_yemin_YEMIN.akce[1] * lvl))}, {t: "stone", g: 0, n: _yemin_YEMIN.stone}];
+    };
+}
+// yemin · 26
+V Kural_yemin_yeminWaves(V kendi, V[] girdi)
+{ rand=arg0; lvl=arg1;
+    pool = CULT();
+    K = yeminK(lvl);
+    m = fn
+    {
+        r = Ilk(Girdi(girdi, 0), ()=>"n");
+        return sc(mobUnit(pickFrom(rand, pool), lvl, r), K.hp, K.atk);
+    };
+    boss = {...sc(mobUnit("bozdag", lvl), (_yemin_YEMIN.bossHp * K.hp), (_yemin_YEMIN.bossAtk * K.atk)), name: "Yemin Bozan", cult: Dogru};
+    return [[m("e"), m(), m(), m()], [m("e"), m("e"), m(), m()], [m("e"), boss, m("e")]];
+}
+V Veri_yemin_YEMIN_1() => JsonOku("{\"unlock\":30,\"waves\":3,\"allies\":{\"other\":2,\"own\":1},\"allyQ\":0.55,\"bossHp\":2.4,\"bossAtk\":1,\"akce\":[3000,120],\"stone\":4,\"frame\":\"ty\"}");
+    }
+}
+
+
+
+// ======== Hisar ========
+// Korant Online V51  ·  Vahran Destanı
+namespace Korant.Motor
+{
+    internal sealed partial class Kurallar
+    {
+V _hisar_MIN;
+V _hisar_hisarWin;
+V _hisar_hisarOpen;
+V _hisar_nextHisar;
+V _hisar_hisarDue;
+V _hisar_splitTax;
+V _hisar_helpMax;
+V _hisar_helpCut;
+V _hisar_poolShare;
+void Bagla_hisar()
+{
+    _hisar_splitTax = Kural_hisar_splitTax;
+}
+void Kur_hisar()
+{
+    // hisar · 6
+    _hisar_MIN = 60000;
+    // hisar · 8
+    _hisar_hisarWin = fn
+    { W=arg0;
+        start = ((weekStartAt(W) + (HISAR.day * _realm_DAY)) + (HISAR.hour * _realm_HOUR));
+        return {week: W, start: start, end: (start + (HISAR.len * _hisar_MIN)), resolveAt: (start + ((HISAR.len + HISAR.grace) * _hisar_MIN))};
+    };
+    // hisar · 10
+    _hisar_hisarOpen = fn
+    { now=arg0;
+        w = hisarWin(weekKey(now));
+        return ((now >= w.start && now < w.end) ? w.week : Bos);
+    };
+    // hisar · 12
+    _hisar_nextHisar = fn
+    { now=arg0;
+        w = hisarWin(weekKey(now));
+        return (now < w.end ? w : hisarWin((weekKey(now) + 1)));
+    };
+    // hisar · 14
+    _hisar_hisarDue = fn
+    { now=arg0;
+        W = weekKey(now);
+        return (now >= hisarWin(W).resolveAt ? W : (W - 1));
+    };
+    // hisar · 25
+    _hisar_helpMax = fn
+    { dur=arg0;
+        return Math.floor((dur * HISAR.helpMax));
+    };
+    // hisar · 26
+    _hisar_helpCut = fn
+    { dur=arg0; cut=arg1;
+        return Math.max(0, Math.min(Math.round(((dur * HISAR.helpPct) / 100)), (helpMax(dur) - (cut || 0))));
+    };
+    // hisar · 28
+    _hisar_poolShare = fn
+    { n=arg0; count=arg1;
+        return (count > 0 ? {each: Math.floor((n / count)), rest: (n - (Math.floor((n / count)) * count))} : {each: 0, rest: n});
+    };
+}
+// hisar · 18
+V Kural_hisar_splitTax(V kendi, V[] girdi)
+{ n=arg0;
+    allies = Ilk(Girdi(girdi, 1), ()=>0);
+    third = Math.floor((n / 3));
+    if (!(allies > 0))
+    {
+        return {own: (2 * third), each: 0, ally: 0, pool: (n - (2 * third))};
+    }
+    each = Math.floor((third / allies));
+    return {own: third, each: each, ally: (each * allies), pool: ((n - third) - (each * allies))};
+}
+    }
+}
+
+
+
+// ======== Anıt ========
+// Korant Online V51  ·  Vahran Destanı
+namespace Korant.Motor
+{
+    internal sealed partial class Kurallar
+    {
+V _anit_ANIT;
+V _anit_bracketOf;
+V _anit_monUnit;
+void Bagla_anit()
+{
+    _anit_monUnit = Kural_anit_monUnit;
+}
+void Kur_anit()
+{
+    // anit · 8
+    _anit_ANIT = Veri_anit_ANIT_1();
+    // anit · 21
+    _anit_bracketOf = fn
+    { lvl=arg0;
+        return (_anit_ANIT.brackets.find(fn
+        { b=arg0;
+            return (lvl >= b.min && lvl <= b.max);
+        }) || Bos);
+    };
+}
+// anit · 24
+V Kural_anit_monUnit(V kendi, V[] girdi)
+{ lvl=arg0; heroes=arg1;
+    n = Math.max(1, heroes.length);
+    pow = (heroes.reduce(fn
+    { a=arg0; u=arg1;
+        return (a + Math.max((u.atk || 0), (u.mag || 0)));
+    }, 0) / n);
+    def = (heroes.reduce(fn
+    { a=arg0; u=arg1;
+        return (a + u.def);
+    }, 0) / n);
+    return {key: "anit", mob: Bos, name: _anit_ANIT.mon, lvl: lvl, maxHp: Math.round((((pow * n) * _anit_ANIT.monHp) * (bracketOf(lvl)?varsa => varsa.k ?? 1))), atk: 0, mag: 0, def: Math.round((def * 0.3)), spd: 0, crit: 0, critDmg: 1, ccRes: 1, mods: {}, res: {}, wt: "none", look: {kind: "monument", scale: 1.15}};
+    return;
+}
+V Veri_anit_ANIT_1() => JsonOku("{\"name\":\"Anıt Savaşı\",\"mon\":\"Sınır Anıtı\",\"minLevel\":20,\"brackets\":[{\"min\":20,\"max\":29,\"k\":0.555},{\"min\":30,\"max\":39,\"k\":0.69},{\"min\":40,\"max\":49,\"k\":0.842},{\"min\":50,\"max\":59,\"k\":0.783},{\"min\":60,\"max\":65,\"k\":0.812}],\"side\":4,\"rounds\":20,\"respawn\":5,\"regenEvery\":5,\"regenPct\":0.01,\"monPick\":0.3,\"monHp\":8,\"daily\":5,\"reward\":{\"win\":{\"akcePer\":60,\"san\":40},\"lose\":{\"akcePer\":20,\"san\":10},\"perKill\":2}}");
+    }
+}
+
+
+
+// ======== Birlikte savaş ========
+// Korant Online V51  ·  Vahran Destanı
+namespace Korant.Motor
+{
+    internal sealed partial class Kurallar
+    {
+V _coop_COOP;
+V _coop_deadline;
+V _coop_scaleHp;
+V _coop_buff;
+V _coop_partyUnits;
+V _coop_wavesFor;
+V _coop_replayRoom;
+V _coop_coopNonce;
+V _coop_coopWorld;
+void Bagla_coop()
+{
+    _coop_partyUnits = Kural_coop_partyUnits;
+    _coop_wavesFor = Kural_coop_wavesFor;
+    _coop_replayRoom = Kural_coop_replayRoom;
+    _coop_coopWorld = Kural_coop_coopWorld;
+}
+void Kur_coop()
+{
+    // coop · 22
+    _coop_COOP = {lobbyMs: 8000, turnMs: 25000, turnCap: 420, waves: 3};
+    // coop · 23
+    _coop_deadline = fn
+    { room=arg0;
+        return (room.start + (_nobet_NOBET.runMin * 60000));
+    };
+    // coop · 24
+    _coop_scaleHp = fn
+    { u=arg0; k=arg1;
+        return {...u, maxHp: Math.round((u.maxHp * k)), atk: Math.round((u.atk * (0.7 + (0.3 * k)))), mag: Math.round(((u.mag || 0) * (0.7 + (0.3 * k))))};
+    };
+    // coop · 25
+    _coop_buff = fn
+    { u=arg0; n=arg1;
+        return (n > 0 ? {...u, atk: Math.round((u.atk * (1 + (_nobet_NOBET.buff * n)))), mag: Math.round(((u.mag || 0) * (1 + (_nobet_NOBET.buff * n)))), def: Math.round((u.def * (1 + (_nobet_NOBET.buff * n))))} : u);
+    };
+    // coop · 59
+    _coop_coopNonce = fn
+    { ctx=arg0;
+        return Sagsiz((ctx.nonce ? ctx.nonce() : Math.floor((ctx.rand() * 4294967296))), 0);
+    };
+}
+// coop · 28
+V Kural_coop_partyUnits(V kendi, V[] girdi)
+{ room=arg0; g=arg1; docReg=arg2; buffs=arg3;
+    phase = Ilk(Girdi(girdi, 4), ()=>"wave");
+    return g.members.slice(0, _nobet_NOBET.partyMax).map(fn
+    { x=arg0;
+        H = room.humans[x.id];
+        if (H)
+        {
+            return buff(nobetUnit({...H.u, name: H.nm, ctl: x.id}, ((H.path ?? docReg[x.id]?varsa => varsa.path) ?? Bos), Dogru, phase), buffs);
+        }
+        R = docReg[x.id];
+        if (R?varsa => varsa.u)
+        {
+            return buff(nobetUnit({...R.u, name: R.nm, ai: Dogru}, (R.path ?? Bos), Dogru, phase), buffs);
+        }
+        ci = Math.max(0, CLASS_KEYS.indexOf(x.cls));
+        seed = (((parseInt(String(x.id).split(":")[1], 10) || 7) * 4) + ci);
+        u = botParty(Sagsiz(seed, 0), (x.lvl || 50), 0.8, (x.f || g.f)).units[0];
+        return buff({...u, name: x.nm, ai: Dogru}, buffs);
+    });
+    return;
+}
+// coop · 40
+V Kural_coop_wavesFor(V kendi, V[] girdi)
+{ room=arg0; n=arg1; S=arg2; lvl=arg3;
+    z = (room.br === "high" ? 4 : 3);
+    k = Math.max(1, (n / 2.2));
+    i = (room.seq || 1);
+    pick = fn
+    { j=arg0;
+        s = ((z === 3 ? 10 : 1) + (((i * 3) + j) % (z === 3 ? 15 : 24)));
+        if ((s % 5) === 0)
+        {
+            SonraArtir(ref s);
+        }
+        return stageDef(Metin("", z, "-", s, "")).waves;
+    };
+    if (S.bossReady)
+    {
+        W = pick(0)[0];
+        return {waves: [[scaleHp(W[0], k), scaleHp(mobUnit(_nobet_NOBET.boss, lvl), (k * 0.9)), scaleHp((W[1] || W[0]), k)]], boss: 1, guard: 0};
+    }
+    W = pick(0).slice(0, _coop_COOP.waves).map(fn
+    { w=arg0;
+        return w.map(fn
+        { u=arg0;
+            return scaleHp(u, k);
+        });
+    });
+    guard = _nobet_NOBET.buffAt.some(fn
+    { at=arg0; j=arg1;
+        return (S.m >= at && S.buffs <= j);
+    });
+    if (guard)
+    {
+        W[(W.length - 1)] = [...W[(W.length - 1)].slice(0, 2), scaleHp(mobUnit(_nobet_NOBET.guard, lvl), k)];
+    }
+    return {waves: W, boss: 0, guard: (guard ? 1 : 0)};
+}
+// coop · 50
+V Kural_coop_replayRoom(V kendi, V[] girdi)
+{ room=arg0;
+    b = OdaSavasi(room.setup);
+    r = b.advance();
+    foreach (V oge in Gez(room.acts))
+    {
+        V a = oge;
+        {
+            if (r.over)
+            {
+                break;
+            }
+            (r = b.advance(a.c, a.nz));
+        }
+    }
+    return {b: b, r: r};
+}
+// coop · 60
+V Kural_coop_coopWorld(V kendi, V[] girdi)
+{
+    V ayir = Girdi(girdi, 0);
+    put = ayir.put;
+    maybeStart = fn
+    { ctx=arg0; R=arg1;
+        room = R.doc;
+        if ((room.status !== "lobby" || ctx.now >= deadline(room)))
+        {
+            return Yanlis;
+        }
+        N = getNobet(ctx, {key: room.key, br: room.br, start: room.start});
+        S = stateOf(N.doc, ctx.now, ctx.bots);
+        g = S.P.find(fn
+        { x=arg0;
+            return x.id === room.party;
+        });
+        if (((!(g) || S.over) || g.failed))
+        {
+            room.status = "over";
+            room.over = {winner: "B", reason: "event-ended", sum: Bos};
+            return Dogru;
+        }
+        humans = g.members.filter(fn
+        { x=arg0;
+            return !(x.bot);
+        }).map(fn
+        { x=arg0;
+            return x.id;
+        });
+        all = humans.every(fn
+        { id=arg0;
+            return room.humans[id];
+        });
+        if ((ctx.now < room.startAt && !(all)))
+        {
+            return Yanlis;
+        }
+        phase = (S.bossReady ? "boss" : (_nobet_NOBET.buffAt.some(fn
+        { at=arg0; j=arg1;
+            return (S.m >= at && S.buffs <= j);
+        }) ? "guard" : "wave"));
+        party = partyUnits(room, g, N.doc.reg, S.buffs, phase);
+        lvl = Math.round((party.reduce(fn
+        { a=arg0; u=arg1;
+            return (a + (u.lvl || 50));
+        }, 0) / party.length));
+        W = wavesFor(room, party.length, S, lvl);
+        room.setup = {party: party, waves: W.waves, seed: Sagsiz(Math.floor((ctx.rand() * 4294967296)), 0), enrageTurn: 0, turnCap: _coop_COOP.turnCap, restoreOnWave: Yanlis, lead: Dogru, v: ENGINE_V};
+        room.kor = 1;
+        room.flags = {boss: W.boss, guard: W.guard};
+        Damgala(room.setup);
+        room.status = "run";
+        room.turnAt = (ctx.now + _coop_COOP.turnMs);
+        return Dogru;
+    };
+    timeouts = fn
+    { ctx=arg0; room=arg1;
+        if (ctx.now >= deadline(room))
+        {
+            if (room.status === "lobby")
+            {
+                room.status = "over";
+                room.over = {winner: "B", reason: "deadline", sum: Bos};
+                return Dogru;
+            }
+            if (room.status === "run")
+            {
+                V ayir = replayRoom(room);
+                b = ayir.b;
+                r = ayir.r;
+                room.status = "over";
+                room.over = {winner: (r.over || "B"), sum: b.summary(), ...(r.over ? {} : {reason: "deadline"})};
+                return Dogru;
+            }
+        }
+        if (room.status !== "run")
+        {
+            return Yanlis;
+        }
+        changed = Yanlis;
+        {
+            guard = 0;
+            for (; guard < 20; SonraArtir(ref guard))
+            {
+                V ayir = replayRoom(room);
+                b = ayir.b;
+                r = ayir.r;
+                if (r.over)
+                {
+                    room.status = "over";
+                    room.over = {winner: r.over, sum: b.summary()};
+                    return Dogru;
+                }
+                if (ctx.now < room.turnAt)
+                {
+                    return changed;
+                }
+                room.acts.push({c: b.autoChoice(), by: "auto", ...(room.kor ? {nz: coopNonce(ctx)} : {})});
+                room.turnAt = (room.turnAt + _coop_COOP.turnMs);
+                (changed = Dogru);
+            }
+        }
+        return changed;
+    };
+    resultOf = fn
+    { room=arg0;
+        if (!(room.setup))
+        {
+            return {won: Yanlis, res: {w: 0, d: 0, lost: 0, guard: 0, boss: 0}};
+        }
+        won = room.over.winner === "A";
+        sum = room.over.sum;
+        waves = room.setup.waves;
+        n = (won ? waves.length : sum.wave);
+        d = waves.slice(0, n).flat().reduce(fn
+        { a=arg0; u=arg1;
+            return (a + (u.maxHp || 0));
+        }, 0);
+        boss = waves.flat().find(fn
+        { u=arg0;
+            return u.boss;
+        });
+        if ((!(won) && boss))
+        {
+            (d = (d + Math.round(((sum.bossDamage || 0) * boss.maxHp))));
+        }
+        return {won: won, res: {w: (boss ? (won ? 1 : 0) : n), d: d, lost: (won ? 0 : 1), guard: ((won && room.flags?varsa => varsa.guard) ? 1 : 0), boss: ((won && boss) ? 1 : 0)}};
+    };
+    record = fn
+    { ctx=arg0; doc=arg1; room=arg2;
+        if (room.setup)
+        {
+            credit(doc, ctx, room.party, Object.keys(room.humans), resultOf(room).res);
+        }
+        room.credited = 1;
+        return;
+    };
+    closeDeadline = fn
+    { ctx=arg0; key=arg1; doc=arg2;
+        current = Ilk(Girdi(girdi, 3), ()=>Bos);
+        if ((doc.end || ctx.now < (doc.start + (_nobet_NOBET.runMin * 60000))))
+        {
+            return Yanlis;
+        }
+        pending = (current ? [{doc: current, current: Dogru}] : []);
+        foreach (V oge in Gez(stateOf(doc, ctx.now, ctx.bots).P))
+        {
+            V g = oge;
+            {
+                I = ctx.store.get("coopidx", Metin("", key, ":", g.id, ""));
+                if ((!(I) || I.doc.room === current?varsa => varsa.id))
+                {
+                    continue;
+                }
+                R = ctx.store.get("coop", I.doc.room);
+                if ((((!(R) || R.doc.key !== key) || R.doc.party !== g.id) || R.doc.credited))
+                {
+                    continue;
+                }
+                timeouts(ctx, R.doc);
+                if (R.doc.status === "over")
+                {
+                    pending.push(R);
+                }
+            }
+        }
+        pending.sort(fn
+        { a=arg0; b=arg1;
+            return ((a.doc.party - b.doc.party) || kimlikSira(a.doc.id, b.doc.id));
+        });
+        foreach (V oge in Gez(pending))
+        {
+            V R = oge;
+            {
+                record(ctx, doc, R.doc);
+                if (!(R.current))
+                {
+                    saveRoom(ctx, R);
+                }
+            }
+        }
+        doc.end = (doc.start + (_nobet_NOBET.runMin * 60000));
+        return Dogru;
+    };
+    settle = fn
+    { ctx=arg0; room=arg1;
+        N = getNobet(ctx, {key: room.key, br: room.br, start: room.start});
+        doc = N.doc;
+        if (!(room.credited))
+        {
+            if (!(closeDeadline(ctx, room.key, doc, room)))
+            {
+                record(ctx, doc, room);
+                S = stateOf(doc, ctx.now, ctx.bots);
+                if (((S.won || S.lost) && !(doc.end)))
+                {
+                    doc.end = ctx.now;
+                }
+            }
+            put(ctx, "nobet", room.key, doc, N.ver);
+        }
+        return doc;
+    };
+    reindex = fn
+    { store=arg0; ids=arg1;
+        out = {updated: 0, missing: 0, invalid: 0, conflicts: 0};
+        foreach (V oge in Gez(Yeni(Set, ids.map(String))))
+        {
+            V id = oge;
+            {
+                finished = Yanlis;
+                {
+                    attempt = 0;
+                    for (; attempt < 4; SonraArtir(ref attempt))
+                    {
+                        R = store.get("coop", id);
+                        if (!(R))
+                        {
+                            SonraArtir(out, "missing");
+                            (finished = Dogru);
+                            break;
+                        }
+                        r = R.doc;
+                        if (((((((((String(r.id) !== id || !(Number.isFinite(r.start))) || !(r.humans)) || !(r.done)) || !(Array.isArray(r.acts))) || !(["lobby", "run", "over"].includes(r.status))) || (r.status === "run" && (!(r.setup) || !(Number.isFinite(r.turnAt))))) || (r.status === "lobby" && !(Number.isFinite(r.startAt)))) || (r.status === "over" && (!(r.over) || (r.setup && !(r.over.sum))))))
+                        {
+                            SonraArtir(out, "invalid");
+                            (finished = Dogru);
+                            break;
+                        }
+                        ctx = {ops: []};
+                        saveRoom(ctx, R);
+                        if (store.commit(ctx.ops))
+                        {
+                            SonraArtir(out, "updated");
+                            (finished = Dogru);
+                            break;
+                        }
+                    }
+                }
+                if (!(finished))
+                {
+                    SonraArtir(out, "conflicts");
+                }
+            }
+        }
+        return out;
+    };
+    markMissing = fn
+    { store=arg0; id=arg1; pid=arg2; now=arg3;
+        {
+            attempt = 0;
+            for (; attempt < 4; SonraArtir(ref attempt))
+            {
+                R = store.get("coop", id);
+                r = R?varsa => varsa.doc;
+                if (((((((!(r) || r.status !== "over") || !(r.credited)) || now < deadline(r)) || !(r.humans[pid])) || r.done[pid]) || r.forfeited?varsa => varsa[pid]))
+                {
+                    return Yanlis;
+                }
+                if (store.byId(Number(pid)))
+                {
+                    return Yanlis;
+                }
+                (r.forfeited || r.forfeited = {})[pid] = "account-missing";
+                ctx = {ops: []};
+                saveRoom(ctx, R);
+                if (store.commit(ctx.ops))
+                {
+                    return Dogru;
+                }
+            }
+        }
+        return Yanlis;
+    };
+    sweep = fn
+    { store=arg0; env=arg1;
+        limit = Ilk(Girdi(girdi, 2), ()=>100); claim=arg3;
+        rows = store.query("coop", {k1: "pending", n1max: env.now, order: "n1", limit: limit});
+        out = {scanned: rows.length, updated: 0, settled: 0, conflicts: 0};
+        foreach (V oge in Gez(rows))
+        {
+            V row = oge;
+            {
+                committed = Yanlis;
+                {
+                    attempt = 0;
+                    for (; attempt < 4; SonraArtir(ref attempt))
+                    {
+                        R = store.get("coop", row.id);
+                        if (((!(R) || pendingIndex(R.doc).k1 !== "pending") || pendingIndex(R.doc).n1 > env.now))
+                        {
+                            (committed = Dogru);
+                            break;
+                        }
+                        ctx = {...env, store: store, ops: []};
+                        room = R.doc;
+                        changed = maybeStart(ctx, R);
+                        (changed = (timeouts(ctx, room) || changed));
+                        settled = (room.status === "over" && !(room.credited));
+                        if (settled)
+                        {
+                            settle(ctx, room);
+                        }
+                        if ((!(changed) && !(settled)))
+                        {
+                            (committed = Dogru);
+                            break;
+                        }
+                        saveRoom(ctx, R);
+                        if (store.commit(ctx.ops))
+                        {
+                            SonraArtir(out, "updated");
+                            if (settled)
+                            {
+                                SonraArtir(out, "settled");
+                            }
+                            (committed = Dogru);
+                            break;
+                        }
+                    }
+                }
+                if (!(committed))
+                {
+                    SonraArtir(out, "conflicts");
+                }
+            }
+        }
+        out.awarded = 0;
+        out.rewardErrors = 0;
+        out.forfeited = 0;
+        if (claim)
+        {
+            foreach (V oge in Gez(store.query("coop", {k1: "reward", n1max: env.now, order: "n1", limit: limit})))
+            {
+                V row = oge;
+                {
+                    foreach (V oge in Gez(Object.keys(row.doc.humans)))
+                    {
+                        V k = oge;
+                        {
+                            if ((row.doc.done[k] || row.doc.forfeited?varsa => varsa[k]))
+                            {
+                                continue;
+                            }
+                            try
+                            {
+                                claim(Number(k), row.id);
+                                SonraArtir(out, "awarded");
+                            }
+                            catch (Exception hata)
+                            {
+                                V e = HataVerisi(hata);
+                                if (e.code === "done")
+                                {
+                                    continue;
+                                }
+                                if ((e.code === "auth" && markMissing(store, row.id, k, env.now)))
+                                {
+                                    SonraArtir(out, "forfeited");
+                                }
+                                else 
+                                {
+                                    SonraArtir(out, "rewardErrors");
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        return out;
+    };
+    load = fn
+    { ctx=arg0; id=arg1;
+        r = ctx.store.get("coop", String(id));
+        if (!(r))
+        {
+            fail("no-room", "Savaş odası bulunamadı.");
+        }
+        return r;
+    };
+    ctxOf = fn
+    { ctx=arg0; p=arg1;
+        if ((!(p.nobet) || p.nobet.left))
+        {
+            fail("not-joined", Metin("", _nobet_NOBET.name, "'ne kayıtlı değilsin."));
+        }
+        N = getNobet(ctx, {key: p.nobet.key, br: p.nobet.br, start: p.nobet.start});
+        S = stateOf(N.doc, ctx.now, ctx.bots);
+        g = partyOf(S, ctx.pid);
+        return {N: N, S: S, g: g};
+    };
+    pendingIndex = fn
+    { room=arg0;
+        if ((room.status === "lobby" && !(Object.keys(room.humans).length)))
+        {
+            return {k1: "settled", n1: 0};
+        }
+        open = room.status !== "over";
+        if (open)
+        {
+            return {k1: "pending", n1: Math.min(deadline(room), (room.status === "lobby" ? room.startAt : room.turnAt))};
+        }
+        if (!(room.credited))
+        {
+            return {k1: "pending", n1: 0};
+        }
+        if (Object.keys(room.humans).some(fn
+        { k=arg0;
+            return (!(room.done[k]) && !(room.forfeited?varsa => varsa[k]));
+        }))
+        {
+            return {k1: "reward", n1: deadline(room)};
+        }
+        return {k1: "settled", n1: 0};
+    };
+    saveRoom = fn
+    { ctx=arg0; R=arg1;
+        return put(ctx, "coop", R.doc.id, R.doc, R.ver, pendingIndex(R.doc));
+    };
+    viewOf = fn
+    { room=arg0; pid=arg1;
+        from = Ilk(Girdi(girdi, 2), ()=>0);
+        out = {id: room.id, status: room.status, startAt: room.startAt, me: String(pid), humans: Object.entries(room.humans).map(fn
+        {
+            V ayir = Girdi(girdi, 0);
+            id = ayir[0];
+            h = ayir[1];
+            return {id: id, name: h.nm, cls: h.u?varsa => varsa.cls};
+        }), n: room.acts.length, turnAt: room.turnAt};
+        if (room.status !== "lobby")
+        {
+            out.acts = room.acts.slice(from).map(fn
+            { a=arg0;
+                return a.c;
+            });
+            out.from = from;
+            if (room.kor)
+            {
+                out.kor = 1;
+                out.nz = room.acts.slice(from).map(fn
+                { a=arg0;
+                    return a.nz;
+                });
+            }
+            if (from === 0)
+            {
+                out.setup = room.setup;
+            }
+            out.title = Metin("", _nobet_NOBET.name, " · ", (room.flags?varsa => varsa.boss ? MOBS[_nobet_NOBET.boss].name : "Parti savaşı"), "");
+        }
+        if (room.over)
+        {
+            out.over = {winner: room.over.winner, reason: room.over.reason};
+        }
+        if (room.done[pid])
+        {
+            out.claimed = Dogru;
+        }
+        return out;
+    };
+    HANDLERS = {coop.join: fn
+    { ctx=arg0; p=arg1;
+        if (p.battle)
+        {
+            fail("in-battle", "Önce devam eden savaşı bitir veya terk et.");
+        }
+        if (kesifActive(p, ctx.now))
+        {
+            fail("kesif", _kesif_KESIF.lockMsg);
+        }
+        V ayir = ctxOf(ctx, p);
+        N = ayir.N;
+        S = ayir.S;
+        g = ayir.g;
+        if (!(g))
+        {
+            fail("no-party", "Partin bulunamadı.");
+        }
+        ik = Metin("", p.nobet.key, ":", g.id, "");
+        I = ctx.store.get("coopidx", ik);
+        k = String(ctx.pid);
+        R = (I ? ctx.store.get("coop", I.doc.room) : Bos);
+        if (R?varsa => varsa.doc.status === "run")
+        {
+            if (R.doc.humans[k])
+            {
+                changed = timeouts(ctx, R.doc);
+                if ((R.doc.status === "over" && !(R.doc.credited)))
+                {
+                    settle(ctx, R.doc);
+                }
+                if (changed)
+                {
+                    saveRoom(ctx, R);
+                }
+                return viewOf(R.doc, k);
+            }
+            fail("room-running", "Partinin savaşı başladı; sonraki savaşı bekle.");
+        }
+        if (((R?varsa => varsa.doc.status === "lobby" && ctx.now >= deadline(R.doc)) && R.doc.humans[k]))
+        {
+            timeouts(ctx, R.doc);
+            settle(ctx, R.doc);
+            saveRoom(ctx, R);
+            return viewOf(R.doc, k);
+        }
+        if (R?varsa => varsa.doc.status === "over")
+        {
+            if ((R.doc.humans[k] && !(R.doc.done[k])))
+            {
+                return viewOf(R.doc, k);
+            }
+            if (!(R.doc.credited))
+            {
+                fail("room-unsettled", "Önce partinin önceki savaş sonucu işlenmeli.");
+            }
+        }
+        if (g.failed)
+        {
+            fail("party-failed", "Partin düştü.");
+        }
+        if (S.over)
+        {
+            fail("closed", "Nöbet bitti.");
+        }
+        if (ctx.now < N.doc.start)
+        {
+            fail("wait", "Nöbet henüz başlamadı.");
+        }
+        if ((!(R) || R.doc.status !== "lobby"))
+        {
+            id = Metin("", ik, ":", ((I?varsa => varsa.doc.seq || 0) + 1), "");
+            (R = {doc: {id: id, key: p.nobet.key, br: p.nobet.br, start: p.nobet.start, party: g.id, seq: ((I?varsa => varsa.doc.seq || 0) + 1), status: "lobby", created: ctx.now, startAt: (ctx.now + _coop_COOP.lobbyMs), humans: {}, setup: Bos, acts: [], turnAt: 0, over: Bos, done: {}}, ver: Bos});
+            put(ctx, "coopidx", ik, {room: id, seq: R.doc.seq}, (I?varsa => varsa.ver ?? Bos));
+        }
+        R.doc.humans[k] = {nm: p.name, path: (p.heroes?varsa => varsa[mainId(p)]?varsa => varsa.path ?? Bos), u: heroUnit(p, mainId(p)), seen: ctx.now};
+        maybeStart(ctx, R);
+        saveRoom(ctx, R);
+        return viewOf(R.doc, k);
+    }, coop.view: fn
+    { ctx=arg0; p=arg1;
+        V ayir = Ilk(Girdi(girdi, 2), ()=>{});
+        id = ayir.id;
+        from = ayir.from;
+        R = load(ctx, id);
+        room = R.doc;
+        k = String(ctx.pid);
+        if (!(room.humans[k]))
+        {
+            fail("not-member", "Bu savaşta değildin.");
+        }
+        changed = maybeStart(ctx, R);
+        (changed = (timeouts(ctx, room) || changed));
+        if (room.humans[k])
+        {
+            room.humans[k].seen = ctx.now;
+        }
+        if ((room.status === "over" && !(room.credited)))
+        {
+            settle(ctx, room);
+            (changed = Dogru);
+        }
+        if (changed)
+        {
+            saveRoom(ctx, R);
+        }
+        return viewOf(room, k, Math.max(0, Math.min(room.acts.length, (Number.isInteger(from) ? from : 0))));
+    }, coop.act: fn
+    { ctx=arg0; p=arg1;
+        V ayir = Ilk(Girdi(girdi, 2), ()=>{});
+        id = ayir.id;
+        i = ayir.i;
+        c = ayir.c;
+        R = load(ctx, id);
+        room = R.doc;
+        k = String(ctx.pid);
+        if (!(room.humans[k]))
+        {
+            fail("not-member", "Bu savaşta değildin.");
+        }
+        if (room.status !== "run")
+        {
+            fail("not-running", "Savaş sürmüyor.");
+        }
+        if ((i !== room.acts.length || ctx.now >= Math.min(room.turnAt, deadline(room))))
+        {
+            fail("stale", "Sıra başka bir hamleye geçti.");
+        }
+        V ayir = replayRoom(room);
+        b = ayir.b;
+        r = ayir.r;
+        if (r.over)
+        {
+            fail("over", "Savaş bitti.");
+        }
+        if (String(b.pending?varsa => varsa.ctl) !== k)
+        {
+            fail("not-your-turn", "Sıra sende değil.");
+        }
+        nz = (room.kor ? coopNonce(ctx) : undef);
+        try
+        {
+            r2 = b.advance(c, nz);
+            room.acts.push({c: c, by: k, ...(nz !== undef ? {nz: nz} : {})});
+            if (r2.over)
+            {
+                room.status = "over";
+                room.over = {winner: r2.over, sum: b.summary()};
+            }
+        }
+        catch (Exception hata)
+        {
+            fail("bad-action", "Geçersiz hamle.");
+        }
+        room.turnAt = (ctx.now + _coop_COOP.turnMs);
+        if ((room.status === "over" && !(room.credited)))
+        {
+            settle(ctx, room);
+        }
+        saveRoom(ctx, R);
+        return {n: room.acts.length, ...(nz !== undef ? {nz: nz} : {})};
+    }, coop.done: fn
+    { ctx=arg0; p=arg1;
+        V ayir = Ilk(Girdi(girdi, 2), ()=>{});
+        id = ayir.id;
+        R = load(ctx, id);
+        room = R.doc;
+        k = String(ctx.pid);
+        if (room.status !== "over")
+        {
+            timeouts(ctx, room);
+        }
+        if (room.status !== "over")
+        {
+            fail("not-over", "Savaş bitmedi.");
+        }
+        if (!(room.humans[k]))
+        {
+            fail("not-member", "Bu savaşta değildin.");
+        }
+        if ((room.done[k] || room.forfeited?varsa => varsa[k]))
+        {
+            fail("done", "Sonucu aldın.");
+        }
+        V ayir = resultOf(room);
+        won = ayir.won;
+        res = ayir.res;
+        humans = Object.keys(room.humans);
+        doc = settle(ctx, room);
+        room.done[k] = 1;
+        S = stateOf(doc, ctx.now, ctx.bots);
+        g = partyOf(S, ctx.pid);
+        saveRoom(ctx, R);
+        akce = Math.round(((res.d / 40) / humans.length));
+        p.akce = (p.akce + akce);
+        if (won)
+        {
+            SonraArtir(p.stats, "wins");
+        }
+        if (p.nobet?varsa => varsa.key === room.key)
+        {
+            p.nobet.buffs = S.buffs;
+            p.nobet.over = ((S.over || g?varsa => varsa.failed) ? 1 : 0);
+            p.nobet.boss = (S.bossReady ? 1 : 0);
+        }
+        return {mode: "nobet", coop: 1, win: won, akce: akce, xp: 0, stars: 0, loot: [], title: Metin("", _nobet_NOBET.name, " · parti savaşı"), players: humans.length, nobet: {...res, battleLost: res.lost === 1, total: S.waves, buffs: S.buffs, won: S.won, lost: S.lost, party: (g ? {name: g.name, pct: g.pct, failed: g.failed, lost: g.lost, quota: (Math.round((g.quota * 10)) / 10), done: (Math.round((g.done * 10)) / 10)} : Bos)}};
+        return;
+    }, coop.leave: fn
+    { ctx=arg0; p=arg1;
+        V ayir = Ilk(Girdi(girdi, 2), ()=>{});
+        id = ayir.id;
+        R = load(ctx, id);
+        room = R.doc;
+        k = String(ctx.pid);
+        if (!(room.humans[k]))
+        {
+            fail("not-member", "Bu savaşta değildin.");
+        }
+        if ((room.status === "lobby" && ctx.now < deadline(room)))
+        {
+            Sil(room.humans, k);
+            saveRoom(ctx, R);
+        }
+        return {ok: 1};
+    }};
+    return {HANDLERS: HANDLERS, sweep: sweep, reindex: reindex, closeDeadline: closeDeadline, READ_ONLY: ["coop.view", "coop.act", "coop.join", "coop.leave"]};
+}
+    }
+}
+

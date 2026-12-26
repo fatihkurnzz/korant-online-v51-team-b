@@ -1,0 +1,839 @@
+// Oyunun C# kural kodundan OTOMATİK okunur çeviri. Başvuru içindir, çalıştırılmaz; sözdizimi yaklaşıktır.
+// Fonksiyon içindeki "return;" o fonksiyondan çıkıldığını gösterir.
+// "D(3)" gibi sarmalar kaldırıldı; Olur/Yazi gibi yardımcılar sadeleştirildi. Görsel alanlar çıkarıldı.
+// Yetenek ve eşya DEĞERLERİ için bu dosyaya değil veri/ klasörüne bak: kullanıcının son değişiklikleri veri/ içindedir.
+
+// Korant Online V51  ·  Vahran Destanı
+namespace Korant.Motor
+{
+    internal sealed partial class Kurallar
+    {
+V _drops_GEAR;
+V _drops_GEAR_GRADE;
+V _drops_REWARD_GRADE;
+V _drops_STONE0;
+V _drops_STONE1;
+V _drops_STONE2;
+V _drops_DUST;
+V _drops_RARE;
+V _drops_BOSS_RATES;
+V _drops_SEAL;
+V _drops_EMBER;
+V _drops_NO_TIER;
+V _drops_tierDrop;
+V _drops_cap1;
+V _drops_gradeTable;
+V _drops_dropRows;
+V _drops_dustMean;
+V _drops_tozTaban;
+V _drops_tozTasBeklenen;
+V _drops_tozTasP;
+V _drops_rollKill;
+V _drops_RARE_ELITE;
+V _drops_SEAL_UNIQUE;
+V _drops_wheelUniques;
+V _drops_share;
+V _drops_TIERS_UP;
+V _drops_CAL_GEAR;
+V _drops_UNITS;
+V _drops_stageUnits;
+V _drops_wheelShare;
+V _drops_cache;
+V _drops_itemSources;
+V _drops_wheelUniqueRate;
+V _drops_expectedDrops;
+V _drops_ONIZLEME;
+V _drops_killPreview;
+V _drops_stageLootPreview;
+V _drops_SABIT;
+V _drops_sabitler;
+V _drops_dungeonLootPreview;
+void Bagla_drops()
+{
+    _drops_gradeTable = Kural_drops_gradeTable;
+    _drops_dropRows = Kural_drops_dropRows;
+    _drops_rollKill = Kural_drops_rollKill;
+    _drops_stageUnits = Kural_drops_stageUnits;
+    _drops_itemSources = Kural_drops_itemSources;
+    _drops_expectedDrops = Kural_drops_expectedDrops;
+    _drops_killPreview = Kural_drops_killPreview;
+    _drops_stageLootPreview = Kural_drops_stageLootPreview;
+    _drops_dungeonLootPreview = Kural_drops_dungeonLootPreview;
+}
+void Kur_drops()
+{
+    // drops · 13
+    _drops_GEAR = {n: 0.03, e: 0.25, c: 1, b: 1};
+    // drops · 15
+    _drops_GEAR_GRADE = {n: [[0, 78], [1, 22]], e: [[0, 60], [1, 40]], c: [[0, 45], [1, 55]], b: [[1, 100]]};
+    // drops · 17
+    _drops_REWARD_GRADE = 1;
+    // drops · 18
+    _drops_STONE0 = {n: 0.012, e: 0.1, c: 0.5, b: 1};
+    // drops · 19
+    _drops_STONE1 = {n: 0.003, e: 0.03, c: 0.2, b: 0.3};
+    // drops · 20
+    _drops_STONE2 = {n: 0, e: 0.002, c: 0.02, b: 0.05};
+    // drops · 21
+    _drops_DUST = {n: 0.06, e: 0.3, c: 1, b: 1};
+    // drops · 25
+    _drops_RARE = Veri_drops_RARE_1();
+    // drops · 36
+    foreach (V oge in Gez(Object.entries(Veri_drops_Liste_2())))
+    {
+        V ayir = oge;
+        V mob = ayir[0];
+        V list = ayir[1];
+        {
+            foreach (V oge in Gez(list))
+            {
+                V b = oge;
+                {
+                    (_drops_RARE[mob] || _drops_RARE[mob] = []).push({b: b, rate: 0.003});
+                }
+            }
+        }
+    }
+    // drops · 42
+    foreach (V oge in Gez(Veri_drops_Liste_3()))
+    {
+        V ayir = oge;
+        V mobs = ayir[0];
+        V keys = ayir[1];
+        V rate = ayir[2];
+        {
+            foreach (V oge in Gez(mobs))
+            {
+                V mob = oge;
+                {
+                    foreach (V oge in Gez(keys))
+                    {
+                        V k = oge;
+                        {
+                            foreach (V oge in Gez(ARMOR_SLOTS))
+                            {
+                                V e = oge;
+                                {
+                                    (_drops_RARE[mob] || _drops_RARE[mob] = []).push({b: Metin("u:", k, "_", e, ""), rate: rate});
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+    // drops · 46
+    foreach (V oge in Gez([["lizardman_captain", "u:lycaonstaff"], ["giant_golem", "u:erenion"], ["lich", "u:kanasa"]]))
+    {
+        V ayir = oge;
+        V mob = ayir[0];
+        V b = ayir[1];
+        {
+            (_drops_RARE[mob] || _drops_RARE[mob] = []).push({b: b, rate: 0.003});
+        }
+    }
+    // drops · 49
+    {
+        BAND = Veri_drops_BAND_4();
+        foreach (V oge in Gez(KO_JEWEL_NEW))
+        {
+            V ayir = oge;
+            V b = ayir[0];
+            V req = ayir[1];
+            V src = ayir[2];
+            {
+                foreach (V oge in Gez((src || BAND.find(fn
+                {
+                    V ayir = Girdi(girdi, 0);
+                    r = ayir[0];
+                    return req <= r;
+                })[1])))
+                {
+                    V mob = oge;
+                    {
+                        (_drops_RARE[mob] || _drops_RARE[mob] = []).push({b: b, rate: 0.003});
+                    }
+                }
+            }
+        }
+    }
+    // drops · 52
+    _drops_BOSS_RATES = {unique: 0.01, charm: 0.08, seal: 0.1};
+    // drops · 53
+    _drops_SEAL = {n: 0.004, e: 0.03, c: 0.1, b: 0};
+    // drops · 54
+    _drops_EMBER = {n: 0, e: 0.002, c: 0.03, b: 0.05};
+    // drops · 57
+    _drops_NO_TIER = {gear: 1, rare: Bos, stone1: 1, stone2: 1, ember: 1, unique: 1, marks: 1};
+    // drops · 58
+    _drops_tierDrop = fn
+    { tier=arg0;
+        return ((tier && STAGE_TIERS[tier]?varsa => varsa.drop) || _drops_NO_TIER);
+    };
+    // drops · 59
+    _drops_cap1 = fn
+    { v=arg0;
+        return Math.min(1, v);
+    };
+    // drops · 80
+    _drops_dustMean = fn
+    { rank=arg0;
+        return ((rank === "n" ? 1 : (rank === "e" ? 3 : 10)) + 1);
+    };
+    // drops · 84
+    _drops_tozTaban = fn
+    { rank=arg0;
+        return (rank === "n" ? 1 : (rank === "e" ? 3 : 10));
+    };
+    // drops · 85
+    _drops_tozTasBeklenen = fn
+    { rank=arg0;
+        return ((_drops_DUST[rank] * dustMean(rank)) / TOZ_TAS);
+    };
+    // drops · 87
+    _drops_tozTasP = fn
+    { rank=arg0;
+        t = 0;
+        {
+            j = 0;
+            for (; j < 3; SonraArtir(ref j))
+            {
+                n = (tozTaban(rank) + j);
+                (t = (t + (Math.floor((n / TOZ_TAS)) > 0 ? 1 : ((n % TOZ_TAS) / TOZ_TAS))));
+            }
+        }
+        return ((_drops_DUST[rank] * t) / 3);
+    };
+    // drops · 119
+    _drops_RARE_ELITE = 5;
+    // drops · 120
+    _drops_SEAL_UNIQUE = RULES.seal.unique;
+    // drops · 122
+    _drops_wheelUniques = fn
+    { lvl=arg0;
+        ok = Object.entries(UNIQUES).filter(fn
+        {
+            V ayir = Girdi(girdi, 0);
+            u = ayir[1];
+            return (!(u.armor) && u.req <= (lvl + 5));
+        }).map(fn
+        {
+            V ayir = Girdi(girdi, 0);
+            id = ayir[0];
+            return ("u:" + id);
+        });
+        return (ok.length ? ok : ["u:kekuri"]);
+    };
+    // drops · 123
+    _drops_share = fn
+    { table=arg0; g=arg1;
+        return ((table.find(fn
+        { x=arg0;
+            return x[0] === g;
+        })?varsa => varsa[1] || 0) / table.reduce(fn
+        { a=arg0; x=arg1;
+            return (a + x[1]);
+        }, 0));
+    };
+    // drops · 124
+    _drops_TIERS_UP = Array.from({length: TIER_MAX}, fn
+    { _=arg0; i=arg1;
+        return (i + 1);
+    });
+    // drops · 125
+    _drops_CAL_GEAR = [...CAL7, ...CAL28].flat().filter(fn
+    { d=arg0;
+        return d.t === "gear";
+    });
+    // drops · 126
+    _drops_UNITS = Bos;
+    // drops · 136
+    _drops_wheelShare = fn
+    { give=arg0;
+        return ((WHEEL.pool.find(fn
+        { x=arg0;
+            return x.give === give;
+        })?varsa => varsa.w || 0) / WHEEL.pool.reduce(fn
+        { a=arg0; x=arg1;
+            return (a + x.w);
+        }, 0));
+    };
+    // drops · 137
+    _drops_cache = Yeni(Map);
+    // drops · 178
+    _drops_wheelUniqueRate = fn
+    { b=arg0; lvl=arg1;
+        pool = wheelUniques(lvl);
+        return (pool.includes(b) ? (wheelShare("unique") / pool.length) : 0);
+    };
+    // drops · 198
+    _drops_ONIZLEME = [["gear", "esya"], ["stone2", "tas", 2], ["stone1", "tas", 1], ["stone0", "tas", 0], ["ember", "koz", 0], ["seal", "muhur", 0], ["charm", "muska", 0], ["mark", "nisan", 0]];
+    // drops · 228
+    _drops_SABIT = {stone: fn
+    { g=arg0;
+        return {id: ("stone" + g), tip: "tas", derece: g};
+    }, gear: fn
+    {
+        return {id: "gear", tip: "esya", derece: _drops_REWARD_GRADE};
+    }, yakut: fn
+    {
+        return {id: "yakut", tip: "yakut", derece: 0};
+    }, shard: fn
+    {
+        return {id: "shard", tip: "parca", derece: 0};
+    }, ember: fn
+    {
+        return {id: "ember", tip: "koz", derece: 0};
+    }, charm: fn
+    {
+        return {id: "charm", tip: "muska", derece: 0};
+    }};
+    // drops · 231
+    _drops_sabitler = fn
+    { rows=arg0;
+        return rows.filter(fn
+        { d=arg0;
+            return _drops_SABIT[d.t];
+        }).map(fn
+        { d=arg0;
+            return _drops_SABIT.d.t((d.g || 0));
+        });
+    };
+}
+// drops · 61
+V Kural_drops_gradeTable(V kendi, V[] girdi)
+{ rank=arg0; T=arg1;
+    if ((!(T.rare) || rank === "b"))
+    {
+        return _drops_GEAR_GRADE[rank];
+    }
+    r = T.rare[(rank === "n" ? 0 : (rank === "e" ? 1 : 2))];
+    return (r >= 1 ? [[1, 100]] : [[0, Math.round(((1 - r) * 100))], [1, Math.round((r * 100))]]);
+}
+// drops · 67
+V Kural_drops_dropRows(V kendi, V[] girdi)
+{ mob=arg0; rank=arg1;
+    tier = Ilk(Girdi(girdi, 2), ()=>0);
+    T = tierDrop(tier);
+    rows = [["gear", cap1((_drops_GEAR[rank] * T.gear))], ["stone0", (1 - ((1 - _drops_STONE0[rank]) * (1 - tozTasP(rank))))], ["stone1", cap1((_drops_STONE1[rank] * T.stone1))]];
+    if (_drops_STONE2[rank])
+    {
+        rows.push(["stone2", cap1((_drops_STONE2[rank] * T.stone2))]);
+    }
+    foreach (V oge in Gez((_drops_RARE[mob] || [])))
+    {
+        V r = oge;
+        {
+            rows.push([r.b, ((r.rate * (rank === "e" ? _drops_RARE_ELITE : 1)) * T.unique)]);
+        }
+    }
+    if (_drops_SEAL[rank])
+    {
+        rows.push(["seal", _drops_SEAL[rank]]);
+    }
+    if (_drops_EMBER[rank])
+    {
+        rows.push(["ember", cap1((_drops_EMBER[rank] * T.ember))]);
+    }
+    M = MOBS[mob];
+    if (M.boss)
+    {
+        rows.push(["mark", 1], ["charm", _drops_BOSS_RATES.charm]);
+        foreach (V oge in Gez(M.uniques))
+        {
+            V u = oge;
+            {
+                rows.push([u, ((_drops_BOSS_RATES.unique * T.unique) / M.uniques.length)]);
+            }
+        }
+    }
+    return rows.filter(fn
+    { r=arg0;
+        return r[1] > 0;
+    });
+    return;
+}
+// drops · 91
+V Kural_drops_rollKill(V kendi, V[] girdi)
+{ rand=arg0; mob=arg1; rank=arg2; lvl=arg3;
+    opt = Ilk(Girdi(girdi, 4), ()=>{});
+    out = [];
+    T = tierDrop(opt.tier);
+    tier = tierForLevel(lvl);
+    if (rand() < ((_drops_GEAR[rank] * T.gear) * (opt.gearMult || 1)))
+    {
+        out.push({t: "item", b: pickGear(rand, tier), g: weighted(rand, gradeTable(rank, T)), key: "gear"});
+    }
+    if (rand() < _drops_STONE0[rank])
+    {
+        out.push({t: "stone", g: 0, n: 1, key: "stone0"});
+    }
+    if (rand() < (_drops_STONE1[rank] * T.stone1))
+    {
+        out.push({t: "stone", g: 1, n: 1, key: "stone1"});
+    }
+    if (rand() < (_drops_STONE2[rank] * T.stone2))
+    {
+        out.push({t: "stone", g: 2, n: 1, key: "stone2"});
+    }
+    {
+        r = rand();
+        if (r < _drops_DUST[rank])
+        {
+            n = (tozTaban(rank) + Math.floor((rand() * 3)));
+            k = (Math.floor((n / TOZ_TAS)) + (r < (_drops_DUST[rank] * ((n % TOZ_TAS) / TOZ_TAS)) ? 1 : 0));
+            if (k)
+            {
+                out.push({t: "stone", g: 0, n: k, key: "stone0"});
+            }
+        }
+    }
+    foreach (V oge in Gez((_drops_RARE[mob] || [])))
+    {
+        V r = oge;
+        {
+            if (rand() < ((r.rate * (rank === "e" ? _drops_RARE_ELITE : 1)) * T.unique))
+            {
+                out.push({t: "item", b: r.b, g: G_UNIQUE, key: r.b});
+            }
+        }
+    }
+    if (rand() < _drops_SEAL[rank])
+    {
+        out.push({t: "seal", n: 1, key: "seal"});
+    }
+    if ((_drops_EMBER[rank] && rand() < (_drops_EMBER[rank] * T.ember)))
+    {
+        out.push({t: "ember", n: 1, key: "ember"});
+    }
+    M = MOBS[mob];
+    if (M.boss)
+    {
+        if (!(opt.noMark))
+        {
+            out.push({t: "mark", boss: mob, n: T.marks, key: "mark"});
+        }
+        if (rand() < _drops_BOSS_RATES.charm)
+        {
+            out.push({t: "charm", n: 1, key: "charm"});
+        }
+        if (rand() < ((_drops_BOSS_RATES.unique * T.unique) * (opt.uniqueMult || 1)))
+        {
+            b = pickFrom(rand, M.uniques);
+            out.push({t: "item", b: b, g: G_UNIQUE, key: b});
+        }
+    }
+    return out;
+}
+// drops · 127
+V Kural_drops_stageUnits(V kendi, V[] girdi)
+{
+    if (_drops_UNITS)
+    {
+        return _drops_UNITS;
+    }
+    (_drops_UNITS = []);
+    foreach (V oge in Gez(ZONES))
+    {
+        V Z = oge;
+        {
+            if (Z.open)
+            {
+                foreach (V oge in Gez(zoneStages(Z.id)))
+                {
+                    V s = oge;
+                    {
+                        seen = Yeni(Set);
+                        foreach (V oge in Gez(s.waves.flat()))
+                        {
+                            V u = oge;
+                            {
+                                k = (u.mob + u.rank);
+                                if (!(seen.has(k)))
+                                {
+                                    seen.add(k);
+                                    _drops_UNITS.push({mob: u.mob, rank: u.rank, lvl: u.lvl, stage: s.id});
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+    return _drops_UNITS;
+}
+// drops · 138
+V Kural_drops_itemSources(V kendi, V[] girdi)
+{ b=arg0; g=arg1;
+    key = ((b + "|") + g);
+    if (_drops_cache.has(key))
+    {
+        return _drops_cache.get(key);
+    }
+    B = itemBase(b);
+    rows = [];
+    if (B?varsa => varsa.unique)
+    {
+        foreach (V oge in Gez(stageUnits()))
+        {
+            V u = oge;
+            {
+                foreach (V oge in Gez((_drops_RARE[u.mob] || [])))
+                {
+                    V r = oge;
+                    {
+                        if (r.b === b)
+                        {
+                            rate = (r.rate * (u.rank === "e" ? _drops_RARE_ELITE : 1));
+                            old = rows.find(fn
+                            { x=arg0;
+                                return (x.mob === u.mob && x.rank === u.rank);
+                            });
+                            if (old)
+                            {
+                                old.to = u.stage;
+                            }
+                            else 
+                            {
+                                rows.push({t: "mob", mob: u.mob, rank: u.rank, from: u.stage, to: u.stage, rate: rate});
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        foreach (V oge in Gez(stageUnits()))
+        {
+            V u = oge;
+            {
+                M = MOBS[u.mob];
+                if ((M.boss && M.uniques.includes(b)))
+                {
+                    rows.push({t: "boss", mob: u.mob, stage: u.stage, rate: (_drops_BOSS_RATES.unique / M.uniques.length), seal: ((_drops_BOSS_RATES.unique * _drops_SEAL_UNIQUE) / M.uniques.length)});
+                    rows.push({t: "pity", mob: u.mob, marks: BOSS_PITY});
+                }
+            }
+        }
+        if (rows.length)
+        {
+            foreach (V oge in Gez(_drops_TIERS_UP))
+            {
+                V t = oge;
+                {
+                    rows.push({t: "tieru", tier: t, mult: tierDrop(t).unique});
+                }
+            }
+        }
+        staged = Yeni(Set, stageUnits().map(fn
+        { u=arg0;
+            return u.mob;
+        }));
+        foreach (V oge in Gez(allBosses()))
+        {
+            V mob = oge;
+            {
+                if (!(staged.has(mob)))
+                {
+                    M = MOBS[mob];
+                    rate = ((_drops_RARE[mob] || []).filter(fn
+                    { r=arg0;
+                        return r.b === b;
+                    }).reduce(fn
+                    { a=arg0; r=arg1;
+                        return (a + r.rate);
+                    }, 0) + (M.uniques.includes(b) ? ((_drops_BOSS_RATES.unique * _drops_SEAL_UNIQUE) / M.uniques.length) : 0));
+                    if (rate)
+                    {
+                        rows.push({t: "sealmob", mob: mob, rate: rate, lvl: ZONES[(M.zone - 1)].lv[0]});
+                    }
+                }
+            }
+        }
+        if (PAPER_IDS.includes(b))
+        {
+            rows.push({t: "npc"});
+        }
+    }
+    else if (B)
+    {
+        foreach (V oge in Gez(stageUnits()))
+        {
+            V u = oge;
+            {
+                rate = ((_drops_GEAR[u.rank] * gearShare(b, tierForLevel(u.lvl))) * share(_drops_GEAR_GRADE[u.rank], g));
+                old = rows.find(fn
+                { x=arg0;
+                    return ((x.mob === u.mob && x.rank === u.rank) && x.rate === rate);
+                });
+                if (!(rate))
+                {
+                    continue;
+                }
+                if (old)
+                {
+                    old.to = u.stage;
+                }
+                else 
+                {
+                    rows.push({t: "mob", mob: u.mob, rank: u.rank, from: u.stage, to: u.stage, rate: rate});
+                }
+            }
+        }
+        foreach (V oge in Gez(_drops_TIERS_UP))
+        {
+            V t = oge;
+            {
+                V k = tierForLevel(STAGE_TIERS[t].lvl);
+                if (gearShare(b, k) > 0)
+                {
+                    foreach (V oge in Gez(["n", "e", "c", "b"]))
+                    {
+                        V rank = oge;
+                        {
+                            rate = ((cap1((_drops_GEAR[rank] * tierDrop(t).gear)) * gearShare(b, k)) * share(gradeTable(rank, tierDrop(t)), g));
+                            if (rate)
+                            {
+                                rows.push({t: "tier", tier: t, rank: rank, rate: rate});
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        if (g === _drops_REWARD_GRADE)
+        {
+            rows.push({t: "depth", rate: gearShare(b)});
+            rows.push({t: "wheel", rate: (wheelShare("gear") * gearShare(b))});
+        }
+        if (_drops_CAL_GEAR.some(fn
+        { d=arg0;
+            return d.g === g;
+        }))
+        {
+            rows.push({t: "cal", rate: gearShare(b)});
+        }
+    }
+    _drops_cache.set(key, rows);
+    return rows;
+}
+// drops · 183
+V Kural_drops_expectedDrops(V kendi, V[] girdi)
+{ units=arg0;
+    tier = Ilk(Girdi(girdi, 1), ()=>0);
+    T = tierDrop(tier);
+    out = {gear: 0, rare: 0, stone0: 0, stone1: 0, stone2: 0, dust: 0, seal: 0, ember: 0, unique: 0};
+    foreach (V oge in Gez(units))
+    {
+        V u = oge;
+        {
+            foreach (V oge in Gez(dropRows(u.mob, u.rank, tier)))
+            {
+                V ayir = oge;
+                V key = ayir[0];
+                V rate = ayir[1];
+                {
+                    if (key === "gear")
+                    {
+                        out.gear = (out.gear + rate);
+                        out.rare = (out.rare + (rate * share(gradeTable(u.rank, T), 1)));
+                    }
+                    else if (key === "stone0")
+                    {
+                        out.stone0 = (out.stone0 + (_drops_STONE0[u.rank] + tozTasBeklenen(u.rank)));
+                    }
+                    else if (VarMi(key, out))
+                    {
+                        out[key] = (out[key] + rate);
+                    }
+                    else if (key.startsWith("u:"))
+                    {
+                        out.unique = (out.unique + rate);
+                    }
+                }
+            }
+        }
+    }
+    return out;
+}
+// drops · 202
+V Kural_drops_killPreview(V kendi, V[] girdi)
+{ units=arg0;
+    tier = Ilk(Girdi(girdi, 1), ()=>0);
+    skip = Ilk(Girdi(girdi, 2), ()=>[]);
+    T = tierDrop(tier);
+    var_ = Yeni(Map);
+    uniq = Yeni(Set);
+    nadir = 0;
+    foreach (V oge in Gez(units))
+    {
+        V u = oge;
+        {
+            if (!(u?varsa => varsa.mob))
+            {
+                continue;
+            }
+            foreach (V oge in Gez(dropRows(u.mob, u.rank, tier)))
+            {
+                V ayir = oge;
+                V k = ayir[0];
+                V r = ayir[1];
+                {
+                    if ((!(r > 0) || skip.includes(k)))
+                    {
+                        continue;
+                    }
+                    if (k.startsWith("u:"))
+                    {
+                        uniq.add(k);
+                    }
+                    else 
+                    {
+                        var_.set(k, Dogru);
+                        if ((k === "gear" && share(gradeTable(u.rank, T), 1) > 0))
+                        {
+                            (nadir = 1);
+                        }
+                    }
+                }
+            }
+        }
+    }
+    tur = [];
+    foreach (V oge in Gez(_drops_ONIZLEME))
+    {
+        V ayir = oge;
+        V k = ayir[0];
+        V tip = ayir[1];
+        V d = ayir[2];
+        {
+            if (var_.has(k))
+            {
+                tur.push({id: k, tip: tip, derece: (k === "gear" ? nadir : d)});
+            }
+        }
+    }
+    return {essiz: [...uniq].sort().map(fn
+    { id=arg0;
+        return {id: id, tip: "essiz", derece: 2};
+    }), tur: tur};
+    return;
+}
+// drops · 217
+V Kural_drops_stageLootPreview(V kendi, V[] girdi)
+{ stageId=arg0;
+    tier = Ilk(Girdi(girdi, 1), ()=>0);
+    S = stageDef(stageId, tier);
+    if (!(S))
+    {
+        return [];
+    }
+    V ayir = killPreview(S.waves.flat(), tier);
+    essiz = ayir.essiz;
+    tur = ayir.tur;
+    return [...essiz, ...tur].slice(0, 4);
+}
+// drops · 232
+V Kural_drops_dungeonLootPreview(V kendi, V[] girdi)
+{ mode=arg0; lvl=arg1;
+    floor = Ilk(Girdi(girdi, 2), ()=>1);
+    (lvl = Math.max(1, Math.min(65, Math.floor((Number(lvl) || 1)))));
+    (floor = Math.max(1, Math.floor((Number(floor) || 1))));
+    fix = [];
+    kill = Bos;
+    if (mode === "depth")
+    {
+        if (floor > CLIMB.floors)
+        {
+            return [];
+        }
+        (fix = sabitler(climbRewards(floor)));
+    }
+    else if (mode === "kule")
+    {
+        (fix = sabitler(kuleRewards(floor)));
+        cult = Object.entries(MOBS).filter(fn
+        {
+            V ayir = Girdi(girdi, 0);
+            m = ayir[1];
+            return ((m.cult && !(m.boss)) && !(m.event));
+        }).map(fn
+        {
+            V ayir = Girdi(girdi, 0);
+            id = ayir[0];
+            return id;
+        });
+        units = cult.flatMap(fn
+        { mob=arg0;
+            return [{mob: mob, rank: "n"}, {mob: mob, rank: "e"}];
+        });
+        if (isBossFloor(floor))
+        {
+            units.push({mob: "bozdag", rank: "b"});
+        }
+        (kill = killPreview(units));
+    }
+    else if (mode === "well")
+    {
+        (fix = [0, 1, 2].map(fn
+        { g=arg0;
+            return _drops_SABIT.stone(g);
+        }));
+    }
+    else if (mode === "rift")
+    {
+        (fix = [_drops_SABIT.shard()]);
+    }
+    else if (mode === "seal")
+    {
+        units = [];
+        foreach (V oge in Gez(allBosses().filter(fn
+        { b=arg0;
+            return ZONES[(MOBS[b].zone - 1)].lv[0] <= lvl;
+        })))
+        {
+            V b = oge;
+            {
+                units.push({mob: b, rank: "b"});
+                add = ZONES[(MOBS[b].zone - 1)].blocks[4].mob;
+                units.push({mob: add, rank: (MOBS[add].boss ? "b" : (MOBS[add].captain ? "c" : "e"))});
+            }
+        }
+        (kill = killPreview(units, 0, ["mark"]));
+        pr = ["gear", "charm", "ember"];
+        kill.tur.sort(fn
+        { a=arg0; b=arg1;
+            return (((pr.indexOf(a.id) + 1) || 9) - ((pr.indexOf(b.id) + 1) || 9));
+        });
+    }
+    else 
+    {
+        return [];
+    }
+    out = [];
+    seen = Yeni(Set);
+    add = fn
+    { x=arg0;
+        if ((!(seen.has(x.id)) && out.length < 4))
+        {
+            seen.add(x.id);
+            out.push(x);
+        }
+        return;
+    };
+    fix.forEach(add);
+    if (kill)
+    {
+        kill.tur.forEach(add);
+        kill.essiz.forEach(add);
+    }
+    return out;
+}
+V Veri_drops_RARE_1() => JsonOku("{\"cannibal_bandicoot\":[{\"b\":\"u:kitinsiper\",\"rate\":0.01}],\"snatcher\":[{\"b\":\"u:kitinsiper\",\"rate\":0.01}],\"hobgoblin\":[{\"b\":\"u:hanguk\",\"rate\":0.01},{\"b\":\"u:tungakalkani\",\"rate\":0.01}],\"skeleton_champion\":[{\"b\":\"u:garp\",\"rate\":0.01},{\"b\":\"u:kutsalasa\",\"rate\":0.01},{\"b\":\"u:camuryaran\",\"rate\":0.01}],\"werewolf\":[{\"b\":\"u:hanguk\",\"rate\":0.01},{\"b\":\"u:garp\",\"rate\":0.01},{\"b\":\"u:beylersiperi\",\"rate\":0.01}],\"stinger\":[{\"b\":\"u:kuldilimi\",\"rate\":0.01},{\"b\":\"u:karakanat\",\"rate\":0.01},{\"b\":\"u:beylersiperi\",\"rate\":0.006}],\"ash_knight\":[{\"b\":\"u:lycaonstaff\",\"rate\":0.01},{\"b\":\"u:kanasa\",\"rate\":0.006}],\"blood_worm\":[{\"b\":\"u:kitinsiper\",\"rate\":0.0002}],\"goblin_bouncer\":[{\"b\":\"u:hanguk\",\"rate\":0.0002}],\"skeleton_warrior\":[{\"b\":\"u:tungakalkani\",\"rate\":0.0002}],\"burning_skeleton\":[{\"b\":\"u:kutsalasa\",\"rate\":0.0002}],\"wolfhound\":[{\"b\":\"u:garp\",\"rate\":0.0002}],\"pincers_scorpion\":[{\"b\":\"u:karakanat\",\"rate\":0.0002}],\"undying\":[{\"b\":\"u:kuldilimi\",\"rate\":0.0002}],\"lizardman_warrior\":[{\"b\":\"u:kanasa\",\"rate\":0.0001}],\"volcanic_rock\":[{\"b\":\"u:tolunyayi\",\"rate\":0.0001}],\"tree_ghost_variant\":[{\"b\":\"u:lugias\",\"rate\":0.0001}],\"wild_smilodon\":[{\"b\":\"u:kurtcekici\",\"rate\":0.0001}],\"troll_shaman\":[{\"b\":\"u:korasa\",\"rate\":0.0001}],\"centaur_ranger\":[{\"b\":\"u:helenid\",\"rate\":0.0001}],\"crimson_wing\":[{\"b\":\"u:capulcudisi\",\"rate\":0.0001}],\"revenge_knight\":[{\"b\":\"u:lobocekici\",\"rate\":0.0001}],\"skeleton_lord\":[{\"b\":\"u:cig\",\"rate\":0.0001},{\"b\":\"u:gokyaran\",\"rate\":0.0001}]}");
+V Veri_drops_Liste_2() => JsonOku("{\"lizardman_captain\":[\"u:seraptigi\",\"u:kanasa\",\"u:tolunyayi\",\"u:erenion\"],\"giant_golem\":[\"u:kamtokmagi\",\"u:tolunyayi\",\"u:lobocekici\"],\"tree_ghost_king\":[\"u:korasa\",\"u:kurtcekici\"],\"meganthereon\":[\"u:lugias\",\"u:kitinyayi\"],\"troll_king\":[\"u:devcekic\",\"u:kamtokmagi\"],\"centaur_captain\":[\"u:kitinyayi\",\"u:cig\",\"u:gokyaran\"],\"harpy_queen\":[\"u:tolunyayi\",\"u:helenid\"],\"manticore\":[\"u:seraptigi\",\"u:capulcudisi\"],\"mana_predator\":[\"u:lobocekici\",\"u:kurtcekici\",\"u:korasa\",\"u:hanguk\"],\"death_knight\":[\"u:lugias\",\"u:helenid\",\"u:kitinyayi\",\"u:kitinsiper\"],\"lich\":[\"u:capulcudisi\",\"u:kurtcekici\",\"u:kutsalasa\",\"u:garp\"],\"bone_dragon\":[\"u:seraptigi\"],\"blue_dragon\":[\"u:beylersiperi\",\"u:kanasa\"],\"dark_dragon\":[\"u:capulcudisi\",\"u:seraptigi\"],\"gold_dragon\":[\"u:beylersiperi\",\"u:kamtokmagi\"],\"red_dragon\":[\"u:cig\",\"u:helenid\",\"u:lobocekici\"]}");
+V Veri_drops_Liste_3() => JsonOku("[[[\"meganthereon\",\"troll_king\"],[\"set7_w\",\"set7_r\",\"set7_p\",\"set7_m\"],0.002],[[\"centaur_captain\",\"harpy_queen\",\"manticore\",\"mana_predator\",\"death_knight\",\"lich\",\"erlik\",\"bozdag\"],[\"set8_w\",\"set8_r\",\"set8_p\",\"set8_m\"],0.001]]");
+V Veri_drops_BAND_4() => JsonOku("[[40,[\"werewolf\",\"lizardman_captain\",\"giant_golem\",\"tree_ghost_king\"]],[45,[\"meganthereon\",\"troll_king\"]],[50,[\"centaur_captain\",\"harpy_queen\"]],[99,[\"manticore\",\"mana_predator\",\"death_knight\",\"lich\",\"erlik\",\"bozdag\"]]]");
+    }
+}
+

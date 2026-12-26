@@ -1,0 +1,293 @@
+{
+ "statlar": {
+  "atk": {
+   "ad": "Saldırı",
+   "birim": "düz sayı"
+  },
+  "mag": {
+   "ad": "Büyü Gücü (büyü saldırısı)",
+   "birim": "düz sayı"
+  },
+  "def": {
+   "ad": "Savunma",
+   "birim": "düz sayı"
+  },
+  "hp": {
+   "ad": "Can",
+   "birim": "düz sayı"
+  },
+  "mana": {
+   "ad": "Mana",
+   "birim": "düz sayı"
+  },
+  "str": {
+   "ad": "Güç",
+   "birim": "düz sayı"
+  },
+  "vit": {
+   "ad": "Dayanıklılık",
+   "birim": "düz sayı"
+  },
+  "dex": {
+   "ad": "Çeviklik",
+   "birim": "düz sayı"
+  },
+  "int": {
+   "ad": "Zekâ",
+   "birim": "düz sayı"
+  },
+  "mp": {
+   "ad": "Büyü Gücü niteliği",
+   "birim": "düz sayı"
+  },
+  "pdmg": {
+   "ad": "Vuruş başına ek element hasarı",
+   "birim": "düz sayı"
+  },
+  "fire": {
+   "ad": "Alev Hasarı (büyünün ateş gücü)",
+   "birim": "düz sayı"
+  },
+  "bolt": {
+   "ad": "Yıldırım Hasarı (büyünün yıldırım gücü)",
+   "birim": "düz sayı"
+  },
+  "elx": {
+   "ad": "Element gücü (uzmanlığa göre ateş ya da yıldırım)",
+   "birim": "düz sayı"
+  },
+  "spd": {
+   "ad": "Hız (askıda)",
+   "birim": "düz sayı"
+  },
+  "crit": {
+   "ad": "Kritik şansı",
+   "birim": "oran (0,20 = %20)"
+  },
+  "critDmg": {
+   "ad": "Kritik hasarı",
+   "birim": "oran (0,20 = %20)"
+  },
+  "rSword": {
+   "ad": "Kılıç savunması",
+   "birim": "oran (0,20 = %20)"
+  },
+  "rAxe": {
+   "ad": "Balta savunması",
+   "birim": "oran (0,20 = %20)"
+  },
+  "rSpear": {
+   "ad": "Mızrak savunması",
+   "birim": "oran (0,20 = %20)"
+  },
+  "rDagger": {
+   "ad": "Hançer savunması",
+   "birim": "oran (0,20 = %20)"
+  },
+  "rBow": {
+   "ad": "Ok savunması",
+   "birim": "oran (0,20 = %20)"
+  },
+  "rMace": {
+   "ad": "Topuz savunması",
+   "birim": "oran (0,20 = %20)"
+  },
+  "rStaff": {
+   "ad": "Asa savunması",
+   "birim": "oran (0,20 = %20)"
+  },
+  "rFire": {
+   "ad": "Ateş direnci",
+   "birim": "puan (kayıtta 0,20 = 20 puan; 1 puan = %0,35 kesinti)"
+  },
+  "rIce": {
+   "ad": "Buz direnci",
+   "birim": "puan (kayıtta 0,20 = 20 puan; 1 puan = %0,35 kesinti)"
+  },
+  "rBolt": {
+   "ad": "Yıldırım direnci",
+   "birim": "puan (kayıtta 0,20 = 20 puan; 1 puan = %0,35 kesinti)"
+  },
+  "rPoison": {
+   "ad": "Zehir direnci",
+   "birim": "puan (kayıtta 0,20 = 20 puan; 1 puan = %0,35 kesinti)"
+  },
+  "rMagic": {
+   "ad": "Büyü direnci",
+   "birim": "puan (kayıtta 0,20 = 20 puan; 1 puan = %0,35 kesinti)"
+  },
+  "pen": {
+   "ad": "Savunma delme",
+   "birim": "oran (0,20 = %20)"
+  },
+  "mpRec": {
+   "ad": "Verdiği hasardan mana",
+   "birim": "oran (0,20 = %20)"
+  },
+  "ccRes": {
+   "ad": "Kilit direnci",
+   "birim": "oran (0,20 = %20)"
+  },
+  "dodge": {
+   "ad": "Kaçınma",
+   "birim": "oran (0,20 = %20)"
+  },
+  "rep": {
+   "ad": "Yansıtma",
+   "birim": "oran (0,20 = %20)"
+  },
+  "steal": {
+   "ad": "Can çalma",
+   "birim": "oran (0,20 = %20)"
+  },
+  "atkPct": {
+   "ad": "Saldırı yüzdesi",
+   "birim": "oran (0,20 = %20)"
+  },
+  "acc": {
+   "ad": "İsabet (zararlı etki şansı)",
+   "birim": "oran (0,20 = %20)"
+  },
+  "pwrPct": {
+   "ad": "Güç yüzdesi (saldırı ve büyü)",
+   "birim": "oran (0,20 = %20)"
+  },
+  "hpPct": {
+   "ad": "Can yüzdesi",
+   "birim": "oran (0,20 = %20)"
+  },
+  "defPct": {
+   "ad": "Savunma yüzdesi",
+   "birim": "oran (0,20 = %20)"
+  },
+  "dr": {
+   "ad": "Hasar azaltma",
+   "birim": "oran (0,20 = %20)"
+  },
+  "healPct": {
+   "ad": "İyileştirme yüzdesi",
+   "birim": "oran (0,20 = %20)"
+  },
+  "critBurn": {
+   "ad": "Kritikte yanık şansı",
+   "birim": "oran (0,20 = %20)"
+  },
+  "magPct": {
+   "ad": "Büyü yüzdesi",
+   "birim": "oran (0,20 = %20)"
+  }
+ },
+ "yuvalar": {
+  "wr": "Sağ El",
+  "wl": "Sol El",
+  "helm": "Baş",
+  "chest": "Gövde",
+  "legs": "Omuz",
+  "gloves": "El",
+  "boots": "Ayak",
+  "ear1": "Küpe",
+  "ear2": "Küpe",
+  "neck": "Kolye",
+  "ring1": "Yüzük",
+  "ring2": "Yüzük",
+  "belt": "Kemer"
+ },
+ "esyaTurleri": {
+  "sword": "Tek el kılıç",
+  "sword2": "Çift el kılıç",
+  "axe1": "Tek el balta",
+  "axe2": "Çift el balta (teber)",
+  "club1": "Tek el gürz",
+  "mace2": "Çift el gürz",
+  "spear1": "Tek el mızrak",
+  "spear": "Çift el mızrak",
+  "lance": "Uzun mızrak",
+  "dagger": "Hançer",
+  "bow": "Yay",
+  "xbow": "Arbalet",
+  "mace": "Topuz",
+  "pclub": "Şifacı gürzü",
+  "pstaff": "Şifacı asası",
+  "staff": "Asa",
+  "shield": "Kalkan",
+  "helm": "Baş",
+  "chest": "Gövde",
+  "legs": "Omuz",
+  "gloves": "El",
+  "boots": "Ayak",
+  "ear": "Küpe",
+  "neck": "Kolye",
+  "ring": "Yüzük",
+  "belt": "Kemer"
+ },
+ "silahSiniflari": {
+  "sword": "Kılıç",
+  "axe": "Balta",
+  "spear": "Mızrak",
+  "dagger": "Hançer",
+  "bow": "Ok",
+  "mace": "Topuz",
+  "staff": "Asa"
+ },
+ "silahEfektleri": {
+  "flame": {
+   "ad": "Alev",
+   "element": "fire"
+  },
+  "glacier": {
+   "ad": "Buz",
+   "element": "ice"
+  },
+  "lightning": {
+   "ad": "Şimşek",
+   "element": "bolt"
+  },
+  "poison": {
+   "ad": "Zehir",
+   "element": "poison"
+  },
+  "element": {
+   "ad": "Karışık element",
+   "element": null,
+   "not": "hiçbir dirence ve zayıflığa takılmaz"
+  }
+ },
+ "elementler": {
+  "fire": "Ateş",
+  "ice": "Buz",
+  "bolt": "Yıldırım",
+  "poison": "Zehir",
+  "magic": "Büyü (elementsiz büyü direnci)"
+ },
+ "hedefler": {
+  "enemy": "Tek düşman",
+  "enemies": "Bütün düşmanlar",
+  "ally": "Tek müttefik (kendisi dahil)",
+  "allies": "Bütün takım (kendisi dahil)",
+  "self": "Kendisi",
+  "dead": "Ölü müttefik",
+  "random": "Rastgele düşmanlar (her vuruş ayrı seçilir)"
+ },
+ "etkiAlanlari": {
+  "k": "etki türü: dmg hasar, st durum, heal şifa, shield kalkan, cleanse temizleme, purge belirli etkileri silme, strip güçlendirme sökme, mpBurn mana silme, revive diriltme",
+  "m": "güç çarpanı",
+  "el": "elementi: fire, ice, bolt",
+  "hits": "vuruş sayısı",
+  "pierce": "savunmanın yok sayılan oranı",
+  "crit": "eklenen kritik şansı",
+  "exec": "below: can oranı eşiği, bonus: ek hasar",
+  "steal": "verilen hasarın can olarak dönen oranı",
+  "s": "durum kodu (purge için liste)",
+  "t": "tur",
+  "c": "şans (1 = kesin)",
+  "p": "durumun değeri",
+  "to": "kime: t hedefler, self kendisi, allies takım, foes bütün düşmanlar",
+  "pvpc": "oyuncuya karşı kullanılan sabit şans",
+  "pct": "hedefin azami canının oranı",
+  "pctSelf": "kullananın azami canının oranı",
+  "flat": "düz can",
+  "n": "adet ya da miktar",
+  "mp": "dirilişte mana oranı",
+  "gucTuru": "atk fiziksel saldırı, mag büyü gücü"
+ }
+}

@@ -1,0 +1,3824 @@
+// Oyunun C# kural kodundan OTOMATİK okunur çeviri. Başvuru içindir, çalıştırılmaz; sözdizimi yaklaşıktır.
+// Fonksiyon içindeki "return;" o fonksiyondan çıkıldığını gösterir.
+// "D(3)" gibi sarmalar kaldırıldı; Olur/Yazi gibi yardımcılar sadeleştirildi. Görsel alanlar çıkarıldı.
+// Yetenek ve eşya DEĞERLERİ için bu dosyaya değil veri/ klasörüne bak: kullanıcının son değişiklikleri veri/ içindedir.
+
+// Korant Online V51  ·  Vahran Destanı
+namespace Korant.Motor
+{
+    internal sealed partial class Kurallar
+    {
+V WC_KEYS;
+V WFX_RES;
+V WEAK_MULT;
+V K_DEF;
+V K_LVL;
+V TM_FULL;
+V MAGE_AC_IGNORE;
+V setMageAcIgnore;
+V A55_SKILL_DAMAGE;
+V LS93;
+V ENGINE_V;
+V SPD_ONLY;
+V dropSpdOnly;
+V SPEED_OFF;
+V SPD_FLAT;
+V POT_IDS;
+V DOTS;
+V STRIP_MAX_T;
+V DAMP_AT;
+V DAMP_LEN;
+V HPUP_FILL_GRP;
+V KUT_GRP_N;
+V kutShare;
+V RACE_HP;
+V BattleError;
+V has;
+V atkMod;
+V ELEM_OF;
+V elemOf;
+V HIT_EL;
+V hitElOf;
+V stv;
+V defMod;
+V spdMod;
+V kindOf;
+V Battle;
+V replay;
+V autoPlay;
+V a70DaggerAttack;
+void Bagla_battle()
+{
+    kindOf = Kural_battle_kindOf;
+    replay = Kural_battle_replay;
+    autoPlay = Kural_battle_autoPlay;
+    a70DaggerAttack = Kural_battle_a70DaggerAttack;
+}
+void Kur_battle()
+{
+    Kur_battle_0();
+    Kur_battle_1();
+}
+void Kur_battle_0()
+{
+    // battle · 9
+    WC_KEYS = Object.keys(WEAPON_CLASS);
+    // battle · 10
+    WFX_RES = {flame: "fire", glacier: "ice", lightning: "bolt"};
+    // battle · 15
+    WEAK_MULT = ((100 + RULES.weak) / 100);
+    // battle · 17
+    K_DEF = 120;
+    K_LVL = 3;
+    // battle · 22
+    TM_FULL = 1000;
+    // battle · 31
+    MAGE_AC_IGNORE = 0.8;
+    // battle · 32
+    setMageAcIgnore = fn
+    { v=arg0;
+        (MAGE_AC_IGNORE = v);
+        return;
+    };
+    // battle · 33
+    A55_SKILL_DAMAGE = Object.freeze(Veri_battle_A55_SKILL_DAMAGE_1());
+    // battle · 34
+    LS93 = {A: Dogru, B: Dogru, C: Dogru, D: Dogru};
+    // battle · 35
+    ENGINE_V = 94;
+    // battle · 47
+    SPD_ONLY = Yeni(Set, ["spdUp", "spdDown"]);
+    // battle · 48
+    dropSpdOnly = fn
+    { ids=arg0;
+        live = ids.filter(fn
+        { id=arg0;
+            return !(SKILLS[id].fx.every(fn
+            { f=arg0;
+                return (f.k === "st" && SPD_ONLY.has(f.s));
+            }));
+        });
+        return (live.length ? live : ids);
+    };
+    // battle · 49
+    SPEED_OFF = Dogru;
+    SPD_FLAT = 100;
+    // battle · 50
+    POT_IDS = {@hp: "hp", @mp: "mp"};
+    // battle · 51
+    DOTS = ["burn", "poison", "bleed"];
+    // battle · 52
+    STRIP_MAX_T = 90;
+    // battle · 57
+    DAMP_AT = 20;
+    DAMP_LEN = 40;
+    // battle · 61
+    HPUP_FILL_GRP = 0.42;
+    // battle · 71
+    KUT_GRP_N = 0.8;
+    // battle · 72
+    kutShare = fn
+    { n=arg0;
+        return (n <= 1 ? 1 : Math.min(1, (KUT_GRP_N / n)));
+    };
+    // battle · 77
+    RACE_HP = 0.5;
+    // battle · 78
+    BattleError = Tip("BattleError", fn
+    { code=arg0;
+        kendi.message = code;
+        kendi.code = code;
+        return;
+    });
+    // battle · 80
+    has = fn
+    { u=arg0; s=arg1;
+        return u.st.some(fn
+        { x=arg0;
+            return x.s === s;
+        });
+    };
+    // battle · 82
+    atkMod = fn
+    { u=arg0;
+        return ((((has(u, "atkUp") ? 1.3 : 1) * (has(u, "atkDown") ? 0.7 : 1)) * (u.pAtk ? (1 + u.pAtk.v) : 1)) * (u.pWeak ? (1 - u.pWeak.v) : 1));
+    };
+    // battle · 84
+    ELEM_OF = {ates: "fire", yildirim: "bolt", alaz: "fire", boran: "bolt"};
+    // battle · 85
+    elemOf = fn
+    { S=arg0;
+        return ((ELEM_OF[S.tree] || (S.pm ? ELEM_OF[S.path] : Bos)) || Bos);
+    };
+    // battle · 86
+    HIT_EL = {...ELEM_OF, buz: "ice"};
+    // battle · 87
+    hitElOf = fn
+    { S=arg0;
+        return ((HIT_EL[S.tree] || (S.pm ? HIT_EL[S.path] : Bos)) || Bos);
+    };
+    // battle · 88
+    stv = fn
+    { u=arg0; s=arg1; d=arg2;
+        x = u.st.find(fn
+        { y=arg0;
+            return y.s === s;
+        });
+        return (x ? (x.v || d) : 0);
+    };
+    // battle · 89
+    defMod = fn
+    { u=arg0;
+        return ((has(u, "defUp") ? 1.4 : 1) * (has(u, "defDown") ? 0.7 : 1));
+    };
+    // battle · 90
+    spdMod = fn
+    { u=arg0;
+        return ((has(u, "spdUp") ? 1.25 : 1) * (has(u, "spdDown") ? 0.75 : 1));
+    };
+}
+void Kur_battle_1()
+{
+    // battle · 101
+    Battle = Tip("Battle", fn
+    {
+        V ayir = Girdi(girdi, 0);
+        party = ayir.party;
+        waves = ayir.waves;
+        seed = ayir.seed;
+        runes = Ilk(ayir.runes, ()=>0);
+        enrageTurn = Ilk(ayir.enrageTurn, ()=>0);
+        turnCap = Ilk(ayir.turnCap, ()=>400);
+        restoreOnWave = Ilk(ayir.restoreOnWave, ()=>Yanlis);
+        lead = Ilk(ayir.lead, ()=>Yanlis);
+        v = Ilk(ayir.v, ()=>1);
+        bdw = Ilk(ayir.bdw, ()=>Bos);
+        drawOnCap = Ilk(ayir.drawOnCap, ()=>Yanlis);
+        bannerRounds = Ilk(ayir.bannerRounds, ()=>Yanlis);
+        race = Ilk(ayir.race, ()=>Yanlis);
+        kz = Ilk(ayir.kz, ()=>Yanlis);
+        damp = Ilk(ayir.damp, ()=>Bos);
+        kendi.v = v;
+        if ((v >= 91 && race === Dogru))
+        {
+            kendi.race = Dogru;
+        }
+        if ((v >= 91 && kz === Dogru))
+        {
+            kendi.kz = Dogru;
+        }
+        if ((((v >= 91 && Array.isArray(damp)) && damp.length === 2) && damp.every(fn
+        { x=arg0;
+            return (Number.isFinite(x) && x > 0);
+        })))
+        {
+            kendi.damp = [damp[0], damp[1]];
+        }
+        if (runes === 1)
+        {
+            kendi.board = opening(seed);
+            kendi.moves = 0;
+        }
+        kendi.seed0 = Sagsiz(seed, 0);
+        kendi.nzI = 0;
+        kendi.rand = rng(seed);
+        kendi.autoRand = rng(Sagsiz(Xor(seed, 2654435769), 0));
+        kendi.units = [];
+        kendi.nextId = 1;
+        kendi.waves = waves;
+        kendi.wave = -1;
+        kendi.turns = 0;
+        kendi.enrageTurn = enrageTurn;
+        kendi.turnCap = turnCap;
+        kendi.drawOnCap = drawOnCap;
+        kendi.restoreOnWave = restoreOnWave;
+        if (((v >= 91 && !(drawOnCap)) && (waves || []).some(fn
+        { w=arg0;
+            return (w || []).some(fn
+            { x=arg0;
+                return (((x && x.cls) && !(x.mon)) && !(x.npc));
+            });
+        })))
+        {
+            kendi.grp = Dogru;
+        }
+        if ((((v >= 11 && bannerRounds) && restoreOnWave) && waves.length === 3))
+        {
+            kendi.bannerResults = [];
+            kendi.bannerStart = 0;
+        }
+        kendi.over = Bos;
+        if ((v >= 19 && (bdw || kendi.bannerResults)))
+        {
+            kendi.lastSide = (Ve(seed, 1) ? "A" : "B");
+        }
+        kendi.pending = Bos;
+        kendi.kills = [];
+        kendi.events = [];
+        party.forEach(fn
+        { u=arg0; i=arg1;
+            return kendi.addUnit(u, "A", i);
+        });
+        if (lead)
+        {
+            foreach (V oge in Gez(kendi.units))
+            {
+                V u = oge;
+                {
+                    u.tm = (u.tm + TM_FULL);
+                }
+            }
+        }
+        kendi.spawnWave();
+        if (bdw)
+        {
+            m = kendi.addUnit({...bdw.mon, skills: []}, "N", 0);
+            m.mon = Dogru;
+            m.tm = 0;
+            kendi.bdw = {respawn: (bdw.respawn ?? 5), regenEvery: (bdw.regenEvery ?? 5), regenPct: (bdw.regenPct ?? 0.01), rounds: (bdw.rounds ?? 30), monPick: (bdw.monPick ?? 0.3), mon: m.id, round: 0, left: kendi.units.filter(fn
+            { x=arg0;
+                return (x.alive && !(x.mon));
+            }).length, pts: {A: 0, B: 0}, dmg: {A: 0, B: 0}, monDown: Yanlis};
+            if (kendi.v >= 16)
+            {
+                kendi.bdw.remaining = kendi.units.filter(fn
+                { x=arg0;
+                    return (x.alive && !(x.mon));
+                }).map(fn
+                { x=arg0;
+                    return x.id;
+                });
+            }
+        }
+        return;
+    },
+        "bdwTurn", fn
+    { actor=arg0;
+        B = kendi.bdw;
+        if (kendi.v >= 16)
+        {
+            B.remaining = B.remaining.filter(fn
+            { id=arg0;
+                return (id !== actor?varsa => varsa.id && kendi.get(id)?varsa => varsa.alive);
+            });
+            B.left = B.remaining.length;
+            if (B.left > 0)
+            {
+                return;
+            }
+        }
+        else if (OnceEksilt(B, "left") > 0)
+        {
+            return;
+        }
+        SonraArtir(B, "round");
+        foreach (V oge in Gez(kendi.units))
+        {
+            V x = oge;
+            {
+                if ((((!(x.alive) && !(x.mon)) && x.rise) && x.rise <= B.round))
+                {
+                    x.alive = Dogru;
+                    x.hp = x.maxHp;
+                    x.st = [];
+                    x.tm = 0;
+                    x.rise = 0;
+                    x.hpb = 0;
+                    x.hpd = 0;
+                    foreach (V oge in Gez(x.skills))
+                    {
+                        V k = oge;
+                        {
+                            k.cd = 0;
+                        }
+                    }
+                    if (x.maxMp > 0)
+                    {
+                        x.mp = x.maxMp;
+                    }
+                    kendi.events.push({t: "bdw", k: "rise", u: x.id, hp: x.hp});
+                }
+            }
+        }
+        m = kendi.get(B.mon);
+        if ((kendi.v >= 18 && m.alive))
+        {
+            kendi.endTurn(m);
+        }
+        if (((m.alive && (B.round % B.regenEvery) === 0) && m.hp < m.maxHp))
+        {
+            amt = Math.min((m.maxHp - m.hp), Math.max(1, Math.round((m.maxHp * B.regenPct))));
+            m.hp = (m.hp + amt);
+            kendi.events.push({t: "bdw", k: "mend", u: m.id, amt: amt, hp: m.hp});
+        }
+        B.left = (kendi.units.filter(fn
+        { x=arg0;
+            return (x.alive && !(x.mon));
+        }).length || 1);
+        if (kendi.v >= 16)
+        {
+            B.remaining = kendi.units.filter(fn
+            { x=arg0;
+                return (x.alive && !(x.mon));
+            }).map(fn
+            { x=arg0;
+                return x.id;
+            });
+        }
+        kendi.events.push({t: "bdw", k: "round", n: B.round, of: B.rounds});
+        if (B.round >= B.rounds)
+        {
+            kendi.finish(kendi.bdwWinner(Yanlis));
+        }
+        return;
+    },
+        "bdwWinner", fn
+    { monDown=arg0;
+        V ayir = kendi.bdw;
+        pts = ayir.pts;
+        dmg = ayir.dmg;
+        tot = (dmg.A + dmg.B);
+        if ((monDown && tot > 0))
+        {
+            if ((dmg.A / tot) >= 0.501)
+            {
+                return "A";
+            }
+            if ((dmg.B / tot) >= 0.501)
+            {
+                return "B";
+            }
+        }
+        if (pts.A !== pts.B)
+        {
+            return (pts.A > pts.B ? "A" : "B");
+        }
+        if (dmg.A !== dmg.B)
+        {
+            return (dmg.A > dmg.B ? "A" : "B");
+        }
+        return "B";
+    },
+        "addUnit", fn
+    { tpl=arg0; side=arg1; slot=arg2;
+        u = {...tpl, id: SonraArtir(kendi, "nextId"), side: side, slot: slot, wave: kendi.wave, hp: BaslangicCani(tpl), alive: Dogru, st: [], enrage: 0, phase: 0, mods: {dr: 0, healPct: 0, steal: 0, burnPct: 0, debuffAcc: 0, ccAcc: 0, dotPct: 0, shieldPct: 0, cutIgnore: 0, elPct: 0, tmKill: 0, critBurn: 0, ...(tpl.mods || {})}, skills: tpl.skills.filter(fn
+        { id=arg0;
+            return SKILLS[id];
+        }).map(fn
+        { id=arg0;
+            return {id: id, cd: 0};
+        }), tm: Math.floor((kendi.rand() * 200))};
+        if (kendi.v >= 91)
+        {
+            u.gx = Math.log((Math.max(1, (tpl.maxHp || 1)) * Math.max(1, (tpl.atk || 0), (tpl.mag || 0))));
+            u.gq = Math.log((Math.max(1, (tpl.atk || 0), (tpl.mag || 0)) / Math.max(1, (tpl.maxHp || 1))));
+            sk = (tpl.skills || []).map(fn
+            { k=arg0;
+                return SKILLS[k];
+            }).filter(Boolean);
+            u.gw = ((tpl.wty || tpl.wt) || "");
+            u.gc = (sk.length ? (sk.filter(fn
+            { S=arg0;
+                return S.fx.some(fn
+                { f=arg0;
+                    return ((((f.k === "heal" || f.k === "st") || f.k === "strip") || f.k === "cleanse") || f.k === "shield");
+                });
+            }).length / sk.length) : 0);
+        }
+        if (tpl.maxMp > 0)
+        {
+            u.mp = tpl.maxMp;
+        }
+        if (tpl.pot)
+        {
+            u.potHp = Veya(tpl.pot.hp, 0);
+            u.potMp = Veya(tpl.pot.mp, 0);
+            u.cdHp = 0;
+            u.cdMp = 0;
+            u.usedHp = 0;
+            u.usedMp = 0;
+            Sil(u, "pot");
+        }
+        kendi.units.push(u);
+        return u;
+    },
+        "spawnWave", fn
+    {
+        SonraArtir(kendi, "wave");
+        restore = (kendi.restoreOnWave && kendi.wave > 0);
+        if (restore)
+        {
+            foreach (V oge in Gez(kendi.units))
+            {
+                V u = oge;
+                {
+                    if (u.side === "A")
+                    {
+                        u.alive = Dogru;
+                        u.hp = u.maxHp;
+                        u.st = [];
+                        foreach (V oge in Gez(u.skills))
+                        {
+                            V s = oge;
+                            {
+                                s.cd = 0;
+                            }
+                        }
+                        if (u.maxMp > 0)
+                        {
+                            u.mp = u.maxMp;
+                        }
+                    }
+                }
+            }
+        }
+        if ((restore && kendi.bannerResults))
+        {
+            kendi.bannerStart = kendi.turns;
+            foreach (V oge in Gez(kendi.units))
+            {
+                V u = oge;
+                {
+                    if (u.side === "A")
+                    {
+                        kendi.syncHp(u);
+                        u.hp = u.maxHp;
+                        u.tm = Math.floor((kendi.rand() * 200));
+                        u.enrage = 0;
+                        u.phase = 0;
+                        Sil(u, "pAtk");
+                        Sil(u, "pWeak");
+                        Sil(u, "pt");
+                    }
+                }
+            }
+            kendi.calm = {};
+        }
+        if ((kendi.grp && kendi.wave > 0))
+        {
+            foreach (V oge in Gez(kendi.units))
+            {
+                V u = oge;
+                {
+                    if (u.side === "A")
+                    {
+                        u.ft = 0;
+                    }
+                }
+            }
+        }
+        ids = kendi.waves[kendi.wave].map(fn
+        { t=arg0; i=arg1;
+            return kendi.addUnit(t, "B", i).id;
+        });
+        kendi.events.push({t: "wave", n: kendi.wave, of: kendi.waves.length, ids: ids, restore: restore});
+        return;
+    },
+        "get", fn
+    { id=arg0;
+        return kendi.units.find(fn
+        { u=arg0;
+            return u.id === id;
+        });
+        return;
+    },
+        "dampOf", fn
+    { t=arg0;
+        V ayir = (kendi.damp || [DAMP_AT, DAMP_LEN]);
+        at = ayir[0];
+        len = ayir[1];
+        return ((kendi.grp && t) ? Math.max(0, Math.min(1, (1 - (((t.ft || 0) - at) / len)))) : 1);
+    },
+        "alive", fn
+    { side=arg0;
+        return kendi.units.filter(fn
+        { u=arg0;
+            return (u.alive && u.side === side);
+        });
+        return;
+    },
+        "foes", fn
+    { u=arg0;
+        f = kendi.alive((u.side === "A" ? "B" : "A"));
+        return ((kendi.bdw && !(u.mon)) ? [...f, ...kendi.alive("N")] : f);
+    },
+        "foesFor", fn
+    { u=arg0; S=arg1;
+        f = kendi.foes(u);
+        return (S?varsa => varsa.pve ? f.filter(fn
+        { x=arg0;
+            return (!(x.cls) || (kendi.v >= 91 && x.npc));
+        }) : f);
+        return;
+    },
+        "allies", fn
+    { u=arg0;
+        return kendi.alive(u.side);
+    },
+        "dead", fn
+    { u=arg0;
+        return kendi.units.filter(fn
+        { x=arg0;
+            return ((!(x.alive) && x.side === u.side) && (x.side === "A" || x.wave === kendi.wave));
+        });
+        return;
+    },
+        "nextActor", fn
+    {
+        {
+            for (; true; )
+            {
+                if ((kendi.bdw && !(kendi.units.some(fn
+                { x=arg0;
+                    return ((x.alive && !(x.mon)) && (kendi.v < 16 || kendi.bdw.remaining.includes(x.id)));
+                }))))
+                {
+                    kendi.bdw.left = 1;
+                    kendi.bdwTurn();
+                    if (kendi.over)
+                    {
+                        return Bos;
+                    }
+                    continue;
+                }
+                best = Bos;
+                fair = (kendi.v >= 19 && (kendi.bdw || kendi.bannerResults));
+                last = kendi.lastSide;
+                foreach (V oge in Gez(kendi.units))
+                {
+                    V u = oge;
+                    {
+                        if (((((u.alive && !(u.mon)) && ((!(kendi.bdw) || kendi.v < 16) || kendi.bdw.remaining.includes(u.id))) && u.tm >= TM_FULL) && ((!(best) || u.tm > best.tm) || (((fair && u.tm === best.tm) && best.side === last) && u.side !== last))))
+                        {
+                            (best = u);
+                        }
+                    }
+                }
+                if (best)
+                {
+                    best.tm = (best.tm - TM_FULL);
+                    if (fair)
+                    {
+                        kendi.lastSide = best.side;
+                    }
+                    return best;
+                }
+                foreach (V oge in Gez(kendi.units))
+                {
+                    V u = oge;
+                    {
+                        if (u.alive)
+                        {
+                            gain = ((SPEED_OFF && kendi.v >= 7) ? SPD_FLAT : Math.round((u.spd * spdMod(u))));
+                            u.tm = (((kendi.bdw && kendi.v >= 16) && !(kendi.bdw.remaining.includes(u.id))) ? Math.min(((2 * TM_FULL) - 1), (u.tm + gain)) : (u.tm + gain));
+                        }
+                    }
+                }
+            }
+        }
+        return;
+    },
+        "rekey", fn
+    { nz=arg0;
+        SonraArtir(kendi, "nzI");
+        kendi.rand = rng(Sagsiz(Xor(Xor(kendi.seed0, Math.imul(Veya((Sagsiz(nz, 0) + 2654435769), 0), 2246822507)), Math.imul(kendi.nzI, 3266489909)), 0));
+        return;
+    },
+        "advance", fn
+    { choice=arg0; nz=arg1;
+        if (((((kendi.v >= 91 && nz !== undef) && nz !== Bos) && kendi.pending) && !(kendi.over)))
+        {
+            if (((!(Number.isInteger(nz)) || nz < 0) || nz > 4294967295))
+            {
+                throw Hata(Yeni(BattleError, "bad-nonce"));
+            }
+            kendi.rekey(nz);
+        }
+        if (kendi.started)
+        {
+            kendi.events = [];
+        }
+        kendi.started = Dogru;
+        if (kendi.over)
+        {
+            return kendi.out();
+        }
+        if (((kendi.pending && Array.isArray(choice)) && Object.hasOwn(POT_IDS, choice[0])))
+        {
+            kendi.drink(kendi.pending, POT_IDS[choice[0]]);
+            return kendi.out();
+        }
+        if (kendi.pending)
+        {
+            u = kendi.pending;
+            if (kendi.board)
+            {
+                (choice = kendi.resolveRunes(u, choice));
+            }
+            V ayir = kendi.validate(u, choice);
+            skillId = ayir[0];
+            targetId = ayir[1];
+            kendi.pending = Bos;
+            kendi.perform(u, skillId, targetId);
+            if (kendi.board)
+            {
+                kendi.runeActor = Bos;
+            }
+            kendi.endTurn(u);
+            if (((kendi.v >= 15 && kendi.bdw) && !(kendi.over)))
+            {
+                kendi.bdwTurn(u);
+            }
+        }
+        while ((!(kendi.over) && !(kendi.pending)))
+        {
+            if (kendi.bannerResults)
+            {
+                budget = (Math.floor((((kendi.wave + 1) * kendi.turnCap) / kendi.waves.length)) - Math.floor(((kendi.wave * kendi.turnCap) / kendi.waves.length)));
+                if ((kendi.turns - kendi.bannerStart) >= budget)
+                {
+                    kendi.finishBannerPoint(kendi.bannerTimeoutWinner());
+                    continue;
+                }
+            }
+            else if ((kendi.turns >= kendi.turnCap && (kendi.drawOnCap || kendi.v >= 11)))
+            {
+                kendi.finish((kendi.drawOnCap ? "D" : "B"));
+                break;
+            }
+            u = kendi.nextActor();
+            if (!(u))
+            {
+                break;
+            }
+            if (!(kendi.startTurn(u)))
+            {
+                if (u.alive)
+                {
+                    kendi.endTurn(u);
+                }
+                if (((kendi.v >= 15 && kendi.bdw) && !(kendi.over)))
+                {
+                    kendi.bdwTurn(u);
+                }
+                continue;
+            }
+            if ((u.side === "A" && !(u.ai)))
+            {
+                kendi.pending = u;
+                break;
+            }
+            c = (kendi.soloPvp() ? kendi.soloChoice(u) : kendi.ai(u, kendi.rand));
+            kendi.perform(u, c[0], c[1]);
+            kendi.endTurn(u);
+            if (((kendi.v >= 15 && kendi.bdw) && !(kendi.over)))
+            {
+                kendi.bdwTurn(u);
+            }
+        }
+        return kendi.out();
+    },
+        "out", fn
+    {
+        return {events: kendi.events, pending: (kendi.pending ? kendi.pending.id : Bos), over: kendi.over};
+    },
+        "potLeft", fn
+    { u=arg0; k=arg1;
+        return (k === "hp" ? (u.potHp || 0) : (u.potMp || 0));
+    },
+        "canDrink", fn
+    { u=arg0; k=arg1;
+        if ((((!(u) || !(u.alive)) || kendi.over) || u.potHp === undef))
+        {
+            return Yanlis;
+        }
+        if ((k === "mp" && !(u.maxMp > 0)))
+        {
+            return Yanlis;
+        }
+        return (kendi.potLeft(u, k) > 0 && (k === "hp" ? u.cdHp : u.cdMp) === 0);
+    },
+        "drink", fn
+    { u=arg0; k=arg1;
+        if (u.potHp === undef)
+        {
+            throw Hata(Yeni(BattleError, "no-potion"));
+        }
+        if (kendi.potLeft(u, k) <= 0)
+        {
+            throw Hata(Yeni(BattleError, "no-potion"));
+        }
+        if ((k === "hp" ? u.cdHp : u.cdMp) > 0)
+        {
+            throw Hata(Yeni(BattleError, "potion-cooldown"));
+        }
+        if ((k === "mp" && !(u.maxMp > 0)))
+        {
+            throw Hata(Yeni(BattleError, "no-mana"));
+        }
+        P = POT[k];
+        if (k === "hp")
+        {
+            (amt = Math.min((u.maxHp - u.hp), Math.round(((u.maxHp * P.pct) * (has(u, "rot") ? 0.5 : 1)))));
+            u.hp = (u.hp + amt);
+            SonraEksilt(u, "potHp");
+            SonraArtir(u, "usedHp");
+            u.cdHp = POT.cd;
+        }
+        else 
+        {
+            (amt = Math.min((u.maxMp - u.mp), Math.round((u.maxMp * P.pct))));
+            u.mp = (u.mp + amt);
+            SonraEksilt(u, "potMp");
+            SonraArtir(u, "usedMp");
+            u.cdMp = POT.cd;
+        }
+        kendi.events.push({t: "pot", u: u.id, k: k, amt: amt, hp: u.hp, ...(u.maxMp > 0 ? {mp: u.mp} : {}), left: kendi.potLeft(u, k)});
+        return;
+    },
+        "potChoice", fn
+    { u=arg0;
+        if ((((!(u) || u.potHp === undef) || kendi.v < 3) || kendi.noAutoPot))
+        {
+            return Bos;
+        }
+        foes = kendi.foes(u);
+        if (!(foes.length))
+        {
+            return Bos;
+        }
+        if ((kendi.v >= 9 && foes.some(fn
+        { f=arg0;
+            return ((f.cls && !(f.mon)) && !((kendi.v >= 91 && f.npc)));
+        })))
+        {
+            return Bos;
+        }
+        fhp = foes.reduce(fn
+        { a=arg0; f=arg1;
+            return (a + f.hp);
+        }, 0);
+        more = (kendi.wave + 1) < kendi.waves.length;
+        threat = (((more || foes.length > 1) || foes.some(fn
+        { f=arg0;
+            return (f.boss || f.captain);
+        })) || fhp > (u.maxHp * 0.25));
+        if (((kendi.canDrink(u, "hp") && (u.hp / u.maxHp) < 0.4) && threat))
+        {
+            return ["@hp", 0];
+        }
+        if ((kendi.canDrink(u, "mp") && u.mpc))
+        {
+            want = u.skills.filter(fn
+            { s=arg0;
+                return (s.cd === 0 && u.mpc[s.id] > 0);
+            }).map(fn
+            { s=arg0;
+                return u.mpc[s.id];
+            });
+            short = (want.length && Math.min(AcikDizi(...want)) > u.mp);
+            if (((kendi.v >= 9 ? (u.mp / u.maxMp) < 0.15 : (short || (u.mp / u.maxMp) < 0.2)) && (more || fhp > (u.maxHp * 0.5))))
+            {
+                return ["@mp", 0];
+            }
+        }
+        return Bos;
+    },
+        "startTurn", fn
+    { u=arg0;
+        if ((kendi.bdw && kendi.v < 15))
+        {
+            kendi.bdwTurn();
+            if (kendi.over)
+            {
+                return Yanlis;
+            }
+        }
+        SonraArtir(kendi, "turns");
+        if (kendi.grp)
+        {
+            u.ft = ((u.ft || 0) + 1);
+        }
+        foreach (V oge in Gez(u.skills))
+        {
+            V s = oge;
+            {
+                if (s.cd > 0)
+                {
+                    SonraEksilt(s, "cd");
+                }
+            }
+        }
+        ev = {t: "turn", u: u.id, ticks: []};
+        kendi.events.push(ev);
+        if (kendi.v >= 93)
+        {
+            kendi.actN = ((kendi.actN || 0) + 1);
+        }
+        if (u.maxMp > 0)
+        {
+            u.mp = Math.min(u.maxMp, (u.mp + (u.mpr || 0)));
+            ev.mp = u.mp;
+        }
+        if (u.potHp !== undef)
+        {
+            if (u.cdHp > 0)
+            {
+                SonraEksilt(u, "cdHp");
+            }
+            if (u.cdMp > 0)
+            {
+                SonraEksilt(u, "cdMp");
+            }
+        }
+        foreach (V oge in Gez(u.st))
+        {
+            V x = oge;
+            {
+                if (!(u.alive))
+                {
+                    break;
+                }
+                if (((x.s === "burn" || x.s === "poison") || x.s === "bleed"))
+                {
+                    if ((u.lastStand && kendi.ls93("B")))
+                    {
+                        continue;
+                    }
+                    dv = (kendi.v >= 90 ? Math.max(1, Math.round((x.v * kendi.duelM(kendi.duelFoe(u), u)))) : x.v);
+                    prevHp = u.hp;
+                    amt = Math.min(u.hp, dv);
+                    u.hp = (u.hp - amt);
+                    killed = u.hp <= 0;
+                    if (((killed && (kendi.v === 44 || kendi.v >= 55)) && u.lastStand))
+                    {
+                        u.hp = 1;
+                        u.alive = Dogru;
+                        u.lsOverkill = ((u.lsOverkill || 0) + Math.max(0, Math.round(dv)));
+                        (killed = Yanlis);
+                    }
+                    else if ((killed && kendi.canLastStand(u)))
+                    {
+                        kendi.triggerLastStand(u, (dv - prevHp));
+                        (killed = Yanlis);
+                    }
+                    else if ((killed && kendi.lsActive()))
+                    {
+                        u.lsOverkill = Math.max((u.lsOverkill || 0), Math.max(0, (dv - prevHp)));
+                    }
+                    ev.ticks.push({s: x.s, amt: amt, killed: killed, hp: u.hp});
+                    if (killed)
+                    {
+                        kendi.kill(u);
+                    }
+                }
+                else if (x.s === "regen")
+                {
+                    amt = Math.min((u.maxHp - u.hp), Math.round(((x.v * (has(u, "rot") ? 0.5 : 1)) * (kendi.grp ? kendi.dampOf(u) : 1))));
+                    u.hp = (u.hp + amt);
+                    if (amt > 0)
+                    {
+                        ev.ticks.push({s: "regen", amt: amt, hp: u.hp});
+                    }
+                }
+            }
+        }
+        if (!(u.alive))
+        {
+            kendi.settle();
+            return Yanlis;
+        }
+        if (kendi.lsActive())
+        {
+            u.acts = ((u.acts || 0) + 1);
+        }
+        if ((((kendi.v < 17 && !(kendi.bannerResults)) && !(kendi.drawOnCap)) && kendi.turns >= kendi.turnCap))
+        {
+            kendi.finish("B");
+            return Yanlis;
+        }
+        if ((u.pet && kendi.v >= 10))
+        {
+            u.pt = ((u.pt || 0) + 1);
+            if ((u.pt % u.pet.every) === 0)
+            {
+                kendi.petMove(u);
+                if ((kendi.over || !(u.alive)))
+                {
+                    return Yanlis;
+                }
+            }
+        }
+        if (((u.boss && kendi.enrageTurn) && kendi.turns > kendi.enrageTurn))
+        {
+            SonraArtir(u, "enrage");
+            ev.enrage = u.enrage;
+        }
+        cc = u.st.find(fn
+        { x=arg0;
+            return STATUS[x.s].cc;
+        });
+        if (cc)
+        {
+            ev.skip = cc.s;
+            return Yanlis;
+        }
+        return Dogru;
+    },
+        "endTurn", fn
+    { u=arg0;
+        foreach (V oge in Gez(u.st))
+        {
+            V x = oge;
+            {
+                // Körlük turla değil, kullanılan yetenekle azalır (KorHedef).
+                if (x.s === "blind")
+                {
+                    continue;
+                }
+                if (x.fresh)
+                {
+                    x.fresh = Yanlis;
+                }
+                else 
+                {
+                    SonraEksilt(x, "t");
+                }
+            }
+        }
+        u.st = u.st.filter(fn
+        { x=arg0;
+            return x.t > 0;
+        });
+        foreach (V oge in Gez(["pAtk", "pWeak"]))
+        {
+            V k = oge;
+            {
+                if (u[k])
+                {
+                    if (u[k].t > 1)
+                    {
+                        u[k] = {...u[k], t: (u[k].t - 1)};
+                    }
+                    else 
+                    {
+                        Sil(u, k);
+                    }
+                }
+            }
+        }
+        kendi.syncHp(u);
+        kendi.resolveLastStandEnd(u);
+        return;
+    },
+        "usable", fn
+    { u=arg0;
+        return u.skills.filter(fn
+        { s=arg0;
+            return ((s.cd === 0 && kendi.affords(u, s.id)) && kendi.targetsFor(u, s.id).length > 0);
+        }).map(fn
+        { s=arg0;
+            return s.id;
+        });
+        return;
+    },
+        "costOf", fn
+    { u=arg0; id=arg1;
+        return ((u.mpc && u.mpc[id]) || 0);
+    },
+        "affords", fn
+    { u=arg0; id=arg1;
+        return (!(u.maxMp > 0) || kendi.costOf(u, id) <= u.mp);
+    },
+        "targetsFor", fn
+    { u=arg0; skillId=arg1;
+        S = SKILLS[skillId];
+        if (S.target === "enemy")
+        {
+            foes = Secilebilen(u, kendi.foesFor(u, S));
+            taunters = foes.filter(fn
+            { f=arg0;
+                return has(f, "taunt");
+            });
+            pv = u.st.find(fn
+            { x=arg0;
+                return x.s === "provoked";
+            });
+            by = (pv && foes.find(fn
+            { f=arg0;
+                return f.id === pv.by;
+            }));
+            if (by)
+            {
+                return [by.id];
+            }
+            return (taunters.length ? taunters : foes).map(fn
+            { f=arg0;
+                return f.id;
+            });
+        }
+        if (S.target === "ally")
+        {
+            return kendi.allies(u).map(fn
+            { a=arg0;
+                return a.id;
+            });
+        }
+        if (S.target === "dead")
+        {
+            return kendi.dead(u).map(fn
+            { a=arg0;
+                return a.id;
+            });
+        }
+        return (kendi.foesFor(u, S).length ? [0] : []);
+    },
+        "validate", fn
+    { u=arg0; choice=arg1;
+        if ((!(Array.isArray(choice)) || Tur(choice[0]) !== "string"))
+        {
+            throw Hata(Yeni(BattleError, "bad-choice"));
+        }
+        V ayir = choice;
+        skillId = ayir[0];
+        targetId = Ilk(ayir[1], ()=>0);
+        sk = u.skills.find(fn
+        { s=arg0;
+            return s.id === skillId;
+        });
+        if (!(sk))
+        {
+            throw Hata(Yeni(BattleError, "skill-not-equipped"));
+        }
+        if (sk.cd > 0)
+        {
+            throw Hata(Yeni(BattleError, "skill-on-cooldown"));
+        }
+        if (!(kendi.affords(u, skillId)))
+        {
+            throw Hata(Yeni(BattleError, "no-mana"));
+        }
+        legal = kendi.targetsFor(u, skillId);
+        if (!(legal.length))
+        {
+            throw Hata(Yeni(BattleError, "no-target"));
+        }
+        if (legal[0] === 0)
+        {
+            return [skillId, 0];
+        }
+        if (!(legal.includes(targetId)))
+        {
+            throw Hata(Yeni(BattleError, "bad-target"));
+        }
+        return [skillId, targetId];
+    },
+        "aiOk", fn
+    { u=arg0; id=arg1; allies=arg2; foes=arg3;
+        S = SKILLS[id];
+        if (DirencGereksiz(S, foes)) return Yanlis;
+        if (S.need === "dot")
+        {
+            f = S.fx.find(fn
+            { x=arg0;
+                return x.k === "det";
+            });
+            legal = (S.target === "enemy" ? kendi.targetsFor(u, id).map(fn
+            { t=arg0;
+                return kendi.get(t);
+            }) : foes);
+            if (!(legal.some(fn
+            { t=arg0;
+                return f.s.some(fn
+                { s=arg0;
+                    return has(t, s);
+                });
+            })))
+            {
+                return Yanlis;
+            }
+        }
+        if (((S.fx.some(fn
+        { f=arg0;
+            return f.k === "guard";
+        }) && S.target === "ally") && !(allies.some(fn
+        { a=arg0;
+            return (a !== u && !(has(a, "guard")));
+        }))))
+        {
+            return Yanlis;
+        }
+        return Dogru;
+    },
+        "ai", fn
+    { u=arg0; rand=arg1;
+        v2 = kendi.v >= 2;
+        allies = kendi.allies(u);
+        foes = kendi.foes(u);
+        ids = (v2 ? kendi.usable(u).filter(fn
+        { id=arg0;
+            return kendi.aiOk(u, id, allies, foes);
+        }) : kendi.usable(u));
+        if ((kendi.v >= 43 && kendi.soloPvp()))
+        {
+            if (SPEED_OFF)
+            {
+                inert = fn
+                { f=arg0;
+                    return (f.k === "st" && ["spdUp", "spdDown", "taunt", "provoked"].includes(f.s));
+                };
+                live = ids.filter(fn
+                { id=arg0;
+                    return !(SKILLS[id].fx.every(inert));
+                });
+                if (live.length)
+                {
+                    (ids = live);
+                }
+            }
+            if (((kendi.calm?varsa => varsa[u.id] || 0) >= 2 || u.lastStand))
+            {
+                hit = ids.filter(fn
+                { id=arg0;
+                    return SKILLS[id].fx.some(fn
+                    { f=arg0;
+                        return (f.k === "dmg" || f.k === "det");
+                    });
+                });
+                if (hit.length)
+                {
+                    (ids = hit);
+                }
+            }
+        }
+        if (((kendi.v >= 94 && SPEED_OFF) && !(kendi.soloPvp())))
+        {
+            (ids = dropSpdOnly(ids));
+        }
+        ratio = fn
+        { a=arg0;
+            return (a.hp / a.maxHp);
+        };
+        byCd = fn
+        { a=arg0; b=arg1;
+            return (SKILLS[b].cd - SKILLS[a].cd);
+        };
+        of = fn
+        { kind=arg0;
+            return ids.filter(fn
+            { id=arg0;
+                return kindOf(SKILLS[id]) === kind;
+            }).sort(byCd);
+        };
+        rev = of("revive")[0];
+        if (rev)
+        {
+            return [rev, kendi.dead(u)[0].id];
+        }
+        low = [...allies].sort(fn
+        { a=arg0; b=arg1;
+            return (ratio(a) - ratio(b));
+        })[0];
+        hurt = fn
+        { a=arg0;
+            return a.st.some(fn
+            { x=arg0;
+                return !(STATUS[x.s].good);
+            });
+        };
+        foreach (V oge in Gez(of("heal")))
+        {
+            V id = oge;
+            {
+                S = SKILLS[id];
+                if (((v2 && S.path) && S.fx.some(fn
+                { f=arg0;
+                    return f.k === "cleanse";
+                })))
+                {
+                    sick = allies.filter(hurt).sort(fn
+                    { a=arg0; b=arg1;
+                        return (ratio(a) - ratio(b));
+                    })[0];
+                    if (((sick && S.target === "ally") && ratio(low) >= 0.6))
+                    {
+                        return [id, (allies.find(fn
+                        { a=arg0;
+                            return a.st.some(fn
+                            { x=arg0;
+                                return STATUS[x.s].cc;
+                            });
+                        }) || sick).id];
+                    }
+                    if (((sick && S.target !== "ally") && (S.target === "self" ? hurt(u) : allies.filter(hurt).length >= 2)))
+                    {
+                        return [id, 0];
+                    }
+                }
+                if (S.target === "self")
+                {
+                    if (ratio(u) < 0.55)
+                    {
+                        return [id, 0];
+                    }
+                    continue;
+                }
+                if (S.target === "ally")
+                {
+                    if (ratio(low) < 0.6)
+                    {
+                        return [id, low.id];
+                    }
+                    continue;
+                }
+                if ((ratio(low) < 0.45 || allies.filter(fn
+                { a=arg0;
+                    return ratio(a) < 0.75;
+                }).length >= 2))
+                {
+                    return [id, 0];
+                }
+            }
+        }
+        foreach (V oge in Gez(of("buff")))
+        {
+            V id = oge;
+            {
+                if (((kendi.v >= 12 && SKILLS[id].target === "ally") && SKILLS[id].fx.every(fn
+                { f=arg0;
+                    return f.k === "cleanse";
+                })))
+                {
+                    sick = allies.filter(hurt).sort(fn
+                    { a=arg0; b=arg1;
+                        return (ratio(a) - ratio(b));
+                    });
+                    if (sick.length)
+                    {
+                        return [id, (sick.find(fn
+                        { a=arg0;
+                            return a.st.some(fn
+                            { x=arg0;
+                                return STATUS[x.s].cc;
+                            });
+                        }) || sick[0]).id];
+                    }
+                    continue;
+                }
+                if (((v2 && SKILLS[id].target === "ally") && SKILLS[id].fx.some(fn
+                { x=arg0;
+                    return x.k === "guard";
+                })))
+                {
+                    return [id, allies.filter(fn
+                    { a=arg0;
+                        return (a !== u && !(has(a, "guard")));
+                    }).sort(fn
+                    { a=arg0; b=arg1;
+                        return (ratio(a) - ratio(b));
+                    })[0].id];
+                }
+                S = SKILLS[id];
+                f = S.fx.find(fn
+                { x=arg0;
+                    return (x.k === "st" || x.k === "shield");
+                });
+                s = (f ? (f.k === "shield" ? "shield" : f.s) : Bos);
+                who = (S.target === "self" ? [u] : allies);
+                if ((s && who.every(fn
+                { a=arg0;
+                    return has(a, s);
+                })))
+                {
+                    continue;
+                }
+                if (S.target === "ally")
+                {
+                    return [id, (who.find(fn
+                    { a=arg0;
+                        return !(has(a, s));
+                    }) || low).id];
+                }
+                return [id, 0];
+            }
+        }
+        vsOf = fn
+        { id=arg0;
+            S = SKILLS[id];
+            f = S.fx.find(fn
+            { x=arg0;
+                return ((x.k === "dmg" && x.vs) || x.k === "det");
+            });
+            return (f ? (f.k === "det" ? f.s : f.vs.s) : Bos);
+        };
+        ripe = fn
+        { id=arg0; t=arg1;
+            return vsOf(id).some(fn
+            { s=arg0;
+                return has(t, s);
+            });
+        };
+        pickTarget = fn
+        { id=arg0;
+            legal = kendi.targetsFor(u, id).map(fn
+            { t=arg0;
+                return kendi.get(t);
+            });
+            if (((v2 && vsOf(id)) && legal.some(fn
+            { t=arg0;
+                return ripe(id, t);
+            })))
+            {
+                (legal = legal.filter(fn
+                { t=arg0;
+                    return ripe(id, t);
+                }));
+            }
+            if (legal.length === 1)
+            {
+                return legal[0].id;
+            }
+            if (kendi.bdw)
+            {
+                m = legal.find(fn
+                { t=arg0;
+                    return t.mon;
+                });
+                if (m)
+                {
+                    if (rand() < kendi.bdw.monPick)
+                    {
+                        return m.id;
+                    }
+                    (legal = legal.filter(fn
+                    { t=arg0;
+                        return !(t.mon);
+                    }));
+                    if (legal.length === 1)
+                    {
+                        return legal[0].id;
+                    }
+                }
+            }
+            return (rand() < (u.focus ?? 0.65) ? [...legal].sort(fn
+            { a=arg0; b=arg1;
+                return (a.hp - b.hp);
+            })[0] : legal[Math.floor((rand() * legal.length))]).id;
+            return;
+        };
+        attacks = of("attack").filter(fn
+        { id=arg0;
+            return SKILLS[id].cd > 0;
+        });
+        if ((v2 && attacks.some(vsOf)))
+        {
+            rank = fn
+            { id=arg0;
+                if (!(vsOf(id)))
+                {
+                    return 1;
+                }
+                S = SKILLS[id];
+                return ((S.target === "enemy" ? kendi.targetsFor(u, id).map(fn
+                { t=arg0;
+                    return kendi.get(t);
+                }) : foes).some(fn
+                { t=arg0;
+                    return ripe(id, t);
+                }) ? 0 : 2);
+                return;
+            };
+            (attacks = attacks.map(fn
+            { id=arg0; i=arg1;
+                return [id, rank(id), i];
+            }).sort(fn
+            { a=arg0; b=arg1;
+                return ((a[1] - b[1]) || (a[2] - b[2]));
+            }).map(fn
+            { x=arg0;
+                return x[0];
+            }));
+        }
+        foreach (V oge in Gez(attacks))
+        {
+            V id = oge;
+            {
+                S = SKILLS[id];
+                area = (S.target === "enemies" || S.target === "random");
+                if (((area && foes.length < 2) && attacks.some(fn
+                { x=arg0;
+                    return SKILLS[x].target === "enemy";
+                })))
+                {
+                    continue;
+                }
+                if ((((v2 && S.fx.some(fn
+                { f=arg0;
+                    return f.k === "strip";
+                })) && !(S.fx.some(fn
+                { f=arg0;
+                    return (f.k === "dmg" && f.m >= 1);
+                }))) && !(foes.some(fn
+                { e=arg0;
+                    return e.st.some(fn
+                    { x=arg0;
+                        return (STATUS[x.s].good && x.t < STRIP_MAX_T);
+                    });
+                }))))
+                {
+                    continue;
+                }
+                if (!(S.fx.some(fn
+                { f=arg0;
+                    return f.k === "dmg";
+                })))
+                {
+                    f = S.fx.find(fn
+                    { x=arg0;
+                        return x.k === "st";
+                    });
+                    if ((f && foes.every(fn
+                    { e=arg0;
+                        return has(e, f.s);
+                    })))
+                    {
+                        continue;
+                    }
+                }
+                return [id, (S.target === "enemy" ? pickTarget(id) : 0)];
+            }
+        }
+        basic = u.skills[0].id;
+        return [basic, (SKILLS[basic].target === "enemy" ? pickTarget(basic) : 0)];
+    },
+        "soloPvp", fn
+    {
+        return ((((((kendi.v >= 31 && kendi.drawOnCap) && !(kendi.bdw)) && !(kendi.bannerResults)) && kendi.waves.length === 1) && kendi.units.length === 2) && kendi.units.every(fn
+        { x=arg0;
+            return !(!(x.cls));
+        }));
+        return;
+    },
+        "duelFoe", fn
+    { u=arg0;
+        return (kendi.units.length === 2 ? kendi.units.find(fn
+        { x=arg0;
+            return x !== u;
+        }) : Bos);
+        return;
+    },
+        "duelM", fn
+    { u=arg0; t=arg1;
+        if ((kendi.aiFork && kendi.v >= 92))
+        {
+            return 1;
+        }
+        return ((((((u && t) && u !== t) && u.specPath) && t.specPath) && kendi.soloPvp()) ? (kendi.v >= 91 ? _meydan_denge_duelMultSpec : _meydan_denge_duelMult)(u.specPath, t.specPath, (((u.lvl || 1) + (t.lvl || 1)) / 2), u.gx, t.gx, [u.gq, u.gw, u.gc], [t.gq, t.gw, t.gc], kendi.v) : 1);
+    },
+        "soloChoice", fn
+    { u=arg0;
+        return (kendi.smart(u) || kendi.ai(u, fn
+        {
+            return 0.5;
+        }));
+        return;
+    },
+        "defSpec", fn
+    { u=arg0;
+        if ((!(u) || !(u.skills)))
+        {
+            return Bos;
+        }
+        if ((kendi.v >= 62 && Object.hasOwn(u, "specPath")))
+        {
+            path = u.specPath;
+            return ((validPath(u.cls, path) && ["sur", "otaci", "bozan"].includes(path)) ? path : Bos);
+        }
+        if ((u.cls === "warrior" && u.skills.some(fn
+        { s=arg0;
+            return SKILLS[s.id]?varsa => varsa.tree === "siper";
+        })))
+        {
+            return "sur";
+        }
+        if ((u.cls === "priest" && u.skills.some(fn
+        { s=arg0;
+            return SKILLS[s.id]?varsa => varsa.tree === "kutsama";
+        })))
+        {
+            return "otaci";
+        }
+        if ((u.cls === "priest" && u.skills.some(fn
+        { s=arg0;
+            return SKILLS[s.id]?varsa => varsa.tree === "lanet";
+        })))
+        {
+            return "bozan";
+        }
+        return Bos;
+    },
+        "a78Mult", fn
+    { u=arg0; i=arg1;
+        L = Math.max(12, Math.min(65, (u?varsa => varsa.lvl || 12)));
+        xs = [12, 30, 50, 65];
+        ys = [[1.12, 0.94, 0.75, 0.86, 0.94, 1.32, 1.02, 1.35], [0.84, 1.12, 1.08, 1, 1.18, 1.03, 1.04, 1], [1.02, 1.25, 0.92, 1.1, 1.13, 1.17, 0.94, 0.86], [1.12, 0.94, 0.9, 1.14, 0.88, 0.94, 1.3, 1.12]];
+        j = 0;
+        while ((j < 2 && L > xs[(j + 1)]))
+        {
+            SonraArtir(ref j);
+        }
+        t = ((L - xs[j]) / (xs[(j + 1)] - xs[j]));
+        return ((ys[j][i] * (1 - t)) + (ys[(j + 1)][i] * t));
+    },
+        "a79Mult", fn
+    { u=arg0; i=arg1;
+        L = Math.max(12, Math.min(65, (u?varsa => varsa.lvl || 12)));
+        xs = [12, 30, 50, 65];
+        ys = [[1.12, 0.929, 0.684, 0.915, 0.929, 1.4465, 1.1025, 1.24], [0.8785, 1.109, 0.97, 1, 1.147, 1.14, 1.04, 1.066], [0.954, 1.2225, 0.9915, 1.1, 1.13, 1.17, 0.94, 0.86], [1.021, 1.017, 0.9, 1.074, 0.968, 1.05, 1.278, 1.0925]];
+        j = 0;
+        while ((j < 2 && L > xs[(j + 1)]))
+        {
+            SonraArtir(ref j);
+        }
+        t = ((L - xs[j]) / (xs[(j + 1)] - xs[j]));
+        return ((ys[j][i] * (1 - t)) + (ys[(j + 1)][i] * t));
+    },
+        "a80Mult", fn
+    { u=arg0; i=arg1;
+        L = Math.max(12, Math.min(65, (u?varsa => varsa.lvl || 12)));
+        xs = [12, 30, 50, 65];
+        ys = [[1.0752, 0.929, 0.65664, 0.915, 0.95222, 1.4465, 1.1025, 1.24], [0.85214, 1.109, 0.97, 1, 1.147, 1.14, 1.04, 1.066], [0.954, 1.2225, 0.97167, 1.1, 1.2995, 1.17, 0.94, 0.86], [0.99037, 1.017, 0.9, 1.074, 1.00672, 1.05, 1.278, 1.0925]];
+        j = 0;
+        while ((j < 2 && L > xs[(j + 1)]))
+        {
+            SonraArtir(ref j);
+        }
+        t = ((L - xs[j]) / (xs[(j + 1)] - xs[j]));
+        return ((ys[j][i] * (1 - t)) + (ys[(j + 1)][i] * t));
+    },
+        "wcCut", fn
+    { u=arg0; R=arg1;
+        return ((kendi.v >= 91 && kendi.soloPvp()) ? (WC_KEYS.reduce(fn
+        { a=arg0; k=arg1;
+            return (a + (R[k] || 0));
+        }, 0) / WC_KEYS.length) : (R[u.wt] || 0));
+        return;
+    },
+        "yayStat", fn
+    {
+        return kendi.v < 91;
+    },
+        "defLvlT", fn
+    { u=arg0;
+        return Math.max(0, Math.min(1, (((u?varsa => varsa.lvl || 12) - 12) / 53)));
+    },
+        "defSoloHpUpFill", fn
+    {
+        return 0.42;
+    },
+        "defSoloHealMult", fn
+    { u=arg0; S=arg1;
+        if ((!(kendi.soloPvp()) || kendi.v < 43))
+        {
+            return 1;
+        }
+        sp = kendi.defSpec(u);
+        if (S?varsa => varsa.tree === "sifa")
+        {
+            return (sp === "bozan" ? 0.44 : ((kendi.v === 44 || kendi.v >= 55) ? 0.29 : (kendi.v >= 43 ? 0.46 : 0.54)));
+        }
+        if (S?varsa => varsa.id === "siper8")
+        {
+            return ((kendi.v === 44 || kendi.v >= 55) ? 0.26 : (kendi.v >= 43 ? 0.4 : 0.46));
+        }
+        return 1;
+    },
+        "defSoloShieldMult", fn
+    { u=arg0; S=arg1;
+        if ((!(kendi.soloPvp()) || kendi.v < 43))
+        {
+            return 1;
+        }
+        if ((S?varsa => varsa.id === "ofke5" && kendi.defSpec(u) === "sur"))
+        {
+            return ((kendi.v === 44 || kendi.v >= 55) ? 0.6 : 0.82);
+        }
+        return 1;
+    },
+        "defSoloStatusVal", fn
+    { u=arg0; S=arg1; f=arg2; v=arg3;
+        if ((!(kendi.soloPvp()) || kendi.v < 43))
+        {
+            return v;
+        }
+        if ((f.s === "armorUp" && S?varsa => varsa.tree === "kutsama"))
+        {
+            return Math.round((v * ((kendi.v === 44 || kendi.v >= 55) ? 0.32 : (kendi.v >= 43 ? 0.42 : 0.58))));
+        }
+        if ((f.s === "defUp" && S?varsa => varsa.id === "siper7"))
+        {
+            return (v * ((kendi.v === 44 || kendi.v >= 55) ? 0.62 : 0.82));
+        }
+        return v;
+    },
+        "defSoloHurtMod", fn
+    { u=arg0; t=arg1; f=arg2; def=arg3;
+        if ((!(kendi.soloPvp()) || kendi.v < 43))
+        {
+            return {def: def, dmgMult: 1};
+        }
+        su = kendi.defSpec(u);
+        lv = kendi.defLvlT(u);
+        d = def;
+        m = 1;
+        if (su === "bozan")
+        {
+            if ((kendi.v === 44 || kendi.v >= 55))
+            {
+                (d = (d * (f.magic ? (0.27 - (0.06 * lv)) : (0.55 - (0.11 * lv)))));
+                (m = ((1.38 + (0.05 * lv)) + ((0.22 * lv) * lv)));
+            }
+            else if (kendi.v >= 43)
+            {
+                (d = (d * (f.magic ? (0.27 - (0.07 * lv)) : (0.55 - (0.12 * lv)))));
+                (m = ((1.15 + (0.22 * lv)) + ((0.5 * lv) * lv)));
+            }
+            else 
+            {
+                (d = (d * (f.magic ? (0.26 - (0.06 * lv)) : (0.54 - (0.1 * lv)))));
+                (m = (1.44 + (0.56 * lv)));
+            }
+        }
+        else if (su === "otaci")
+        {
+            if ((kendi.v === 44 || kendi.v >= 55))
+            {
+                (d = (d * (0.26 + (0.03 * lv))));
+                (m = (1.41 - (0.03 * lv)));
+            }
+            else if (kendi.v >= 43)
+            {
+                (d = (d * (0.31 - (0.1 * lv))));
+                (m = (1.16 + (0.46 * lv)));
+            }
+            else 
+            {
+                (d = (d * (0.43 - (0.08 * lv))));
+                (m = (1.52 + (0.5 * lv)));
+            }
+        }
+        else if (su === "sur")
+        {
+            (m = ((kendi.v === 44 || kendi.v >= 55) ? (0.93 + (0.05 * lv)) : (kendi.v >= 43 ? (0.9 + (0.15 * lv)) : (0.98 + (0.22 * lv)))));
+        }
+        if (kendi.v >= 57)
+        {
+            i = {sur: 5, otaci: 6, bozan: 7}[su];
+            if (i !== undef)
+            {
+                (m = (m * (kendi.v >= 59 ? kendi.a80Mult(u, i) : (kendi.v >= 58 ? kendi.a79Mult(u, i) : kendi.a78Mult(u, i)))));
+            }
+        }
+        else if (kendi.v >= 56)
+        {
+            (m = (m * ({sur: 1.15, otaci: 1.08, bozan: 1.08}[su] || 1)));
+        }
+        if ((kendi.v >= 63 && su === "sur"))
+        {
+            L = Math.max(12, Math.min(30, (u.lvl || 12)));
+            xs = [12, 18, 23, 30];
+            ys = [0.86, 0.84, 0.76, 1];
+            j = 0;
+            while ((j < 2 && L > xs[(j + 1)]))
+            {
+                SonraArtir(ref j);
+            }
+            t = ((L - xs[j]) / (xs[(j + 1)] - xs[j]));
+            (m = (m * ((ys[j] * (1 - t)) + (ys[(j + 1)] * t))));
+        }
+        if ((kendi.v >= 64 && (su === "otaci" || su === "bozan")))
+        {
+            (m = (m * (1 - ((su === "otaci" ? 0.15 : 0.16) * Math.max(0, (1 - (Math.abs(((u.lvl || 12) - 23)) / 7)))))));
+        }
+        if ((kendi.v >= 70 && kendi.defSpec(t) === "otaci"))
+        {
+            w = (Math.max(0, Math.min(1, ((t.lvl - 25) / 15), ((61 - t.lvl) / 10))) * (kendi.v >= 73 ? (t.lvl < 50 ? Math.max(0, Math.min(1, ((t.lvl - 44) / 4))) : 0) : 1));
+            k = (f.magic ? 0.94 : (0.86 + ((0.67 - 0.86) * Math.max(0, (1 - (Math.abs((t.lvl - 49)) / 8))))));
+            (m = (m * (1 + (w * ((k - 1) + (0.08 * Math.max(0, Math.min(1, ((500 - t.atk) / 150)))))))));
+        }
+        if ((((kendi.v >= 74 && kendi.defSpec(t) === "otaci") && !(f.magic)) && t.lvl >= 50))
+        {
+            w = Math.max(0, Math.min(1, ((61 - t.lvl) / 6)));
+            (m = (m * (1 + (w * (0.96 - 1)))));
+        }
+        if (kendi.v >= 78)
+        {
+            w = Math.max(0, (1 - (Math.abs((u.lvl - 50)) / 8)));
+            if ((su === "sur" && !(f.magic)))
+            {
+                x = Math.max(0, Math.min(1, ((u.atk - (16 * u.lvl)) / (11 * u.lvl))));
+                (m = (m * (1 + (w * ((0.895 + ((1.44 - 0.895) * x)) - 1)))));
+            }
+            if ((kendi.defSpec(t) === "otaci" && f.magic))
+            {
+                wt = Math.max(0, (1 - (Math.abs((t.lvl - 50)) / 8)));
+                (m = (m * (1 + (wt * (0.64 - 1)))));
+            }
+        }
+        if (kendi.v >= 79)
+        {
+            if ((su === "sur" && !(f.magic)))
+            {
+                (m = (m * (1 - (0.085 * Math.max(0, (1 - (Math.abs((u.lvl - 55)) / 5)))))));
+            }
+            if ((kendi.defSpec(t) === "otaci" && f.magic))
+            {
+                w = Math.max(0, Math.min(1, ((t.lvl - 60) / 5)));
+                x = Math.max(0, Math.min(1, ((t.def - (9 * t.lvl)) / (4 * t.lvl))));
+                (m = (m * (1 - ((w * 0.28) * x))));
+            }
+        }
+        if (kendi.v >= 80)
+        {
+            ws = Math.max(0, (1 - (Math.abs((u.lvl - 30)) / 7)));
+            if ((su === "sur" && !(f.magic)))
+            {
+                x = Math.max(0, Math.min(1, ((u.atk - (13 * u.lvl)) / (8 * u.lvl))));
+                (m = (m * (1 - ((ws * (1 - 0.86)) * (1 - x)))));
+            }
+            if ((kendi.defSpec(t) === "bozan" && f.magic))
+            {
+                w = Math.max(0, (1 - (Math.abs((t.lvl - 50)) / 7)));
+                (m = (m * (1 - (w * 0.25))));
+            }
+            if ((t.specPath === "yaran" && f.magic))
+            {
+                w = Math.max(0, Math.min(1, ((t.lvl - 58) / 7)));
+                x = Math.max(0, Math.min(1, ((t.def - (10 * t.lvl)) / (9 * t.lvl))));
+                (m = (m * (1 - ((w * 0.4) * x))));
+            }
+        }
+        if (kendi.v >= 81)
+        {
+            w30 = Math.max(0, (1 - (Math.abs((u.lvl - 30)) / 6)));
+            if (((kendi.v < 82 && su === "otaci") && !(f.magic)))
+            {
+                floor = ((325 * u.lvl) / 30);
+                (m = (m * (1 + (w30 * Math.max(0, ((floor / Math.max(1, u.atk)) - 1))))));
+            }
+            if ((u.specPath === "yaran" && !(f.magic)))
+            {
+                (m = (m * (1 - (0.14 * Math.max(0, (1 - (Math.abs((u.lvl - 50)) / 5)))))));
+            }
+            if (((u.specPath === "nisanci" && !(f.magic)) && kendi.yayStat()))
+            {
+                w = Math.max(0, Math.min(1, ((u.lvl - 58) / 7)));
+                x = Math.max(0, Math.min(1, ((u.atk - (12 * u.lvl)) / (5 * u.lvl))));
+                (m = (m * (1 - ((w * 0.16) * (1 - x)))));
+            }
+        }
+        return {def: d, dmgMult: m};
+    },
+        "lsActive", fn
+    {
+        return (kendi.v >= 43 && kendi.soloPvp());
+    },
+        "ls93", fn
+    { k=arg0;
+        return ((kendi.v >= 93 && LS93[k]) && kendi.lsActive());
+    },
+        "lsCut", fn
+    { t=arg0;
+        return (((!(!(t)) && t.lastStand) && t.lsAct === kendi.actN) && kendi.ls93("A"));
+    },
+        "canLastStand", fn
+    { t=arg0;
+        if ((((!(kendi.lsActive()) || !(t)) || t.lastStand) || kendi.turns >= kendi.turnCap))
+        {
+            return Yanlis;
+        }
+        foe = kendi.units.find(fn
+        { x=arg0;
+            return x.id !== t.id;
+        });
+        return !(!((((foe && foe.alive) && !(foe.lastStand)) && (t.acts || 0) < (foe.acts || 0))));
+    },
+        "triggerLastStand", fn
+    { t=arg0; overDmg=arg1;
+        t.hp = 1;
+        t.alive = Dogru;
+        t.lastStand = Dogru;
+        if (kendi.v >= 93)
+        {
+            t.lsAct = kendi.actN;
+        }
+        t.lsOverkill = Math.max((t.lsOverkill || 0), Math.max(0, Math.round((overDmg || 0))));
+        kendi.events.push({t: "lastStand", u: t.id, overkill: t.lsOverkill});
+        return;
+    },
+        "resolveLastStandEnd", fn
+    { u=arg0;
+        if ((((!(kendi.lsActive()) || !(u)) || !(u.lastStand)) || kendi.over))
+        {
+            return;
+        }
+        u.lastStand = Yanlis;
+        u.alive = Yanlis;
+        u.hp = 0;
+        kendi.settle();
+        return;
+    },
+        "resolveRunes", fn
+    { u=arg0; choice=arg1;
+        if ((((((!(Array.isArray(choice)) || choice.length !== 2) || choice[0] !== "@rune") || !(Number.isInteger(choice[1]))) || choice[1] < 0) || choice[1] >= (49 * 49)))
+        {
+            throw Hata(Yeni(BattleError, "bad-rune"));
+        }
+        result = match(kendi.board, Math.floor((choice[1] / 49)), (choice[1] % 49), kendi.seed0, kendi.moves);
+        if (!(result))
+        {
+            throw Hata(Yeni(BattleError, "bad-swap"));
+        }
+        kendi.board = result.grid;
+        SonraArtir(kendi, "moves");
+        V ayir = result.colors;
+        red = ayir[0];
+        blue = ayir[1];
+        green = ayir[2];
+        gold = ayir[3];
+        violet = ayir[4];
+        share = fn
+        { n=arg0;
+            return Math.min(0.16, (n * 0.02));
+        };
+        if (green)
+        {
+            u.hp = Math.min(u.maxHp, (u.hp + Math.round(((u.maxHp * share(green)) * (has(u, "rot") ? 0.5 : 1)))));
+        }
+        if ((blue && u.maxMp))
+        {
+            u.mp = Math.min(u.maxMp, (u.mp + Math.ceil(((u.maxMp * share(blue)) * 2))));
+        }
+        if (gold)
+        {
+            kendi.setStatus(u, {s: "shield", t: 1, fresh: Dogru, v: Math.ceil((u.maxHp * share(gold)))});
+        }
+        if (violet)
+        {
+            foreach (V oge in Gez(u.skills))
+            {
+                V s = oge;
+                {
+                    s.cd = Math.max(0, (s.cd - Math.ceil((violet / 3))));
+                }
+            }
+        }
+        attacks = kendi.usable(u).filter(fn
+        { id=arg0;
+            return SKILLS[id].fx.some(fn
+            { f=arg0;
+                return ["dmg", "det"].includes(f.k);
+            });
+        });
+        id = (violet ? attacks.at(-1) : attacks[0]);
+        kendi.runeActor = u;
+        kendi.runePower = (1 + Math.min(0.85, (((red * 0.06) + (violet * 0.035)) + ((result.frames.length - 1) * 0.09))));
+        return (id ? [id, kendi.targetsFor(u, id)[0]] : kendi.ai(u, fn
+        {
+            return 0.5;
+        }));
+        return;
+    },
+        "autoChoice", fn
+    {
+        if (kendi.board)
+        {
+            V ayir = options(kendi.board)[0];
+            a = ayir[0];
+            b = ayir[1];
+            return ["@rune", ((a * 49) + b)];
+        }
+        if (kendi.soloPvp())
+        {
+            return kendi.soloChoice(kendi.pending);
+        }
+        u = kendi.pending;
+        c = ((kendi.potChoice(u) || kendi.smart(u)) || kendi.ai(u, kendi.autoRand));
+        if (((u && c) && !(Object.hasOwn(POT_IDS, c[0]))))
+        {
+            hurts = SKILLS[c[0]].fx.some(fn
+            { f=arg0;
+                return (f.k === "dmg" || f.k === "det");
+            });
+            kendi.calm = {...kendi.calm, u.id: (hurts ? 0 : (((kendi.calm || {})[u.id] || 0) + 1))};
+        }
+        return c;
+    },
+        "fork", fn
+    {
+        b = Object.create(Battle.prototype);
+        Object.assign(b, kendi);
+        b.units = kendi.units.map(fn
+        { x=arg0;
+            return {...x, st: x.st.map(fn
+            { y=arg0;
+                return {...y};
+            }), skills: x.skills.map(fn
+            { k=arg0;
+                return {...k};
+            })};
+        });
+        b.events = [];
+        b.kills = [...kendi.kills];
+        b.rand = fn
+        {
+            return 0.5;
+        };
+        b.pending = Bos;
+        b.aiFork = Dogru;
+        if (kendi.bannerResults)
+        {
+            b.bannerResults = [...kendi.bannerResults];
+        }
+        if (kendi.bdw)
+        {
+            b.bdw = {...kendi.bdw, pts: {...kendi.bdw.pts}, dmg: {...kendi.bdw.dmg}, ...(kendi.v >= 16 ? {remaining: [...kendi.bdw.remaining]} : {})};
+        }
+        return b;
+    },
+        "worth", fn
+    { b=arg0; me=arg1;
+        side = me.side;
+        solo31 = (b.v >= 31 && b.soloPvp());
+        foes = b.units.filter(fn
+        { x=arg0;
+            return (x.side !== side && (x.wave === b.wave || solo31));
+        });
+        mine = b.units.filter(fn
+        { x=arg0;
+            return x.side === side;
+        });
+        thr = fn
+        { x=arg0;
+            return (((x.atk || 0) + (x.mag || 0)) + ((x.spd || 0) * 0.5));
+        };
+        top = Math.max(AcikDizi(1, ...foes.map(thr)));
+        v = 0;
+        foreach (V oge in Gez(foes))
+        {
+            V f = oge;
+            {
+                w = ((0.6 + ((0.4 * thr(f)) / top)) + (f.boss ? 0.3 : 0));
+                if ((!(f.alive) || f.lastStand))
+                {
+                    (v = (v + ((f.alive ? (1.95 + ((b.v >= 92 && solo31) ? (0.2 * Math.min(1, ((f.lsOverkill || 0) / Math.max(1, f.maxHp)))) : 0)) : 2.2) * w)));
+                    continue;
+                }
+                (v = (v + (((1 - (f.hp / f.maxHp)) * 1.6) * w)));
+                foreach (V oge in Gez(f.st))
+                {
+                    V x = oge;
+                    {
+                        I = STATUS[x.s];
+                        if (((!(I) || I.good) || ((solo31 && SPEED_OFF) && ["spdUp", "spdDown", "taunt", "provoked"].includes(x.s))))
+                        {
+                            continue;
+                        }
+                        (v = (v + ((((I.cc ? 0.55 : (x.v ? Math.min(0.5, ((x.v * x.t) / f.maxHp)) : 0.12)) * Math.min(3, x.t)) * w) * 0.5)));
+                    }
+                }
+                foreach (V oge in Gez(f.st))
+                {
+                    V x = oge;
+                    {
+                        if (STATUS[x.s]?varsa => varsa.good)
+                        {
+                            (v = (v - (0.08 * Math.min(3, x.t))));
+                        }
+                    }
+                }
+                (v = (v - (((f.tm / TM_FULL) * 0.25) * w)));
+            }
+        }
+        low = Math.min(AcikDizi(...mine.filter(fn
+        { x=arg0;
+            return x.alive;
+        }).map(fn
+        { x=arg0;
+            return (x.hp / x.maxHp);
+        }), 1));
+        foreach (V oge in Gez(mine))
+        {
+            V a = oge;
+            {
+                if ((!(a.alive) || a.lastStand))
+                {
+                    (v = (v - (a.alive ? 2.1 : 2.6)));
+                    continue;
+                }
+                r = (a.hp / a.maxHp);
+                lowHealth = (kendi.v >= 13 ? Math.min(0, (r - 0.35)) : (r < 0.35 ? r : 0));
+                (v = (v + ((r * 1.4) + (lowHealth * 1.2))));
+                foreach (V oge in Gez(a.st))
+                {
+                    V x = oge;
+                    {
+                        I = STATUS[x.s];
+                        if ((!(I) || ((solo31 && SPEED_OFF) && ["spdUp", "spdDown", "taunt", "provoked"].includes(x.s))))
+                        {
+                            continue;
+                        }
+                        if (I.good)
+                        {
+                            gv = (x.s === "shield" ? Math.min(0.6, (x.v / a.maxHp)) : (((b.v >= 43 && solo31) && ((x.s === "atkUp" || x.s === "critUp") || x.s === "defUp")) ? 0.14 : 0.1));
+                            (v = (v + (gv * Math.min(3, x.t))));
+                        }
+                        else 
+                        {
+                            (v = (v - ((I.cc ? 0.45 : 0.13) * Math.min(3, x.t))));
+                        }
+                    }
+                }
+                if (((b.v >= 43 && solo31) && a.maxMp > 0))
+                {
+                    (v = (v + (0.08 * (a.mp / a.maxMp))));
+                }
+                (v = (v + ((a.tm / TM_FULL) * 0.2)));
+            }
+        }
+        if (b.bannerResults)
+        {
+            (v = (v + (50 * (b.bannerResults.filter(fn
+            { x=arg0;
+                return x === side;
+            }).length - b.bannerResults.filter(fn
+            { x=arg0;
+                return (x !== side && x !== "D");
+            }).length))));
+        }
+        if (b.over === side)
+        {
+            (v = (v + 50));
+        }
+        else if (b.over)
+        {
+            (v = (v - 50));
+        }
+        return (v + (low < 0.3 ? -0.5 : 0));
+    },
+        "smart", fn
+    { u=arg0;
+        if ((!(u) || kendi.over))
+        {
+            return Bos;
+        }
+        allies = kendi.allies(u);
+        foes = kendi.foes(u);
+        v2 = kendi.v >= 2;
+        ids = kendi.usable(u).filter(fn
+        { id=arg0;
+            return (!(v2) || kendi.aiOk(u, id, allies, foes));
+        });
+        if ((kendi.soloPvp() && SPEED_OFF))
+        {
+            inert = fn
+            { f=arg0;
+                return (f.k === "st" && ["spdUp", "spdDown", "taunt", "provoked"].includes(f.s));
+            };
+            live = ids.filter(fn
+            { id=arg0;
+                return !(SKILLS[id].fx.every(inert));
+            });
+            if (live.length)
+            {
+                (ids = live);
+            }
+        }
+        else if ((kendi.v >= 94 && SPEED_OFF))
+        {
+            (ids = dropSpdOnly(ids));
+        }
+        if ((kendi.v >= 3 && (kendi.calm?varsa => varsa[u.id] || 0) >= 2))
+        {
+            hit = ids.filter(fn
+            { id=arg0;
+                return SKILLS[id].fx.some(fn
+                { f=arg0;
+                    return (f.k === "dmg" || f.k === "det");
+                });
+            });
+            if (hit.length)
+            {
+                (ids = hit);
+            }
+        }
+        if (((kendi.race && u.side === "A") && allies.every(fn
+        { a=arg0;
+            return (a.hp / a.maxHp) >= RACE_HP;
+        })))
+        {
+            hit = ids.filter(fn
+            { id=arg0;
+                return SKILLS[id].fx.some(fn
+                { f=arg0;
+                    return (f.k === "dmg" || f.k === "det");
+                });
+            });
+            if (hit.length)
+            {
+                (ids = hit);
+            }
+        }
+        if (!(ids.length))
+        {
+            return Bos;
+        }
+        base = kendi.worth(kendi, u);
+        best = Bos;
+        bs = -Sonsuz;
+        foreach (V oge in Gez(ids))
+        {
+            V id = oge;
+            {
+                foreach (V oge in Gez(kendi.targetsFor(u, id)))
+                {
+                    V t = oge;
+                    {
+                        if ((kendi.v >= 34 && kendi.soloPvp()))
+                        {
+                            S = SKILLS[id];
+                            c = kendi.costOf(u, id);
+                            hits = S.fx.some(fn
+                            { f=arg0;
+                                return (f.k === "dmg" || f.k === "det");
+                            });
+                            qs = (kendi.v >= 43 ? [0.1, 0.3, 0.5, 0.7, 0.9] : [0.1, 0.5, 0.9]);
+                            total = 0;
+                            valid = Dogru;
+                            {
+                                qi = 0;
+                                for (; qi < qs.length; SonraArtir(ref qi))
+                                {
+                                    sim = kendi.fork();
+                                    su = sim.get(u.id);
+                                    step = 0;
+                                    sim.rand = (kendi.v >= 43 ? fn
+                                    {
+                                        return ((qs[qi] + (SonraArtir(ref step) * 0.38196601125)) % 1);
+                                    } : fn
+                                    {
+                                        return qs[qi];
+                                    });
+                                    try
+                                    {
+                                        sim.perform(su, id, t);
+                                        if ((((kendi.v === 44 || kendi.v >= 55) && su.lastStand) && !(sim.over)))
+                                        {
+                                            sim.resolveLastStandEnd(su);
+                                        }
+                                    }
+                                    catch (Exception hata)
+                                    {
+                                        (valid = Yanlis);
+                                        break;
+                                    }
+                                    (total = (total + ((kendi.worth(sim, u) - base) + (hits ? (1e-7 * sim.events.reduce(fn
+                                    { a=arg0; e=arg1;
+                                        return (a + (e.fx || []).reduce(fn
+                                        { x=arg0; f=arg1;
+                                            return (x + ((f.k === "dmg" && f.amt > 0) ? f.amt : 0));
+                                        }, 0));
+                                    }, 0)) : 0))));
+                                }
+                            }
+                            if (!(valid))
+                            {
+                                continue;
+                            }
+                            s = ((total / qs.length) - (hits ? 0 : (((S.cd || 0) * 0.015) + ((c && u.maxMp > 0) ? ((0.6 * c) / u.maxMp) : 0))));
+                            if (s > (bs + 1e-9))
+                            {
+                                (bs = s);
+                                (best = [id, t]);
+                            }
+                            continue;
+                        }
+                        sim = kendi.fork();
+                        su = sim.get(u.id);
+                        try
+                        {
+                            sim.perform(su, id, t);
+                        }
+                        catch (Exception hata)
+                        {
+                            continue;
+                        }
+                        S = SKILLS[id];
+                        c = kendi.costOf(u, id);
+                        hits = (kendi.v >= 9 && S.fx.some(fn
+                        { f=arg0;
+                            return (f.k === "dmg" || f.k === "det");
+                        }));
+                        s = ((kendi.worth(sim, u) - base) - (hits ? (-1e-7 * sim.events.reduce(fn
+                        { a=arg0; e=arg1;
+                            return (a + (e.fx || []).reduce(fn
+                            { x=arg0; f=arg1;
+                                return (x + ((f.k === "dmg" && f.amt > 0) ? f.amt : 0));
+                            }, 0));
+                        }, 0)) : (((S.cd || 0) * 0.015) + ((c && u.maxMp > 0) ? ((0.6 * c) / u.maxMp) : 0))));
+                        if (s > (bs + 1e-9))
+                        {
+                            (bs = s);
+                            (best = [id, t]);
+                        }
+                    }
+                }
+            }
+        }
+        return best;
+    },
+        "petMove", fn
+    { u=arg0;
+        P = u.pet;
+        ev = {t: "pet", u: u.id, pet: P.id, name: P.name, tag: Metin("[", P.name, "]"), kind: P.kind, fx: []};
+        kendi.events.push(ev);
+        if (kendi.v >= 93)
+        {
+            kendi.actN = ((kendi.actN || 0) + 1);
+        }
+        pw = (Math.max((u.atk || 0), (u.mag || 0)) * atkMod(u));
+        if (P.kind === "shield")
+        {
+            v = Math.max(1, Math.round(((u.maxHp * P.pct) / 100)));
+            kendi.setStatus(u, {s: "shield", t: P.t, v: v, fresh: Dogru});
+            ev.fx.push({k: "st", u: u.id, s: "shield", t: P.t, v: v});
+        }
+        else if (P.kind === "rally")
+        {
+            amt = Math.min((u.maxHp - u.hp), Math.round((((u.maxHp * P.healPct) / 100) * (kendi.grp ? kendi.dampOf(u) : 1))));
+            if (amt > 0)
+            {
+                u.hp = (u.hp + amt);
+                ev.fx.push({k: "heal", u: u.id, amt: amt, hp: u.hp});
+            }
+            u.pAtk = {v: (P.atkPct / 100), t: P.t};
+            ev.fx.push({k: "pet", u: u.id, s: "atkUp", v: P.atkPct, t: P.t});
+        }
+        else 
+        {
+            foes = Gorulen(u, kendi.foes(u));
+            if (!(foes.length))
+            {
+                return;
+            }
+            t = foes.reduce(fn
+            { a=arg0; b=arg1;
+                return (b.hp < a.hp ? b : a);
+            });
+            if (P.kind === "bleed")
+            {
+                kendi.setStatus(t, {s: "bleed", t: P.t, v: Math.max(1, Math.round(((pw * P.pct) / 100))), fresh: Yanlis});
+                ev.fx.push({k: "st", u: t.id, s: "bleed", t: P.t});
+            }
+            else 
+            {
+                kendi.damage(u, t, pw, {k: "dmg", m: (P.pct / 100), ...(P.magic ? {magic: 1} : {})}, ev);
+                if ((P.weakPct && t.alive))
+                {
+                    t.pWeak = {v: (P.weakPct / 100), t: P.t};
+                    ev.fx.push({k: "pet", u: t.id, s: "atkDown", v: P.weakPct, t: P.t});
+                }
+            }
+        }
+        kendi.settle();
+        return;
+    },
+        "perform", BuyuKirigi(fn
+    { u=arg0; skillId=arg1; targetId=arg2;
+        S = SKILLS[skillId];
+        targetId = KorHedef(kendi, u, S, targetId);
+        GorunmezlikBoz(u, S);
+        u.skills.find(fn
+        { s=arg0;
+            return s.id === skillId;
+        }).cd = S.cd;
+        ev = {t: "skill", u: u.id, skill: skillId, target: targetId, fx: []};
+        if (kendi.v >= 93)
+        {
+            kendi.actN = ((kendi.actN || 0) + 1);
+        }
+        if (kendi.soloPvp())
+        {
+            hurts = S.fx.some(fn
+            { f=arg0;
+                return (f.k === "dmg" || f.k === "det");
+            });
+            kendi.calm = {...kendi.calm, u.id: (hurts ? 0 : (((kendi.calm || {})[u.id] || 0) + 1))};
+        }
+        if (u.maxMp > 0)
+        {
+            u.mp = Math.max(0, (u.mp - kendi.costOf(u, skillId)));
+            ev.mp = u.mp;
+        }
+        kendi.events.push(ev);
+        if (((S.target === "enemy" || S.target === "ally") || S.target === "dead"))
+        {
+            (targets = HedefBirim(u, kendi.get(targetId), ev));
+        }
+        else if (S.target === "enemies")
+        {
+            (targets = kendi.foesFor(u, S));
+            if (((S.share || S.pick) && targets.length > 1))
+            {
+                k = (S.pick ? Math.min(S.pick, targets.length) : Math.max(1, Math.ceil((targets.length * S.share))));
+                pool = [...targets];
+                (targets = []);
+                while (targets.length < k)
+                {
+                    targets.push(pool.splice(Math.floor((kendi.rand() * pool.length)), 1)[0]);
+                }
+            }
+        }
+        else if (S.target === "allies")
+        {
+            (targets = kendi.allies(u));
+        }
+        else if (S.target === "self")
+        {
+            (targets = [u]);
+        }
+        else 
+        {
+            (targets = []);
+        }
+        hit = Yeni(Set, targets);
+        foreach (V oge in Gez(S.fx))
+        {
+            V f = oge;
+            {
+                kendi.applyFx(u, S, f, targets, hit, ev);
+            }
+        }
+        kendi.settle();
+        return;
+    }),
+        "applyFx", fn
+    { u=arg0; S=arg1; f=arg2; targets=arg3; hit=arg4; ev=arg5;
+        S = EtkiTuru(S, f);
+        E = elemOf(S);
+        ev2 = (E ? (u[E] || 0) : 0);
+        power = (S.sc === "mag" ? ((E ? ((0.8 * u.mag) + ev2) : u.mag) * atkMod(u)) : (((u.atk + stv(u, "strUp", 0)) * atkMod(u)) * SaldiriPayi(u)));
+        group = (f.to === "self" ? [u] : (f.to === "allies" ? kendi.allies(u) : (f.to === "foes" ? kendi.foes(u) : [...hit])));
+        if ((kendi.v >= 93 && kendi.lsActive()))
+        {
+            (group = group.filter(fn
+            { x=arg0;
+                return !(kendi.lsCut(x));
+            }));
+            (targets = targets.filter(fn
+            { x=arg0;
+                return !(kendi.lsCut(x));
+            }));
+        }
+        if (f.k === "dmg")
+        {
+            if ((kendi.v >= 32 && kendi.soloPvp()))
+            {
+                m = A55_SKILL_DAMAGE[S.id];
+                if (m !== undef)
+                {
+                    (f = {...f, m: (f.m * m)});
+                }
+            }
+            if ((kendi.v >= 33 && kendi.soloPvp()))
+            {
+                m = (Desen("^(hancer(7|8|10|13)|agu_um3)$", "").test(S.id) ? 0.92 : (Desen("^(ates(3|5|7|8|9|13)|alaz_um[12])$", "").test(S.id) ? 0.86 : (Desen("^(yildirim(8|9|11|12|13)|boran_um[12])$", "").test(S.id) ? 0.9 : 1)));
+                if (m !== 1)
+                {
+                    (f = {...f, m: (f.m * m)});
+                }
+            }
+            if ((kendi.v >= 36 && kendi.soloPvp()))
+            {
+                m = (["hancer13", "hancer10"].includes(S.id) ? 0.79 : (Desen("^(hucum(10|11|12|13|14))$", "").test(S.id) ? 0.9 : (Desen("^(yay(10|11|12|13))$", "").test(S.id) ? 0.8 : (["ates13", "ates9", "ates8"].includes(S.id) ? 1.04 : (Desen("^(yildirim(8|9|10|11|12|13))$", "").test(S.id) ? 1.18 : 1)))));
+                if (m !== 1)
+                {
+                    (f = {...f, m: (f.m * m)});
+                }
+            }
+            if ((kendi.v >= 37 && kendi.soloPvp()))
+            {
+                L = Math.max(12, Math.min(65, (u.lvl || 12)));
+                knots = [[12, 0.88, 0.88, 0.88, 1.28, 1.28], [30, 0.82, 0.95, 0.95, 1, 1], [50, 0.86, 1, 1, 1, 1], [65, 0.9, 0.79, 0.8, 1.04, 1.18]];
+                i = (L <= 30 ? 0 : (L <= 50 ? 1 : 2));
+                a = knots[i];
+                b = knots[(i + 1)];
+                t = ((L - a[0]) / (b[0] - a[0]));
+                lerp = fn
+                { k=arg0;
+                    return (a[k] + (t * (b[k] - a[k])));
+                };
+                old = (["hancer13", "hancer10"].includes(S.id) ? 0.79 : (Desen("^(hucum(10|11|12|13|14))$", "").test(S.id) ? 0.9 : (Desen("^(yay(10|11|12|13))$", "").test(S.id) ? 0.8 : (["ates13", "ates9", "ates8"].includes(S.id) ? 1.04 : (Desen("^(yildirim(8|9|10|11|12|13))$", "").test(S.id) ? 1.18 : 1)))));
+                family = (S.tree === "hucum" ? 1 : (S.tree === "hancer" ? 2 : (S.tree === "yay" ? 3 : (S.tree === "ates" ? 4 : (S.tree === "yildirim" ? 5 : 0)))));
+                target = (family ? (L <= 30 ? lerp(family) : (L <= 50 ? lerp(family) : (a[family] + ((old - a[family]) * t)))) : 1);
+                if (target !== old)
+                {
+                    (f = {...f, m: ((f.m * target) / old)});
+                }
+            }
+            if ((kendi.v >= 38 && kendi.soloPvp()))
+            {
+                L = Math.max(12, Math.min(65, (u.lvl || 12)));
+                knots = [[12, 1.08, 1.12, 0.85, 1, 1], [20, 1.1, 1.25, 0.88, 0.93, 0.9], [30, 1, 1, 1, 1, 1], [65, 1, 1, 1, 1, 1]];
+                i = Math.max(0, (knots.findIndex(fn
+                { x=arg0; j=arg1;
+                    return (j > 0 && L <= x[0]);
+                }) - 1));
+                a = knots[i];
+                b = knots[(i + 1)];
+                t = ((L - a[0]) / (b[0] - a[0]));
+                family = (S.tree === "hucum" ? 1 : (S.tree === "hancer" ? 2 : (S.tree === "yay" ? 3 : (S.tree === "ates" ? 4 : (S.tree === "yildirim" ? 5 : 0)))));
+                if (family)
+                {
+                    (f = {...f, m: (f.m * (a[family] + (t * (b[family] - a[family]))))});
+                }
+            }
+            if ((((kendi.v >= 39 && kendi.soloPvp()) && S.tree === "ates") && S.sc === "mag"))
+            {
+                L = (u.lvl || 12);
+                weight = Math.max(0, Math.min(1, ((L - 12) / 8), ((30 - L) / 10)));
+                excess = Math.max(0, (u.mag - (16 * L)));
+                factor = (1 - (((0.5 * weight) * excess) / Math.max(1, u.mag)));
+                (f = {...f, m: (f.m * factor)});
+            }
+            if (((kendi.v >= 39 && kendi.soloPvp()) && S.tree === "hancer"))
+            {
+                L = (u.lvl || 12);
+                weight = Math.max(0, Math.min(1, ((L - 12) / 8), ((30 - L) / 10)));
+                excess = Math.max(0, (u.atk - (14 * L)));
+                factor = (1 + (((2.4 * weight) * excess) / Math.max(1, u.atk)));
+                (f = {...f, m: (f.m * factor)});
+            }
+            if ((kendi.v >= 40 && kendi.soloPvp()))
+            {
+                L = (u.lvl || 12);
+                w = (L < 20 ? 1 : 0);
+                family = ["hucum", "hancer", "yay", "ates", "yildirim"].indexOf(S.tree);
+                factors = (L === 19 ? [1.05, 0.43, 0.5, 1.15, 1.22] : [1, 0.45, 0.5, 1.15, 1.22]);
+                if ((family >= 0 && w > 0))
+                {
+                    (f = {...f, m: (f.m * (1 + (w * (factors[family] - 1))))});
+                }
+            }
+            if (((kendi.v >= 45 && kendi.soloPvp()) && u.lvl > 20))
+            {
+                L = Math.min(65, u.lvl);
+                knots = [[20, 1, 1, 1, 1, 1], [25, 1, 1.16, 1.1, 1, 0.92], [30, 1.13, 1.17, 1.12, 0.96, 0.88], [50, 1.18, 1.12, 1.16, 0.88, 0.94], [65, 1.12, 1.15, 1.12, 1, 0.92]];
+                i = (knots.findIndex(fn
+                { k=arg0; j=arg1;
+                    return (j > 0 && L <= k[0]);
+                }) - 1);
+                a = knots[i];
+                b = knots[(i + 1)];
+                t = ((L - a[0]) / (b[0] - a[0]));
+                k = (["hucum", "hancer", "yay", "ates", "yildirim"].indexOf(S.tree) + 1);
+                if (k > 0)
+                {
+                    (f = {...f, m: (f.m * (a[k] + (t * (b[k] - a[k]))))});
+                }
+            }
+            if (((kendi.v >= 47 && kendi.soloPvp()) && u.lvl > 20))
+            {
+                w = (Math.min(1, ((u.lvl - 20) / 10)) * Math.max(0, Math.min(1, ((65 - u.lvl) / 10))));
+                clamp = fn
+                { v=arg0; lo=arg1; hi=arg2;
+                    return Math.max(lo, Math.min(hi, v));
+                };
+                k = 0.55;
+                m = 1;
+                if (((["hancer", "yay"].includes(S.tree) && !(((kendi.v >= 50 && S.tree === "hancer") && S.sc !== "mag"))) && !((S.tree === "yay" && !(kendi.yayStat())))))
+                {
+                    (m = (m + ((k * w) * clamp((((u.maxHp / Math.max(1, u.atk)) / 5) - 1), 0, 1))));
+                }
+                if ((S.tree === "hucum" && ((kendi.v < 82 || u.specPath !== "yaran") || S.sc === "mag")))
+                {
+                    (m = (m + (((0.65 * k) * w) * clamp((((u.maxHp / Math.max(1, u.atk)) / 6) - 1), 0, 1))));
+                }
+                if (((kendi.v < 82 && ["ates", "yildirim"].includes(S.tree)) && S.sc === "mag"))
+                {
+                    (m = (m - ((k * w) * clamp((((u.maxHp / Math.max(1, u.mag)) / 4) - 1), 0, 0.65))));
+                }
+                if (m !== 1)
+                {
+                    (f = {...f, m: (f.m * m)});
+                }
+            }
+            if ((((kendi.v === 49 && kendi.soloPvp()) && u.lvl > 20) && S.tree === "hancer"))
+            {
+                w = Math.max(0, (1 - (Math.abs((u.lvl - 50)) / 10)));
+                knots = [[2, 0.87], [2.5, 0.94], [3, 0.88], [3.8, 0.76], [5.4, 1.3], [7.1, 1], [10, 1]];
+                x = Math.max(2, Math.min(10, (u.maxHp / Math.max(1, u.atk))));
+                i = (knots.findIndex(fn
+                { k=arg0; j=arg1;
+                    return (j > 0 && x <= k[0]);
+                }) - 1);
+                a = knots[i];
+                b = knots[(i + 1)];
+                m = (a[1] + (((b[1] - a[1]) * (x - a[0])) / (b[0] - a[0])));
+                (f = {...f, m: (f.m * (1 + (w * (m - 1))))});
+            }
+            damagePower = power;
+            if (((((kendi.v >= 50 && kendi.soloPvp()) && u.lvl > 20) && S.tree === "hancer") && S.sc !== "mag"))
+            {
+                eff = a70DaggerAttack(u.atk, u.maxHp, u.lvl);
+                (damagePower = (((eff + stv(u, "strUp", 0)) * atkMod(u)) * SaldiriPayi(u)));
+            }
+            if (((kendi.v >= 51 && kendi.soloPvp()) && u.lvl > 20))
+            {
+                L = u.lvl;
+                w = Math.max(0, Math.min(1, ((L - 20) / 15)));
+                if ((S.tree === "hucum" && S.sc !== "mag"))
+                {
+                    (f = {...f, m: (f.m * (1 + (w * (0.35 - (0.25 * Math.max(0, (1 - (Math.abs((L - 50)) / 10))))))))});
+                }
+                if (((S.tree === "yay" && S.sc !== "mag") && kendi.yayStat()))
+                {
+                    w47 = (Math.min(1, ((L - 20) / 10)) * Math.max(0, Math.min(1, ((65 - L) / 10))));
+                    old = (u.atk + ((0.55 * w47) * Math.max(0, Math.min(u.atk, ((u.maxHp / 5) - u.atk)))));
+                    eff = Math.max((0.65 * u.atk), Math.min((1.8 * u.atk), ((0.8 * u.atk) + (0.09 * u.maxHp))));
+                    (f = {...f, m: (f.m * (1 + (w * ((eff / Math.max(1, old)) - 1))))});
+                }
+                if ((S.tree === "yildirim" && S.sc === "mag"))
+                {
+                    x = Math.max(40, Math.min(60, L));
+                    m = (x <= 50 ? (0.9 + (((1 - 0.9) * (x - 40)) / 10)) : (1 + (((1.12 - 1) * (x - 50)) / 10)));
+                    (f = {...f, m: (f.m * (1 + (w * (m - 1))))});
+                }
+            }
+            if ((kendi.v >= 52 && kendi.soloPvp()))
+            {
+                L = u.lvl;
+                w = Math.max(0, Math.min(1, ((L - 25) / 12), ((50 - L) / 10)));
+                if (S.sc !== "mag")
+                {
+                    m = {hucum: 1.02, hancer: 0.9, yay: 0.92}[S.tree];
+                    if (m)
+                    {
+                        (f = {...f, m: (f.m * (1 + (w * (m - 1))))});
+                    }
+                }
+                if ((S.sc === "mag" && ["ates", "yildirim"].includes(S.tree)))
+                {
+                    q = Math.max(1, u.mag);
+                    k = (12 * L);
+                    low = (S.tree === "ates" ? 1.55 : 1.7);
+                    high = (S.tree === "ates" ? 0.18 : 0.2);
+                    eff = ((low * Math.min(q, k)) + (high * Math.max(0, (q - k))));
+                    (f = {...f, m: (f.m * (1 + (w * ((eff / q) - 1))))});
+                }
+            }
+            if (((kendi.v >= 53 && kendi.soloPvp()) && S.sc !== "mag"))
+            {
+                L = u.lvl;
+                early = Math.max(0, Math.min(1, ((L - 20) / 2), ((29 - L) / 5)));
+                late = Math.max(0, Math.min(1, ((L - 61) / 3)));
+                m = (S.tree === "hucum" ? ((1 + (early * (0.85 - 1))) * (1 + (late * (0.72 - 1)))) : (S.tree === "hancer" ? (1 + (early * Math.min(0.35, ((0.045 * u.maxHp) / Math.max(1, u.atk))))) : (S.tree === "yay" ? (1 + (early * (1.15 - 1))) : 1)));
+                if (m !== 1)
+                {
+                    (f = {...f, m: (f.m * m)});
+                }
+            }
+            if ((kendi.v >= 54 && kendi.soloPvp()))
+            {
+                L = u.lvl;
+                w = (Math.max(0, Math.min(1, ((L - 29) / 8), ((63 - L) / 5))) * Math.min(1, Math.max(0, ((Math.abs((L - 50)) - 2) / 5))));
+                if (((S.tree === "hucum" && S.sc !== "mag") && (kendi.v < 82 || u.specPath !== "yaran")))
+                {
+                    add = Math.max(0, Math.min((1 * u.atk), ((u.maxHp / 5) - (0.6 * u.atk))));
+                    (f = {...f, m: (f.m * (1 + (((w * 0.16) * add) / Math.max(1, u.atk))))});
+                }
+                if ((S.tree === "hancer" && S.sc !== "mag"))
+                {
+                    (f = {...f, m: (f.m * (1 + (w * 0.18)))});
+                }
+                if ((S.tree === "yay" && S.sc !== "mag"))
+                {
+                    (f = {...f, m: (f.m * (1 + (w * 0.18)))});
+                }
+                if ((["ates", "yildirim"].includes(S.tree) && S.sc === "mag"))
+                {
+                    (f = {...f, m: (f.m * (1 - (w * 0)))});
+                }
+            }
+            if ((kendi.v >= 57 && kendi.soloPvp()))
+            {
+                i = {hucum: 0, hancer: 1, yay: 2, ates: 3, yildirim: 4}[S.tree];
+                if (i !== undef)
+                {
+                    (f = {...f, m: (f.m * (kendi.v >= 59 ? kendi.a80Mult(u, i) : (kendi.v >= 58 ? kendi.a79Mult(u, i) : kendi.a78Mult(u, i))))});
+                }
+            }
+            else if ((kendi.v >= 56 && kendi.soloPvp()))
+            {
+                k = {hucum: 0.95, hancer: 1.11, yay: 0.9, ates: 1, yildirim: 1}[S.tree];
+                if (k)
+                {
+                    (f = {...f, m: (f.m * k)});
+                }
+            }
+            if ((kendi.v >= 65 && kendi.soloPvp()))
+            {
+                L = u.lvl;
+                wp = Math.max(0, Math.min(1, ((L - 50) / 15)));
+                ww = Math.max(0, (1 - (Math.abs((L - 50)) / 12)));
+                if ((kendi.defSpec(u) === "otaci" && S.sc !== "mag"))
+                {
+                    eff = Math.max(u.atk, ((1.02 * u.mag) + (kendi.v >= 66 ? (1.2 * Math.max(0, (u.mag - 720))) : 0)));
+                    (damagePower = ((((u.atk + (wp * (eff - u.atk))) + stv(u, "strUp", 0)) * atkMod(u)) * SaldiriPayi(u)));
+                }
+                if (((u.specPath === "yaran" && S.tree === "hucum") && S.sc !== "mag"))
+                {
+                    eff = Math.max(u.atk, Math.min((1.8 * u.atk), ((0.7 * u.atk) + (0.1 * u.maxHp))));
+                    if (kendi.v < 82)
+                    {
+                        (damagePower = (damagePower * (1 + (ww * ((eff / Math.max(1, u.atk)) - 1)))));
+                    }
+                    else 
+                    {
+                        w47 = Math.max(0, Math.min(1, ((L - 20) / 10), ((65 - L) / 10)));
+                        w54 = (Math.max(0, Math.min(1, ((L - 29) / 8), ((63 - L) / 5))) * Math.min(1, Math.max(0, ((Math.abs((L - 50)) - 2) / 5))));
+                        a = u.atk;
+                        b = (a + (((0.65 * 0.55) * w47) * Math.max(0, Math.min(a, ((u.maxHp / 6) - a)))));
+                        c = (b + ((w54 * 0.16) * Math.max(0, Math.min(b, ((u.maxHp / 5) - (0.6 * b))))));
+                        d = Math.max(c, Math.min((1.8 * c), ((0.7 * c) + (0.1 * u.maxHp))));
+                        (damagePower = ((((c + (ww * (d - c))) + stv(u, "strUp", 0)) * atkMod(u)) * SaldiriPayi(u)));
+                    }
+                }
+            }
+            if ((kendi.v >= 70 && kendi.soloPvp()))
+            {
+                w = (Math.max(0, Math.min(1, ((u.lvl - 25) / 15), ((61 - u.lvl) / 10))) * (kendi.v >= 73 ? (u.lvl < 50 ? Math.max(0, Math.min(1, ((u.lvl - 44) / 4))) : 0) : 1));
+                if ((u.specPath === "agu" && S.tree === "hancer"))
+                {
+                    (f = {...f, m: (f.m * (1 + (w * (0.89 - 1))))});
+                }
+                if (kendi.defSpec(u) === "otaci")
+                {
+                    (f = {...f, m: (f.m * (1 + (w * (0.98 - 1))))});
+                }
+            }
+            if (((((kendi.v >= 82 && kendi.soloPvp()) && kendi.defSpec(u) === "otaci") && S.sc !== "mag") && u.lvl < 50))
+            {
+                w = Math.max(0, (1 - (Math.abs((u.lvl - 30)) / 6)));
+                a = u.atk;
+                base = (a + (w * Math.max(0, Math.min((0.15 * a), (((325 * u.lvl) / 30) - a)))));
+                (damagePower = (((base + stv(u, "strUp", 0)) * atkMod(u)) * SaldiriPayi(u)));
+            }
+            if (((((kendi.v >= 74 && kendi.soloPvp()) && kendi.defSpec(u) === "otaci") && S.sc !== "mag") && u.lvl >= 50))
+            {
+                w = Math.max(0, Math.min(1, ((61 - u.lvl) / 6)));
+                a = (535 + (5 * (u.lvl - 50)));
+                p = damagePower;
+                q = (a + (0.08 * (p - a)));
+                if (kendi.v >= 75)
+                {
+                    wp = Math.max(0, Math.min(1, ((u.lvl - 50) / 15)));
+                    eff = Math.max(u.atk, ((1.02 * u.mag) + (1.2 * Math.max(0, (u.mag - 720)))));
+                    raw = (u.atk + (wp * (eff - u.atk)));
+                    compressed = (raw + (w * ((a + (0.08 * (raw - a))) - raw)));
+                    (damagePower = (((compressed + stv(u, "strUp", 0)) * atkMod(u)) * SaldiriPayi(u)));
+                }
+                else 
+                {
+                    (damagePower = (p + (w * (q - p))));
+                }
+            }
+            if ((kendi.v >= 76 && kendi.soloPvp()))
+            {
+                w = Math.max(0, Math.min(1, ((u.lvl - 46) / 4), ((62 - u.lvl) / 5)));
+                if (kendi.defSpec(u) === "otaci")
+                {
+                    (f = {...f, m: (f.m * (1 + (w * 0.045)))});
+                }
+                if ((u.specPath === "nisanci" && S.tree === "yay"))
+                {
+                    (f = {...f, m: (f.m * (1 + (w * 0.05)))});
+                }
+                if ((u.specPath === "yaran" && S.tree === "hucum"))
+                {
+                    (f = {...f, m: (f.m * (1 - (w * 0.06)))});
+                }
+                if ((u.specPath === "boran" && S.tree === "yildirim"))
+                {
+                    (f = {...f, m: (f.m * (1 + (w * 0.035)))});
+                }
+            }
+            HE = ((kendi.v >= 8 && !(f.el)) ? hitElOf(S) : Bos);
+            if (HE)
+            {
+                (f = {...f, hel: HE});
+            }
+            hits = (f.hits || 1);
+            if (S.target === "random")
+            {
+                {
+                    i = 0;
+                    for (; i < hits; SonraArtir(ref i))
+                    {
+                        foes = kendi.foesFor(u, S);
+                        if (kendi.v >= 93)
+                        {
+                            (foes = foes.filter(fn
+                            { x=arg0;
+                                return !(kendi.lsCut(x));
+                            }));
+                        }
+                        if (!(foes.length))
+                        {
+                            break;
+                        }
+                        t = foes[Math.floor((kendi.rand() * foes.length))];
+                        hit.add(t);
+                        kendi.damage(u, t, damagePower, (S.sc === "mag" ? {...f, magic: 1} : f), ev);
+                    }
+                }
+            }
+            else 
+            {
+                foreach (V oge in Gez(targets))
+                {
+                    V t = oge;
+                    {
+                        {
+                            i = 0;
+                            for (; (i < hits && t.alive); SonraArtir(ref i))
+                            {
+                                kendi.damage(u, t, damagePower, (S.sc === "mag" ? {...f, magic: 1} : f), ev);
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        else if (f.k === "st")
+        {
+            info = STATUS[f.s];
+            kutN = (((kendi.grp && S?varsa => varsa.tree === "kutsama") && (f.s === "armorUp" || f.s === "hpUp")) ? kutShare(group.filter(fn
+            { x=arg0;
+                return x.alive;
+            }).length) : 1);
+            foreach (V oge in Gez(group))
+            {
+                V t = oge;
+                {
+                    if (!(t.alive))
+                    {
+                        continue;
+                    }
+                    if (!(info.good) && VurusKacti(ev, t))
+                    {
+                        continue;
+                    }
+                    c = f.c;
+                    if (!(info.good))
+                    {
+                        (c = (c + u.mods.debuffAcc));
+                    }
+                    if ((f.pvpc !== undef && t.cls))
+                    {
+                        (c = f.pvpc);
+                    }
+                    if (((f.s === "stun" && E === "bolt") && u.mag > 0))
+                    {
+                        (c = (c + ((kendi.v >= 9 ? Math.min(0.1, ((0.3 * ev2) / u.mag)) : Math.min(0.15, ((0.4 * ev2) / u.mag))) + (u.lock || 0))));
+                    }
+                    if (info.cc)
+                    {
+                        (c = ((c + u.mods.ccAcc) * (1 - (t.ccRes || 0))));
+                    }
+                    if (((f.s === "stun" && has(t, "resUp")) && S.fx.some(fn
+                    { x=arg0;
+                        return x.el === "bolt";
+                    })))
+                    {
+                        (c = (c * 0.75));
+                    }
+                    if ((((kendi.v >= 33 && kendi.soloPvp()) && ["stun", "freeze"].includes(f.s)) && Desen("^(yildirim|buz|boran_um)", "").test(S.id)))
+                    {
+                        (c = (c * 0.7));
+                    }
+                    c = KilitSansi(c, f.s, S, E, t);
+                    if ((c < 1 && kendi.rand() >= c))
+                    {
+                        ev.fx.push({k: "resist", u: t.id, s: f.s});
+                        continue;
+                    }
+                    if (!(info.good))
+                    {
+                        w = t.st.find(fn
+                        { x=arg0;
+                            return x.s === "ward";
+                        });
+                        if (w)
+                        {
+                            t.st = t.st.filter(fn
+                            { x=arg0;
+                                return x !== w;
+                            });
+                            ev.fx.push({k: "ward", u: t.id, s: f.s});
+                            continue;
+                        }
+                    }
+                    v = 0;
+                    if (f.s === "burn")
+                    {
+                        (v = Math.max(1, Math.round((((power * 0.35) * (1 + u.mods.burnPct)) * ((E === "fire" && u.mag > 0) ? (1 + (ev2 / u.mag)) : 1)))));
+                    }
+                    else if (f.s === "poison")
+                    {
+                        (v = Math.max(1, Math.round(((power * 0.25) * (1 + u.mods.dotPct)))));
+                    }
+                    else if (f.s === "bleed")
+                    {
+                        (v = Math.max(1, Math.round(((power * 0.3) * (1 + u.mods.dotPct)))));
+                    }
+                    else if (f.s === "regen")
+                    {
+                        (v = Math.round(((u.mag * 0.4) + (t.maxHp * 0.04))));
+                    }
+                    else if ((f.s === "hpUp" || f.s === "hpDown"))
+                    {
+                        (v = (f.p || 0.2));
+                    }
+                    if (f.p !== undef)
+                    {
+                        (v = f.p);
+                    }
+                    if (f.s === "strUp")
+                    {
+                        v = GucArtisi(t, v);
+                    }
+                    if (f.s === "mpDown")
+                    {
+                        v = BuyuKaybi(t, (v || 30));
+                    }
+                    if ((((kendi.v >= 33 && kendi.soloPvp()) && f.s === "burn") && Desen("^(ates|alaz_um)", "").test(S.id)))
+                    {
+                        (v = Math.max(1, Math.round((v * 0.8))));
+                    }
+                    (v = kendi.defSoloStatusVal(u, S, f, v));
+                    if (kutN !== 1)
+                    {
+                        (v = (v >= 1 ? Math.round((v * kutN)) : (v * kutN)));
+                    }
+                    kendi.setStatus(t, {s: f.s, t: f.t, v: v, fresh: t === u, ...(f.s === "provoked" ? {by: u.id} : {})});
+                    ev.fx.push({k: "st", u: t.id, s: f.s, t: f.t});
+                }
+            }
+        }
+        else if (f.k === "heal")
+        {
+            foreach (V oge in Gez(group))
+            {
+                V t = oge;
+                {
+                    if (!(t.alive))
+                    {
+                        continue;
+                    }
+                    raw = ((((((((f.m || 0) * u.mag) + ((f.pct || 0) * t.maxHp)) + (f.flat || 0)) * (1 + u.mods.healPct)) * (has(t, "rot") ? 0.5 : 1)) * kendi.defSoloHealMult(u, S)) * (kendi.grp ? kendi.dampOf(t) : 1));
+                    amt = Math.min((t.maxHp - t.hp), Math.round(raw));
+                    t.hp = (t.hp + amt);
+                    ev.fx.push({k: "heal", u: t.id, amt: amt, hp: t.hp});
+                }
+            }
+        }
+        else if (f.k === "shield")
+        {
+            v = Math.round((((f.m ? (u.mag * f.m) : (u.maxHp * f.pctSelf)) * (1 + u.mods.shieldPct)) * kendi.defSoloShieldMult(u, S)));
+            foreach (V oge in Gez(group))
+            {
+                V t = oge;
+                {
+                    if (!(t.alive))
+                    {
+                        continue;
+                    }
+                    kendi.setStatus(t, {s: "shield", t: f.t, v: v, fresh: t === u});
+                    ev.fx.push({k: "st", u: t.id, s: "shield", t: f.t, v: v});
+                }
+            }
+        }
+        else if (f.k === "tm")
+        {
+            foreach (V oge in Gez(group))
+            {
+                V t = oge;
+                {
+                    if (!(t.alive))
+                    {
+                        continue;
+                    }
+                    t.tm = Math.max(0, Math.min(((2 * TM_FULL) - 1), (t.tm + Math.round((f.v * TM_FULL)))));
+                    ev.fx.push({k: "tm", u: t.id, v: f.v});
+                }
+            }
+        }
+        else if (f.k === "cleanse")
+        {
+            foreach (V oge in Gez(group))
+            {
+                V t = oge;
+                {
+                    if (!(t.alive))
+                    {
+                        continue;
+                    }
+                    n = t.st.length;
+                    t.st = t.st.filter(fn
+                    { x=arg0;
+                        return STATUS[x.s].good;
+                    });
+                    if (t.st.length !== n)
+                    {
+                        ev.fx.push({k: "cleanse", u: t.id});
+                    }
+                }
+            }
+        }
+        else if (f.k === "revive")
+        {
+            foreach (V oge in Gez(targets))
+            {
+                V t = oge;
+                {
+                    if (t.alive)
+                    {
+                        continue;
+                    }
+                    // Ölmeden önceki azami can artışı ya da kaybı canlanmaya taşınmaz.
+                    kendi.syncHp(t);
+                    t.alive = Dogru;
+                    t.hp = Math.max(1, Math.round((t.maxHp * f.pct)));
+                    t.st = [];
+                    t.tm = 0;
+                    ev.fx.push({k: "revive", u: t.id, hp: t.hp, ...DirilisManasi(kendi, t, f)});
+                }
+            }
+        }
+        else if (f.k === "guard")
+        {
+            foreach (V oge in Gez(group))
+            {
+                V t = oge;
+                {
+                    if ((!(t.alive) || t === u))
+                    {
+                        continue;
+                    }
+                    kendi.setStatus(t, {s: "guard", t: f.t, v: f.share, by: u.id, fresh: Yanlis});
+                    ev.fx.push({k: "st", u: t.id, s: "guard", t: f.t, by: u.id});
+                }
+            }
+        }
+        else if (f.k === "det")
+        {
+            foreach (V oge in Gez(group))
+            {
+                V t = oge;
+                {
+                    if (!(t.alive))
+                    {
+                        continue;
+                    }
+                    dots = t.st.filter(fn
+                    { x=arg0;
+                        return f.s.includes(x.s);
+                    });
+                    if (!(dots.length))
+                    {
+                        continue;
+                    }
+                    raw = Math.max(1, Math.round((dots.reduce(fn
+                    { a=arg0; x=arg1;
+                        return (a + (x.v * x.t));
+                    }, 0) * f.m)));
+                    prevHp = t.hp;
+                    amt = Math.min(t.hp, raw);
+                    t.st = t.st.filter(fn
+                    { x=arg0;
+                        return !(dots.includes(x));
+                    });
+                    t.hp = (t.hp - amt);
+                    if (((kendi.v >= 18 && kendi.bdw) && t.mon))
+                    {
+                        kendi.bdw.dmg[u.side] = (kendi.bdw.dmg[u.side] + amt);
+                    }
+                    killed = t.hp <= 0;
+                    if ((killed && kendi.ls93("D")))
+                    {
+                        if (kendi.canLastStand(t))
+                        {
+                            kendi.triggerLastStand(t, (raw - prevHp));
+                            (killed = Yanlis);
+                        }
+                        else 
+                        {
+                            t.lsOverkill = Math.max((t.lsOverkill || 0), Math.max(0, (raw - prevHp)));
+                        }
+                    }
+                    ev.fx.push({k: "det", u: t.id, s: dots.map(fn
+                    { x=arg0;
+                        return x.s;
+                    }), amt: amt, killed: killed, hp: t.hp});
+                    if (killed)
+                    {
+                        kendi.kill(t);
+                        kendi.onKill(u, ev);
+                    }
+                }
+            }
+        }
+        else if (f.k === "mpBurn")
+        {
+            foreach (V oge in Gez(group))
+            {
+                V t = oge;
+                {
+                    if ((t.alive && t.maxMp > 0))
+                    {
+                        n = Math.min((t.mp || 0), f.n);
+                        t.mp = ((t.mp || 0) - n);
+                        ev.fx.push({k: "mpBurn", u: t.id, n: n});
+                    }
+                }
+            }
+        }
+        else if (f.k === "purge")
+        {
+            foreach (V oge in Gez(group))
+            {
+                V t = oge;
+                {
+                    if (!(t.alive))
+                    {
+                        continue;
+                    }
+                    gone = t.st.filter(fn
+                    { x=arg0;
+                        return f.s.includes(x.s);
+                    });
+                    if (gone.length)
+                    {
+                        t.st = t.st.filter(fn
+                        { x=arg0;
+                            return !(gone.includes(x));
+                        });
+                        ev.fx.push({k: "strip", u: t.id, s: gone.map(fn
+                        { x=arg0;
+                            return x.s;
+                        })});
+                        kendi.syncHp(t);
+                    }
+                }
+            }
+        }
+        else if (f.k === "strip")
+        {
+            foreach (V oge in Gez(group))
+            {
+                V t = oge;
+                {
+                    if (!(t.alive))
+                    {
+                        continue;
+                    }
+                    good = t.st.filter(fn
+                    { x=arg0;
+                        return (STATUS[x.s].good && x.t < STRIP_MAX_T);
+                    });
+                    gone = [...good.filter(fn
+                    { x=arg0;
+                        return x.s === "ward";
+                    }), ...good.filter(fn
+                    { x=arg0;
+                        return x.s !== "ward";
+                    })].slice(0, f.n);
+                    if (!(gone.length))
+                    {
+                        continue;
+                    }
+                    t.st = t.st.filter(fn
+                    { x=arg0;
+                        return !(gone.includes(x));
+                    });
+                    ev.fx.push({k: "strip", u: t.id, s: gone.map(fn
+                    { x=arg0;
+                        return x.s;
+                    })});
+                }
+            }
+        }
+        return;
+    },
+        "setStatus", fn
+    { t=arg0; x=arg1;
+        if (x.s === "defDown")
+        {
+            t.st = t.st.filter(fn
+            { y=arg0;
+                return y.s !== "armorUp";
+            });
+        }
+        old = t.st.find(fn
+        { y=arg0;
+            return y.s === x.s;
+        });
+        if (!(old))
+        {
+            t.st.push(x);
+            return;
+        }
+        old.t = Math.max(old.t, x.t);
+        old.v = Math.max(old.v, x.v);
+        old.fresh = x.fresh;
+        if (x.by !== undef)
+        {
+            old.by = x.by;
+        }
+        return;
+    },
+        "onKill", fn
+    { u=arg0; ev=arg1;
+        if ((!(u.mods.tmKill) || !(u.alive)))
+        {
+            return;
+        }
+        u.tm = Math.min(((2 * TM_FULL) - 1), (u.tm + Math.round((u.mods.tmKill * TM_FULL))));
+        ev.fx.push({k: "tm", u: u.id, v: u.mods.tmKill});
+        return;
+    },
+        "damage", fn
+    { u=arg0; t=arg1; power=arg2; f=arg3; ev=arg4;
+        if ((kendi.v >= 93 && kendi.lsCut(t)))
+        {
+            return;
+        }
+        if (Kacindi(kendi, u, t, f, ev))
+        {
+            return;
+        }
+        if ((!(kendi.bdw) || !(t.mon)))
+        {
+            return kendi.hurt(u, t, power, f, ev);
+        }
+        h0 = t.hp;
+        r = kendi.hurt(u, t, power, f, ev);
+        kendi.bdw.dmg[u.side] = (kendi.bdw.dmg[u.side] + Math.max(0, (h0 - Math.max(0, t.hp))));
+        return r;
+    },
+        "hurt", fn
+    { u=arg0; t=arg1; power=arg2; f=arg3; ev=arg4;
+        if (((u === kendi.runeActor && kendi.board) && u.side !== t.side))
+        {
+            (power = (power * kendi.runePower));
+        }
+        dm = (has(t, "defUp") ? ((f.magic ? 1 : (1 + stv(t, "defUp", 0.4))) * (has(t, "defDown") ? 0.7 : 1)) : defMod(t));
+        ignAC = ((f.magic && u.cls === "mage") && kendi.v >= 6);
+        rawDef = (((((t.def + (f.magic ? 0 : stv(t, "armorUp", 0))) * dm) * (ignAC ? (1 - MAGE_AC_IGNORE) : 1)) * (1 - (f.pierce || 0))) * (1 - Math.min(COEF.penCap, (u.pen || 0))));
+        dmDef = kendi.defSoloHurtMod(u, t, f, rawDef);
+        def = dmDef.def;
+        crit = kendi.rand() < ((u.crit + (f.crit || 0)) + (has(u, "critUp") ? 0.25 : 0));
+        K = (K_DEF + (K_LVL * ((u.lvl || 1) - 1)));
+        dmg = ((((power * f.m) * dmDef.dmgMult) * (K / (K + def))) * (0.95 + (kendi.rand() * 0.1)));
+        if (kendi.v >= 90)
+        {
+            (dmg = (dmg * kendi.duelM(u, t)));
+        }
+        if (crit)
+        {
+            (dmg = (dmg * u.critDmg));
+        }
+        if ((f.exec && (t.hp / t.maxHp) < f.exec.below))
+        {
+            (dmg = (dmg * (1 + f.exec.bonus)));
+        }
+        if (has(t, "mark"))
+        {
+            (dmg = (dmg * 1.2));
+        }
+        wEl = (f.el || ((kendi.v >= 8 && !(t.cls)) ? ((f.hel || (f.magic ? Bos : WFX_RES[u.wfx])) || Bos) : Bos));
+        weak = !(!((wEl && t.weak === wEl)));
+        if (weak)
+        {
+            (dmg = (dmg * WEAK_MULT));
+        }
+        combo = !(!((f.vs && f.vs.s.some(fn
+        { s=arg0;
+            return has(t, s);
+        }))));
+        if (combo)
+        {
+            (dmg = (dmg * (1 + f.vs.bonus)));
+        }
+        if ((f.wt && u.wt === f.wt.k))
+        {
+            (dmg = (dmg * (1 + f.wt.bonus)));
+        }
+        if ((f.el && u.mods.elPct))
+        {
+            (dmg = (dmg * (1 + u.mods.elPct)));
+        }
+        if (((f.el && f.el !== "ice") && has(t, "resUp")))
+        {
+            (dmg = (dmg * (1 - stv(t, "resUp", 0.2))));
+        }
+        R = t.res;
+        cut = (R ? Math.min(COEF.resCap, ((kendi.wcCut(u, R) + (f.el ? (R[f.el] || 0) : 0)) + (f.magic ? (R.magic || 0) : 0))) : 0);
+        cut = DirencEkle(cut, t, f.el);
+        if ((cut > 0 && u.mods.cutIgnore))
+        {
+            (cut = (cut * (1 - u.mods.cutIgnore)));
+        }
+        if (cut > 0)
+        {
+            (dmg = (dmg * (1 - cut)));
+        }
+        (dmg = (dmg * (1 - t.mods.dr)));
+        if (u.enrage)
+        {
+            O = u.ofke;
+            if ((O && t.side === "A"))
+            {
+                (dmg = Math.min((dmg * (1 + (O.s * Math.min(u.enrage, O.c)))), Math.max(dmg, (O.h * t.maxHp))));
+            }
+            else 
+            {
+                (dmg = (dmg * (1 + (0.5 * u.enrage))));
+            }
+        }
+        (dmg = Math.max(1, Math.round(dmg)));
+        mit = 0;
+        if ((kendi.kz && t.side === "A"))
+        {
+            aF = (((has(u, "atkDown") ? (1 / 0.7) : 1) * (u.pWeak ? (1 / (1 - u.pWeak.v)) : 1)) * ((!(f.magic) && has(u, "weakP")) ? (1 / (1 - Math.min(0.9, stv(u, "weakP", 0.2)))) : 1));
+            raw0 = ((((t.def * (has(t, "defDown") ? 0.7 : 1)) * (ignAC ? (1 - MAGE_AC_IGNORE) : 1)) * (1 - (f.pierce || 0))) * (1 - Math.min(COEF.penCap, (u.pen || 0))));
+            cf = ((aF * (K + def)) / (K + Math.min(def, raw0)));
+            if (cf > 1)
+            {
+                (mit = Math.round((dmg * (cf - 1))));
+            }
+        }
+        gd = t.st.find(fn
+        { x=arg0;
+            return x.s === "guard";
+        });
+        G = (gd ? kendi.get(gd.by) : Bos);
+        moved = Bos;
+        if (((G && G.alive) && G !== t))
+        {
+            part = Math.round((dmg * gd.v));
+            if (part > 0)
+            {
+                (dmg = (dmg - part));
+                (moved = {G: G, amt: Math.max(1, Math.round((part * (1 - G.mods.dr))))});
+            }
+        }
+        abs = 0;
+        sh = t.st.find(fn
+        { x=arg0;
+            return x.s === "shield";
+        });
+        if (sh)
+        {
+            (abs = Math.min(sh.v, dmg));
+            sh.v = (sh.v - abs);
+            if (sh.v <= 0)
+            {
+                t.st = t.st.filter(fn
+                { x=arg0;
+                    return x !== sh;
+                });
+            }
+        }
+        prevHp = t.hp;
+        netDmg = Math.max(0, (dmg - abs));
+        taken = Math.min(t.hp, netDmg);
+        overDmg = Math.max(0, (netDmg - prevHp));
+        t.hp = (t.hp - taken);
+        killed = t.hp <= 0;
+        if (((killed && (kendi.v === 44 || kendi.v >= 55)) && t.lastStand))
+        {
+            t.hp = 1;
+            t.alive = Dogru;
+            t.lsOverkill = ((t.lsOverkill || 0) + Math.max(0, Math.round(netDmg)));
+            (killed = Yanlis);
+        }
+        else if ((killed && kendi.canLastStand(t)))
+        {
+            kendi.triggerLastStand(t, overDmg);
+            (killed = Yanlis);
+        }
+        else if ((killed && kendi.lsActive()))
+        {
+            t.lsOverkill = Math.max((t.lsOverkill || 0), overDmg);
+        }
+        lethal = (killed || ((t.lastStand && t.lsAct === kendi.actN) && kendi.ls93("C")));
+        ev.fx.push({k: "dmg", u: t.id, amt: dmg, abs: abs, crit: crit, killed: killed, hp: t.hp, weak: weak, ...(cut > 0 ? {cut: cut} : {}), ...(combo ? {combo: Dogru} : {}), ...(mit > 0 ? {mit: mit} : {})});
+        if (moved)
+        {
+            g = moved.G;
+            gs = g.st.find(fn
+            { x=arg0;
+                return x.s === "shield";
+            });
+            ga = 0;
+            if (gs)
+            {
+                (ga = Math.min(gs.v, moved.amt));
+                gs.v = (gs.v - ga);
+                if (gs.v <= 0)
+                {
+                    g.st = g.st.filter(fn
+                    { x=arg0;
+                        return x !== gs;
+                    });
+                }
+            }
+            g.hp = (g.hp - Math.min(g.hp, (moved.amt - ga)));
+            gk = g.hp <= 0;
+            ev.fx.push({k: "guard", u: g.id, for: t.id, amt: moved.amt, abs: ga, killed: gk, hp: g.hp});
+            if (gk)
+            {
+                kendi.kill(g);
+                kendi.onKill(u, ev);
+            }
+        }
+        steal = ((f.steal || 0) + u.mods.steal);
+        if (((steal > 0 && taken > 0) && u.alive))
+        {
+            amt = Math.min((u.maxHp - u.hp), Math.round((((taken * steal) * (has(u, "rot") ? 0.5 : 1)) * (kendi.grp ? kendi.dampOf(u) : 1))));
+            if (amt > 0)
+            {
+                u.hp = (u.hp + amt);
+                ev.fx.push({k: "heal", u: u.id, amt: amt, hp: u.hp});
+            }
+        }
+        if (((((u.mpRec > 0 && taken > 0) && u.alive) && u.maxMp > 0) && u.mp < u.maxMp))
+        {
+            u.mp = Math.min(u.maxMp, (u.mp + Math.max(1, Math.round((taken * u.mpRec)))));
+            if (ev.u === u.id)
+            {
+                ev.mp = u.mp;
+            }
+        }
+        Yansit(u, t, f, taken, ev);
+        if ((((crit && !(lethal)) && u.mods.critBurn > 0) && kendi.rand() < u.mods.critBurn))
+        {
+            kendi.setStatus(t, {s: "burn", t: 2, v: Math.max(1, Math.round(((power * 0.35) * (1 + u.mods.burnPct)))), fresh: Yanlis});
+            ev.fx.push({k: "st", u: t.id, s: "burn", t: 2});
+        }
+        if ((((!(lethal) && taken > 0) && u.wfx) && kendi.v >= 5))
+        {
+            rs = Math.min(COEF.resCap, (t.res?varsa => varsa[(WFX_RES[u.wfx] || u.wfx)] || 0));
+            rs = DirencEkle(rs, t, WFX_RES[u.wfx]);
+            rawEx = Math.max(1, Math.round((((taken * WFX_PCT) + (u.pdmg || 0)) * (1 - rs))));
+            exPrev = t.hp;
+            extra = Math.min(t.hp, rawEx);
+            t.hp = (t.hp - extra);
+            (killed = t.hp <= 0);
+            if (((killed && (kendi.v === 44 || kendi.v >= 55)) && t.lastStand))
+            {
+                t.hp = 1;
+                t.alive = Dogru;
+                t.lsOverkill = ((t.lsOverkill || 0) + Math.max(0, Math.round(rawEx)));
+                (killed = Yanlis);
+            }
+            else if ((killed && kendi.canLastStand(t)))
+            {
+                kendi.triggerLastStand(t, (rawEx - exPrev));
+                (killed = Yanlis);
+            }
+            else if ((killed && kendi.lsActive()))
+            {
+                t.lsOverkill = Math.max((t.lsOverkill || 0), Math.max(0, (rawEx - exPrev)));
+            }
+            ev.fx.push({k: "dmg", u: t.id, amt: extra, abs: 0, crit: Yanlis, killed: killed, hp: t.hp, el: u.wfx, efx: Dogru, ...(rs > 0 ? {cut: rs} : {})});
+        }
+        if ((((!(lethal) && taken > 0) && u.venom) && kendi.v === 4))
+        {
+            v = Math.max(1, Math.round(((power * (0.12 + (0.03 * (u.venom - 7)))) * (1 + (u.mods.dotPct || 0)))));
+            kendi.setStatus(t, {s: "poison", t: 2, v: v, fresh: Yanlis});
+            ev.fx.push({k: "st", u: t.id, s: "poison", t: 2});
+        }
+        if (killed)
+        {
+            kendi.kill(t);
+            kendi.onKill(u, ev);
+        }
+        else if ((((!(lethal) && t.phases) && t.phase < t.phases.length) && (t.hp / t.maxHp) <= t.phases[t.phase].at))
+        {
+            ph = t.phases[SonraArtir(t, "phase")];
+            kendi.setStatus(t, {s: "atkUp", t: 99, v: 0, fresh: Yanlis});
+            t.st = t.st.filter(fn
+            { x=arg0;
+                return STATUS[x.s].good;
+            });
+            foreach (V oge in Gez(t.skills))
+            {
+                V s = oge;
+                {
+                    s.cd = 0;
+                }
+            }
+            ev.fx.push({k: "phase", u: t.id, text: ph.text});
+        }
+        return;
+    },
+        "kill", fn
+    { t=arg0;
+        t.alive = Yanlis;
+        t.hp = 0;
+        t.st = [];
+        if (kendi.bdw)
+        {
+            if (t.mon)
+            {
+                kendi.bdw.monDown = Dogru;
+            }
+            else 
+            {
+                SonraArtir(kendi.bdw.pts, (t.side === "A" ? "B" : "A"));
+                t.rise = (kendi.bdw.round + kendi.bdw.respawn);
+            }
+            return;
+        }
+        if (t.side === "B")
+        {
+            kendi.kills.push({mob: t.mob, rank: t.rank, lvl: t.lvl, ...(t.xr ? {xr: t.xr} : {})});
+        }
+        return;
+    },
+        "syncHp", fn
+    { u=arg0;
+        up = (u.alive ? u.st.find(fn
+        { y=arg0;
+            return y.s === "hpUp";
+        }) : Bos);
+        dn = (u.alive ? u.st.find(fn
+        { y=arg0;
+            return y.s === "hpDown";
+        }) : Bos);
+        cu = (u.hpb || 0);
+        cd = (u.hpd || 0);
+        base = ((u.maxHp - cu) + cd);
+        amt = fn
+        { x=arg0; b=arg1;
+            return Math.round((x.v >= 1 ? x.v : (b * x.v)));
+        };
+        wu = (up ? amt(up, base) : 0);
+        wd = (dn ? amt(dn, base) : 0);
+        if ((wu === cu && wd === cd))
+        {
+            return;
+        }
+        u.maxHp = ((base + wu) - wd);
+        u.hpb = wu;
+        u.hpd = wd;
+        if (wu > cu)
+        {
+            u.hp = (u.hp + ((kendi.soloPvp() && kendi.v >= 43) ? Math.round(((wu - cu) * kendi.defSoloHpUpFill())) : (kendi.grp ? Math.round((((wu - cu) * HPUP_FILL_GRP) * kendi.dampOf(u))) : (wu - cu))));
+        }
+        u.hp = Math.min(u.hp, u.maxHp);
+        return;
+    },
+        "settle", fn
+    {
+        foreach (V oge in Gez(kendi.units))
+        {
+            V u = oge;
+            {
+                if (((u.hpb || u.hpd) || u.st.some(fn
+                { y=arg0;
+                    return (y.s === "hpUp" || y.s === "hpDown");
+                })))
+                {
+                    kendi.syncHp(u);
+                }
+            }
+        }
+        if (kendi.over)
+        {
+            return;
+        }
+        if (kendi.bdw)
+        {
+            if (kendi.bdw.monDown)
+            {
+                kendi.finish(kendi.bdwWinner(Dogru));
+            }
+            return;
+        }
+        if (kendi.bannerResults)
+        {
+            a = kendi.alive("A").length;
+            b = kendi.alive("B").length;
+            if ((!(a) || !(b)))
+            {
+                kendi.finishBannerPoint((a ? "A" : (b ? "B" : "D")));
+            }
+            return;
+        }
+        if (kendi.lsActive())
+        {
+            aU = kendi.units.find(fn
+            { x=arg0;
+                return x.side === "A";
+            });
+            bU = kendi.units.find(fn
+            { x=arg0;
+                return x.side === "B";
+            });
+            if (((aU && bU) && ((aU.lastStand && !(bU.alive)) || (bU.lastStand && !(aU.alive)))))
+            {
+                okA = (bU.lsOverkill || 0);
+                okB = (aU.lsOverkill || 0);
+                aU.lastStand = Yanlis;
+                bU.lastStand = Yanlis;
+                return kendi.finish((okA === okB ? "D" : (okA > okB ? "A" : "B")));
+            }
+        }
+        if (!(kendi.alive("A").length))
+        {
+            return kendi.finish("B");
+        }
+        if (!(kendi.alive("B").length))
+        {
+            if ((kendi.wave + 1) < kendi.waves.length)
+            {
+                kendi.spawnWave();
+            }
+            else 
+            {
+                kendi.finish("A");
+            }
+        }
+        return;
+    },
+        "bannerTimeoutWinner", fn
+    {
+        score = fn
+        { side=arg0;
+            team = kendi.units.filter(fn
+            { u=arg0;
+                return (u.side === side && (side === "A" || u.wave === kendi.wave));
+            });
+            return (team.reduce(fn
+            { n=arg0; u=arg1;
+                return (n + (u.alive ? (Math.max(0, u.hp) / Math.max(1, u.maxHp)) : 0));
+            }, 0) / Math.max(1, team.length));
+            return;
+        };
+        a = score("A");
+        b = score("B");
+        return (Math.abs((a - b)) <= 1e-9 ? "D" : (a > b ? "A" : "B"));
+    },
+        "finishBannerPoint", fn
+    { w=arg0;
+        kendi.bannerResults = [...kendi.bannerResults, w];
+        kendi.events.push({t: "bannerPoint", n: kendi.wave, winner: w});
+        if ((kendi.wave + 1) < kendi.waves.length)
+        {
+            foreach (V oge in Gez(kendi.alive("B")))
+            {
+                V u = oge;
+                {
+                    u.alive = Yanlis;
+                    u.hp = 0;
+                    u.st = [];
+                }
+            }
+            kendi.spawnWave();
+        }
+        else 
+        {
+            a = kendi.bannerResults.filter(fn
+            { x=arg0;
+                return x === "A";
+            }).length;
+            b = kendi.bannerResults.filter(fn
+            { x=arg0;
+                return x === "B";
+            }).length;
+            kendi.finish((a >= 2 ? "A" : (b >= 2 ? "B" : "D")));
+        }
+        return;
+    },
+        "finish", fn
+    { w=arg0;
+        kendi.over = w;
+        kendi.pending = Bos;
+        kendi.events.push({t: "end", winner: w});
+        return;
+    },
+        "summary", fn
+    {
+        boss = kendi.units.find(fn
+        { u=arg0;
+            return u.boss;
+        });
+        return {winner: kendi.over, turns: kendi.turns, wave: kendi.wave, deaths: kendi.units.filter(fn
+        { u=arg0;
+            return (u.side === "A" && !(u.alive));
+        }).length, kills: kendi.kills, hpFrac: fn
+        {
+            a = kendi.units.filter(fn
+            { u=arg0;
+                return u.side === "A";
+            });
+            mx = a.reduce(fn
+            { s=arg0; u=arg1;
+                return (s + u.maxHp);
+            }, 0);
+            return (mx ? (Math.round(((1000 * a.reduce(fn
+            { s=arg0; u=arg1;
+                return (s + (u.alive ? Math.max(0, u.hp) : 0));
+            }, 0)) / mx)) / 1000) : 0);
+            return;
+        }(), bossDamage: (boss ? (1 - (boss.hp / boss.maxHp)) : 0), ...(kendi.bdw ? {bdw: {pts: {...kendi.bdw.pts}, dmg: {...kendi.bdw.dmg}, round: kendi.bdw.round, monDown: kendi.bdw.monDown}} : {}), ...(kendi.bannerResults ? {bannerResults: [...kendi.bannerResults]} : {}), ...kendi.potsUsed()};
+        return;
+    },
+        "potsUsed", fn
+    {
+        us = kendi.units.filter(fn
+        { u=arg0;
+            return (u.side === "A" && u.potHp !== undef);
+        });
+        return (us.length ? {pots: {hp: us.reduce(fn
+        { a=arg0; u=arg1;
+            return (a + u.usedHp);
+        }, 0), mp: us.reduce(fn
+        { a=arg0; u=arg1;
+            return (a + u.usedMp);
+        }, 0)}} : {});
+        return;
+    });
+}
+// battle · 93
+V Kural_battle_kindOf(V kendi, V[] girdi)
+{ S=arg0;
+    if (S.fx.some(fn
+    { f=arg0;
+        return f.k === "revive";
+    }))
+    {
+        return "revive";
+    }
+    friendly = ((S.target === "ally" || S.target === "allies") || S.target === "self");
+    if ((friendly && S.fx.some(fn
+    { f=arg0;
+        return f.k === "heal";
+    })))
+    {
+        return "heal";
+    }
+    if (friendly)
+    {
+        return "buff";
+    }
+    return "attack";
+}
+// battle · 1396
+V Kural_battle_replay(V kendi, V[] girdi)
+{ setup=arg0;
+    var baslangic = OncekiKurallar(setup);
+    if(baslangic!=null)return baslangic.Kural_battle_replay(kendi,girdi); actions=arg1; sink=arg2; nz=arg3;
+    if (((!(Array.isArray(actions)) || actions.length > (setup.turnCap + (4 * POT.cap))) || (nz && (!(Array.isArray(nz)) || nz.length !== actions.length))))
+    {
+        return {ok: Yanlis, reason: "bad-actions"};
+    }
+    b = Yeni(Battle, setup);
+    r = b.advance();
+    i = 0;
+    if (sink)
+    {
+        sink(b, r.events);
+    }
+    try
+    {
+        while (!(r.over))
+        {
+            if (i >= actions.length)
+            {
+                return {ok: Yanlis, reason: "incomplete"};
+            }
+            (r = b.advance(actions[i], (nz ? nz[i] : undef)));
+            SonraArtir(ref i);
+            if (sink)
+            {
+                sink(b, r.events);
+            }
+        }
+    }
+    catch (Exception hata)
+    {
+        V e = HataVerisi(hata);
+        if (Ornek(e, BattleError))
+        {
+            return {ok: Yanlis, reason: e.code};
+        }
+        throw Hata(e);
+    }
+    if (i !== actions.length)
+    {
+        return {ok: Yanlis, reason: "extra-actions"};
+    }
+    return {ok: Dogru, summary: b.summary()};
+}
+// battle · 1415
+V Kural_battle_autoPlay(V kendi, V[] girdi)
+{ setup=arg0;
+    b = Yeni(Battle, setup);
+    actions = [];
+    r = b.advance();
+    while (!(r.over))
+    {
+        c = b.autoChoice();
+        actions.push(c);
+        (r = b.advance(c));
+    }
+    return {summary: b.summary(), actions: actions};
+}
+// battle · 1423
+V Kural_battle_a70DaggerAttack(V kendi, V[] girdi)
+{ atk=arg0; hp=arg1; L=arg2;
+    A = [0, 5, 9.46, 13, 14.54, 15.22, 19.34, 22.34, 30, 50];
+    H = [0, 25, 38.28, 45.66, 49.4, 58.48, 67.06, 78.86, 100, 180];
+    grid = [[0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [4.35, 5.825, 6.4608, 7.085, 7.085, 7.75, 7.75, 7.75, 7.75, 7.75], [8.2302, 8.2302, 8.2302, 8.646, 8.646, 11.656604, 11.656604, 12.9316, 14.663, 14.663], [9.885, 9.885, 9.885, 9.885, 9.885, 12.895604, 14.4966, 16.85, 16.85, 20.15], [12.6498, 12.6498, 12.6498, 12.6498, 12.6498, 13.434604, 15.0356, 19.714345, 19.714345, 22.537], [13.2414, 13.2414, 14.2742, 14.2742, 14.2742, 14.2742, 15.2736, 19.952345, 19.952345, 23.591], [16.8258, 16.8258, 16.8258, 16.9502, 16.9502, 16.9502, 16.9502, 21.394345, 21.394345, 28.503], [19.4358, 19.4358, 19.4358, 19.573, 20.0966, 20.0966, 20.0966, 22.444345, 22.444345, 29.853], [26.1, 26.1, 26.1, 26.1, 26.1, 26.1, 27.0884, 27.0884, 27.0884, 36.5], [43.5, 43.5, 43.5, 43.5, 43.5, 43.5, 43.5, 43.5, 43.5, 43.5]];
+    a = Math.max(0, atk);
+    h = Math.max(0, hp);
+    level = Math.max(21, L);
+    x = Math.min(A.at(-1), (a / level));
+    y = Math.min(H.at(-1), (h / level));
+    i = (A.findIndex(fn
+    { v=arg0; k=arg1;
+        return (k > 0 && x <= v);
+    }) - 1);
+    j = (H.findIndex(fn
+    { v=arg0; k=arg1;
+        return (k > 0 && y <= v);
+    }) - 1);
+    t = ((x - A[i]) / (A[(i + 1)] - A[i]));
+    q = ((y - H[j]) / (H[(j + 1)] - H[j]));
+    lo = ((grid[i][j] * (1 - q)) + (grid[i][(j + 1)] * q));
+    hi = ((grid[(i + 1)][j] * (1 - q)) + (grid[(i + 1)][(j + 1)] * q));
+    lattice = ((level * ((lo * (1 - t)) + (hi * t))) + Math.max(0, (a - (level * A.at(-1)))));
+    w47 = (Math.min(1, ((L - 20) / 10)) * Math.max(0, Math.min(1, ((65 - L) / 10))));
+    old = (a + ((0.55 * w47) * Math.max(0, Math.min(a, ((h / 5) - a)))));
+    w = Math.max(0, (1 - (Math.abs((L - 50)) / 10)));
+    return ((old * (1 - w)) + (lattice * w));
+}
+V Veri_battle_A55_SKILL_DAMAGE_1() => JsonOku("{\"hucum6\":0.67,\"hucum7\":0.775,\"hucum8\":0.775,\"hucum9\":0.775,\"hucum10\":0.475,\"hucum11\":0.7,\"hucum12\":0.58,\"hucum13\":0.43,\"hucum14\":0.43,\"yaran_um1\":0.4,\"yaran_um2\":0.67,\"yaran_um3\":0.4,\"hancer1\":0.8,\"hancer2\":0.85,\"hancer3\":0.9,\"hancer7\":1.18,\"hancer8\":1.2,\"hancer10\":1.2,\"hancer13\":1.2,\"agu_um3\":1.15,\"yay1\":0.85,\"yay5\":0.85,\"yay11\":0.85,\"yay13\":0.85,\"nisanci_um1\":0.8,\"ates8\":1.15,\"ates9\":1.12,\"ates13\":1.12,\"alaz_um1\":1.12,\"alaz_um2\":1.08,\"yildirim11\":0.88,\"yildirim13\":0.92,\"boran_um2\":0.9}");
+    }
+}
+

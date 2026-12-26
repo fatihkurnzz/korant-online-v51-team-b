@@ -1,0 +1,66 @@
+# Astra'ya verilecek metin
+
+Aşağıdaki çizginin altını kopyalayıp ZIP dosyasıyla birlikte Astra'ya gönder.
+
+---
+
+Sana **Korant Online** oyununun bütün kural ve veri dosyasını veriyorum. Görevin, bu oyunun **strateji, savaş, yetenek ve eşya sistemini birebir aynı davranacak biçimde kurmak**.
+
+## Görev paylaşımı
+- Bu pakette **görsel yoktur**: resim, model, ikon, animasyon, efekt, ekran düzeni ya da renk bilgisi bulamazsın. Bunların hepsini sen tasarlayacaksın.
+- Pakette şunlar da **yoktur**: hikâye metinleri, görev zinciri, pazar, klan yönetimi, maden, balık, günlük ödüller, sohbet ve satın alma. Bunlar istenirse bana sor.
+- Buradaki sayılar, kurallar, adlar ve kimlikler ise **değişmeyecek**. Kendi yorumunla denge ayarı yapma, yetenek ekleme ya da çıkarma, sayı yuvarlama.
+- Pakette olmayan ya da çelişen bir şey görürsen uydurma. Not al ve bana sor.
+
+## Oyun
+Mobil, **sıra tabanlı** rol yapma oyunu. Her birimin sıra sayacı vardır; sırası gelen tek hamle yapar. Beklemeler ve durum süreleri tur sayar, saniye değil. 2 halk, 4 sınıf, 8 uzmanlık, en yüksek seviye 65.
+
+## Okuma sırası
+1. `01_OYUN_VE_STRATEJI.md`: oyunun mantığı ve uzmanlıkların oynanışı
+2. `02_SAVAS_KURALLARI.md`: sıra, hedef, hasar formülü, elementler, dirençler, bütün durumlar
+3. `03_ESYALAR.md`: eşyalar, statlar, yükseltme
+4. `04_SINIFLAR_VE_YETENEKLER.md`: nitelikler, karakter formülleri, uzmanlıklar, bütün yetenekler
+5. `05_YARATIKLAR_BOLGELER.md`: yaratıklar ve bölümler
+6. `06_DUELLO_EKI.md`: bire bir savaşın ek denge çarpanları (en son, isteğe bağlı)
+7. `07_ACIK_SORULAR.md`: bana sorman gereken noktalar
+8. `08_DENGE_OLCUMU.md`: bugünkü dengenin ölçümü. Yalnız bilgidir, **kendiliğinden uygulama**
+
+Sonra `veri/` klasöründeki JSON dosyalarını oyununun veri kaynağı yap. Değerleri elle yeniden yazma, dosyadan yükle.
+
+## Yanlış anlaşılması en kolay kurallar
+1. **Element direnci yüzde değil puandır:** 1 puan = %0,35, 20 puan = %7. Ateş, yıldırım, buz, zehir ve büyü direnci için geçerlidir. Silah savunmaları (kılıç, balta, mızrak, hançer, ok, topuz, asa) ise yüzdedir.
+2. **Yıldırım direnci iki iş yapar:** yıldırım hasarını ve yıldırımla kilitlenme şansını aynı oranda düşürür. %5 şans, 20 puan dirençte %4,65 olur.
+3. **Ateş / Yıldırım Direnci yetenekleri** eşya direncinin %40 tavanına girmez; kalan hasara ayrıca çarpılır.
+4. **Zırh** güçlendirmesi düz savunmadır, yalnız fiziksele işler, birikmez ve Kırık Zırh gelince silinir.
+5. **Saldırı Artışı** yalnız fiziksel hasarı %20 artırır. **Güçlenme** ise saldırı ve büyüyü %30 artırır.
+6. **Savaşçıda Güç**, silahın saldırısıyla çarpılır: her puan silah saldırısının %3,156'sı. Dağıtılan puan, eşya ve Güç Artışı için aynıdır.
+7. **Dayanıklılık:** dağıtılan her puan 15 can; eşyadan gelen puan sınıf ve seviyeye göre başka bir tabloya bakar.
+8. **Durumlar birikmez**, süre ve değerin büyüğü kalır. Süre, durumu taşıyanın kendi turlarıyla azalır.
+9. **Körlük** turla değil kullanılan yetenekle azalır; yalnız tek hedefli yeteneği şaşırtır.
+10. **Görünmezlik** düşmana yetenek kullanınca biter; toplu ve rastgele yetenek görünmeze değer.
+11. **Resurrection:** %60 can ve %60 mana, eski beklemeler sürer, o tur oynayamaz ama vurulabilir.
+12. **Hız askıdadır:** herkes eşit sıklıkta oynar.
+13. Kuşanma şartını tutmayan eşya hiçbir değer vermez.
+14. **Verilen hasardan mana** (`mpRec`): manayı vuran kazanır, vurulan değil.
+15. **Eşsiz eşya erken takılabilir**, bu bir hata değildir. Çok nadir düşer ve yükseltmesi zordur: eşsiz +5, normal +7 ile aynı emek olmalıdır. Hangi eşyaların eşsiz sayıldığı `03_ESYALAR.md` 3.11'dedir.
+16. **Su verme kaldırıldı.** `suVerilmis: true` satırları yalnız eski kayıtlar içindir; yeni oyuncu bu satırları hiç görmez.
+17. Açıklama metni ile `etkiler` alanı çelişirse `etkiler` doğrudur.
+
+## Yapım sırası
+1. Veriyi yükle, sayıları `veri/SAYIM.json` ile karşılaştır.
+2. Karakter hesabını kur. `dogrulama/karakter_ornekleri.json` içindeki 120 karakterde can, saldırı, büyü, savunma, kritik, mana ve dirençler **aynı** çıkmalı.
+3. Hasar, durum, şifa ve hedef kurallarını kur. `dogrulama/hamle_ornekleri.json` içindeki 1.225 hamlede hasar, emilen kalkan, şifa, durum, süre ve değerler **aynı** çıkmalı.
+4. Sıra, tur başı, tur sonu, dalga, iksir ve yoldaşı ekle. `dogrulama/ornek_savaslar.json` içindeki üç savaşı hamle hamle izle.
+5. Eşya yükseltme, parçalama, düşme, tüccar, seviye ve puan dağıtımını ekle. Su verme ve tozdan taş yapımı **yoktur**.
+6. Yaratıkları, bölümleri ve otomatik savaşı ekle.
+7. En son görselleri bağla. Görseller hesabı değiştirmez; hesap önce biter, ekran sonucu gösterir.
+
+`dogrulama/korant_hesap.py` kuralların çalışan örneğidir. `python3 dogrulama/dogrula.py` komutu onu örneklerle karşılaştırır ve "0 fark" yazar. Kendi kodunu aynı örneklerle sına.
+
+## Bitti sayılması için
+- 349 eşya ve 10.216 eşya satırı, 154 oyuncu yeteneği, 33 durum, 146 yaratık, 100 bölüm yüklü.
+- 120 karakter ve 1.225 hamle örneğinde fark yok.
+- Kapalı ve silinmiş yetenekler (`veri/yetenekler_kapali.json`) oyunda görünmüyor.
+- `07_ACIK_SORULAR.md` maddelerini bana sordun.
+
+Başlamadan önce paketi okuduğunu, saydığın eşya ve yetenek sayısını ve varsa ilk sorularını kısaca yaz.

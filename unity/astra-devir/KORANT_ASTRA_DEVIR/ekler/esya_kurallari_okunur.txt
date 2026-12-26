@@ -1,0 +1,1926 @@
+// Oyunun C# kural kodundan OTOMATİK okunur çeviri. Başvuru içindir, çalıştırılmaz; sözdizimi yaklaşıktır.
+// Fonksiyon içindeki "return;" o fonksiyondan çıkıldığını gösterir.
+// "D(3)" gibi sarmalar kaldırıldı; Olur/Yazi gibi yardımcılar sadeleştirildi. Görsel alanlar çıkarıldı.
+// Yetenek ve eşya DEĞERLERİ için bu dosyaya değil veri/ klasörüne bak: kullanıcının son değişiklikleri veri/ içindedir.
+
+// Korant Online V51  ·  Vahran Destanı
+namespace Korant.Motor
+{
+    internal sealed partial class Kurallar
+    {
+V SLOTS;
+V SLOT_KEYS;
+V GRADES;
+V G_UNIQUE;
+V TIERS;
+V WEAPON_CLASS;
+V ELEMENTS;
+V RES_KEYS;
+V resKey;
+V COEF_KEYS;
+V isCoef;
+V WEAPON_FX;
+V WFX_PCT;
+V POISON_MIN;
+V weaponFx;
+V COEF;
+V r4;
+V WEAPONS;
+V KO_EXEMPT;
+V KO_SCALE;
+V WEAPON_NAMES;
+V hasTier;
+V CLASS_WC;
+V STARTER;
+V STARTER_WEAPONS;
+V starterBases;
+V ARMOR_NAMES;
+V ARMOR_SETS;
+V ARMOR_TYPES;
+V ARMOR_SLOTS;
+V ARMOR_DEF_K;
+V PIECE_W;
+V JEWEL_NAMES;
+V JEWELS;
+V MAGE_JEWEL_LINES;
+V MJ;
+V MJ_NAME;
+V UNIQUES;
+V uniqueStats;
+V ARMOR_COEF;
+V NECK_ROT;
+V RING_ROT;
+V baseCoefs;
+V uniqueCoefs;
+V MAIN_K;
+V mulMain;
+V ADD_J;
+V LEAN;
+V leanJ;
+V applyLean;
+V VAR_OF;
+V variantIds;
+V cache;
+V itemBase;
+V gradeOf;
+V minPlus;
+V islenmemis;
+V normItem;
+V gi;
+V MAX_PLUS;
+V maxPlusOf;
+V KO_LEGACY_PLUS;
+V equipPlusCap;
+V SAFE_PLUS;
+V UP_CHANCE;
+V UP_BREAK;
+V UP_STONES;
+V PLUS_MULT;
+V EMBER_MULT;
+V FOG_UP;
+V STONES;
+V G_VALUE;
+V G_FEE;
+V stoneGrade;
+V upOdds;
+V upChance;
+V upFee;
+V effP;
+V dustYield;
+V TOZ_TAS;
+V tozTas;
+V PARCALA_AKCE;
+V parcalaBeklenen;
+V parcalaSonuc;
+V sellPrice;
+V REFORGE;
+V SCALED;
+V L8;
+V SPECIAL;
+V KO_ARMOR_SHARE;
+V KO_PIECE;
+V KO_PIECE_M;
+V KO_RQ_OFF;
+V KO_BONUS;
+V L10;
+V KO_ARMOR;
+V KO_ARMOR_IDS;
+V PAPER_REST;
+V PAPER;
+V PAPER_IDS;
+V ALLW;
+V R3;
+V KO_JEWELS;
+V KO_JEWEL_IDS;
+V KO_JEWEL_NEW;
+V atP;
+V MP_REC;
+V SP_KEYS;
+V SP_REFORGE;
+V specialStats;
+V rqAt;
+V rqOf;
+V RQ_LABEL;
+V meetsRq;
+V BOW_TYPES;
+V BOW_ATK;
+V STAFF_MAG;
+V staffMagK;
+V mainStats;
+V hamAnaDeger;
+V itemStats;
+V HIZ_ASKIDA;
+V SUB_V;
+V SUBS;
+V SUB_KEYS;
+V SUB_N;
+V subCount;
+V SUB_UP;
+V SUB_FLAT;
+V hash32;
+V seedOf;
+V newSeed;
+V subRng;
+V subRoll;
+V subsOf;
+V fmtSub;
+V SET_FX;
+V SET_MAIN;
+V SET_MAIN_NAME;
+V CLS_I;
+V setBonus;
+V SET_PIECES;
+V fmtSetFx;
+V setsOf;
+V setMods;
+V IL;
+V itemScore;
+V itemName;
+V equipSlots;
+V STAT_LABEL;
+V reforgePreview;
+V fmtPct;
+V fmtStat;
+V fmtRate;
+V oneIn;
+V tierForLevel;
+V commonPool;
+V DROP_FAMILY;
+V GROUPS;
+V gearGroups;
+V pickGear;
+V gearDropTier;
+V gearShare;
+V refPrice;
+V isTradable;
+V allBases;
+void Bagla_items()
+{
+    weaponFx = Kural_items_weaponFx;
+    baseCoefs = Kural_items_baseCoefs;
+    uniqueCoefs = Kural_items_uniqueCoefs;
+    leanJ = Kural_items_leanJ;
+    itemBase = Kural_items_itemBase;
+    upOdds = Kural_items_upOdds;
+    specialStats = Kural_items_specialStats;
+    staffMagK = Kural_items_staffMagK;
+    mainStats = Kural_items_mainStats;
+    hamAnaDeger = Kural_items_hamAnaDeger;
+    itemStats = Kural_items_itemStats;
+    subRng = Kural_items_subRng;
+    subsOf = Kural_items_subsOf;
+    setBonus = Kural_items_setBonus;
+    setsOf = Kural_items_setsOf;
+    setMods = Kural_items_setMods;
+    equipSlots = Kural_items_equipSlots;
+    fmtRate = Kural_items_fmtRate;
+    commonPool = Kural_items_commonPool;
+    gearGroups = Kural_items_gearGroups;
+    gearShare = Kural_items_gearShare;
+}
+void Kur_items()
+{
+    Kur_items_0();
+    Kur_items_1();
+    Kur_items_2();
+    Kur_items_3();
+    Kur_items_4();
+    Kur_items_5();
+    Kur_items_6();
+}
+void Kur_items_0()
+{
+    // items · 9
+    SLOTS = {wr: "Sağ El", wl: "Sol El", helm: "Baş", chest: "Gövde", legs: "Omuz", gloves: "El", boots: "Ayak", ear1: "Küpe", ear2: "Küpe", neck: "Kolye", ring1: "Yüzük", ring2: "Yüzük", belt: "Kemer"};
+    // items · 13
+    SLOT_KEYS = Object.keys(SLOTS);
+    // items · 17
+    GRADES = [{name: "Standart", mult: 1, coef: 1}, {name: "Nadir", mult: 1.3, coef: 1.5}, {name: "Eşsiz", mult: 1, coef: 1}];
+    // items · 22
+    G_UNIQUE = 2;
+    // items · 24
+    TIERS = Veri_items_TIERS_1();
+    // items · 40
+    WEAPON_CLASS = {sword: "Kılıç", axe: "Balta", spear: "Mızrak", dagger: "Hançer", bow: "Ok", mace: "Topuz", staff: "Asa"};
+    // items · 41
+    ELEMENTS = {fire: "Ateş", ice: "Buz", bolt: "Yıldırım"};
+    // items · 42
+    RES_KEYS = [...Object.keys(WEAPON_CLASS), ...Object.keys(ELEMENTS), "poison", "magic"];
+    // items · 43
+    resKey = fn
+    { k=arg0;
+        return (("r" + k[0].toUpperCase()) + k.slice(1));
+    };
+    // items · 44
+    COEF_KEYS = [...RES_KEYS.map(resKey), "pen"];
+    // items · 45
+    isCoef = fn
+    { k=arg0;
+        return COEF_KEYS.includes(k);
+    };
+    // items · 50
+    // items · 56
+    WFX_PCT = 0.01;
+    POISON_MIN = 7;
+    // items · 67
+    COEF = {minTier: 3, resCap: 0.4, penCap: 0.5, res: fn
+    { t=arg0;
+        return (0.02 + (0.005 * (t - 3)));
+    }, pen: fn
+    { t=arg0;
+        return (0.02 + (0.005 * (t - 3)));
+    }};
+    // items · 68
+    r4 = fn
+    { v=arg0;
+        return (Math.round((v * 10000)) / 10000);
+    };
+    // items · 72
+    WEAPONS = {sword: {name: "Kılıç", cls: ["warrior"], hands: 1, slots: ["wr", "wl"], wc: "sword", penK: 1, stats: fn
+    { t=arg0;
+        return {atk: (10 + (9 * t))};
+    }}, axe1: {name: "Balta", cls: ["warrior"], hands: 1, slots: ["wr", "wl"], wc: "axe", penK: 1.3, stats: fn
+    { t=arg0;
+        return {atk: (10 + (9 * t))};
+    }}, spear1: {name: "Tek El Mızrak", cls: ["warrior"], hands: 1, slots: ["wr", "wl"], wc: "spear", penK: 1.1, stats: fn
+    { t=arg0;
+        return {atk: (10 + (9 * t))};
+    }}, club1: {name: "Tek El Topuz", cls: ["warrior"], hands: 1, slots: ["wr", "wl"], wc: "mace", penK: 1, stats: fn
+    { t=arg0;
+        return {atk: (10 + (9 * t))};
+    }}, sword2: {name: "Çift El Kılıç", cls: ["warrior"], hands: 2, slots: ["wr"], wc: "sword", penK: 1.1, stats: fn
+    { t=arg0;
+        return {atk: (16 + (14 * t)), crit: 0.02};
+    }}, axe2: {name: "Çift El Balta", cls: ["warrior"], hands: 2, slots: ["wr"], wc: "axe", penK: 1.4, stats: fn
+    { t=arg0;
+        return {atk: (17 + (15 * t))};
+    }}, spear: {name: "Mızrak", cls: ["warrior"], hands: 2, slots: ["wr"], wc: "spear", penK: 1.2, stats: fn
+    { t=arg0;
+        return {atk: (15 + (13 * t)), spd: 2};
+    }}, lance: {name: "Uzun Mızrak", cls: ["warrior"], hands: 2, slots: ["wr"], wc: "spear", penK: 1, stats: fn
+    { t=arg0;
+        return {atk: (17 + (15 * t)), hp: (10 + (8 * t))};
+    }}, mace2: {name: "Çift El Topuz", cls: ["warrior"], hands: 2, slots: ["wr"], wc: "mace", penK: 1, stats: fn
+    { t=arg0;
+        return {atk: (14 + (12 * t)), def: (2 + (2 * t))};
+    }}, dagger: {name: "Hançer", cls: ["rogue"], hands: 1, slots: ["wr", "wl"], wc: "dagger", penK: 0.6, stats: fn
+    { t=arg0;
+        return {atk: (7 + (6 * t)), crit: 0.01};
+    }}, bow: {name: "Yay", cls: ["rogue"], hands: 2, slots: ["wr"], wc: "bow", penK: 1.2, stats: fn
+    { t=arg0;
+        return {atk: (14 + (12 * t)), spd: 3};
+    }}, xbow: {name: "Arbalet", cls: ["rogue"], hands: 2, slots: ["wr"], wc: "bow", penK: 1.5, from: 1, stats: fn
+    { t=arg0;
+        return {atk: (14 + (12 * t)), spd: 1};
+    }}, mace: {name: "Gürz", cls: ["priest"], hands: 1, slots: ["wr", "wl"], wc: "mace", penK: 0.8, stats: fn
+    { t=arg0;
+        return {atk: (8 + (7 * t)), mag: (9 + (8 * t))};
+    }}, pclub: {name: "Şifacı Topuzu", cls: ["priest"], hands: 1, slots: ["wr", "wl"], wc: "mace", penK: 0.8, stats: fn
+    { t=arg0;
+        return {atk: (8 + (7 * t)), mag: (9 + (8 * t))};
+    }}, pstaff: {name: "Şifacı Asası", cls: ["priest"], hands: 1, slots: ["wr", "wl"], wc: "mace", penK: 0.8, stats: fn
+    { t=arg0;
+        return {atk: (8 + (7 * t)), mag: (9 + (8 * t))};
+    }}, staff: {name: "Asa", cls: ["mage"], hands: 2, slots: ["wr"], wc: "staff", penK: 1.2, stats: fn
+    { t=arg0;
+        return {mag: (17 + (15 * t)), elx: (7 + (12 * t))};
+    }}, shield: {name: "Kalkan", cls: ["warrior", "priest"], hands: 1, slots: ["wl"], stats: fn
+    { t=arg0;
+        return {def: (6 + (5 * t)), hp: (30 + (25 * t))};
+    }}};
+    // items · 93
+    KO_EXEMPT = Yeni(Set, ["w:dagger:7"]);
+    // items · 94
+    KO_SCALE = {atk: 0.7, mace: {atk: 0.65, mag: 0.65}, pclub: {atk: 0.65, mag: 0.65}, pstaff: {atk: 0.65, mag: 0.65}, staff: {mag: 0.5, elx: 0.65}};
+    // items · 95
+    foreach (V oge in Gez(Object.entries(WEAPONS)))
+    {
+        V ayir = oge;
+        V type = ayir[0];
+        V W = ayir[1];
+        {
+            if (type === "shield")
+            {
+                continue;
+            }
+            S0 = W.raw = W.stats;
+            k = (KO_SCALE[type] || {atk: KO_SCALE.atk});
+            W.stats = fn
+            { t=arg0;
+                s = S0(t);
+                foreach (V oge in AlanAdlari(k))
+                {
+                    V key = oge;
+                    {
+                        if (s[key])
+                        {
+                            s[key] = (Math.round(((s[key] * k[key]) * 100)) / 100);
+                        }
+                    }
+                }
+                return s;
+            };
+        }
+    }
+    // items · 100
+    WEAPON_NAMES = Veri_items_WEAPON_NAMES_3();
+    // items · 116
+    foreach (V oge in AlanAdlari(WEAPONS))
+    {
+        V k = oge;
+        {
+            WEAPONS[k].names = WEAPON_NAMES[k];
+        }
+    }
+    // items · 118
+    hasTier = fn
+    { type=arg0; t=arg1;
+        return !(!(((WEAPONS[type] && TIERS[t]) && WEAPON_NAMES[type]?varsa => varsa[t])));
+    };
+    // items · 120
+    CLASS_WC = {warrior: "sword", rogue: "dagger", priest: "mace", mage: "staff"};
+    // items · 125
+    STARTER = {t: 1.2, mult: 1.5, req: 5};
+    // items · 126
+    STARTER_WEAPONS = Veri_items_STARTER_WEAPONS_4();
+    // items · 132
+    starterBases = fn
+    {
+        return Object.keys(STARTER_WEAPONS).map(fn
+        { k=arg0;
+            return ("s:" + k);
+        });
+    };
+    // items · 135
+    ARMOR_NAMES = Veri_items_ARMOR_NAMES_5();
+    // items · 177
+    ARMOR_SETS = Object.fromEntries(Object.entries(ARMOR_NAMES).map(fn
+    {
+        V ayir = Girdi(girdi, 0);
+        c = ayir[0];
+        L = ayir[1];
+        return [c, L.map(fn
+        { x=arg0;
+            return x[0];
+        })];
+    }));
+    // items · 179
+    ARMOR_TYPES = Veri_items_ARMOR_TYPES_6();
+    // items · 185
+    ARMOR_SLOTS = ["helm", "chest", "legs", "gloves", "boots"];
+    // items · 186
+    ARMOR_DEF_K = 2;
+    // items · 187
+    PIECE_W = {helm: 0.6, chest: 1, legs: 0.8, gloves: 0.5, boots: 0.5};
+    // items · 189
+    JEWEL_NAMES = Veri_items_JEWEL_NAMES_7();
+    // items · 195
+    JEWELS = {ear: {name: "Küpe", slots: ["ear1", "ear2"], stats: fn
+    { t=arg0;
+        return {hp: (25 + (20 * t))};
+    }}, neck: {name: "Kolye", slots: ["neck"], stats: fn
+    { t=arg0;
+        return {atk: (3 + (3 * t)), mag: (3 + (3 * t))};
+    }}, ring: {name: "Yüzük", slots: ["ring1", "ring2"], stats: fn
+    { t=arg0;
+        return {atk: (2 + (2.5 * t)), mag: (2 + (2.5 * t))};
+    }}, belt: {name: "Kemer", slots: ["belt"], stats: fn
+    { t=arg0;
+        return {def: (3 + (2.5 * t)), hp: (15 + (12 * t))};
+    }}};
+    // items · 204
+    MAGE_JEWEL_LINES = {};
+    // items · 205
+    MJ = {ear: [3, 3, 2, 2, 0.02, 0.01], neck: [4, 4, 3, 3, 0.03, 0.02], ring: [3, 3, 2, 2, 0.02, 0.01]};
+    // items · 206
+    MJ_NAME = {ear: "Küpesi", neck: "Kolyesi", ring: "Yüzüğü"};
+}
+void Kur_items_1()
+{
+    // items · 207
+    foreach (V oge in Gez(Object.entries(MAGE_JEWEL_LINES)))
+    {
+        V ayir = oge;
+        V line = ayir[0];
+        V ayir = ayir[1];
+        V el = ayir[0];
+        V title = ayir[1];
+        {
+            foreach (V oge in Gez(Object.entries(MJ)))
+            {
+                V ayir = oge;
+                V slot = ayir[0];
+                V ayir = ayir[1];
+                V a = ayir[0];
+                V b = ayir[1];
+                V c = ayir[2];
+                V d = ayir[3];
+                V burn = ayir[4];
+                V lock = ayir[5];
+                {
+                    pure = (line === "kor" || line === "simsek");
+                    JEWELS[Metin("", line, "_", slot, "")] = {name: Metin("", title, " ", MJ_NAME[slot], ""), slots: JEWELS[slot].slots, cls: ["mage"], mageLine: line, stats: fn
+                    { t=arg0;
+                        return {el: (pure ? (a + (b * t)) : (c + (d * t))), ...(pure ? {} : (el === "fire" ? {burnPct: burn} : {lock: lock}))};
+                    }};
+                    JEWEL_NAMES[Metin("", line, "_", slot, "")] = TIERS.map(fn
+                    { T=arg0;
+                        return Metin("", T.gem, " ", title, " ", MJ_NAME[slot], "");
+                    });
+                }
+            }
+        }
+    }
+    // items · 216
+    UNIQUES = Veri_items_UNIQUES_8();
+    // items · 257
+    // items · 263
+    uniqueStats = fn
+    { U=arg0;
+        t = ((U.req / 10) + 1.8);
+        base = (U.type ? WEAPONS[U.type] : JEWELS[U.jewel]).stats(t);
+        out = {};
+        foreach (V oge in AlanAdlari(base))
+        {
+            V k = oge;
+            {
+                out[k] = (k === "crit" ? (base[k] * 3) : (k === "spd" ? base[k] : Math.round((base[k] * 1.5))));
+            }
+        }
+        return out;
+    };
+    // items · 272
+    ARMOR_COEF = {helm: "mace", chest: "sword", legs: "axe", gloves: "dagger", boots: "bow"};
+    // items · 273
+    NECK_ROT = ["dagger", "sword", "axe", "bow", "mace"];
+    RING_ROT = ["fire", "bolt", "bolt"];
+    // items · 295
+    MAIN_K = ["atk", "mag", "def", "hp"];
+    // items · 296
+    mulMain = fn
+    { s=arg0; m=arg1;
+        foreach (V oge in Gez(MAIN_K))
+        {
+            V k = oge;
+            {
+                if (VarMi(k, s))
+                {
+                    s[k] = (s[k] * m);
+                }
+            }
+        }
+        return;
+    };
+    // items · 297
+    ADD_J = {atk: fn
+    { t=arg0;
+        return (2 + (1.5 * t));
+    }, mag: fn
+    { t=arg0;
+        return (2 + (1.5 * t));
+    }, hp: fn
+    { t=arg0;
+        return (8 + (7 * t));
+    }, def: fn
+    { t=arg0;
+        return (1 + t);
+    }};
+    // items · 298
+    LEAN = {guc: {name: "Güç", fn: fn
+    { s=arg0;
+        mulMain(s, 1.06);
+        if (s.crit)
+        {
+            s.crit = r4((s.crit * 0.5));
+        }
+        if (s.pen)
+        {
+            s.pen = r4((s.pen * 0.5));
+        }
+        s.spd = ((s.spd || 0) - 1);
+        return;
+    }}, kritik: {name: "Kritik", fn: fn
+    { s=arg0; t=arg1;
+        mulMain(s, 0.95);
+        s.crit = r4((((s.crit || 0) + 0.01) + (0.002 * t)));
+        return;
+    }}, hiz: {name: "Hız", fn: fn
+    { s=arg0; t=arg1;
+        mulMain(s, 0.95);
+        s.spd = (((s.spd || 0) + 1) + Math.floor((t / 3)));
+        return;
+    }}, delme: {name: "Delme", fn: fn
+    { s=arg0;
+        mulMain(s, 0.96);
+        if (s.pen)
+        {
+            s.pen = r4((s.pen * 1.6));
+        }
+        return;
+    }}, siper: {name: "Savunma", fn: fn
+    { s=arg0;
+        if (s.def)
+        {
+            s.def = (s.def * 1.08);
+        }
+        if (s.hp)
+        {
+            s.hp = (s.hp * 0.93);
+        }
+        return;
+    }}, govde: {name: "Can", fn: fn
+    { s=arg0;
+        if (s.hp)
+        {
+            s.hp = (s.hp * 1.08);
+        }
+        if (s.def)
+        {
+            s.def = (s.def * 0.93);
+        }
+        return;
+    }}, cevik: {name: "Çeviklik", fn: fn
+    { s=arg0;
+        mulMain(s, 0.95);
+        s.spd = ((s.spd || 0) + 1);
+        return;
+    }}, direnc: {name: "Direnç", fn: fn
+    { s=arg0;
+        mulMain(s, 0.95);
+        foreach (V oge in AlanAdlari(s))
+        {
+            V k = oge;
+            {
+                if (Desen("^r[A-Z]", "").test(k))
+                {
+                    s[k] = r4((s[k] * 1.6));
+                }
+            }
+        }
+        return;
+    }}, atk: {name: "Saldırı", fn: fn
+    { s=arg0; t=arg1;
+        return leanJ(s, "atk", t);
+    }}, mag: {name: "Büyü", fn: fn
+    { s=arg0; t=arg1;
+        return leanJ(s, "mag", t);
+    }}, hp: {name: "Can", fn: fn
+    { s=arg0; t=arg1;
+        return leanJ(s, "hp", t);
+    }}, def: {name: "Savunma", fn: fn
+    { s=arg0; t=arg1;
+        return leanJ(s, "def", t);
+    }}, crit: {name: "Kritik", fn: fn
+    { s=arg0; t=arg1;
+        mulMain(s, 0.9);
+        s.crit = r4((((s.crit || 0) + 0.006) + (0.0015 * t)));
+        return;
+    }}};
+    // items · 318
+    applyLean = fn
+    { s=arg0; lean=arg1; t=arg2;
+        LEAN[lean].fn(s, t);
+        foreach (V oge in Gez(MAIN_K))
+        {
+            V k = oge;
+            {
+                if (VarMi(k, s))
+                {
+                    s[k] = (Math.round((s[k] * 100)) / 100);
+                }
+            }
+        }
+        return s;
+    };
+    // items · 319
+    VAR_OF = {w: var_W_VAR, a: var_A_VAR, j: var_J_VAR};
+    // items · 321
+    variantIds = fn
+    { b=arg0;
+        V ayir = b.split(":");
+        k = ayir[0];
+        a = ayir[1];
+        c = ayir[2];
+        L = VAR_OF[k]?varsa => varsa[a]?varsa => varsa[c];
+        return [b, ...(L || []).map(fn
+        { _=arg0; i=arg1;
+            return Metin("", b, ":", (i + 1), "");
+        })];
+        return;
+    };
+    // items · 324
+    cache = Yeni(Map);
+    // items · 373
+    gradeOf = fn
+    { b=arg0; g=arg1;
+        return (itemBase(b)?varsa => varsa.unique ? G_UNIQUE : (g >= 1 ? 1 : 0));
+    };
+    // items · 375
+    minPlus = fn
+    { b=arg0;
+        return (itemBase(b)?varsa => varsa.kind === "jewel" ? 0 : 1);
+    };
+    // items · 378
+    islenmemis = fn
+    { x=arg0;
+        return ((!(!(x)) && x.p <= minPlus(x.b)) && !(x.r));
+    };
+    // items · 379
+    normItem = fn
+    { it=arg0;
+        if (!(it))
+        {
+            return it;
+        }
+        g = gradeOf(it.b, it.g);
+        m = minPlus(it.b);
+        return ((it.g !== g || (it.p || 0) < m) ? {...it, g: g, p: Math.max((it.p || 0), m)} : it);
+    };
+    // items · 381
+    gi = fn
+    { it=arg0;
+        return gradeOf(it.b, it.g);
+    };
+    // items · 388
+    MAX_PLUS = 10;
+    // items · 390
+    maxPlusOf = fn
+    { it=arg0;
+        return (SPECIAL[it?varsa => varsa.b]?varsa => varsa.maxP ?? MAX_PLUS);
+    };
+    // items · 395
+    KO_LEGACY_PLUS = 10; // eski kayıtta sınırın üstüne basılmış takı kuşanılmaya devam eder
+    // items · 396
+    equipPlusCap = fn
+    { it=arg0;
+        X = SPECIAL[it?varsa => varsa.b];
+        return (X?varsa => varsa.z ? KO_LEGACY_PLUS : maxPlusOf(it));
+    };
+    // items · 397
+    SAFE_PLUS = 5;
+    // items · 398
+    UP_CHANCE = [1, 1, 1, 0.9, 0.85, 0.6, 0.45, 0.35, 0.25, 0.15];
+    // items · 399
+    UP_BREAK = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
+    // items · 400
+    UP_STONES = [1, 1, 1, 1, 1, 2, 3, 5, 8, 12];
+    // items · 401
+    PLUS_MULT = [1, 1.06, 1.12, 1.18, 1.26, 1.34, 1.44, 1.58, 1.78, 2.05, 2.4];
+    // items · 402
+    EMBER_MULT = 1.2;
+    // items · 403
+    FOG_UP = {rel: 0.05, cap: 0.03};
+    // items · 404
+    STONES = [{name: "Kaba Bileği Taşı", dust: 10, akce: 200}, {name: "İnce Bileği Taşı", dust: 30, akce: 800}, {name: "Usta Bileği Taşı", dust: 90, akce: 3000}];
+    // items · 409
+    G_VALUE = [1, 4, 40];
+    G_FEE = [1, 2, 6];
+}
+void Kur_items_2()
+{
+    // items · 411
+    stoneGrade = fn
+    { it=arg0;
+        return gi(it);
+    };
+    // items · 421
+    upChance = fn
+    { it=arg0;
+        ember = Ilk(Girdi(girdi, 1), ()=>Yanlis);
+        return upOdds(it, {ember: ember}).ok;
+    };
+    // items · 423
+    upFee = fn
+    { it=arg0; p=arg1;
+        return Math.round(withPct(((((40 * (itemBase(it.b).tier + 1)) * (it.p + 1)) * (it.p + 1)) * G_FEE[gi(it)]), (p ? (factionBonus(p.faction).anvilFee + hqPct(p, "demirhane")) : 0)));
+    };
+    // items · 425
+    effP = fn
+    { it=arg0;
+        return Math.max(0, ((it.p || 0) - minPlus(it.b)));
+    };
+    // items · 426
+    dustYield = fn
+    { it=arg0;
+        return Math.round((((2 + itemBase(it.b).tier) * G_VALUE[gi(it)]) * (1 + (effP(it) * 0.5))));
+    };
+    // items · 432
+    TOZ_TAS = 10;
+    // items · 433
+    tozTas = fn
+    { n=arg0;
+        (n = Math.floor((Sayiya(n) || 0)));
+        return (n > 0 ? Math.ceil((n / TOZ_TAS)) : 0);
+    };
+    // items · 434
+    PARCALA_AKCE = 0.2;
+    // items · 435
+    parcalaBeklenen = fn
+    { it=arg0;
+        g = stoneGrade(it);
+        return {g: g, tas: (dustYield(it) / STONES[g].dust), akce: Math.max(1, Math.round((sellPrice(it) * PARCALA_AKCE)))};
+    };
+    // items · 437
+    parcalaSonuc = fn
+    { it=arg0; rand=arg1;
+        b = parcalaBeklenen(it);
+        t = Math.floor(b.tas);
+        return {g: b.g, tas: (t + ((rand && rand() < (b.tas - t)) ? 1 : 0)), akce: b.akce};
+    };
+    // items · 438
+    sellPrice = fn
+    { it=arg0;
+        return Math.round((((10 * (itemBase(it.b).tier + 1)) * G_VALUE[gi(it)]) * (1 + effP(it))));
+    };
+    // items · 441
+    REFORGE = {minPlus: 7, mult: 1.6, stones: 10, fee: fn
+    { it=arg0;
+        return (2000 * (itemBase(it.b).tier + 1));
+    }};
+    // items · 442
+    SCALED = ["atk", "mag", "def", "hp", "fire", "bolt", "elx"];
+    // items · 449
+    L8 = fn
+    { a=arg0; s=arg1;
+        return Array.from({length: 8}, fn
+        { _=arg0; i=arg1;
+            return (a + (s * i));
+        });
+    };
+    // items · 454
+    SPECIAL = {};
+    // items · 487
+    KO_ARMOR_SHARE = {chest: (120 / 412), legs: (101 / 412), helm: (81 / 412), gloves: (55 / 412), boots: (55 / 412)};
+    // items · 488
+    KO_PIECE = {chest: "Chest", legs: "Pauldron", helm: "Helmet", gloves: "Gauntlets", boots: "Boots"};
+    // items · 489
+    KO_PIECE_M = {chest: "Robe", legs: "Pauldron", helm: "Hood", gloves: "Gloves", boots: "Boots"};
+    // items · 490
+    KO_RQ_OFF = {chest: 0, legs: -2, helm: -5, gloves: -5, boots: -5};
+    // items · 491
+    KO_BONUS = [2, 4, 6, 8, 10, 12, 15, 19, 24, 30];
+    // items · 492
+    L10 = fn
+    { a=arg0; s=arg1;
+        return Array.from({length: 10}, fn
+        { _=arg0; i=arg1;
+            return (a + (s * i));
+        });
+    };
+    // items · 493
+    KO_ARMOR = Veri_items_KO_ARMOR_16();
+}
+void Kur_items_3()
+{
+    // items · 504
+    foreach (V oge in Gez(Object.entries(KO_ARMOR)))
+    {
+        V ayir = oge;
+        V key = ayir[0];
+        V ayir = ayir[1];
+        V cls = ayir[0];
+        V set = ayir[1];
+        V pre = ayir[2];
+        V tot = ayir[3];
+        V bonus = ayir[4];
+        V rq = ayir[5];
+        V fix = ayir[6];
+        V vt = ayir[7];
+        {
+            foreach (V oge in Gez(ARMOR_SLOTS))
+            {
+                V e = oge;
+                {
+                    id = Metin("", key, "_", e, "");
+                    def = tot.map(fn
+                    { T=arg0;
+                        return Math.round((T * KO_ARMOR_SHARE[e]));
+                    });
+                    if (e === "chest")
+                    {
+                        {
+                            i = 0;
+                            for (; i < 10; SonraArtir(ref i))
+                            {
+                                def[i] = (def[i] + (tot[i] - ARMOR_SLOTS.reduce(fn
+                                { a=arg0; s=arg1;
+                                    return (a + Math.round((tot[i] * KO_ARMOR_SHARE[s])));
+                                }, 0)));
+                            }
+                        }
+                    }
+                    q = {};
+                    foreach (V oge in AlanAdlari(rq))
+                    {
+                        V k = oge;
+                        {
+                            q[k] = L10((rq[k][0] + ((k === "int" && cls === "mage") ? 0 : KO_RQ_OFF[e])), rq[k][1]);
+                        }
+                    }
+                    foreach (V oge in AlanAdlari(fix))
+                    {
+                        V k = oge;
+                        {
+                            q[k] = [fix[k]];
+                        }
+                    }
+                    UNIQUES[id] = {name: Metin("", pre, " ", (cls === "mage" ? KO_PIECE_M : KO_PIECE)[e], ""), armor: e, cls: cls, req: (vt === 7 ? 65 : 55), set: set};
+                    SPECIAL[Metin("u:", id, "")] = {def: def, bonus: KO_BONUS.slice(), req: (vt === 7 ? 65 : 55), vt: vt, cls: [cls]};
+                }
+            }
+        }
+    }
+    // items · 512
+    KO_ARMOR_IDS = Object.keys(KO_ARMOR).flatMap(fn
+    { k=arg0;
+        return ARMOR_SLOTS.map(fn
+        { e=arg0;
+            return Metin("u:", k, "_", e, "");
+        });
+    });
+    // items · 517
+    PAPER_REST = {legs: 61, helm: 49, gloves: 36, boots: 36};
+    // items · 518
+    PAPER = Veri_items_PAPER_17();
+    // items · 524
+    PAPER_IDS = [];
+    // items · 525
+    foreach (V oge in Gez(Object.entries(PAPER)))
+    {
+        V ayir = oge;
+        V key = ayir[0];
+        V ayir = ayir[1];
+        V set = ayir[0];
+        V names = ayir[1];
+        V robe = ayir[2];
+        V tot = ayir[3];
+        V rq = ayir[4];
+        V vt = ayir[5];
+        {
+            foreach (V oge in Gez([["vit", "HP"], ["mp", "MP"]]))
+            {
+                V ayir = oge;
+                V st = ayir[0];
+                V lbl = ayir[1];
+                {
+                    foreach (V oge in Gez(ARMOR_SLOTS))
+                    {
+                        V e = oge;
+                        {
+                            id = Metin("", key, "_", (st === "vit" ? "hp" : "mp"), "_", e, "");
+                            restSum = 182;
+                            def = (e === "chest" ? robe.slice() : tot.map(fn
+                            { T=arg0; i=arg1;
+                                return Math.round((((T - robe[i]) * PAPER_REST[e]) / restSum));
+                            }));
+                            UNIQUES[id] = {name: Metin("", names[e], " (", lbl, ")"), armor: e, cls: "mage", req: (10 * vt), set: set, paper: 1};
+                            SPECIAL[Metin("u:", id, "")] = {def: def, st: KO_BONUS.slice(), ...(rq[e] ? {rq: rq[e]} : {}), vt: vt, cls: ["mage"], maxP: 9};
+                            PAPER_IDS.push(Metin("u:", id, ""));
+                        }
+                    }
+                }
+            }
+        }
+    }
+    PAPER_IDS = KO_ARMOR_IDS.filter(fn Girdi(girdi, 0).startsWith("u:set7_"));
+    // items · 534
+    foreach (V oge in Gez([["lycaonstaff", "Elder Wolf Staff", "rFire"]]))
+    {
+        V ayir = oge;
+        V id = ayir[0];
+        V name = ayir[1];
+        V rk = ayir[2];
+        {
+            UNIQUES[id] = {name: name, type: "staff", req: 55, sig: {rk: 0.06}};
+        }
+    }
+    // items · 544
+    ALLW = fn
+    { v=arg0;
+        return {rDagger: v, rSword: v, rMace: v, rAxe: v, rSpear: v, rBow: v};
+    };
+    // items · 545
+    R3 = fn
+    { k=arg0; a=arg1;
+        return Object.fromEntries(k.map(fn
+        { x=arg0;
+            return [x, a];
+        }));
+    };
+}
+void Kur_items_4()
+{
+    // items · 546
+    KO_JEWELS = Veri_takilar();
+}
+void Kur_items_5()
+{
+    // items · 603
+    foreach (V oge in Gez(Object.entries(KO_JEWELS)))
+    {
+        V ayir = oge;
+        V id = ayir[0];
+        V ayir = ayir[1];
+        V name = ayir[0];
+        V jewel = ayir[1];
+        V req = ayir[2];
+        V X = ayir[3];
+        V base = ayir[4];
+        {
+            if (!(base))
+            {
+                UNIQUES[id] = {name: name, jewel: jewel, req: req, ko: Dogru};
+            }
+            SPECIAL[(base || Metin("u:", id, ""))] = {z: 1, maxP: ayir[6], ...X, req: 1, vt: (double)EsyaKatalogu.TakiKademesi((int)req.Sayi)};
+        }
+    }
+    SilahTablosu();
+    // items · 609
+    KO_JEWEL_IDS = Object.entries(KO_JEWELS).map(fn
+    {
+        V ayir = Girdi(girdi, 0);
+        k = ayir[0];
+        v = ayir[1];
+        return (v[4] || Metin("u:", k, ""));
+    });
+    // items · 610
+    KO_JEWEL_NEW = Object.entries(KO_JEWELS).filter(fn
+    {
+        V ayir = Girdi(girdi, 0);
+        v = ayir[1];
+        return !(v[4]);
+    }).map(fn
+    {
+        V ayir = Girdi(girdi, 0);
+        k = ayir[0];
+        v = ayir[1];
+        return [Metin("u:", k, ""), v[2], v[5]];
+    });
+    // items · 612
+    atP = fn
+    { a=arg0; p=arg1; z=arg2;
+        i = Math.max(0, (z ? Math.min((double)EsyaKatalogu.TakiArtiSiniri, (p || 0)) : ((p || 1) - 1)));
+        if (a.length === 1)
+        {
+            return a[0];
+        }
+        return (i < a.length ? a[i] : (a[(a.length - 1)] + ((a[(a.length - 1)] - a[(a.length - 2)]) * ((i - a.length) + 1))));
+    };
+    // items · 614
+    MP_REC = 0.005;
+    // items · 615
+    SP_KEYS = ["atk", "def", "hp", "str", "vit", "dex", "int", "mp", "mana", "fire", "bolt", "elx"];
+    // items · 620
+    SP_REFORGE = Yeni(Set, ["atk", "def", "int", "fire", "bolt", "elx"]);
+    // items · 630
+    rqAt = fn
+    { X=arg0; p=arg1;
+        o = {};
+        foreach (V oge in AlanAdlari(X.rq))
+        {
+            V k = oge;
+            {
+                o[k] = atP(X.rq[k], p, X.z);
+            }
+        }
+        return o;
+    };
+    // items · 631
+    rqOf = fn
+    { it=arg0;
+        return (SPECIAL[it?varsa => varsa.b]?varsa => varsa.rq ? rqAt(SPECIAL[it.b], it.p) : (itemBase(it.b)?varsa => varsa.rq || Bos));
+    };
+    // items · 632
+    RQ_LABEL = {str: "Güç", vit: "Dayanıklılık", dex: "Çeviklik", int: "Zekâ", mp: "Büyü Gücü"};
+    // items · 634
+    meetsRq = fn
+    { it=arg0; tot=arg1;
+        r = rqOf(it);
+        if (!(r))
+        {
+            return Dogru;
+        }
+        foreach (V oge in AlanAdlari(r))
+        {
+            V k = oge;
+            {
+                if ((tot?varsa => varsa[k] || 0) < r[k])
+                {
+                    return Yanlis;
+                }
+            }
+        }
+        return Dogru;
+    };
+    // items · 636
+    BOW_TYPES = Yeni(Set, ["bow", "xbow"]);
+    BOW_ATK = 0.9;
+    // items · 642
+    STAFF_MAG = Yeni(Map);
+    // items · 683
+    HIZ_ASKIDA = Dogru;
+    SUB_V = 2;
+    // items · 684
+    SUBS = {spd: {name: "Hız", v: fn
+    { t=arg0;
+        return (2 + Math.floor((t * 0.6)));
+    }}, crit: {name: "Kritik", v: fn
+    { t=arg0;
+        return (0.02 + (0.003 * t));
+    }}, critDmg: {name: "Kritik hasarı", v: fn
+    { t=arg0;
+        return (0.05 + (0.01 * t));
+    }}, acc: {name: "İsabet", v: fn
+    { t=arg0;
+        return (0.03 + (0.006 * t));
+    }}, ccRes: {name: "Direnç", v: fn
+    { t=arg0;
+        return (0.03 + (0.006 * t));
+    }}, pwrPct: {name: "Güç", v: fn
+    { t=arg0;
+        return (0.03 + (0.004 * t));
+    }}, hpPct: {name: "Can", v: fn
+    { t=arg0;
+        return (0.03 + (0.005 * t));
+    }}, defPct: {name: "Savunma", v: fn
+    { t=arg0;
+        return (0.03 + (0.005 * t));
+    }}};
+    // items · 694
+    SUB_KEYS = Object.keys(SUBS);
+    // items · 695
+    SUB_N = [0, 2, 3];
+    // items · 696
+    subCount = fn
+    { it=arg0;
+        return (SUB_N[gi(it)] || 0);
+    };
+    // items · 697
+    SUB_UP = [3, 6, 9];
+    // items · 698
+    SUB_FLAT = ["spd"];
+    // items · 699
+    hash32 = fn
+    { str=arg0;
+        h = 2166136261;
+        {
+            i = 0;
+            for (; i < str.length; SonraArtir(ref i))
+            {
+                (h = Xor(h, str.charCodeAt(i)));
+                (h = Math.imul(h, 16777619));
+            }
+        }
+        return Sagsiz(h, 0);
+    };
+    // items · 700
+    seedOf = fn
+    { it=arg0;
+        return (Number.isInteger(it.x) ? Sagsiz(it.x, 0) : hash32(Metin("", it.b, "#", (it.id ?? 0), "")));
+    };
+    // items · 701
+    newSeed = fn
+    { b=arg0; id=arg1;
+        salt = Ilk(Girdi(girdi, 2), ()=>0);
+        return hash32(Metin("", b, "#", id, "#", salt, ""));
+    };
+    // items · 703
+    subRoll = fn
+    { k=arg0; t=arg1; r=arg2;
+        v = (SUBS[k].v(t) * (0.8 + (0.4 * r)));
+        return (SUB_FLAT.includes(k) ? Math.max(1, Math.round(v)) : r4(v));
+    };
+    // items · 714
+    fmtSub = fn
+    { s=arg0;
+        return (SUB_FLAT.includes(s.k) ? Metin("", SUBS[s.k].name, " +", s.v, "", ((s.k === "spd" && HIZ_ASKIDA) ? " · askıda" : ""), "") : Metin("", SUBS[s.k].name, " +", fmtPct(s.v), ""));
+    };
+    // items · 720
+    SET_FX = [{k: "steal", name: "Can çalma", v: fn
+    { t=arg0;
+        return (0.05 + (0.006 * t));
+    }}, {k: "critDmg", name: "Kritik hasarı", v: fn
+    { t=arg0;
+        return (0.12 + (0.02 * t));
+    }}, {k: "dr", name: "Hasar azaltma", v: fn
+    { t=arg0;
+        return (0.04 + (0.005 * t));
+    }}, {k: "healPct", name: "İyileştirme", v: fn
+    { t=arg0;
+        return (0.08 + (0.015 * t));
+    }}, {k: "critBurn", name: "Kritikte yanık şansı", v: fn
+    { t=arg0;
+        return (0.3 + (0.03 * t));
+    }}, {k: "spd", name: "Hız", v: fn
+    { t=arg0;
+        return (4 + t);
+    }, flat: Dogru}, {k: "acc", name: "İsabet", v: fn
+    { t=arg0;
+        return (0.08 + (0.01 * t));
+    }}, {k: "ccRes", name: "Direnç", v: fn
+    { t=arg0;
+        return (0.08 + (0.01 * t));
+    }}];
+    // items · 730
+    SET_MAIN = {warrior: "atkPct", rogue: "atkPct", priest: "hpPct", mage: "magPct"};
+    // items · 731
+    SET_MAIN_NAME = {atkPct: "Saldırı", hpPct: "Can", magPct: "Büyü"};
+    // items · 732
+    CLS_I = {warrior: 0, rogue: 1, priest: 2, mage: 3};
+    // items · 742
+    SET_PIECES = [2, 4, 5];
+    // items · 743
+    fmtSetFx = fn
+    { e=arg0;
+        return Metin("", e.name, " +", (e.flat ? e.v : fmtPct(e.v)), "");
+    };
+    // items · 757
+    IL = {rarity: [1, 1.25, 1.6], plus: 0.08, reforge: 1.3};
+    // items · 758
+    itemScore = fn
+    { it=arg0;
+        return Math.round(((((10 * (itemBase(it.b).tier + 1)) * EsyaDegeri(it)) * (1 + (IL.plus * it.p))) * (it.r ? IL.reforge : 1)));
+    };
+    // items · 759
+    itemName = fn
+    { it=arg0;
+        return Metin("", (it.r ? "Sulu " : ""), "", itemBase(it.b).name, "", (it.p ? (" +" + it.p) : ""), "");
+    };
+    // items · 769
+    STAT_LABEL = {atk: "Saldırı", mpRec: "Hasardan mana", steal: "Hasardan can", mag: "Büyü", fire: "Alev Hasarı", bolt: "Yıldırım Hasarı", burnPct: "Yanık hasarı", lock: "Kilit şansı", def: "Savunma", hp: "Can", spd: "Hız", crit: "Kritik", pen: "Savunma delme", str: "Güç", vit: "Dayanıklılık", dex: "Çeviklik", int: "Zekâ", mp: "Büyü Gücü", mana: "Mana", elx: "Element Hasarı", pdmg: "Element hasarı", critDmg: "Kritik hasarı", acc: "İsabet", ccRes: "Direnç", pwrPct: "Güç", hpPct: "Can", dodge: "Kaçınma", rep: "Hasarı yansıtma", defPct: "Savunma", atkPct: "Saldırı", magPct: "Büyü", ...Object.fromEntries(Object.entries(WEAPON_CLASS).map(fn
+    {
+        V ayir = Girdi(girdi, 0);
+        k = ayir[0];
+        n = ayir[1];
+        return [resKey(k), Metin("", n, " savunması")];
+    })), ...Object.fromEntries(Object.entries(ELEMENTS).map(fn
+    {
+        V ayir = Girdi(girdi, 0);
+        k = ayir[0];
+        n = ayir[1];
+        return [resKey(k), Metin("", n, " direnci")];
+    })), rPoison: "Zehir direnci", rMagic: "Büyü hasarı direnci"};
+}
+void Kur_items_6()
+{
+    // items · 778
+    reforgePreview = fn
+    { it=arg0;
+        a = itemStats(it);
+        b = itemStats({...it, r: 1, p: minPlus(it.b)});
+        return [...Yeni(Set, [...Object.keys(a), ...Object.keys(b)])].filter(fn
+        { k=arg0;
+            return (STAT_LABEL[k] && (a[k] || b[k]));
+        }).map(fn
+        { k=arg0;
+            return {k: k, once: (a[k] || 0), sonra: (b[k] || 0)};
+        });
+        return;
+    };
+    // items · 782
+    fmtPct = fn
+    { v=arg0;
+        return Metin("%", (Math.round((v * 1000)) / 10).toFixed(1).replace(".0", "").replace(".", ","), "");
+    };
+    // items · 783
+    fmtStat = fn
+    { k=arg0; v=arg1;
+        if (PuanliDirenc(k)) return DirencPuani(v);
+        return (((k === "crit" || isCoef(k)) || Desen("Pct$|^(critDmg|acc|ccRes|lock|mpRec|steal|dodge|rep)$", "").test(k)) ? fmtPct(v) : Metin("", v, ""));
+    };
+    // items · 791
+    oneIn = fn
+    { r=arg0;
+        return ((r > 0 && r < 0.5) ? Metin("1/", Math.round((1 / r)).toLocaleString("tr-TR"), "") : "");
+    };
+    // items · 794
+    tierForLevel = fn
+    { lvl=arg0;
+        return Math.max(0, TIERS.findLastIndex(fn
+        { t=arg0;
+            return t.req <= lvl;
+        }));
+    };
+    // items · 806
+    DROP_FAMILY = {sword: ["sword", "sword2", "spear", "spear1"], axe2: ["axe2", "axe1", "lance", "club1"], dagger: ["dagger"], bow: ["bow", "xbow"], mace: ["mace", "mace2", "pclub", "pstaff"], staff: ["staff"], shield: ["shield"]};
+    // items · 807
+    GROUPS = Yeni(Map);
+    // items · 817
+    pickGear = fn
+    { rand=arg0; tier=arg1;
+        return pickFrom(rand, GanimetCesitleri(pickFrom(rand, pickFrom(rand, gearGroups(tier)))));
+    };
+    // items · 820
+    gearDropTier = fn
+    { b=arg0;
+        B = itemBase(b);
+        return ((B && !(B.unique)) ? B.tier : Bos);
+    };
+    // items · 831
+    refPrice = fn
+    { it=arg0;
+        return Math.round(((sellPrice(it) * 6) * (it.r ? 3 : 1)));
+    };
+    // items · 833
+    isTradable = fn
+    { it=arg0;
+        return (!(!(it)) && !(it.nt));
+    };
+    // items · 835
+    allBases = fn
+    {
+        return [...TIERS.flatMap(fn
+        { _=arg0; t=arg1;
+            return commonPool(t).flatMap(variantIds);
+        }), ...Object.keys(UNIQUES).map(fn
+        { k=arg0;
+            return ("u:" + k);
+        })];
+    };
+}
+// items · 58
+V Kural_items_weaponFx(V kendi, V[] girdi)
+{ it=arg0;
+    if (!(it))
+    {
+        return Bos;
+    }
+    B = itemBase(it.b);
+    if ((!(B) || B.kind !== "weapon"))
+    {
+        return Bos;
+    }
+    if ((it.fx && WEAPON_FX[it.fx]))
+    {
+        return it.fx;
+    }
+    if ((B.fx && WEAPON_FX[B.fx]))
+    {
+        return B.fx;
+    }
+    if (SPECIAL[it.b])
+    {
+        return Bos;
+    }
+    return ((it.p || 0) >= POISON_MIN ? "poison" : Bos);
+}
+// items · 274
+V Kural_items_baseCoefs(V kendi, V[] girdi)
+{ kind=arg0; type=arg1; t=arg2;
+    k = Ilk(Girdi(girdi, 3), ()=>1);
+    rot = Ilk(Girdi(girdi, 4), ()=>Dogru);
+    if (t < COEF.minTier)
+    {
+        return {};
+    }
+    v = (COEF.res(t) * k);
+    i = (t - COEF.minTier);
+    out = {};
+    if (kind === "weapon")
+    {
+        out.pen = ((COEF.pen(t) * WEAPONS[type].penK) * k);
+    }
+    else if (kind === "shield")
+    {
+        out.rSword = (v * 1.5);
+        out.rBow = (v * 1.5);
+    }
+    else if (kind === "armor")
+    {
+        out[resKey(ARMOR_COEF[type])] = v;
+    }
+    else if (type === "ear")
+    {
+        out.rFire = v;
+        out.rBolt = v;
+    }
+    else if (type === "belt")
+    {
+        out.rBolt = (v * 1.5);
+        out.rStaff = (v * 1.5);
+    }
+    else if (rot)
+    {
+        out[resKey((type === "neck" ? NECK_ROT[(i % NECK_ROT.length)] : RING_ROT[(i % RING_ROT.length)]))] = (v * 1.5);
+    }
+    foreach (V oge in AlanAdlari(out))
+    {
+        V key = oge;
+        {
+            out[key] = r4(out[key]);
+        }
+    }
+    return out;
+}
+// items · 287
+V Kural_items_uniqueCoefs(V kendi, V[] girdi)
+{ U=arg0; kind=arg1; type=arg2; t=arg3;
+    out = baseCoefs(kind, type, t, 2, !(U.sig));
+    foreach (V oge in AlanAdlari((U.sig || {})))
+    {
+        V k = oge;
+        {
+            out[k] = r4(((out[k] || 0) + U.sig[k]));
+        }
+    }
+    return out;
+}
+// items · 312
+V Kural_items_leanJ(V kendi, V[] girdi)
+{ s=arg0; x=arg1; t=arg2;
+    has = MAIN_K.filter(fn
+    { k=arg0;
+        return VarMi(k, s);
+    });
+    if (!(VarMi(x, s)))
+    {
+        mulMain(s, 0.88);
+        s[x] = ADD_J.x(t);
+    }
+    else if (has.length === 1)
+    {
+        s[x] = (s[x] * 1.06);
+        foreach (V oge in AlanAdlari(s))
+        {
+            V k = oge;
+            {
+                if (isCoef(k))
+                {
+                    s[k] = r4((s[k] * 0.6));
+                }
+            }
+        }
+    }
+    else 
+    {
+        foreach (V oge in Gez(has))
+        {
+            V k = oge;
+            {
+                s[k] = (s[k] * (k === x ? 1.12 : 0.9));
+            }
+        }
+    }
+    return;
+}
+// items · 325
+V Kural_items_itemBase(V kendi, V[] girdi)
+{ b=arg0;
+    if (cache.has(b))
+    {
+        return cache.get(b);
+    }
+    P = b.split(":");
+    V ayir = P;
+    k = ayir[0];
+    a = ayir[1];
+    c = ayir[2];
+    vs = P[(k === "a" ? 4 : 3)];
+    nP = (k === "a" ? 4 : 3);
+    v = (vs === undef ? 0 : (Desen("^[1-9]\\d{0,2}$", "").test(vs) ? Sayiya(vs) : -1));
+    V = (v > 0 ? VAR_OF[k]?varsa => varsa[a]?varsa => varsa[c]?varsa => varsa[(v - 1)] : Bos);
+    e = P[3];
+    def = Bos;
+    if ((((k === "w" || k === "a") || k === "j") && ((v < 0 || (v > 0 && !(V))) || P.length > (nP + 1))))
+    {
+        cache.set(b, Bos);
+        return Bos;
+    }
+    if ((k === "w" && hasTier(a, Sayiya(c))))
+    {
+        W = WEAPONS[a];
+        t = Sayiya(c);
+        (def = {name: (V ? V[0] : W.names[t]), kind: (a === "shield" ? "shield" : "weapon"), type: a, slots: W.slots, hands: W.hands, cls: W.cls, tier: t, req: TIERS[t].req, stats: (KO_EXEMPT.has(b) ? W.raw : W.stats)(t)});
+        Object.assign(def.stats, baseCoefs(def.kind, a, t));
+        if (V)
+        {
+            applyLean(def.stats, V[1], t);
+        }
+    }
+    else if ((((k === "a" && CLASSES[a]) && ARMOR_NAMES[a]?varsa => varsa[Sayiya(c)]) && PIECE_W[e]))
+    {
+        t = Sayiya(c);
+        T = ARMOR_TYPES[CLASSES[a].armor];
+        w = PIECE_W[e];
+        stats = {def: (((ARMOR_DEF_K * (4 + (3.2 * t))) * w) * T.k)};
+        if (e === "boots")
+        {
+            stats.spd = (2 + t);
+        }
+        if ((e === "gloves" && a === "rogue"))
+        {
+            stats.crit = (0.01 + (0.002 * t));
+        }
+        if ((e === "chest" && a === "mage"))
+        {
+            stats.mag = (3 + (3 * t));
+        }
+        Object.assign(stats, baseCoefs("armor", e, t));
+        if (V)
+        {
+            applyLean(stats, V[2], t);
+        }
+        (def = {name: (V ? V[1][ARMOR_SLOTS.indexOf(e)] : ARMOR_NAMES[a][t][1][ARMOR_SLOTS.indexOf(e)]), kind: "armor", type: e, slots: [e], hands: 0, cls: [a], tier: t, req: TIERS[t].req, stats: stats, set: (V ? V[0] : ARMOR_SETS[a][t])});
+    }
+    else if (((k === "j" && JEWELS[a]) && JEWEL_NAMES[a]?varsa => varsa[Sayiya(c)]))
+    {
+        J = JEWELS[a];
+        t = Sayiya(c);
+        (def = {name: (V ? V[0] : JEWEL_NAMES[a][t]), kind: "jewel", type: a, slots: J.slots, hands: 0, cls: (J.cls || Bos), tier: t, req: TIERS[t].req, stats: {...J.stats(t), ...baseCoefs("jewel", (J.icon || a), t)}, icon: (J.icon || a)});
+        if (V)
+        {
+            applyLean(def.stats, V[1], t);
+        }
+    }
+    else if ((k === "u" && UNIQUES[a]?varsa => varsa.armor))
+    {
+        U = UNIQUES[a];
+        (def = {name: U.name, kind: "armor", type: U.armor, slots: [U.armor], hands: 0, cls: [U.cls], tier: (U.req >= 65 ? 7 : 6), req: U.req, stats: {}, unique: Dogru, set: U.set, koSet: U.set});
+    }
+    else if ((k === "u" && UNIQUES[a]))
+    {
+        U = UNIQUES[a];
+        W = (U.type && WEAPONS[U.type]);
+        J = (U.jewel && JEWELS[U.jewel]);
+        (def = {name: U.name, kind: (U.type === "shield" ? "shield" : (W ? "weapon" : "jewel")), type: (U.type || U.jewel), slots: (W || J).slots, hands: (W ? W.hands : 0), cls: (W ? W.cls : Bos), tier: Math.floor((U.req / 10)), req: U.req, stats: {...(U.stats || uniqueStats(U))}?varsa => varsa.model, icon: (U.type || U.jewel), unique: Dogru});
+        Object.assign(def.stats, uniqueCoefs(U, def.kind, def.type, def.tier));
+    }
+    else if ((k === "s" && STARTER_WEAPONS[a]))
+    {
+        S = STARTER_WEAPONS[a];
+        W = WEAPONS[S.type];
+        base = W.stats(STARTER.t);
+        stats = {};
+        foreach (V oge in AlanAdlari(base))
+        {
+            V x = oge;
+            {
+                stats[x] = ((x === "crit" || x === "spd") ? base[x] : Math.round((base[x] * STARTER.mult)));
+            }
+        }
+        (def = {name: S.name, kind: (S.type === "shield" ? "shield" : "weapon"), type: S.type, slots: W.slots, hands: W.hands, cls: W.cls, tier: 1, req: STARTER.req, stats: stats, unique: Dogru});
+    }
+    {
+    }
+    if ((def && SPECIAL[b]))
+    {
+        X = SPECIAL[b];
+        def.stats = specialStats(X, 1);
+        def.rq = (X.rq ? rqAt(X, 1) : Bos);
+        def.req = (X.req || 1);
+        if (!X.vt.BosMu)
+        {
+            def.tier = X.vt;
+        }
+        if (X.cls)
+        {
+            def.cls = X.cls;
+        }
+        if (X.el)
+        {
+            def.fx = X.el;
+        }
+        if (X.hands)
+        {
+            def.hands = X.hands;
+            if (X.hands === 1)
+            {
+                def.slots = ["wr", "wl"];
+            }
+        }
+    }
+    if (def)
+    {
+        def.b = b;
+        if (V)
+        {
+            def.v = v;
+            def.lean = V[(V.length - 1)];
+        }
+    }
+    cache.set(b, def);
+    return def;
+}
+// items · 414
+V Kural_items_upOdds(V kendi, V[] girdi)
+{ it=arg0;
+    V ayir = Ilk(Girdi(girdi, 1), ()=>{});
+    charm = Ilk(ayir.charm, ()=>Yanlis);
+    ember = Ilk(ayir.ember, ()=>Yanlis);
+    fog = Ilk(ayir.fog, ()=>Yanlis);
+    if (it.p >= maxPlusOf(it))
+    {
+        return {ok: 0, stay: 1, drop: 0, brk: 0, safe: Yanlis};
+    }
+    dry = Math.min(1, (UP_CHANCE[it.p] * (ember ? EMBER_MULT : 1)));
+    ok = (fog ? Math.min(1, (dry + Math.min(FOG_UP.cap, (dry * FOG_UP.rel)))) : dry);
+    fail = (1 - ok);
+    risky = it.p > SAFE_PLUS;
+    if ((!(risky) || charm))
+    {
+        return {ok: ok, stay: fail, drop: 0, brk: 0, safe: (risky && charm)};
+    }
+    return {ok: ok, stay: 0, drop: fail, brk: 0, safe: Yanlis};
+}
+// items · 621
+V Kural_items_specialStats(V kendi, V[] girdi)
+{ X=arg0; p=arg1;
+    r = Ilk(Girdi(girdi, 2), ()=>1);
+    out = {};
+    foreach (V oge in Gez(SP_KEYS))
+    {
+        V k = oge;
+        {
+            if (X[k])
+            {
+                out[k] = Math.round((atP(X[k], p, X.z) * (SP_REFORGE.has(k) ? r : 1)));
+            }
+        }
+    }
+    if (X.ed)
+    {
+        out.pdmg = atP(X.ed, p, X.z);
+    }
+    if ((X.mpRec && atP(X.mpRec, p)))
+    {
+        out.mpRec = r4((atP(X.mpRec, p) * MP_REC));
+    }
+    foreach (V oge in AlanAdlari((X.res || {})))
+    {
+        V k = oge;
+        {
+            out[k] = r4((atP(X.res[k], p, X.z) / 100));
+        }
+    }
+    foreach (V oge in AlanAdlari((X.fix || {})))
+    {
+        V k = oge;
+        {
+            out[k] = r4(((out[k] || 0) + (X.fix[k] / 100)));
+        }
+    }
+    return out;
+}
+// items · 643
+V Kural_items_staffMagK(V kendi, V[] girdi)
+{ b=arg0; X=arg1;
+    if (!(STAFF_MAG.has(b)))
+    {
+        B = itemBase(b);
+        m = ((WEAPONS.staff.stats(B.tier).mag * GRADES[gradeOf(b)].mult) * PLUS_MULT[1]);
+        STAFF_MAG.set(b, (m / Math.max(1, atP(X.atk, 1, X.z))));
+    }
+    return STAFF_MAG.get(b);
+}
+// items · 650
+V Kural_items_mainStats(V kendi, V[] girdi)
+{ it=arg0;
+    v = hamAnaDeger(it);
+    a = oyunAyari("esya", it.b);
+    if (a)
+    {
+        foreach (V oge in Gez(a))
+        {
+            V ayir = oge;
+            V k = ayir[0];
+            V yuzde = ayir[1];
+            {
+                if (!((yuzde >= 0 && yuzde <= 1000)))
+                {
+                    throw Hata(Error("Atölye eşya yüzdesi"));
+                }
+                if (((yuzde === 100 || !(Object.hasOwn(v, k))) || Tur(v[k]) !== "number"))
+                {
+                    continue;
+                }
+                x = ((v[k] * yuzde) / 100);
+                v[k] = ((isCoef(k) || ["crit", "lock", "burnPct", "mpRec", "atkPct", "acc", "steal"].includes(k)) ? r4(x) : Math.round(x));
+            }
+        }
+    }
+    return v;
+}
+// items · 660
+V Kural_items_hamAnaDeger(V kendi, V[] girdi)
+{ it=arg0;
+    X = SPECIAL[it.b];
+    if (X)
+    {
+        o = specialStats(X, it.p, (it.r ? REFORGE.mult : 1));
+        // Asanın saldırısı büyü gücüdür; sayı tablodaki gibi kalır.
+        if ((o.atk && itemBase(it.b)?varsa => varsa.type === "staff"))
+        {
+            o.mag = o.atk;
+            Sil(o, "atk");
+        }
+        return o;
+    }
+    B = itemBase(it.b);
+    G = GRADES[gi(it)];
+    m = ((G.mult * PLUS_MULT[it.p]) * (it.r ? REFORGE.mult : 1));
+    out = {};
+    if (BOW_TYPES.has(B.type))
+    {
+        foreach (V oge in AlanAdlari(B.stats))
+        {
+            V k = oge;
+            {
+                out[k] = (SCALED.includes(k) ? Math.round((B.stats[k] * m)) : (isCoef(k) ? r4((B.stats[k] * G.coef)) : B.stats[k]));
+            }
+        }
+        out.atk = Math.round(((out.atk || 0) * BOW_ATK));
+        return out;
+    }
+    foreach (V oge in AlanAdlari(B.stats))
+    {
+        V k = oge;
+        {
+            out[k] = (SCALED.includes(k) ? Math.round((B.stats[k] * m)) : (isCoef(k) ? r4((B.stats[k] * G.coef)) : B.stats[k]));
+        }
+    }
+    return out;
+}
+// items · 670
+V Kural_items_itemStats(V kendi, V[] girdi)
+{ it=arg0;
+    out = mainStats(it);
+    foreach (V oge in Gez(subsOf(it)))
+    {
+        V s = oge;
+        {
+            out[s.k] = (SUB_FLAT.includes(s.k) ? ((out[s.k] || 0) + s.v) : r4(((out[s.k] || 0) + s.v)));
+        }
+    }
+    return out;
+}
+// items · 702
+V Kural_items_subRng(V kendi, V[] girdi)
+{ seed=arg0;
+    a = (Sagsiz(seed, 0) || 1);
+    return fn
+    {
+        (a = Sagsiz((a + 1831565813), 0));
+        t = a;
+        (t = Math.imul(Xor(t, Sagsiz(t, 15)), Veya(t, 1)));
+        (t = Xor(t, (t + Math.imul(Xor(t, Sagsiz(t, 7)), Veya(t, 61)))));
+        return (Sagsiz(Xor(t, Sagsiz(t, 14)), 0) / 4294967296);
+    };
+    return;
+}
+// items · 705
+V Kural_items_subsOf(V kendi, V[] girdi)
+{ it=arg0;
+    B = itemBase(it.b);
+    n = (B ? SUB_N[gi(it)] : 0);
+    if ((!(n) || (Es(it.id, Bos) && !(Number.isInteger(it.x)))))
+    {
+        return [];
+    }
+    rand = subRng(seedOf(it));
+    pool = (((it.sv || 0) >= 2 && HIZ_ASKIDA) ? SUB_KEYS.filter(fn
+    { k=arg0;
+        return k !== "spd";
+    }) : [...SUB_KEYS]);
+    out = [];
+    {
+        i = 0;
+        for (; (i < n && pool.length); SonraArtir(ref i))
+        {
+            k = pool.splice(Math.floor((rand() * pool.length)), 1)[0];
+            out.push({k: k, v: subRoll(k, B.tier, rand()), up: 0, at: []});
+        }
+    }
+    ups = SUB_UP.filter(fn
+    { x=arg0;
+        return (it.p || 0) >= x;
+    }).length;
+    {
+        i = 0;
+        for (; i < SUB_UP.length; SonraArtir(ref i))
+        {
+            s = out[Math.floor((rand() * out.length))];
+            r = rand();
+            if (i < ups)
+            {
+                s.v = (SUB_FLAT.includes(s.k) ? (s.v + subRoll(s.k, B.tier, r)) : r4((s.v + subRoll(s.k, B.tier, r))));
+                SonraArtir(s, "up");
+                s.at.push(SUB_UP[i]);
+            }
+        }
+    }
+    return out;
+}
+// items · 734
+V Kural_items_setBonus(V kendi, V[] girdi)
+{ cls=arg0; t=arg1;
+    fx = SET_FX[((t + (CLS_I[cls] * 3)) % SET_FX.length)];
+    main = SET_MAIN[cls];
+    return {2: [{k: main, v: r4((0.04 + (0.01 * t))), name: SET_MAIN_NAME[main]}], 4: [{k: fx.k, v: (fx.flat ? fx.v(t) : r4(fx.v(t))), name: fx.name, flat: !(!(fx.flat))}], 5: [{k: "hpPct", v: r4((0.05 + (0.008 * t))), name: "Can"}, {k: "defPct", v: r4((0.05 + (0.008 * t))), name: "Savunma"}]};
+}
+// items · 745
+V Kural_items_setsOf(V kendi, V[] girdi)
+{ items=arg0;
+    by = Yeni(Map);
+    foreach (V oge in Gez(items))
+    {
+        V it = oge;
+        {
+            B = (it && itemBase(it.b));
+            if (((B && B.kind === "armor") && B.set))
+            {
+                key = Metin("", B.cls[0], ":", B.tier, "");
+                r = (by.get(key) || by.set(key, {set: B.set, cls: B.cls[0], t: B.tier, n: 0}).get(key));
+                SonraArtir(r, "n");
+            }
+        }
+    }
+    return [...by.values()].map(fn
+    { r=arg0;
+        return {...r, on: SET_PIECES.filter(fn
+        { x=arg0;
+            return r.n >= x;
+        }), bonus: setBonus(r.cls, r.t)};
+    });
+    return;
+}
+// items · 751
+V Kural_items_setMods(V kendi, V[] girdi)
+{ items=arg0;
+    out = {};
+    foreach (V oge in Gez(setsOf(items)))
+    {
+        V s = oge;
+        {
+            foreach (V oge in Gez(s.on))
+            {
+                V x = oge;
+                {
+                    foreach (V oge in Gez(s.bonus[x]))
+                    {
+                        V e = oge;
+                        {
+                            out[e.k] = (e.flat ? ((out[e.k] || 0) + e.v) : r4(((out[e.k] || 0) + e.v)));
+                        }
+                    }
+                }
+            }
+        }
+    }
+    return out;
+}
+// items · 762
+V Kural_items_equipSlots(V kendi, V[] girdi)
+{ it=arg0; cls=arg1; lvl=arg2;
+    B = itemBase(it.b);
+    if ((!(B) || lvl < B.req))
+    {
+        return [];
+    }
+    if ((B.cls && !(B.cls.includes(cls))))
+    {
+        return [];
+    }
+    return B.slots;
+}
+// items · 785
+V Kural_items_fmtRate(V kendi, V[] girdi)
+{ r=arg0;
+    if (!(r > 0))
+    {
+        return "—";
+    }
+    if (r >= 0.995)
+    {
+        return "%100";
+    }
+    v = (r * 100);
+    d = (v >= 10 ? 0 : (v >= 1 ? 1 : (v >= 0.1 ? 2 : 3)));
+    t = v.toFixed(d);
+    return Metin("%", (d ? t.replace(Desen("0+$", ""), "").replace(Desen("\\.$", ""), "") : t).replace(".", ","), "");
+}
+// items · 795
+V Kural_items_commonPool(V kendi, V[] girdi)
+{ tier=arg0;
+    out = [];
+    foreach (V oge in Gez(Object.keys(WEAPONS)))
+    {
+        V w = oge;
+        {
+            if (hasTier(w, tier))
+            {
+                out.push(Metin("w:", w, ":", tier, ""));
+            }
+        }
+    }
+    foreach (V oge in Gez(CLASS_KEYS))
+    {
+        V c = oge;
+        {
+            foreach (V oge in Gez((tier < 6 ? ARMOR_SLOTS : [])))
+            {
+                V s = oge;
+                {
+                    out.push(Metin("a:", c, ":", tier, ":", s, ""));
+                }
+            }
+        }
+    }
+    foreach (V oge in Gez(Object.keys(JEWELS)))
+    {
+        V j = oge;
+        if (itemBase(Metin("j:", j, ":", tier, "")))
+        {
+            out.push(Metin("j:", j, ":", tier, ""));
+        }
+    }
+    return out;
+}
+// items · 808
+V Kural_items_gearGroups(V kendi, V[] girdi)
+{ tier=arg0;
+    if (GROUPS.has(tier))
+    {
+        return GROUPS.get(tier);
+    }
+    out = Object.values(DROP_FAMILY).map(fn
+    { F=arg0;
+        return GanimetSilahlari(F, tier);
+    }).filter(fn
+    { g=arg0;
+        return g.length;
+    });
+    foreach (V oge in Gez(CLASS_KEYS))
+    {
+        V c = oge;
+        {
+            foreach (V oge in Gez(ARMOR_SLOTS))
+            {
+                V s = oge;
+                {
+                    out.push([Metin("a:", c, ":", Math.min(tier, 5), ":", s, "")]);
+                }
+            }
+        }
+    }
+    foreach (V oge in Gez(Object.keys(JEWELS)))
+    {
+        V j = oge;
+        {
+            if (!(JEWELS[j].mageLine))
+            {
+                out.push(TakiGanimeti(j, tier));
+            }
+        }
+    }
+    GROUPS.set(tier, out);
+    return out;
+}
+// items · 823
+V Kural_items_gearShare(V kendi, V[] girdi)
+{ b=arg0;
+    B = itemBase(b);
+    if ((!(B) || B.unique))
+    {
+        return 0;
+    }
+    main = ((B.v && !(b.startsWith("w:"))) ? b.slice(0, b.lastIndexOf(":")) : b);
+    G = gearGroups(Ilk(Girdi(girdi, 1), ()=>gearDropTier(b)));
+    g = G.find(fn
+    { x=arg0;
+        return x.includes(main);
+    });
+    return (g ? (((1 / G.length) / g.length) / GanimetCesitleri(main).length) : 0);
+}
+V Veri_items_TIERS_1() => JsonOku("[{\"req\":1,\"mat\":\"Paslı\",\"gem\":\"Bakır\"},{\"req\":10,\"mat\":\"Demir\",\"gem\":\"Pirinç\"},{\"req\":20,\"mat\":\"Çelik\",\"gem\":\"Gümüş\"},{\"req\":30,\"mat\":\"Dövme\",\"gem\":\"Akik\"},{\"req\":40,\"mat\":\"Kızıl\",\"gem\":\"Altın\"},{\"req\":50,\"mat\":\"Tunç\",\"gem\":\"Zümrüt\"},{\"req\":60,\"mat\":\"Kara\",\"gem\":\"Safir\"},{\"req\":63,\"mat\":\"Efsunlu\",\"gem\":\"Elmas\"}]");
+V Veri_items_WEAPON_FX_2() => JsonOku("{\"poison\":{\"name\":\"Zehir\",\"icon\":\"☠\",\"color\":14040319},\"flame\":{\"name\":\"Alev\",\"icon\":\"🔥\",\"color\":16738846},\"lightning\":{\"name\":\"Şimşek\",\"icon\":\"⚡\",\"color\":7002367},\"glacier\":{\"name\":\"Buzul\",\"icon\":\"❄\",\"color\":10414335},\"element\":{\"name\":\"Element\",\"icon\":\"✦\",\"color\":15784080}}");
+V Veri_items_WEAPON_NAMES_3() => JsonOku("{\"sword\":[\"Short Sword\",null,\"Scimitar\",null,null,\"Crescent\",null,null],\"sword2\":[\"Bastard Sword\",null,\"Battle Sword\",null,\"Claymore\",null,\"Double Blade\",null],\"axe1\":[\"Stone Axe\",\"Hand Axe\",null,\"Bipennis\",null,\"Cleaver Axe\",null,\"Deepwound Axe\"],\"axe2\":[\"Battle Axe\",\"Timber Axe\",\"Twin Axe\",\"Great Axe\",\"Broad Axe\",\"Bone Axe\",\"Bone Cleaver\",\"Keen Axe\"],\"spear\":[\"Spear\",null,\"Long Spear\",null,null,\"Trident\",null,null],\"lance\":[\"Ironfang Lance\",null,null,null,\"Dark Scythe\",null,null,null],\"mace2\":[\"Great Maul\",\"Battle Mace\",\"War Club\",\"Great Mace\",\"Weight Hammer\",\"Large Breaker\",\"Large Hacker\",\"Anvil Strike\"],\"mace\":[\"Maul\",null,\"Morning Star\",null,null,null,null,null],\"dagger\":[\"Dagger\",\"Hunting Knife\",\"Stiletto\",\"Shadow Dagger\",null,\"Curved Dagger\",\"Phantom Dagger\",\"Splinter Dagger\"],\"bow\":[\"Training Bow\",\"Bow\",\"Short Bow\",\"Bamboo Bow\",\"Hunter's Bow\",\"Composite Bow\",\"Horn Bow\",\"Steel Bow\"],\"xbow\":[null,\"Light Crossbow\",null,\"Crossbow\",null,\"Horn Crossbow\",null,\"Steel Crossbow\"],\"staff\":[\"Oak Staff\",\"Wizard Staff\",\"Bone Staff\",\"Mage Staff\",\"Alchemy Staff\",\"Essence Staff\",\"Ember Newt Staff\",\"Elixir Rune Staff\"],\"shield\":[\"Wooden Shield\",\"Small Shield\",\"Round Shield\",\"Large Shield\",\"Kite Shield\",\"Octagon Shield\",\"Large Kite Shield\",\"Plate Shield\"],\"spear1\":[\"Short Spear\",null,\"Hunting Spear\",null,\"Winged Spear\",null,\"Partisan\",null],\"club1\":[\"Club\",null,\"Studded Club\",null,\"Flanged Club\",null,\"Skull Club\",\"Warlord's Club\"],\"pclub\":[null,\"Spiked Club\",null,\"Iron Star\",null,\"Bone Crusher\",null,\"Quake Mace\"],\"pstaff\":[\"Acolyte Staff\",null,\"Pilgrim Staff\",null,\"Temple Staff\",null,\"Sun Staff\",null]}");
+V Veri_items_STARTER_WEAPONS_4() => JsonOku("{\"asa\":{\"name\":\"Hero Staff\",\"type\":\"staff\",\"img\":\"asa\"},\"hancer\":{\"name\":\"Hero Knife\",\"type\":\"dagger\",\"img\":\"hancer\"},\"kalkan\":{\"name\":\"Captain's Guard Shield\",\"type\":\"shield\",\"img\":\"kalkan\"},\"tirpan\":{\"name\":\"Harsh Scythe\",\"type\":\"mace\",\"img\":\"tirpan\"}}");
+V Veri_items_ARMOR_NAMES_5() => JsonOku("{\"warrior\":[[\"Linen\",[\"Linen Helmet\",\"Linen Chest\",\"Linen Pauldron\",\"Linen Gauntlets\",\"Linen Boots\"]],[\"Leather\",[\"Leather Helmet\",\"Leather Chest\",\"Leather Pauldron\",\"Leather Gauntlets\",\"Leather Boots\"]],[\"Chain\",[\"Chain Helmet\",\"Chain Chest\",\"Chain Pauldron\",\"Chain Gauntlets\",\"Chain Boots\"]],[\"Half Plate\",[\"Half Plate Helmet\",\"Half Plate Chest\",\"Half Plate Pauldron\",\"Half Plate Gauntlets\",\"Half Plate Boots\"]],[\"Plate\",[\"Plate Helmet\",\"Plate Chest\",\"Plate Pauldron\",\"Plate Gauntlets\",\"Plate Boots\"]],[\"Heavy Plate\",[\"Heavy Plate Helmet\",\"Heavy Plate Chest\",\"Heavy Plate Pauldron\",\"Heavy Plate Gauntlets\",\"Heavy Plate Boots\"]]],\"rogue\":[[\"Cloth\",[\"Rogue Cloth Helmet\",\"Rogue Cloth Chest\",\"Rogue Cloth Pauldron\",\"Rogue Cloth Gloves\",\"Rogue Cloth Boots\"]],[\"Leather\",[\"Rogue Leather Helmet\",\"Rogue Leather Chest\",\"Rogue Leather Pauldron\",\"Rogue Leather Gloves\",\"Rogue Leather Boots\"]],[\"Studded\",[\"Rogue Studded Helmet\",\"Rogue Studded Chest\",\"Rogue Studded Pauldron\",\"Rogue Studded Gloves\",\"Rogue Studded Boots\"]],[\"Ring Mail\",[\"Rogue Ring Mail Helmet\",\"Rogue Ring Mail Chest\",\"Rogue Ring Mail Pauldron\",\"Rogue Ring Mail Gloves\",\"Rogue Ring Mail Boots\"]],[\"Scale\",[\"Rogue Scale Helmet\",\"Rogue Scale Chest\",\"Rogue Scale Pauldron\",\"Rogue Scale Gloves\",\"Rogue Scale Boots\"]],[\"Shadow Plate\",[\"Rogue Shadow Plate Helmet\",\"Rogue Shadow Plate Chest\",\"Rogue Shadow Plate Pauldron\",\"Rogue Shadow Plate Gloves\",\"Rogue Shadow Plate Boots\"]]],\"priest\":[[\"Fabric\",[\"Priest Fabric Helmet\",\"Priest Fabric Chest\",\"Priest Fabric Pauldron\",\"Priest Fabric Gauntlets\",\"Priest Fabric Boots\"]],[\"Padded\",[\"Priest Padded Helmet\",\"Priest Padded Chest\",\"Priest Padded Pauldron\",\"Priest Padded Gauntlets\",\"Priest Padded Boots\"]],[\"Scale\",[\"Priest Scale Helmet\",\"Priest Scale Chest\",\"Priest Scale Pauldron\",\"Priest Scale Gauntlets\",\"Priest Scale Boots\"]],[\"Lamellar\",[\"Priest Lamellar Helmet\",\"Priest Lamellar Chest\",\"Priest Lamellar Pauldron\",\"Priest Lamellar Gauntlets\",\"Priest Lamellar Boots\"]],[\"Priest Plate\",[\"Priest Plate Helmet\",\"Priest Plate Chest\",\"Priest Plate Pauldron\",\"Priest Plate Gauntlets\",\"Priest Plate Boots\"]],[\"Heavy Plate\",[\"Priest Heavy Plate Helmet\",\"Priest Heavy Plate Chest\",\"Priest Heavy Plate Pauldron\",\"Priest Heavy Plate Gauntlets\",\"Priest Heavy Plate Boots\"]]],\"mage\":[[\"Cotton\",[\"Mage Cotton Hood\",\"Mage Cotton Robe\",\"Mage Cotton Pauldron\",\"Mage Cotton Gloves\",\"Mage Cotton Boots\"]],[\"Silk\",[\"Mage Silk Hood\",\"Mage Silk Robe\",\"Mage Silk Pauldron\",\"Mage Silk Gloves\",\"Mage Silk Boots\"]],[\"Velvet\",[\"Mage Velvet Hood\",\"Mage Velvet Robe\",\"Mage Velvet Pauldron\",\"Mage Velvet Gloves\",\"Mage Velvet Boots\"]],[\"Rune Robe\",[\"Mage Rune Hood\",\"Mage Rune Robe\",\"Mage Rune Pauldron\",\"Mage Rune Gloves\",\"Mage Rune Boots\"]],[\"Silver Robe\",[\"Mage Silver Hood\",\"Mage Silver Robe\",\"Mage Silver Pauldron\",\"Mage Silver Gloves\",\"Mage Silver Boots\"]],[\"Crystal\",[\"Mage Crystal Hood\",\"Mage Crystal Robe\",\"Mage Crystal Pauldron\",\"Mage Crystal Gloves\",\"Mage Crystal Boots\"]]]}");
+V Veri_items_ARMOR_TYPES_6() => JsonOku("{\"plate\":{\"name\":\"Levha\",\"k\":1,\"pieces\":{\"helm\":\"Miğferi\",\"chest\":\"Göğüslüğü\",\"legs\":\"Dizliği\",\"gloves\":\"Eldiveni\",\"boots\":\"Çizmesi\"}},\"chain\":{\"name\":\"Zincir\",\"k\":0.85,\"pieces\":{\"helm\":\"Başlığı\",\"chest\":\"Zırhı\",\"legs\":\"Dizliği\",\"gloves\":\"Eldiveni\",\"boots\":\"Çizmesi\"}},\"leather\":{\"name\":\"Deri\",\"k\":0.75,\"pieces\":{\"helm\":\"Başlığı\",\"chest\":\"Yeleği\",\"legs\":\"Pantolonu\",\"gloves\":\"Eldiveni\",\"boots\":\"Çizmesi\"}},\"robe\":{\"name\":\"Kumaş\",\"k\":0.6,\"pieces\":{\"helm\":\"Külahı\",\"chest\":\"Cübbesi\",\"legs\":\"Eteği\",\"gloves\":\"Eldiveni\",\"boots\":\"Pabucu\"}}}");
+V Veri_items_JEWEL_NAMES_7() => JsonOku("{\"ear\":[\"Bronze Earring\",\"Silver Earring\",\"Pearl Earring\",\"Golden Earring\",\"White-Silver Earring\",null,null,null],\"neck\":[null,\"Amulet of Curse\",\"Amulet of Goddess\",null,\"Crystal Necklace\",\"Black Dragon Necklace\",\"Blue Dragon Necklace\",\"White Dragon Necklace\"],\"ring\":[\"Silver Ring\",null,null,null,\"Emerald Ring\",\"Ruby Ring\",\"Platinum Ring\",\"Diamond Ring\"],\"belt\":[null,\"Silver Belt\",\"Belt of Life\",\"Bronze Belt\",null,\"Belt of Strength\",\"Belt of Dexterity\",\"Crystal Belt\"]}");
+V Veri_items_UNIQUES_8() => JsonOku("{\"camuryaran\":{\"name\":\"Mudsplitter Axe\",\"type\":\"axe2\",\"req\":15,\"stats\":{\"atk\":96}},\"kuldilimi\":{\"name\":\"Ashcut Sword\",\"type\":\"sword\",\"req\":32,\"sig\":{\"rFire\":0.04}},\"korasa\":{\"name\":\"Ember Staff\",\"type\":\"staff\",\"req\":35,\"sig\":{\"rFire\":0.06}},\"tungakalkani\":{\"name\":\"Tunga Shield\",\"type\":\"shield\",\"req\":35,\"sig\":{\"rMace\":0.08}},\"capulcudisi\":{\"name\":\"Raider's Fang\",\"type\":\"dagger\",\"req\":55,\"sig\":{\"rDagger\":0.06}},\"kamtokmagi\":{\"name\":\"Shaman's Maul\",\"type\":\"mace\",\"req\":55,\"sig\":{\"rBolt\":0.06}},\"tolunyayi\":{\"name\":\"Full Moon Bow\",\"type\":\"bow\",\"req\":58,\"sig\":{\"rBow\":0.08}},\"ayazsiperi\":{\"name\":\"Frostguard Dagger\",\"type\":\"dagger\",\"req\":64,\"sig\":{\"rIce\":0.12}},\"cig\":{\"name\":\"Avalanche Axe\",\"type\":\"axe2\",\"req\":64,\"sig\":{\"rMace\":0.08}},\"lugias\":{\"name\":\"Vahran Spear\",\"type\":\"spear1\",\"req\":60,\"sig\":{\"rSpear\":0.06}},\"gokyaran\":{\"name\":\"Skyrender Sword\",\"type\":\"sword\",\"req\":47},\"hanguk\":{\"name\":\"Banner Saber\",\"type\":\"sword\",\"req\":55,\"sig\":{\"rSword\":0.06}},\"kutsalasa\":{\"name\":\"White Oath Staff\",\"type\":\"pstaff\",\"req\":60,\"sig\":{\"rMace\":0.06}},\"helenid\":{\"name\":\"Eagle Crossbow\",\"type\":\"xbow\",\"req\":62,\"sig\":{\"rBow\":0.08}},\"erenion\":{\"name\":\"Glacial Crown Staff\",\"type\":\"staff\",\"req\":50,\"sig\":{\"rBolt\":0.06}},\"kanasa\":{\"name\":\"Crimson Hearth Staff\",\"type\":\"staff\",\"req\":60,\"sig\":{\"rFire\":0.08}},\"garp\":{\"name\":\"Storm Staff\",\"type\":\"staff\",\"req\":60,\"sig\":{\"rBolt\":0.08}},\"kurtcekici\":{\"name\":\"Grey Wolf Hammer\",\"type\":\"pclub\",\"req\":55,\"sig\":{\"rMace\":0.06}},\"kitinyayi\":{\"name\":\"Shell Bow\",\"type\":\"bow\",\"req\":50,\"sig\":{\"rBow\":0.06}},\"lobocekici\":{\"name\":\"Sky Wolf Hammer\",\"type\":\"mace\",\"req\":50,\"sig\":{\"rMace\":0.06}},\"karakanat\":{\"name\":\"Blackwing Dagger\",\"type\":\"dagger\",\"req\":50,\"sig\":{\"rDagger\":0.06}},\"kitinsiper\":{\"name\":\"Shell Ward\",\"type\":\"shield\",\"req\":50,\"sig\":{\"rDagger\":0.08}},\"seraptigi\":{\"name\":\"Phantom Point\",\"type\":\"sword2\",\"req\":60,\"sig\":{\"rSword\":0.08}},\"devcekic\":{\"name\":\"Great Anvil Hammer\",\"type\":\"mace2\",\"req\":60,\"sig\":{\"rMace\":0.08}},\"beylersiperi\":{\"name\":\"Lords' Ward\",\"type\":\"shield\",\"req\":60,\"sig\":{\"rSword\":0.06,\"rAxe\":0.06}}}");
+V Veri_items_KO_ARMOR_16() => JsonOku("{\"set7_m\":[\"mage\",\"Chitin\",\"Mage Chitin\",[206,220,234,248,262,278,304,340,393,475],\"mp\",{},{},6],\"set7_p\":[\"priest\",\"Chitin\",\"Priest Chitin\",[271,286,301,316,331,348,374,411,465,549],\"vit\",{},{},6],\"set7_r\":[\"rogue\",\"Chitin\",\"Rogue Chitin\",[219,233,247,261,275,291,317,353,406,488],\"dex\",{},{},6],\"set7_w\":[\"warrior\",\"Chitin\",\"Chitin\",[322,338,354,370,386,404,431,469,525,611],\"str\",{},{},6],\"set8_m\":[\"mage\",\"Shell\",\"Mage Shell\",[267,281,295,309,323,339,365,401,454,536],\"mp\",{},{},7],\"set8_p\":[\"priest\",\"Shell\",\"Priest Shell\",[367,382,397,412,427,444,470,507,561,645],\"vit\",{},{},7],\"set8_r\":[\"rogue\",\"Shell\",\"Rogue Shell\",[314,328,342,356,370,386,412,448,501,583],\"dex\",{},{},7],\"set8_w\":[\"warrior\",\"Shell\",\"Shell\",[419,435,451,467,483,501,528,566,622,708],\"str\",{},{},7]}");
+V Veri_items_PAPER_17() => JsonOku("{}");
+    }
+}
+

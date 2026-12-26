@@ -1,0 +1,346 @@
+[
+ {
+  "kimlik": "warrior",
+  "ad": "Savaşçı",
+  "rol": "Ön hat: tank ya da ağır vuruş",
+  "zirhTuru": "plate",
+  "tabanNitelik": {
+   "str": 65,
+   "vit": 65,
+   "dex": 60,
+   "int": 50,
+   "mp": 50
+  },
+  "taban": {
+   "hp": 440,
+   "atk": 30,
+   "mag": 0,
+   "def": 28,
+   "spd": 96,
+   "crit": 0.08
+  },
+  "seviyeBasinaArtis": {
+   "hp": 46,
+   "atk": 3.2,
+   "mag": 0,
+   "def": 2.9
+  },
+  "nitelikKatsayisi": {
+   "str": 3,
+   "dex": 0
+  },
+  "agaclar": [
+   {
+    "kimlik": "hucum",
+    "ad": "Hücum",
+    "tur": "uzmanlık",
+    "aciklama": "Dengeli hasar ve zırh kırma."
+   },
+   {
+    "kimlik": "siper",
+    "ad": "Siper",
+    "tur": "uzmanlık",
+    "aciklama": "Tehdit çekme, kalkan ve savunma."
+   },
+   {
+    "kimlik": "ofke",
+    "ad": "Öfke",
+    "tur": "ortak",
+    "aciklama": "Savunmadan verip hasara yüklenir."
+   }
+  ],
+  "uzmanliklar": [
+   {
+    "kimlik": "sur",
+    "ad": "Sur Bekçisi",
+    "rol": "Tank",
+    "agac": "siper",
+    "onerilenSilah": "sword",
+    "aciklama": "Savunmasını katlar, düşmanı üstüne çeker; kendine kalkan kurar, yaralı yoldaşına şifa verir.",
+    "vurgular": [
+     "Savunma",
+     "Meydan Okuma",
+     "Kalkan",
+     "Şifa"
+    ]
+   },
+   {
+    "kimlik": "yaran",
+    "ad": "Zırh Yaran",
+    "rol": "Saldırgan",
+    "agac": "hucum",
+    "onerilenSilah": "axe",
+    "aciklama": "Teberle zırhı yarar: savunmayı deler, kanatır, ağır vuruşlarla ezer.",
+    "vurgular": [
+     "Savunma delme",
+     "Kanama",
+     "Balta"
+    ]
+   }
+  ],
+  "mana": {
+   "base": 50,
+   "int": 2,
+   "regen": 0.1
+  }
+ },
+ {
+  "kimlik": "rogue",
+  "ad": "Suikastçı",
+  "rol": "Hız ve tek hedef hasarı",
+  "zirhTuru": "leather",
+  "tabanNitelik": {
+   "str": 60,
+   "vit": 60,
+   "dex": 70,
+   "int": 50,
+   "mp": 50
+  },
+  "taban": {
+   "hp": 260,
+   "atk": 34,
+   "mag": 0,
+   "def": 15,
+   "spd": 110,
+   "crit": 0.18
+  },
+  "seviyeBasinaArtis": {
+   "hp": 24,
+   "atk": 3.6,
+   "mag": 0,
+   "def": 1.5
+  },
+  "nitelikKatsayisi": {
+   "str": 0,
+   "dex": 3
+  },
+  "agaclar": [
+   {
+    "kimlik": "hancer",
+    "ad": "Hançer",
+    "tur": "uzmanlık",
+    "aciklama": "Tek hedefi eriten kritik vuruşlar."
+   },
+   {
+    "kimlik": "yay",
+    "ad": "Yay",
+    "tur": "uzmanlık",
+    "aciklama": "Çoklu hedef ve delici oklar."
+   },
+   {
+    "kimlik": "iz",
+    "ad": "İz",
+    "tur": "ortak",
+    "aciklama": "Hız, kendini iyileştirme, sabotaj."
+   }
+  ],
+  "uzmanliklar": [
+   {
+    "kimlik": "agu",
+    "ad": "Ağu Ustası",
+    "rol": "Suikastçı",
+    "agac": "hancer",
+    "onerilenSilah": "dagger",
+    "aciklama": "Hançerle yakından vurur: kanatır, sersemletir, vururken kendini onarır; keskinleşip ağır darbeyle bitirir.",
+    "vurgular": [
+     "Kanama",
+     "Sersemleme",
+     "Kritik",
+     "Hançer"
+    ]
+   },
+   {
+    "kimlik": "nisanci",
+    "ad": "Keskin Nişancı",
+    "rol": "Okçu",
+    "agac": "yay",
+    "onerilenSilah": "bow",
+    "aciklama": "Uzaktan vurur: ok yağdırır, ateş, zehir ve buz oku atar, savunmayı delen ağır atışla bitirir.",
+    "vurgular": [
+     "Ok",
+     "Yanık",
+     "Zehir",
+     "Savunma delme"
+    ]
+   }
+  ],
+  "mana": {
+   "base": 55,
+   "int": 2,
+   "regen": 0.1
+  }
+ },
+ {
+  "kimlik": "priest",
+  "ad": "Şifacı / Şaman",
+  "rol": "Şifa, rün mührü ve kara rün",
+  "zirhTuru": "chain",
+  "tabanNitelik": {
+   "str": 60,
+   "vit": 60,
+   "dex": 55,
+   "int": 65,
+   "mp": 55
+  },
+  "taban": {
+   "hp": 320,
+   "atk": 22,
+   "mag": 28,
+   "def": 20,
+   "spd": 100,
+   "crit": 0.06
+  },
+  "seviyeBasinaArtis": {
+   "hp": 32,
+   "atk": 2.2,
+   "mag": 3,
+   "def": 2
+  },
+  "nitelikKatsayisi": {
+   "str": 3,
+   "dex": 0,
+   "int": 2
+  },
+  "agaclar": [
+   {
+    "kimlik": "sifa",
+    "ad": "Şifa",
+    "tur": "ortak",
+    "aciklama": "İyileştirme ve diriltme."
+   },
+   {
+    "kimlik": "kutsama",
+    "ad": "Rün Mührü",
+    "tur": "uzmanlık",
+    "aciklama": "Güç ve dayanıklılık veren rün sözleri."
+   },
+   {
+    "kimlik": "lanet",
+    "ad": "Kara Rün",
+    "tur": "uzmanlık",
+    "aciklama": "Düşmanı zayıflatan kara rünler."
+   }
+  ],
+  "uzmanliklar": [
+   {
+    "kimlik": "otaci",
+    "ad": "Otacı",
+    "rol": "Güçlendirici",
+    "agac": "kutsama",
+    "onerilenSilah": "mace",
+    "aciklama": "Yoldaşlarını güçlendirir: zırh, can ve güç artışı verir, kalkan kurar, zararlı etkiyi savuşturur.",
+    "vurgular": [
+     "Zırh",
+     "Can Artışı",
+     "Kalkan",
+     "Sakınma"
+    ]
+   },
+   {
+    "kimlik": "bozan",
+    "ad": "Büyübozan",
+    "rol": "Zayıflatıcı",
+    "agac": "lanet",
+    "onerilenSilah": "mace",
+    "aciklama": "Düşmanın güçlendirmelerini söker, zırhını kırar, zayıflatır, yıldırımla çarpar.",
+    "vurgular": [
+     "Sökme",
+     "Kırık Zırh",
+     "Zayıflık",
+     "Yıldırım"
+    ]
+   }
+  ],
+  "mana": {
+   "base": 85,
+   "int": 3,
+   "regen": 0.13
+  }
+ },
+ {
+  "kimlik": "mage",
+  "ad": "Büyücü",
+  "rol": "Alan hasarı ve kontrol",
+  "zirhTuru": "robe",
+  "tabanNitelik": {
+   "str": 50,
+   "vit": 55,
+   "dex": 60,
+   "int": 60,
+   "mp": 70
+  },
+  "taban": {
+   "hp": 250,
+   "atk": 10,
+   "mag": 38,
+   "def": 13,
+   "spd": 102,
+   "crit": 0.1
+  },
+  "seviyeBasinaArtis": {
+   "hp": 25,
+   "atk": 1,
+   "mag": 4,
+   "def": 1.3
+  },
+  "nitelikKatsayisi": {
+   "str": 0,
+   "dex": 0,
+   "mp": 3
+  },
+  "agaclar": [
+   {
+    "kimlik": "ates",
+    "ad": "Ateş",
+    "tur": "uzmanlık",
+    "aciklama": "En yüksek alan hasarı ve yanık."
+   },
+   {
+    "kimlik": "buz",
+    "ad": "Buz",
+    "tur": "ortak",
+    "aciklama": "Yavaşlatma ve dondurma."
+   },
+   {
+    "kimlik": "yildirim",
+    "ad": "Yıldırım",
+    "tur": "uzmanlık",
+    "aciklama": "Kritik hasar ve sersemletme."
+   }
+  ],
+  "uzmanliklar": [
+   {
+    "kimlik": "alaz",
+    "ad": "Alazcı",
+    "rol": "Alev",
+    "agac": "ates",
+    "onerilenSilah": "staff",
+    "aciklama": "Ateşi körükler: tek hedefi kavurur, yanığı bütün düşmanlara yayar, alev yağmuruyla bitirir.",
+    "vurgular": [
+     "Ateş",
+     "Yanık",
+     "Kritik"
+    ]
+   },
+   {
+    "kimlik": "boran",
+    "ad": "Boran Bilgesi",
+    "rol": "Yıldırım",
+    "agac": "yildirim",
+    "onerilenSilah": "staff",
+    "aciklama": "Yıldırımla çarpar ve sersemletir; kendini güçlendirir, kalkan kurar, düşmanın güçlendirmesini söker.",
+    "vurgular": [
+     "Yıldırım",
+     "Sersemleme",
+     "Kalkan",
+     "Sökme"
+    ]
+   }
+  ],
+  "mana": {
+   "base": 95,
+   "int": 3,
+   "regen": 0.12
+  }
+ }
+]

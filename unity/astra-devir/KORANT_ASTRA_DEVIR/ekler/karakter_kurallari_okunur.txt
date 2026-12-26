@@ -1,0 +1,753 @@
+// Oyunun C# kural kodundan OTOMATİK okunur çeviri. Başvuru içindir, çalıştırılmaz; sözdizimi yaklaşıktır.
+// Fonksiyon içindeki "return;" o fonksiyondan çıkıldığını gösterir.
+// "D(3)" gibi sarmalar kaldırıldı; Olur/Yazi gibi yardımcılar sadeleştirildi. Görsel alanlar çıkarıldı.
+// Yetenek ve eşya DEĞERLERİ için bu dosyaya değil veri/ klasörüne bak: kullanıcının son değişiklikleri veri/ içindedir.
+
+// Korant Online V51  ·  Vahran Destanı
+namespace Korant.Motor
+{
+    internal sealed partial class Kurallar
+    {
+V LOADOUT_ACTIVES;
+V statPointsTotal;
+V skillPointsTotal;
+V sum;
+V statPointsFree;
+V skillPointsFree;
+V unlockedSkills;
+V PATH_KIT;
+V isHeal;
+V bestLoadout;
+V fixLoadout;
+V passiveMods;
+V itemOf;
+V equippedIds;
+V ownerOf;
+V NIT;
+V statTotals;
+V gearActive;
+V gearItems;
+V OFF_ATK;
+V OFF_KEYS;
+V GRIP;
+V gripOf;
+V gearStats;
+V weaponType;
+V weaponClass;
+V wfxOf;
+V r4;
+V gearRes;
+V GEAR_MOD;
+V gearMods;
+V elxTo;
+V heroStats;
+V PATH_MODS;
+V pathMods;
+V soloUnits;
+V power;
+V heroUnit;
+V partyUnits;
+V partyPower;
+V gearScore;
+V heroItemLevel;
+V itemLevel;
+V treeOf;
+void Bagla_hero()
+{
+    unlockedSkills = Kural_hero_unlockedSkills;
+    bestLoadout = Kural_hero_bestLoadout;
+    fixLoadout = Kural_hero_fixLoadout;
+    passiveMods = Kural_hero_passiveMods;
+    statTotals = Kural_hero_statTotals;
+    gripOf = Kural_hero_gripOf;
+    gearStats = Kural_hero_gearStats;
+    weaponType = Kural_hero_weaponType;
+    weaponClass = Kural_hero_weaponClass;
+    wfxOf = Kural_hero_wfxOf;
+    gearRes = Kural_hero_gearRes;
+    gearMods = Kural_hero_gearMods;
+    heroStats = Kural_hero_heroStats;
+    pathMods = Kural_hero_pathMods;
+    heroUnit = Kural_hero_heroUnit;
+    gearScore = Kural_hero_gearScore;
+}
+void Kur_hero()
+{
+    // hero · 14
+    LOADOUT_ACTIVES = 5;
+    // hero · 15
+    statPointsTotal = fn
+    { lvl=arg0;
+        return ((lvl - 1) * STAT_POINTS_PER_LEVEL);
+    };
+    // hero · 16
+    skillPointsTotal = fn
+    { lvl=arg0;
+        return (Math.max(0, ((lvl - SKILL_POINTS_FROM_LEVEL) + 1)) * SKILL_POINTS_PER_LEVEL);
+    };
+    // hero · 17
+    sum = fn
+    { o=arg0;
+        return Object.values(o).reduce(fn
+        { a=arg0; b=arg1;
+            return (a + b);
+        }, 0);
+    };
+    // hero · 18
+    statPointsFree = fn
+    { p=arg0; id=arg1;
+        return (statPointsTotal(p.lvl) - sum(p.heroes[id].pts));
+    };
+    // hero · 19
+    skillPointsFree = fn
+    { p=arg0; id=arg1;
+        return (skillPointsTotal(p.lvl) - sum(p.heroes[id].tree));
+    };
+    // hero · 40
+    PATH_KIT = Veri_hero_PATH_KIT_1();
+    // hero · 50
+    isHeal = fn
+    { S=arg0;
+        return ((S.target === "ally" || S.target === "allies") && S.fx.some(fn
+        { f=arg0;
+            return f.k === "heal";
+        }));
+    };
+    // hero · 100
+    itemOf = fn
+    { p=arg0; id=arg1;
+        return (p.items.find(fn
+        { it=arg0;
+            return it.id === id;
+        }) || Bos);
+    };
+    // hero · 101
+    equippedIds = fn
+    { p=arg0;
+        s = Yeni(Set);
+        foreach (V oge in Gez(Object.values(p.heroes)))
+        {
+            V h = oge;
+            {
+                foreach (V oge in Gez(Object.values(h.eq)))
+                {
+                    V id = oge;
+                    {
+                        s.add(id);
+                    }
+                }
+            }
+        }
+        return s;
+    };
+    // hero · 103
+    ownerOf = fn
+    { p=arg0; itemId=arg1;
+        return (heroIds(p).find(fn
+        { h=arg0;
+            return Object.values(p.heroes[h].eq).includes(itemId);
+        }) || Bos);
+    };
+    // hero · 106
+    NIT = ["str", "vit", "dex", "int", "mp"];
+    // hero · 116
+    gearActive = fn
+    { p=arg0; hid=arg1; it=arg2; T=arg3;
+        return (!(rqOf(it)) || meetsRq(it, (T || statTotals(p, hid))));
+    };
+    // hero · 117
+    gearItems = fn
+    { p=arg0; hid=arg1;
+        L = Object.values(p.heroes[srcId(p, hid)].eq).map(fn
+        { id=arg0;
+            return itemOf(p, id);
+        }).filter(Boolean);
+        T = (L.some(rqOf) ? statTotals(p, hid) : Bos);
+        return L.filter(fn
+        { it=arg0;
+            return gearActive(p, hid, it, T);
+        });
+        return;
+    };
+    // hero · 118
+    OFF_ATK = 0.5;
+    // hero · 121
+    OFF_KEYS = {warrior: ["atk", "mag", "pdmg"], priest: ["atk", "mag", "pdmg"], rogue: ["pdmg"]};
+    // hero · 124
+    GRIP = 0.5;
+    // hero · 158
+    r4 = fn
+    { v=arg0;
+        return (Math.round((v * 10000)) / 10000);
+    };
+    // hero · 168
+    GEAR_MOD = Veri_hero_GEAR_MOD_2();
+    // hero · 174
+    elxTo = fn
+    { h=arg0;
+        return (h?varsa => varsa.path === "boran" ? "bolt" : "fire");
+    };
+    // hero · 202
+    PATH_MODS = ["dotPct", "shieldPct", "cutIgnore", "elPct", "tmKill", "critBurn"];
+    // hero · 205
+    soloUnits = fn
+    { units=arg0;
+        return ((!(Array.isArray(units)) || units.length <= 1) ? units : [units.reduce(fn
+        { a=arg0; u=arg1;
+            return (power(u) > power(a) ? u : a);
+        })]);
+    };
+    // hero · 206
+    power = fn
+    { u=arg0;
+        return Math.round(((((u.maxHp * 0.1) + ((u.atk + u.mag) * 2)) + (u.def * 1.5)) + (HIZ_ASKIDA ? 100 : u.spd)));
+    };
+    // hero · 229
+    partyUnits = fn
+    { p=arg0; slot=arg1;
+        return partyIds(p, slot).map(fn
+        { id=arg0;
+            return heroUnit(p, id);
+        });
+    };
+    // hero · 230
+    partyPower = fn
+    { p=arg0; slot=arg1;
+        return partyUnits(p, slot).reduce(fn
+        { a=arg0; u=arg1;
+            return (a + power(u));
+        }, 0);
+    };
+    // hero · 241
+    heroItemLevel = fn
+    { p=arg0; id=arg1;
+        return Math.round((gearScore(p, id) / SLOT_KEYS.length));
+    };
+    // hero · 242
+    itemLevel = fn
+    { p=arg0; slot=arg1;
+        ids = partyIds(p, slot);
+        return Math.round((ids.reduce(fn
+        { a=arg0; id=arg1;
+            return (a + gearScore(p, id));
+        }, 0) / (SLOT_KEYS.length * ids.length)));
+        return;
+    };
+    // hero · 243
+    treeOf = fn
+    { cls=arg0;
+        return CLASSES[cls].trees.map(fn
+        { k=arg0;
+            return {key: k, ...TREES[k]};
+        });
+    };
+}
+// hero · 25
+V Kural_hero_unlockedSkills(V kendi, V[] girdi)
+{ p=arg0; id=arg1;
+    h = p.heroes[id];
+    cls = clsOf(p, id);
+    path = (p.lvl >= PATH.level ? pathOf(h) : Bos);
+    trees = specTrees(cls, path);
+    sp = specPoints(h);
+    return Object.values(SKILLS).filter(fn
+    { s=arg0;
+        if (s.cls !== cls)
+        {
+            return Yanlis;
+        }
+        if ((s.pm || s.master))
+        {
+            return Yanlis;
+        }
+        if (s.path)
+        {
+            return (s.path === path && sp >= s.plv);
+        }
+        return ((s.type === "basic" || (s.lvl && p.lvl >= s.lvl)) || (((s.tree && p.lvl >= PATH.level) && trees.includes(s.tree)) && (h.tree[s.tree] || 0) >= s.req));
+    }).map(fn
+    { s=arg0;
+        return s.id;
+    });
+    return;
+}
+// hero · 51
+V Kural_hero_bestLoadout(V kendi, V[] girdi)
+{ p=arg0; id=arg1;
+    h = p.heroes[id];
+    path = pathOf(h);
+    K = ((path && p.lvl >= PATH.level) ? PATH_KIT[path] : Bos);
+    open = unlockedSkills(p, id).map(fn
+    { x=arg0;
+        return SKILLS[x];
+    }).sort(fn
+    { a=arg0; b=arg1;
+        return ((b.req || 0) - (a.req || 0));
+    });
+    tree = open.filter(fn
+    { s=arg0;
+        return (s.type === "active" && !(s.path));
+    });
+    mine = open.filter(fn
+    { s=arg0;
+        return s.path;
+    });
+    act = [];
+    if (K)
+    {
+        master = mine.find(fn
+        { s=arg0;
+            return (s.pm && s.type === "active");
+        });
+        (act = [...(master ? [master] : []), ...K.kit.map(fn
+        { k=arg0;
+            return mine.find(fn
+            { s=arg0;
+                return s.id === Metin("", path, "_", k, "");
+            });
+        }).filter(Boolean).slice(0, 2)]);
+    }
+    foreach (V oge in Gez(tree))
+    {
+        V s = oge;
+        {
+            if ((act.length < LOADOUT_ACTIVES && !(act.includes(s))))
+            {
+                act.push(s);
+            }
+        }
+    }
+    if ((K?varsa => varsa.heal || h.cls === "priest"))
+    {
+        worth = fn
+        { S=arg0;
+            return (S.fx.filter(fn
+            { f=arg0;
+                return f.k === "heal";
+            }).reduce(fn
+            { a=arg0; f=arg1;
+                return ((a + (f.m || 0)) + ((f.pct || 0) * 5));
+            }, 0) * (S.target === "allies" ? 3 : 1));
+        };
+        heal = tree.filter(isHeal).sort(fn
+        { a=arg0; b=arg1;
+            return (worth(b) - worth(a));
+        })[0];
+        if ((heal && !(act.includes(heal))))
+        {
+            (act = [heal, ...act].slice(0, LOADOUT_ACTIVES));
+        }
+    }
+    hits = fn
+    { S=arg0;
+        return S.fx.some(fn
+        { f=arg0;
+            return f.k === "dmg";
+        });
+    };
+    foreach (V oge in Gez(tree.filter(hits)))
+    {
+        V s = oge;
+        {
+            if (act.filter(hits).length >= 2)
+            {
+                break;
+            }
+            if (act.includes(s))
+            {
+                continue;
+            }
+            i = act.map(hits).lastIndexOf(Yanlis);
+            if (act.length < LOADOUT_ACTIVES)
+            {
+                act.push(s);
+            }
+            else if (i >= 0)
+            {
+                act[i] = s;
+            }
+        }
+    }
+    return {act: act.map(fn
+    { s=arg0;
+        return s.id;
+    }), pas: (open.find(fn
+    { s=arg0;
+        return (s.type === "passive" && !(s.path));
+    })?varsa => varsa.id || Bos), ppas: ((K ? K.pas.map(fn
+    { k=arg0;
+        return mine.find(fn
+        { s=arg0;
+            return s.id === Metin("", path, "_", k, "");
+        });
+    }).find(Boolean)?varsa => varsa.id : Bos) || Bos)};
+    return;
+}
+// hero · 75
+V Kural_hero_fixLoadout(V kendi, V[] girdi)
+{ p=arg0; id=arg1;
+    h = p.heroes[id];
+    if ((!(h.mact) && !(p.bot)))
+    {
+        h.act = bestLoadout(p, id).act.slice(0, LOADOUT_ACTIVES);
+        h.pas = Bos;
+        h.ppas = Bos;
+        return;
+    }
+    open = unlockedSkills(p, id);
+    h.act = h.act.filter(fn
+    { id=arg0;
+        return (open.includes(id) && SKILLS[id].type === "active");
+    }).slice(0, LOADOUT_ACTIVES);
+    h.pas = Bos;
+    h.ppas = Bos;
+    ord = fn
+    { id=arg0;
+        return (SKILLS[id].lvl ?? (100 + ((SKILLS[id].req || SKILLS[id].plv) || 0)));
+    };
+    foreach (V oge in Gez([...open].sort(fn
+    { a=arg0; b=arg1;
+        return (ord(a) - ord(b));
+    })))
+    {
+        V id = oge;
+        {
+            S = SKILLS[id];
+            if (((S.type === "active" && h.act.length < LOADOUT_ACTIVES) && !(h.act.includes(id))))
+            {
+                h.act.push(id);
+            }
+        }
+    }
+    return;
+}
+// hero · 88
+V Kural_hero_passiveMods(V kendi, V[] girdi)
+{ p=arg0; id=arg1;
+    out = {};
+    best = {};
+    foreach (V oge in Gez(unlockedSkills(p, id)))
+    {
+        V id2 = oge;
+        {
+            S = ((id2 && SKILLS[id2]?varsa => varsa.type === "passive") ? SKILLS[id2] : Bos);
+            m = S?varsa => varsa.mods;
+            if (!(m))
+            {
+                continue;
+            }
+            if (S.grp)
+            {
+                b = (best[S.grp] || best[S.grp] = {});
+                foreach (V oge in AlanAdlari(m))
+                {
+                    V k = oge;
+                    {
+                        b[k] = Math.max((b[k] || 0), m[k]);
+                    }
+                }
+            }
+            else 
+            {
+                foreach (V oge in AlanAdlari(m))
+                {
+                    V k = oge;
+                    {
+                        out[k] = ((out[k] || 0) + m[k]);
+                    }
+                }
+            }
+        }
+    }
+    foreach (V oge in AlanAdlari(best))
+    {
+        V g = oge;
+        {
+            foreach (V oge in AlanAdlari(best[g]))
+            {
+                V k = oge;
+                {
+                    out[k] = ((out[k] || 0) + best[g][k]);
+                }
+            }
+        }
+    }
+    return out;
+}
+// hero · 107
+V Kural_hero_statTotals(V kendi, V[] girdi)
+{ p=arg0; hid=arg1;
+    (hid = srcId(p, hid));
+    h = p.heroes[hid];
+    bs = (CLASSES[clsOf(p, hid)].bs || {});
+    out = {};
+    foreach (V oge in Gez(NIT))
+    {
+        V k = oge;
+        {
+            out[k] = ((bs[k] || 0) + (h.pts?varsa => varsa[k] || 0));
+        }
+    }
+    foreach (V oge in Gez(Object.values(h.eq)))
+    {
+        V id = oge;
+        {
+            it = itemOf(p, id);
+            if ((!(it) || rqOf(it)))
+            {
+                continue;
+            }
+            s = itemStats(it);
+            foreach (V oge in Gez(NIT))
+            {
+                V k = oge;
+                {
+                    if (s[k])
+                    {
+                        out[k] = (out[k] + s[k]);
+                    }
+                }
+            }
+        }
+    }
+    return out;
+}
+// hero · 126
+V Kural_hero_gripOf(V kendi, V[] girdi)
+{ p=arg0; hid=arg1;
+    h = p.heroes[srcId(p, hid)];
+    w = itemOf(p, h.eq.wr);
+    B = (w && itemBase(w.b));
+    if ((((!(B) || B.kind !== "weapon") || B.hands !== 1) || !(gearActive(p, hid, w))))
+    {
+        return Yanlis;
+    }
+    l = itemOf(p, h.eq.wl);
+    return (!(l) || !(gearActive(p, hid, l)));
+}
+// hero · 132
+V Kural_hero_gearStats(V kendi, V[] girdi)
+{ p=arg0; hid=arg1;
+    out = {atk: 0, mag: 0, def: 0, hp: 0, spd: 0, crit: 0, pen: 0};
+    T = Bos;
+    offK = (OFF_KEYS[clsOf(p, hid)] || []);
+    grip = gripOf(p, hid);
+    foreach (V oge in Gez(Object.entries(p.heroes[srcId(p, hid)].eq)))
+    {
+        V ayir = oge;
+        V slot = ayir[0];
+        V id = ayir[1];
+        {
+            it = itemOf(p, id);
+            if (!(it))
+            {
+                continue;
+            }
+            if ((rqOf(it) && !(meetsRq(it, (T || (T = statTotals(p, hid)))))))
+            {
+                continue;
+            }
+            s = itemStats(it);
+            if ((grip && slot === "wr"))
+            {
+                if (s.atk)
+                {
+                    s.atk = Math.round((s.atk * (1 + GRIP)));
+                }
+                if (s.mag)
+                {
+                    s.mag = Math.round((s.mag * (1 + GRIP)));
+                }
+            }
+            if (((slot === "wl" && offK.length) && itemBase(it.b)?varsa => varsa.kind === "weapon"))
+            {
+                foreach (V oge in Gez(offK))
+                {
+                    V k = oge;
+                    {
+                        if (s[k])
+                        {
+                            s[k] = Math.round((s[k] * OFF_ATK));
+                        }
+                    }
+                }
+            }
+            foreach (V oge in AlanAdlari(s))
+            {
+                V k = oge;
+                {
+                    out[k] = ((out[k] || 0) + s[k]);
+                }
+            }
+        }
+    }
+    return out;
+}
+// hero · 150
+V Kural_hero_weaponType(V kendi, V[] girdi)
+{ p=arg0; id=arg1;
+    (id = srcId(p, id));
+    w = itemOf(p, p.heroes[id].eq.wr);
+    return ((w && itemBase(w.b).type) || "");
+}
+// hero · 151
+V Kural_hero_weaponClass(V kendi, V[] girdi)
+{ p=arg0; id=arg1;
+    (id = srcId(p, id));
+    w = itemOf(p, p.heroes[id].eq.wr);
+    return ((w && WEAPONS[itemBase(w.b).type]?varsa => varsa.wc) || CLASS_WC[clsOf(p, id)]);
+}
+// hero · 157
+V Kural_hero_wfxOf(V kendi, V[] girdi)
+{ p=arg0; id=arg1;
+    (id = srcId(p, id));
+    w = itemOf(p, p.heroes[id].eq.wr);
+    return ((w && gearActive(p, id, w)) ? weaponFx(w) : Bos);
+}
+// hero · 161
+V Kural_hero_gearRes(V kendi, V[] girdi)
+{ g=arg0; add=arg1;
+    out = {};
+    foreach (V oge in Gez(RES_KEYS))
+    {
+        V k = oge;
+        {
+            v = (EsyaDirenci(k, (g[resKey(k)] || 0)) + (add ? ((Object.hasOwn(ELEMENTS, k) ? add.el : add.wc) || 0) : 0));
+            if (v > 0)
+            {
+                out[k] = r4(Math.min(COEF.resCap, v));
+            }
+        }
+    }
+    return out;
+}
+// hero · 169
+V Kural_hero_gearMods(V kendi, V[] girdi)
+{ m=arg0; g=arg1; sm=arg2;
+    foreach (V oge in Gez([g, sm]))
+    {
+        V src = oge;
+        {
+            foreach (V oge in AlanAdlari(src))
+            {
+                V k = oge;
+                {
+                    if (GEAR_MOD[k])
+                    {
+                        foreach (V oge in Gez(GEAR_MOD[k]))
+                        {
+                            V to = oge;
+                            {
+                                m[to] = r4(((m[to] || 0) + src[k]));
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+    if (sm.spd)
+    {
+        m.spd = ((m.spd || 0) + sm.spd);
+    }
+    return m;
+}
+// hero · 175
+V Kural_hero_heroStats(V kendi, V[] girdi)
+{ p=arg0; id=arg1;
+    (id = srcId(p, id));
+    C = CLASSES[clsOf(p, id)];
+    h = p.heroes[id];
+    L = (p.lvl - 1);
+    g = gearStats(p, id);
+    m = gearMods({...passiveMods(p, id)}, g, setMods(gearItems(p, id)));
+    hall = (p.hall || {});
+    ab = achBonus(p).pct;
+    hb = fn
+    { k=arg0;
+        return ((1 + ((hall[k] || 0) * HALL.pct)) * (1 + ab[k]));
+    };
+    P = {};
+    foreach (V oge in Gez(NIT))
+    {
+        V k = oge;
+        {
+            P[k] = ((h.pts[k] || 0) + (g[k] || 0));
+        }
+    }
+    // Kendi dağıttığı Dayanıklılık 15 can verir; eşyadaki Dayanıklılığın can karşılığı sınıfa ve seviyeye bağlıdır.
+    hp = ((((((C.base.hp + (C.grow.hp * L)) + ((h.pts.vit || 0) * 15)) + ((g.vit || 0) * SaglikCani(clsOf(p, id).AsString(), (int)p.lvl.Sayi))) + g.hp) * (1 + (m.hpPct || 0))) * hb("hp"));
+    dexK = (C.k.dex > 0 ? 1 : 0);
+    atk = ((((((C.base.atk + (C.grow.atk * L)) + (P.str * GucSaldirisi(p, id, C.k.str))) + (P.dex * C.k.dex)) + g.atk) * (1 + (m.atkPct || 0))) * hb("atk"));
+    mag = ((((((C.base.mag + (C.grow.mag * L)) + (P.mp * (C.k.mp || 0))) + (P.int * (C.k.int || 0))) + g.mag) * (1 + (m.magPct || 0))) * hb("atk"));
+    def = (((((C.base.def + (C.grow.def * L)) + (P.vit * 0.3)) + g.def) * (1 + (m.defPct || 0))) * hb("def"));
+    cs = companionStats(p);
+    ca = (1 + (cs.atkPct / 100));
+    return {maxHp: Math.round((hp + cs.hp)), atk: Math.round((atk * ca)), mag: Math.round((mag * ca)), def: Math.round((def * (1 + (cs.defPct / 100)))), fire: Math.round(((g.fire || 0) + (elxTo(h) === "fire" ? (g.elx || 0) : 0))), bolt: Math.round(((g.bolt || 0) + (elxTo(h) === "bolt" ? (g.elx || 0) : 0))), lock: (g.lock || 0), spd: Math.round((((C.base.spd + ((dexK * P.dex) * 0.1)) + g.spd) + (m.spd || 0))), crit: ((((C.base.crit + ((dexK * P.dex) * 0.0005)) + g.crit) + (m.crit || 0)) + (cs.critPct / 100)), critDmg: (1.5 + (m.critDmg || 0)), mods: {dr: Math.min(0.5, (m.dr || 0)), healPct: (m.healPct || 0), steal: (m.steal || 0), burnPct: ((m.burnPct || 0) + (g.burnPct || 0)), debuffAcc: (m.debuffAcc || 0), ccAcc: (m.ccAcc || 0), ...pathMods(m)}, wt: weaponClass(p, id), wty: weaponType(p, id), pen: r4(Math.min(COEF.penCap, ((g.pen || 0) + (m.pen || 0)))), res: gearRes(g, ((m.wcRes || m.elRes) ? {wc: m.wcRes, el: m.elRes} : Bos)), ...(m.ccRes ? {ccRes: m.ccRes} : {}), ...((wfxOf(p, id) || g.pdmg) ? {wfx: (wfxOf(p, id) || "poison")} : {}), ...BuyuPuani(C.k.mp, (((1 + (m.magPct || 0)) * hb("atk")) * ca)), ...KacinmaYansitma(p, id, m), ...(g.mpRec ? {mpRec: r4(Math.min(0.1, g.mpRec))} : {}), ...(g.pdmg ? {pdmg: g.pdmg} : {})};
+    return;
+}
+// hero · 203
+V Kural_hero_pathMods(V kendi, V[] girdi)
+{ m=arg0;
+    out = {};
+    foreach (V oge in Gez(PATH_MODS))
+    {
+        V k = oge;
+        {
+            if (m[k])
+            {
+                out[k] = m[k];
+            }
+        }
+    }
+    return out;
+}
+// hero · 220
+V Kural_hero_heroUnit(V kendi, V[] girdi)
+{ p=arg0; id=arg1;
+    h = p.heroes[id];
+    sh = p.heroes[srcId(p, id)];
+    s = heroStats(p, id);
+    cls = clsOf(p, id);
+    skills = [BASIC[cls], ...sh.act.filter(fn
+    { x=arg0;
+        return ((SKILLS[x] && !(SKILLS[x].master)) && !(SKILLS[x].pm));
+    }).slice(0, LOADOUT_ACTIVES)];
+    gs = gearStats(p, id);
+    maxMp = AzamiMana(p, id);
+    mpc = {};
+    foreach (V oge in Gez(skills))
+    {
+        V k = oge;
+        {
+            c = BeceriManasi(SKILLS[k], p.lvl, maxMp);
+            if (c)
+            {
+                mpc[k] = c;
+            }
+        }
+    }
+    return;
+}
+// hero · 236
+V Kural_hero_gearScore(V kendi, V[] girdi)
+{ p=arg0; hid=arg1;
+    sum = 0;
+    foreach (V oge in Gez(Object.values(p.heroes[srcId(p, hid)].eq)))
+    {
+        V id = oge;
+        {
+            it = itemOf(p, id);
+            if (it)
+            {
+                (sum = (sum + (itemScore(it) * (itemBase(it.b).hands === 2 ? 2 : 1))));
+            }
+        }
+    }
+    return sum;
+}
+V Veri_hero_PATH_KIT_1() => JsonOku("{\"sur\":{\"kit\":[\"a1\",\"a2\",\"a4\",\"a3\"],\"pas\":[\"p1\",\"p3\",\"p2\"]},\"yaran\":{\"kit\":[\"a1\",\"a4\",\"a3\",\"a2\"],\"pas\":[\"p1\",\"p3\",\"p2\"],\"w\":[\"w:axe2\"]},\"agu\":{\"kit\":[\"a1\",\"a4\",\"a3\",\"a2\"],\"pas\":[\"p1\",\"p3\",\"p2\"]},\"nisanci\":{\"kit\":[\"a1\",\"a4\",\"a2\",\"a3\"],\"pas\":[\"p1\",\"p2\",\"p3\"],\"w\":[\"w:bow\"]},\"otaci\":{\"kit\":[\"a1\",\"a4\",\"a2\",\"a3\"],\"pas\":[\"p1\",\"p3\",\"p2\"],\"heal\":true},\"bozan\":{\"kit\":[\"a4\",\"a2\",\"a1\",\"a3\"],\"pas\":[\"p1\",\"p2\",\"p3\"],\"heal\":true},\"alaz\":{\"kit\":[\"a1\",\"a3\",\"a2\",\"a4\"],\"pas\":[\"p1\",\"p2\",\"p3\"]},\"boran\":{\"kit\":[\"a1\",\"a2\",\"a4\",\"a3\"],\"pas\":[\"p3\",\"p1\",\"p2\"]}}");
+V Veri_hero_GEAR_MOD_2() => JsonOku("{\"pwrPct\":[\"atkPct\",\"magPct\"],\"atkPct\":[\"atkPct\"],\"magPct\":[\"magPct\"],\"hpPct\":[\"hpPct\"],\"defPct\":[\"defPct\"],\"critDmg\":[\"critDmg\"],\"acc\":[\"debuffAcc\"],\"ccRes\":[\"ccRes\"],\"steal\":[\"steal\"],\"dr\":[\"dr\"],\"healPct\":[\"healPct\"],\"critBurn\":[\"critBurn\"]}");
+    }
+}
+

@@ -1,0 +1,173 @@
+[
+ {
+  "faction": "sancak",
+  "name": "Zırhlı Savaş Atı",
+  "lvReq": 5,
+  "cost": {
+   "akce": 2500
+  },
+  "base": {
+   "hp": 100,
+   "atkPct": 0,
+   "defPct": 3,
+   "critPct": 0
+  },
+  "perLv": {
+   "hp": 25,
+   "atkPct": 0,
+   "defPct": 0.5,
+   "critPct": 0
+  },
+  "skill": {
+   "every": 4,
+   "kind": "shield",
+   "pct": 8,
+   "t": 2,
+   "desc": "Her 4 turda sahibine azami canının %8’i kadar kalkan."
+  },
+  "kimlik": "elentha_at"
+ },
+ {
+  "faction": "sancak",
+  "name": "Gümüş Şahin",
+  "lvReq": 15,
+  "cost": {
+   "akce": 8000
+  },
+  "base": {
+   "hp": 0,
+   "atkPct": 4,
+   "defPct": 0,
+   "critPct": 3
+  },
+  "perLv": {
+   "hp": 0,
+   "atkPct": 0.6,
+   "defPct": 0,
+   "critPct": 0.4
+  },
+  "skill": {
+   "every": 3,
+   "kind": "strike",
+   "pct": 35,
+   "desc": "Her 3 turda düşmana saldırı gücünün %35’i kadar Keskin Dalma."
+  },
+  "kimlik": "elentha_sahin"
+ },
+ {
+  "faction": "sancak",
+  "name": "Safir Aslan",
+  "lvReq": 25,
+  "cost": {
+   "akce": 18000,
+   "yakut": 150
+  },
+  "base": {
+   "hp": 180,
+   "atkPct": 6,
+   "defPct": 0,
+   "critPct": 0
+  },
+  "perLv": {
+   "hp": 35,
+   "atkPct": 0.8,
+   "defPct": 0,
+   "critPct": 0
+  },
+  "skill": {
+   "every": 4,
+   "kind": "rally",
+   "healPct": 10,
+   "atkPct": 10,
+   "t": 1,
+   "desc": "Her 4 turda sahibine %10 can yenileme ve 1 tur +%10 saldırı."
+  },
+  "kimlik": "elentha_aslan"
+ },
+ {
+  "faction": "ocak",
+  "name": "Kara Savaş Kurdu",
+  "lvReq": 5,
+  "cost": {
+   "akce": 2500
+  },
+  "base": {
+   "hp": 0,
+   "atkPct": 4,
+   "defPct": 0,
+   "critPct": 2
+  },
+  "perLv": {
+   "hp": 0,
+   "atkPct": 0.6,
+   "defPct": 0,
+   "critPct": 0.4
+  },
+  "skill": {
+   "every": 3,
+   "kind": "bleed",
+   "pct": 20,
+   "t": 2,
+   "desc": "Her 3 turda düşmana 2 tur süren kanama (tur başına saldırının %20’si)."
+  },
+  "kimlik": "kragmir_kurt"
+ },
+ {
+  "faction": "ocak",
+  "name": "Demir Yaban Domuzu",
+  "lvReq": 15,
+  "cost": {
+   "akce": 8000
+  },
+  "base": {
+   "hp": 140,
+   "atkPct": 0,
+   "defPct": 4,
+   "critPct": 0
+  },
+  "perLv": {
+   "hp": 30,
+   "atkPct": 0,
+   "defPct": 0.5,
+   "critPct": 0
+  },
+  "skill": {
+   "every": 4,
+   "kind": "shake",
+   "pct": 30,
+   "weakPct": 10,
+   "t": 1,
+   "desc": "Her 4 turda düşmanı sarsar: %30 hasar ve 1 tur −%10 düşman saldırısı."
+  },
+  "kimlik": "kragmir_domuz"
+ },
+ {
+  "faction": "ocak",
+  "name": "Kül Ejderi",
+  "lvReq": 25,
+  "cost": {
+   "akce": 18000,
+   "yakut": 150
+  },
+  "base": {
+   "hp": 150,
+   "atkPct": 7,
+   "defPct": 0,
+   "critPct": 0
+  },
+  "perLv": {
+   "hp": 30,
+   "atkPct": 0.8,
+   "defPct": 0,
+   "critPct": 0
+  },
+  "skill": {
+   "every": 4,
+   "kind": "strike",
+   "pct": 45,
+   "magic": true,
+   "desc": "Her 4 turda Kül Alevi: saldırı gücünün %45’i kadar büyü hasarı."
+  },
+  "kimlik": "kragmir_ejder"
+ }
+]
