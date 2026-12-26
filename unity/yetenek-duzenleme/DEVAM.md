@@ -1,13 +1,13 @@
 # Yetenek düzenlemesi: kaldığımız yer (26 Aralık 2026)
 
 **Düzenleme sayfası:** https://claude.ai/artifact/JKEFDjb29CA84o7S69B9eJ (Yetenek Ağaçları, yalnız sahibine açık). Sayfada yapılan her değişiklik kendiliğinden kaydolur.
-`duzenlemeler.json` o anki 36 kaydın kopyasıdır; sayfadaki daha yeniyse sayfa geçerlidir.
+`duzenlemeler.json` o anki 48 kaydın kopyasıdır; sayfadaki daha yeniyse sayfa geçerlidir.
 
 ## Klasör
 - `sayfa/` düzenleme sayfasının kaynağı.
 - `duzenlemeler.json` kullanıcının sayfada yaptığı yetenek değişiklikleri (koleksiyon `beceriler`; `sil:true` = silinecek).
-- `oyun/degisiklik.patch` Unity projesine işlenen 34 dosyalık değişiklik. Taban: Korant 1.4.0 (15), Unity Cloud `/main/devam-22aralik`, sürüm 69. Proje kökünde `git apply degisiklik.patch` (resimler de içinde).
-- `oyun/degisen_dosyalar.tar.xz` aynı 34 dosyanın son hâli; `oyun/dosyalar.json` önceki ve sonraki SHA-256 değerleri.
+- `oyun/degisiklik.patch` Unity projesine işlenen 36 dosyalık değişiklik. Taban: Korant 1.4.0 (15), Unity Cloud `/main/devam-22aralik`, sürüm 69. Proje kökünde `git apply degisiklik.patch` (resimler de içinde).
+- `oyun/degisen_dosyalar.tar.xz` aynı 36 dosyanın son hâli; `oyun/dosyalar.json` önceki ve sonraki SHA-256 değerleri.
 - `arac/` döküm, savaş ölçümü ve sayfa denetimi. Geçici klasör yolları içerir, yeni ortamda düzeltilir.
 
 ## Oyuna işlenenler
@@ -21,9 +21,12 @@
 8. Buz Oku (`yay8`) artık Yıldırım Oku: saldırı × 1,4 yıldırım, %30 şansla 1 tur Sersemleme (kilit), yavaşlatma kalktı. Simge `nisanci_um1` simgesinin aynısı.
 9. Saklanma (`iz1`) 1 tur, Görünmezlik (`iz9`) 2 tur `invis` verir; eski etkileri (Sakınma, Güçlenme) duruyor.
 10. Sıyrılma (`iz3`): hasar azaltma yerine %5 kaçınma. Yeni pasif bonus `dodge`; eşyadaki kaçınmayla toplanır, yalnız fiziksel vuruşta işler.
+11. Yeni durum `mpDown` Büyü Kırığı: hedefin Büyü Gücü (MP) statı düşer. Büyücüde 1 puan = 3 büyü saldırısı ve yüzde bonusları; bu statı kullanmayan birimde (Şifacı, yaratık) büyü değeri düz sayı kadar düşer. Büyü hasarı, şifa ve kalkana işler. Yoldaş hayvanın vuruşuna işlemez.
+12. Zihin Bulandırma (`lanet4`): Zayıflık yerine %80 şansla 2 tur −30 Büyü Gücü.
+13. Kırık Zırh (`defDown`): savunma −%40 yerine −%30 (bütün yeteneklerde).
 
 ## Henüz oyuna işlenmeyenler
-`duzenlemeler.json` içindeki yetenek değişiklikleri (Taşkın Öfke, Kurt Gözü, Yıldırım Oku, Saklanma, Görünmezlik ve Sıyrılma dışında). Kullanıcı "bitti" deyince sayfadan son hâli okunur, hepsi birlikte işlenir ve tek pakette çıkar. O zamana kadar ara paket yapılmaz.
+`duzenlemeler.json` içindeki yetenek değişiklikleri (Taşkın Öfke, Kurt Gözü, Yıldırım Oku, Saklanma, Görünmezlik, Sıyrılma ve Zihin Bulandırma dışında). Kullanıcı "bitti" deyince sayfadan son hâli okunur, hepsi birlikte işlenir ve tek pakette çıkar. O zamana kadar ara paket yapılmaz.
 
 ## Sırada
 1. "bitti" gelince kayıtları oku, oyuna işle. Yeni yetenekler (`yeni_…`) ve silinenler için ağaç, simge, eski karakterlerdeki kayıtlı yetenek yuvaları denetlenir.

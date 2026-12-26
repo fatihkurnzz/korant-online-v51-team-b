@@ -651,6 +651,319 @@
  {
   "data": {
    "s": {
+    "ad": "Ulu Can Mührü",
+    "anim": "buff",
+    "cd": 6,
+    "cls": "priest",
+    "fx": [
+     {
+      "c": 1,
+      "k": "st",
+      "p": 1000,
+      "s": "hpUp",
+      "t": 3,
+      "to": "t"
+     }
+    ],
+    "id": "kutsama11",
+    "ik": 19,
+    "n": 97,
+    "req": 41,
+    "sc": "mag",
+    "target": "allies",
+    "tree": "kutsama",
+    "type": "active"
+   }
+  },
+  "id": "kutsama11",
+  "updatedAt": "2026-12-26T00:55:39.371796Z",
+  "version": 1
+ },
+ {
+  "data": {
+   "s": {
+    "ad": "Ölümsüz Mühür",
+    "anim": "buff",
+    "cd": 7,
+    "cls": "priest",
+    "fx": [
+     {
+      "c": 1,
+      "k": "st",
+      "p": 0.6,
+      "s": "hpUp",
+      "t": 3,
+      "to": "t"
+     }
+    ],
+    "id": "kutsama12",
+    "ik": 20,
+    "n": 98,
+    "req": 54,
+    "sc": "mag",
+    "target": "allies",
+    "tree": "kutsama",
+    "type": "active"
+   }
+  },
+  "id": "kutsama12",
+  "updatedAt": "2026-12-26T00:56:19.868006Z",
+  "version": 1
+ },
+ {
+  "data": {
+   "s": {
+    "ad": "Dev Can Mührü",
+    "anim": "buff",
+    "cd": 7,
+    "cls": "priest",
+    "fx": [
+     {
+      "c": 1,
+      "k": "st",
+      "p": 1500,
+      "s": "hpUp",
+      "t": 3,
+      "to": "t"
+     }
+    ],
+    "id": "kutsama13",
+    "ik": 21,
+    "n": 99,
+    "req": 57,
+    "sc": "mag",
+    "target": "allies",
+    "tree": "kutsama",
+    "type": "active"
+   }
+  },
+  "id": "kutsama13",
+  "updatedAt": "2026-12-26T00:55:59.494897Z",
+  "version": 1
+ },
+ {
+  "data": {
+   "s": {
+    "ad": "Demir Kalkan",
+    "anim": "buff",
+    "cd": 5,
+    "cls": "priest",
+    "fx": [
+     {
+      "c": 1,
+      "k": "st",
+      "p": 100,
+      "s": "armorUp",
+      "t": 3,
+      "to": "t"
+     }
+    ],
+    "id": "kutsama17",
+    "ik": 25,
+    "n": 103,
+    "req": 21,
+    "sc": "mag",
+    "target": "allies",
+    "tree": "kutsama",
+    "type": "active"
+   }
+  },
+  "id": "kutsama17",
+  "updatedAt": "2026-12-26T00:53:58.214953Z",
+  "version": 1
+ },
+ {
+  "data": {
+   "s": {
+    "ad": "Kutlu Siper",
+    "anim": "buff",
+    "cd": 5,
+    "cls": "priest",
+    "fx": [
+     {
+      "c": 1,
+      "k": "st",
+      "p": 300,
+      "s": "armorUp",
+      "t": 3,
+      "to": "t"
+     }
+    ],
+    "id": "kutsama19",
+    "ik": 27,
+    "n": 105,
+    "req": 59,
+    "sc": "mag",
+    "target": "allies",
+    "tree": "kutsama",
+    "type": "active"
+   }
+  },
+  "id": "kutsama19",
+  "updatedAt": "2026-12-26T00:57:47.247971Z",
+  "version": 1
+ },
+ {
+  "data": {
+   "s": {
+    "ad": "Toplu Zırh Kır",
+    "anim": "meteor",
+    "cd": 5,
+    "cls": "priest",
+    "fx": [
+     {
+      "c": 0.9,
+      "k": "st",
+      "s": "defDown",
+      "t": 3,
+      "to": "t"
+     }
+    ],
+    "id": "lanet11",
+    "ik": 37,
+    "n": 115,
+    "req": 50,
+    "sc": "mag",
+    "share": 0.5,
+    "target": "enemies",
+    "tree": "lanet",
+    "type": "active"
+   }
+  },
+  "id": "lanet11",
+  "updatedAt": "2026-12-26T01:02:28.799051Z",
+  "version": 1
+ },
+ {
+  "data": {
+   "s": {
+    "ad": "Zırh Kırma",
+    "anim": "bolt",
+    "cd": 3,
+    "cls": "priest",
+    "fx": [
+     {
+      "c": 0.9,
+      "k": "st",
+      "s": "defDown",
+      "t": 3,
+      "to": "t"
+     }
+    ],
+    "id": "lanet3",
+    "ik": 30,
+    "n": 108,
+    "req": 5,
+    "sc": "mag",
+    "target": "enemy",
+    "tree": "lanet",
+    "type": "active"
+   }
+  },
+  "id": "lanet3",
+  "updatedAt": "2026-12-26T00:59:25.345191Z",
+  "version": 1
+ },
+ {
+  "data": {
+   "s": {
+    "ad": "Zihin Bulandırma",
+    "anim": "bolt",
+    "cd": 3,
+    "cls": "priest",
+    "fx": [
+     {
+      "c": 0.8,
+      "k": "st",
+      "p": 30,
+      "s": "mpDown",
+      "t": 2,
+      "to": "t"
+     }
+    ],
+    "id": "lanet4",
+    "ik": 31,
+    "n": 109,
+    "req": 15,
+    "sc": "mag",
+    "target": "enemy",
+    "tree": "lanet",
+    "type": "active"
+   }
+  },
+  "id": "lanet4",
+  "updatedAt": "2026-12-26T01:03:44.354353Z",
+  "version": 1
+ },
+ {
+  "data": {
+   "s": {
+    "ad": "Can Sömürüsü",
+    "anim": "bolt",
+    "cd": 4,
+    "cls": "priest",
+    "fx": [
+     {
+      "k": "purge",
+      "s": [
+       "hpUp"
+      ],
+      "to": "t"
+     },
+     {
+      "c": 1,
+      "k": "st",
+      "p": 0.2,
+      "s": "hpDown",
+      "t": 2,
+      "to": "t"
+     }
+    ],
+    "id": "lanet5",
+    "ik": 32,
+    "n": 110,
+    "req": 45,
+    "sc": "mag",
+    "target": "enemy",
+    "tree": "lanet",
+    "type": "active"
+   }
+  },
+  "id": "lanet5",
+  "updatedAt": "2026-12-26T01:01:07.314336Z",
+  "version": 1
+ },
+ {
+  "data": {
+   "s": {
+    "ad": "Mana Sökme",
+    "anim": "bolt",
+    "cd": 4,
+    "cls": "priest",
+    "fx": [
+     {
+      "k": "mpBurn",
+      "n": 720,
+      "to": "t"
+     }
+    ],
+    "id": "lanet6",
+    "ik": 33,
+    "n": 111,
+    "req": 25,
+    "sc": "mag",
+    "target": "enemy",
+    "tree": "lanet",
+    "type": "active"
+   }
+  },
+  "id": "lanet6",
+  "updatedAt": "2026-12-26T01:01:44.94308Z",
+  "version": 3
+ },
+ {
+  "data": {
+   "s": {
     "ad": "Güç Toplama",
     "anim": "buff",
     "cd": 5,
@@ -751,7 +1064,7 @@
      }
     ],
     "id": "p_k2",
-    "ik": 2,
+    "ik": 8,
     "lvl": 5,
     "n": 89,
     "sc": "mag",
@@ -760,8 +1073,8 @@
    }
   },
   "id": "p_k2",
-  "updatedAt": "2026-12-26T00:50:31.789622Z",
-  "version": 2
+  "updatedAt": "2026-12-26T00:51:01.803987Z",
+  "version": 3
  },
  {
   "data": {
@@ -818,6 +1131,35 @@
   "id": "r_k2",
   "updatedAt": "2026-12-25T23:03:15.68254Z",
   "version": 11
+ },
+ {
+  "data": {
+   "s": {
+    "ad": "Küçük Şifa",
+    "anim": "heal",
+    "cd": 2,
+    "cls": "priest",
+    "fx": [
+     {
+      "flat": 180,
+      "k": "heal",
+      "m": 0,
+      "to": "t"
+     }
+    ],
+    "id": "sifa1",
+    "ik": 5,
+    "n": 120,
+    "req": 0,
+    "sc": "mag",
+    "target": "ally",
+    "tree": "sifa",
+    "type": "active"
+   }
+  },
+  "id": "sifa1",
+  "updatedAt": "2026-12-26T00:52:07.021802Z",
+  "version": 4
  },
  {
   "data": {
@@ -1087,6 +1429,37 @@
   "id": "yay8",
   "updatedAt": "2026-12-26T00:14:47.192219Z",
   "version": 1
+ },
+ {
+  "data": {
+   "s": {
+    "ad": "Party Buff",
+    "anim": "buff",
+    "cd": 3,
+    "cls": "priest",
+    "fx": [
+     {
+      "c": 1,
+      "k": "st",
+      "p": 1200,
+      "s": "hpUp",
+      "t": 2,
+      "to": "t"
+     }
+    ],
+    "id": "yeni_my3plfjh5h8",
+    "ik": 16,
+    "n": 1798246598381,
+    "req": 60,
+    "sc": "mag",
+    "target": "allies",
+    "tree": "kutsama",
+    "type": "active"
+   }
+  },
+  "id": "yeni_my3plfjh5h8",
+  "updatedAt": "2026-12-26T00:57:40.818583Z",
+  "version": 14
  },
  {
   "data": {
