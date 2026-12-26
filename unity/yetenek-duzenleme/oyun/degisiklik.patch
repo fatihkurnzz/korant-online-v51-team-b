@@ -1,3 +1,140 @@
+diff --git a/Assets/Editor/EsyaAdlari.cs b/Assets/Editor/EsyaAdlari.cs
+index f0a6fe0..d07c35b 100644
+--- a/Assets/Editor/EsyaAdlari.cs
++++ b/Assets/Editor/EsyaAdlari.cs
+@@ -125,6 +125,132 @@ u:agate | Akik Küpe | Agate Earring | 1 | ear
+ u:pontusbelt | Pontus Kemeri | Pontus's Belt | 1 | belt
+ u:priestpend | Rahip Kolyesi | Priest Pendant | 1 | neck
+ u:pontuspend | Pontus Kolyesi | Pontus's Pendant | 1 | neck
++j:felankor:0 | Kırık Felankor Yüzüğü | Broken Ring of the Felankor | 1 | ring
++j:felankor:1 | Eski Felankor Yüzüğü | Old Ring of the Felankor | 1 | ring
++j:felankor:2 | Onarılmış Felankor Yüzüğü | Mended Ring of the Felankor | 1 | ring
++j:roc:0 | Kırık Cesaret Yüzüğü | Broken Ring of Courage | 1 | ring
++j:roc:1 | Eski Cesaret Yüzüğü | Old Ring of Courage | 1 | ring
++j:roc:2 | Onarılmış Cesaret Yüzüğü | Mended Ring of Courage | 1 | ring
++j:rol:0 | Kırık Yaşam Yüzüğü | Broken Ring of Life | 1 | ring
++j:rol:1 | Eski Yaşam Yüzüğü | Old Ring of Life | 1 | ring
++j:rol:2 | Onarılmış Yaşam Yüzüğü | Mended Ring of Life | 1 | ring
++j:rom:0 | Kırık Büyü Yüzüğü | Broken Ring of Magic | 1 | ring
++j:rom:1 | Eski Büyü Yüzüğü | Old Ring of Magic | 1 | ring
++j:rom:2 | Onarılmış Büyü Yüzüğü | Mended Ring of Magic | 1 | ring
++j:flamering:0 | Kırık Alev Yüzüğü | Broken Flame Ring | 1 | ring
++j:flamering:1 | Eski Alev Yüzüğü | Old Flame Ring | 1 | ring
++j:flamering:2 | Onarılmış Alev Yüzüğü | Mended Flame Ring | 1 | ring
++j:imirring:0 | Kırık Imir Yüzüğü | Broken Imir Ring | 1 | ring
++j:imirring:1 | Eski Imir Yüzüğü | Old Imir Ring | 1 | ring
++j:imirring:2 | Onarılmış Imir Yüzüğü | Mended Imir Ring | 1 | ring
++j:warear:0 | Kırık Savaşçı Küpesi | Broken Warrior Earring | 1 | ear
++j:warear:1 | Eski Savaşçı Küpesi | Old Warrior Earring | 1 | ear
++j:warear:2 | Onarılmış Savaşçı Küpesi | Mended Warrior Earring | 1 | ear
++j:platear:0 | Kırık Platin Küpe | Broken Platinum Earring | 1 | ear
++j:platear:1 | Eski Platin Küpe | Old Platinum Earring | 1 | ear
++j:platear:2 | Onarılmış Platin Küpe | Mended Platinum Earring | 1 | ear
++j:sirtlankupesi:0 | Kırık Minotor Küpesi | Broken Minotaur's Earring | 1 | ear
++j:sirtlankupesi:1 | Eski Minotor Küpesi | Old Minotaur's Earring | 1 | ear
++j:sirtlankupesi:2 | Onarılmış Minotor Küpesi | Mended Minotaur's Earring | 1 | ear
++j:eme:0 | Kırık Elf Metali Küpe | Broken Elf-Metal Earring | 1 | ear
++j:eme:1 | Eski Elf Metali Küpe | Old Elf-Metal Earring | 1 | ear
++j:eme:2 | Onarılmış Elf Metali Küpe | Mended Elf-Metal Earring | 1 | ear
++j:mezarkupesi:0 | Kırık Gizli Gümüş Küpe | Broken Secret Silver Earring | 1 | ear
++j:mezarkupesi:1 | Eski Gizli Gümüş Küpe | Old Secret Silver Earring | 1 | ear
++j:mezarkupesi:2 | Onarılmış Gizli Gümüş Küpe | Mended Secret Silver Earring | 1 | ear
++j:coc:0 | Kırık Kokatris Küpesi | Broken Cocatris's Earring | 1 | ear
++j:coc:1 | Eski Kokatris Küpesi | Old Cocatris's Earring | 1 | ear
++j:coc:2 | Onarılmış Kokatris Küpesi | Mended Cocatris's Earring | 1 | ear
++j:lkp:0 | Kırık Ölü Kral Küpesi | Broken Lich King's Earring | 1 | ear
++j:lkp:1 | Eski Ölü Kral Küpesi | Old Lich King's Earring | 1 | ear
++j:lkp:2 | Onarılmış Ölü Kral Küpesi | Mended Lich King's Earring | 1 | ear
++j:lillime:0 | Kırık Lillime Küpesi | Broken Lillime's Earring | 1 | ear
++j:lillime:1 | Eski Lillime Küpesi | Old Lillime's Earring | 1 | ear
++j:lillime:2 | Onarılmış Lillime Küpesi | Mended Lillime's Earring | 1 | ear
++j:clericear:0 | Kırık Rahip Küpesi | Broken Cleric Earring | 1 | ear
++j:clericear:1 | Eski Rahip Küpesi | Old Cleric Earring | 1 | ear
++j:clericear:2 | Onarılmış Rahip Küpesi | Mended Cleric Earring | 1 | ear
++j:opalear:0 | Kırık Opal Küpe | Broken Opal Earring | 1 | ear
++j:opalear:1 | Eski Opal Küpe | Old Opal Earring | 1 | ear
++j:opalear:2 | Onarılmış Opal Küpe | Mended Opal Earring | 1 | ear
++j:ironbelt:0 | Kırık Demir Kemer | Broken Iron Belt | 1 | belt
++j:ironbelt:1 | Eski Demir Kemer | Old Iron Belt | 1 | belt
++j:ironbelt:2 | Onarılmış Demir Kemer | Mended Iron Belt | 1 | belt
++j:glassbelt:0 | Kırık Cam Kemer | Broken Glass Belt | 1 | belt
++j:glassbelt:1 | Eski Cam Kemer | Old Glass Belt | 1 | belt
++j:glassbelt:2 | Onarılmış Cam Kemer | Mended Glass Belt | 1 | belt
++j:beykemeri:0 | Kırık İskelet Kemer | Broken Skeleton Belt | 1 | belt
++j:beykemeri:1 | Eski İskelet Kemer | Old Skeleton Belt | 1 | belt
++j:beykemeri:2 | Onarılmış İskelet Kemer | Mended Skeleton Belt | 1 | belt
++j:sos:0 | Kırık Kurukafa Dizisi | Broken String of Skulls | 1 | belt
++j:sos:1 | Eski Kurukafa Dizisi | Old String of Skulls | 1 | belt
++j:sos:2 | Onarılmış Kurukafa Dizisi | Mended String of Skulls | 1 | belt
++j:elfbelt:0 | Kırık Elf Kemeri | Broken Elf Belt | 1 | belt
++j:elfbelt:1 | Eski Elf Kemeri | Old Elf Belt | 1 | belt
++j:elfbelt:2 | Onarılmış Elf Kemeri | Mended Elf Belt | 1 | belt
++j:judbelt:0 | Kırık Adalet Kemeri | Broken Judicious Belt | 1 | belt
++j:judbelt:1 | Eski Adalet Kemeri | Old Judicious Belt | 1 | belt
++j:judbelt:2 | Onarılmış Adalet Kemeri | Mended Judicious Belt | 1 | belt
++j:lbol:0 | Kırık Işıklı Yaşam Kemeri | Broken Light Belt of Life | 1 | belt
++j:lbol:1 | Eski Işıklı Yaşam Kemeri | Old Light Belt of Life | 1 | belt
++j:lbol:2 | Onarılmış Işıklı Yaşam Kemeri | Mended Light Belt of Life | 1 | belt
++j:ironneck:0 | Kırık Demir Kolye | Broken Iron Necklace | 1 | neck
++j:ironneck:1 | Eski Demir Kolye | Old Iron Necklace | 1 | neck
++j:ironneck:2 | Onarılmış Demir Kolye | Mended Iron Necklace | 1 | neck
++j:drakistr:0 | Kırık Draki Kolyesi (Güç) | Broken Draki's Pendant (S.S.) | 1 | neck
++j:drakistr:1 | Eski Draki Kolyesi (Güç) | Old Draki's Pendant (S.S.) | 1 | neck
++j:drakistr:2 | Onarılmış Draki Kolyesi (Güç) | Mended Draki's Pendant (S.S.) | 1 | neck
++j:drakidex:0 | Kırık Draki Kolyesi (Çeviklik) | Broken Draki's Pendant (S.D.) | 1 | neck
++j:drakidex:1 | Eski Draki Kolyesi (Çeviklik) | Old Draki's Pendant (S.D.) | 1 | neck
++j:drakidex:2 | Onarılmış Draki Kolyesi (Çeviklik) | Mended Draki's Pendant (S.D.) | 1 | neck
++j:drakimp:0 | Kırık Draki Kolyesi (Büyü) | Broken Draki's Pendant (S.B.) | 1 | neck
++j:drakimp:1 | Eski Draki Kolyesi (Büyü) | Old Draki's Pendant (S.B.) | 1 | neck
++j:drakimp:2 | Onarılmış Draki Kolyesi (Büyü) | Mended Draki's Pendant (S.B.) | 1 | neck
++j:warpend:0 | Kırık Savaşçı Kolyesi | Broken Warrior Pendant | 1 | neck
++j:warpend:1 | Eski Savaşçı Kolyesi | Old Warrior Pendant | 1 | neck
++j:warpend:2 | Onarılmış Savaşçı Kolyesi | Mended Warrior Pendant | 1 | neck
++j:aos:0 | Kırık Güç Tılsımı | Broken Amulet of Strength | 1 | neck
++j:aos:1 | Eski Güç Tılsımı | Old Amulet of Strength | 1 | neck
++j:aos:2 | Onarılmış Güç Tılsımı | Mended Amulet of Strength | 1 | neck
++j:aod:0 | Kırık Çeviklik Tılsımı | Broken Amulet of Dexterity | 1 | neck
++j:aod:1 | Eski Çeviklik Tılsımı | Old Amulet of Dexterity | 1 | neck
++j:aod:2 | Onarılmış Çeviklik Tılsımı | Mended Amulet of Dexterity | 1 | neck
++j:elepend:0 | Kırık Element Kolyesi | Broken Elemental Pendant | 1 | neck
++j:elepend:1 | Eski Element Kolyesi | Old Elemental Pendant | 1 | neck
++j:elepend:2 | Onarılmış Element Kolyesi | Mended Elemental Pendant | 1 | neck
++j:tauruspend:0 | Kırık Taurus Kolyesi | Broken Taurus's Pendant | 1 | neck
++j:tauruspend:1 | Eski Taurus Kolyesi | Old Taurus's Pendant | 1 | neck
++j:tauruspend:2 | Onarılmış Taurus Kolyesi | Mended Taurus's Pendant | 1 | neck
++j:araratpend:0 | Kırık Ararat Kolyesi | Broken Ararat's Pendant | 1 | neck
++j:araratpend:1 | Eski Ararat Kolyesi | Old Ararat's Pendant | 1 | neck
++j:araratpend:2 | Onarılmış Ararat Kolyesi | Mended Ararat's Pendant | 1 | neck
++j:lobopend:0 | Kırık Lobo Kolyesi | Broken Lobo Pendant | 1 | neck
++j:lobopend:1 | Eski Lobo Kolyesi | Old Lobo Pendant | 1 | neck
++j:lobopend:2 | Onarılmış Lobo Kolyesi | Mended Lobo Pendant | 1 | neck
++j:lupuspend:0 | Kırık Lupus Kolyesi | Broken Lupus Pendant | 1 | neck
++j:lupuspend:1 | Eski Lupus Kolyesi | Old Lupus Pendant | 1 | neck
++j:lupuspend:2 | Onarılmış Lupus Kolyesi | Mended Lupus Pendant | 1 | neck
++j:lycaonpend:0 | Kırık Lycaon Kolyesi | Broken Lycaon Pendant | 1 | neck
++j:lycaonpend:1 | Eski Lycaon Kolyesi | Old Lycaon Pendant | 1 | neck
++j:lycaonpend:2 | Onarılmış Lycaon Kolyesi | Mended Lycaon Pendant | 1 | neck
++j:kekuri:0 | Kırık Kekuri Yüzüğü | Broken Kekuri Ring | 1 | ring
++j:kekuri:1 | Eski Kekuri Yüzüğü | Old Kekuri Ring | 1 | ring
++j:kekuri:2 | Onarılmış Kekuri Yüzüğü | Mended Kekuri Ring | 1 | ring
++j:rogear:0 | Kırık Suikastçı Küpesi | Broken Rogue Earring | 1 | ear
++j:rogear:1 | Eski Suikastçı Küpesi | Old Rogue Earring | 1 | ear
++j:rogear:2 | Onarılmış Suikastçı Küpesi | Mended Rogue Earring | 1 | ear
++j:agate:0 | Kırık Akik Küpe | Broken Agate Earring | 1 | ear
++j:agate:1 | Eski Akik Küpe | Old Agate Earring | 1 | ear
++j:agate:2 | Onarılmış Akik Küpe | Mended Agate Earring | 1 | ear
++j:pontusbelt:0 | Kırık Pontus Kemeri | Broken Pontus's Belt | 1 | belt
++j:pontusbelt:1 | Eski Pontus Kemeri | Old Pontus's Belt | 1 | belt
++j:pontusbelt:2 | Onarılmış Pontus Kemeri | Mended Pontus's Belt | 1 | belt
++j:priestpend:0 | Kırık Rahip Kolyesi | Broken Priest Pendant | 1 | neck
++j:priestpend:1 | Eski Rahip Kolyesi | Old Priest Pendant | 1 | neck
++j:priestpend:2 | Onarılmış Rahip Kolyesi | Mended Priest Pendant | 1 | neck
++j:pontuspend:0 | Kırık Pontus Kolyesi | Broken Pontus's Pendant | 1 | neck
++j:pontuspend:1 | Eski Pontus Kolyesi | Old Pontus's Pendant | 1 | neck
++j:pontuspend:2 | Onarılmış Pontus Kolyesi | Mended Pontus's Pendant | 1 | neck
+ ";
+ 
+         public readonly struct Satir
 diff --git a/Assets/Scripts/Motor/BeceriAdlari.cs b/Assets/Scripts/Motor/BeceriAdlari.cs
 index 13bdba9..dc032dc 100644
 --- a/Assets/Scripts/Motor/BeceriAdlari.cs
@@ -11,10 +148,104 @@ index 13bdba9..dc032dc 100644
              "yay9" => "Kavisli Atış",
              "yay10" => "Patlayıcı Ok",
              "yay11" => "Engerek Oku",
+diff --git a/Assets/Scripts/Motor/EsyaKatalogu.Benzer.cs b/Assets/Scripts/Motor/EsyaKatalogu.Benzer.cs
+new file mode 100644
+index 0000000..c5ddc21
+--- /dev/null
++++ b/Assets/Scripts/Motor/EsyaKatalogu.Benzer.cs
+@@ -0,0 +1,37 @@
++// Boss takılarının zayıf benzerleri (kullanıcı kararı, 26.12). Değerleri asıl takıdan hesaplanır, elle yazılmaz.
++using System;
++using System.Collections.Generic;
++
++namespace Korant.Motor
++{
++    /// <summary>
++    /// Her boss takısının %30, %40 ve %60 kuvvetinde üç benzeri vardır: "u:roc" → "j:roc:0", "j:roc:1", "j:roc:2".
++    /// Eşsiz değildirler; bütün takılar gibi 1. seviyeden giyilir ve en çok +3 olurlar. Resimleri asıl takınınkidir.
++    /// </summary>
++    public static partial class EsyaKatalogu
++    {
++        /// <summary>Kuvvet yüzdesi, eşya kademesini belirleyen seviye, oyundaki ad öneki, asıl ad öneki.</summary>
++        internal static readonly (int Yuzde,int Seviye,string Ad,string Asil)[] Benzerler=
++            { (30,1,"Kırık","Broken"), (40,20,"Eski","Old"), (60,30,"Onarılmış","Mended") };
++
++        /// <summary>Benzer takının asıl boss takısı ve basamağı. Benzer takı değilse null.</summary>
++        internal static string BenzerAsli(string b,out int basamak)
++        {
++            basamak=0;
++            if(b==null || b.Length<5 || b[0]!='j' || b[1]!=':' || b[b.Length-2]!=':') return null;
++            basamak=b[b.Length-1]-'0';
++            if(basamak<0 || basamak>=Benzerler.Length) return null;
++            string u="u:"+b.Substring(2,b.Length-4);
++            return bossTakisi.ContainsKey(u) ? u : null;
++        }
++
++        internal static IEnumerable<string> BenzerTakilar()
++        {
++            foreach(string u in bossTakisi.Keys)
++                for(int i=0;i<Benzerler.Length;i++) yield return "j:"+u.Substring(2)+":"+i;
++        }
++
++        /// <summary>Asıl değerin yüzdesi; buçuk yukarı yuvarlanır.</summary>
++        internal static double BenzerDeger(double deger,int yuzde)=>Math.Floor((deger*yuzde+50)/100);
++    }
++}
+diff --git a/Assets/Scripts/Motor/EsyaKatalogu.Benzer.cs.meta b/Assets/Scripts/Motor/EsyaKatalogu.Benzer.cs.meta
+new file mode 100644
+index 0000000..ac13c4e
+--- /dev/null
++++ b/Assets/Scripts/Motor/EsyaKatalogu.Benzer.cs.meta
+@@ -0,0 +1,2 @@
++fileFormatVersion: 2
++guid: 6d1f0b8e35c94a7fb2c04e9a7d5813c6
+diff --git a/Assets/Scripts/Motor/EsyaKatalogu.Taki.cs b/Assets/Scripts/Motor/EsyaKatalogu.Taki.cs
+index e4cd0ed..4782065 100644
+--- a/Assets/Scripts/Motor/EsyaKatalogu.Taki.cs
++++ b/Assets/Scripts/Motor/EsyaKatalogu.Taki.cs
+@@ -5,7 +5,7 @@ using System.Collections.Generic;
+ namespace Korant.Motor
+ {
+     /// <summary>
+-    /// 68 takı: 12 yüzük, 21 küpe, 14 kemer, 21 kolye. Hepsi 1. seviyeden giyilir;
++    /// 68 takı: 12 yüzük, 21 küpe, 14 kemer, 21 kolye (boss takılarının zayıf benzerleri EsyaKatalogu.Benzer.cs içindedir). Hepsi 1. seviyeden giyilir;
+     /// aşağıdaki seviyeler yalnız düşme, çark, rakip ve eşya kademesi içindir. "j:" kimlikliler yaratıklardan, "u:" kimlikliler bosslardan düşer.
+     /// </summary>
+     public static partial class EsyaKatalogu
+@@ -38,9 +38,10 @@ namespace Korant.Motor
+         internal static V DusmeSeviyesi(V b,V seviye)
+         {
+             if(b.IsString() && takiSeviyesi.TryGetValue(b.AsString(),out int s)) return (double)s;
++            if(b.IsString() && BenzerAsli(b.AsString(),out int i)!=null) return (double)Benzerler[i].Seviye;
+             return seviye;
+         }
+-        internal static bool TakiMi(string b)=>takiSeviyesi.ContainsKey(b);
++        internal static bool TakiMi(string b)=>takiSeviyesi.ContainsKey(b) || BenzerAsli(b,out _)!=null;
+         static readonly Dictionary<string,string> bossTakisi=new Dictionary<string,string>(StringComparer.Ordinal)
+         {
+             {"u:felankor","ring"}, {"u:roc","ring"}, {"u:rol","ring"}, {"u:rom","ring"}, {"u:flamering","ring"}, {"u:imirring","ring"},
+@@ -52,7 +53,7 @@ namespace Korant.Motor
+             {"u:kekuri","ring"}, {"u:rogear","ear"}, {"u:agate","ear"}, {"u:pontusbelt","belt"}, {"u:priestpend","neck"}, {"u:pontuspend","neck"},
+         };
+         /// <summary>Takının yuva türü (ear, neck, ring, belt). Takı değilse null.</summary>
+-        internal static string TakiYuvasi(string b)=>!TakiMi(b) ? null : b[0]=='j' ? b.Split(':')[1] : bossTakisi[b];
++        internal static string TakiYuvasi(string b)=>!TakiMi(b) ? null : bossTakisi.TryGetValue(BenzerAsli(b,out _)??b,out var y) ? y : b.Split(':')[1];
+ 
+         static readonly Dictionary<string,string[]> siradan=new Dictionary<string,string[]>(StringComparer.Ordinal)
+         {
 diff --git a/Assets/Scripts/Motor/Kurallar_Duzenleyici.cs b/Assets/Scripts/Motor/Kurallar_Duzenleyici.cs
-index 2e67ad1..b66875a 100644
+index 2e67ad1..7beb289 100644
 --- a/Assets/Scripts/Motor/Kurallar_Duzenleyici.cs
 +++ b/Assets/Scripts/Motor/Kurallar_Duzenleyici.cs
+@@ -25,7 +25,7 @@ namespace Korant.Motor
+         void Kur_Duzenleyici()
+         {
+             // Duzenleyici · 2
+-            _Duzenleyici_turkceEsyaAdlari = Veri_Duzenleyici_turkceEsyaAdlari_1();
++            _Duzenleyici_turkceEsyaAdlari = BenzerAdlari(Veri_Duzenleyici_turkceEsyaAdlari_1());
+             // Duzenleyici · 610
+             _Duzenleyici_turkceSetAdlari = Veri_Duzenleyici_turkceSetAdlari_2();
+             // Duzenleyici · 663
 @@ -99,7 +99,8 @@ namespace Korant.Motor
                      if (Olur(Ayni(Oku(z37_S, "type"), D("active"))))
                      {
@@ -26,9 +257,18 @@ index 2e67ad1..b66875a 100644
                      Yurut(Yontem(Oku(z37_S, "fx"), "forEach", Islev((V z38_kendi, V[] z39_girdi) =>
                      {
 diff --git a/Assets/Scripts/Motor/Kurallar_OyunDunyasi.cs b/Assets/Scripts/Motor/Kurallar_OyunDunyasi.cs
-index a6ea7c7..94733d8 100644
+index a6ea7c7..b10d86f 100644
 --- a/Assets/Scripts/Motor/Kurallar_OyunDunyasi.cs
 +++ b/Assets/Scripts/Motor/Kurallar_OyunDunyasi.cs
+@@ -444,7 +444,7 @@ namespace Korant.Motor
+                 return (Varsa(Oku(_content_FACTIONS, z1644_f), z1645_varsa => Oku(z1645_varsa, "name")) || D("Sahipsiz"));
+             });
+             // OyunDunyasi · 3253
+-            _OyunDunyasi_turkceEsyaAdlari = Veri_OyunDunyasi_turkceEsyaAdlari_2();
++            _OyunDunyasi_turkceEsyaAdlari = BenzerAdlari(Veri_OyunDunyasi_turkceEsyaAdlari_2());
+             // OyunDunyasi · 3861
+             _OyunDunyasi_turkceSetAdlari = Veri_OyunDunyasi_turkceSetAdlari_3();
+             // OyunDunyasi · 3912
 @@ -12278,7 +12278,7 @@ namespace Korant.Motor
              z3484_pasif = Ayni(Oku(z3482_s, "type"), D("passive"));
              z3485_aktif = Ayni(Oku(z3482_s, "type"), D("active"));
@@ -267,6 +507,31 @@ index 386f8f2..0b7aa6f 100644
  
          V Veri_content_QUESTS_13() => JsonOku("[{\"id\":\"win\",\"name\":\"5 savaş kazan\",\"key\":\"win\",\"need\":5,\"reward\":{\"t\":\"energy\",\"n\":25}},{\"id\":\"up\",\"name\":\"Örste 3 deneme yap\",\"key\":\"up\",\"need\":3,\"reward\":{\"t\":\"stone\",\"g\":0,\"n\":2}},{\"id\":\"break\",\"name\":\"5 eşya parçala ya da sat\",\"key\":\"break\",\"need\":5,\"reward\":{\"t\":\"akce\",\"n\":400}},{\"id\":\"boss\",\"name\":\"Bir günlük Boss ile savaş\",\"key\":\"boss\",\"need\":1,\"reward\":{\"t\":\"yakut\",\"n\":10}},{\"id\":\"arena\",\"name\":\"Meydanda 2 kez dövüş\",\"key\":\"arena\",\"need\":2,\"reward\":{\"t\":\"san\",\"n\":40}},{\"id\":\"collect\",\"name\":\"Maden kazancını topla\",\"key\":\"collect\",\"need\":1,\"reward\":{\"t\":\"stone\",\"g\":1,\"n\":1}},{\"id\":\"spin\",\"name\":\"Kader Çarkı’nı çevir\",\"key\":\"spin\",\"need\":1,\"reward\":{\"t\":\"akce\",\"n\":200}},{\"id\":\"chest\",\"name\":\"Çevrimiçi sandık aç\",\"key\":\"chest\",\"need\":1,\"reward\":{\"t\":\"stone\",\"g\":0,\"n\":1}},{\"id\":\"fish\",\"name\":\"Bir balık tut\",\"key\":\"fish\",\"need\":1,\"reward\":{\"t\":\"akce\",\"n\":300}},{\"id\":\"kesif\",\"name\":\"Keşif ödülü al\",\"key\":\"kesif\",\"need\":1,\"reward\":{\"t\":\"stone\",\"g\":0,\"n\":6}}]");
  
+diff --git a/Assets/Scripts/Motor/Kurallar_drops.cs b/Assets/Scripts/Motor/Kurallar_drops.cs
+index 4e55131..9e0dfdf 100644
+--- a/Assets/Scripts/Motor/Kurallar_drops.cs
++++ b/Assets/Scripts/Motor/Kurallar_drops.cs
+@@ -579,6 +579,8 @@ namespace Korant.Motor
+             V z148_g = Yok;
+             z147_b = Girdi(z146_girdi, 0);
+             z148_g = Girdi(z146_girdi, 1);
++            // Boss takılarının zayıf benzerleri henüz hiçbir yerden düşmez.
++            if (EsyaKatalogu.BenzerAsli(z147_b.AsString(), out _) != null) return Dizi();
+             V z149_key = Yok;
+             V z150_B = Yok;
+             V z151_rows = Yok;
+diff --git a/Assets/Scripts/Motor/Kurallar_duyuru.cs b/Assets/Scripts/Motor/Kurallar_duyuru.cs
+index 27db94c..519b878 100644
+--- a/Assets/Scripts/Motor/Kurallar_duyuru.cs
++++ b/Assets/Scripts/Motor/Kurallar_duyuru.cs
+@@ -55,6 +55,7 @@ namespace Korant.Motor
+             {
+                 V z101_b = Yok;
+                 z101_b = Girdi(z100_girdi, 0);
++                if (EsyaKatalogu.BenzerAsli(z101_b.AsString(), out _) != null) return Yanlis;
+                 return Degil(Oku(Cagir(_items_itemBase, z101_b), "unique"));
+             }));
+             // duyuru · 89
 diff --git a/Assets/Scripts/Motor/Kurallar_hero.cs b/Assets/Scripts/Motor/Kurallar_hero.cs
 index 71d08aa..ef7d084 100644
 --- a/Assets/Scripts/Motor/Kurallar_hero.cs
@@ -344,10 +609,18 @@ index 71d08aa..ef7d084 100644
      }
  }
 diff --git a/Assets/Scripts/Motor/Kurallar_items.cs b/Assets/Scripts/Motor/Kurallar_items.cs
-index 7ffc799..74a3aa4 100644
+index 7ffc799..d72c7e9 100644
 --- a/Assets/Scripts/Motor/Kurallar_items.cs
 +++ b/Assets/Scripts/Motor/Kurallar_items.cs
-@@ -1760,6 +1760,7 @@ namespace Korant.Motor
+@@ -1357,6 +1357,7 @@ namespace Korant.Motor
+                     if (Olur(Degil(z469_base)))
+                     {
+                         Yurut(Yaz(_items_UNIQUES, z464_id, Kayit("name", z465_name, "jewel", z466_jewel, "req", z467_req, "ko", Dogru)));
++                        BenzerTakilariKur(z464_id, z468_X, Oku(z471_ayir, 6));
+                     }
+                     Yurut(Yaz(_items_SPECIAL, (z469_base || Metin("u:", z464_id, "")), Birlestir("z", D(1d), "maxP", Oku(z471_ayir, 6), Yay(z468_X), "req", D(1d), "vt", D((double)EsyaKatalogu.TakiKademesi((int)z467_req.Sayi)))));
+                 }
+@@ -1760,6 +1761,7 @@ namespace Korant.Motor
                  V z735_v = Yok;
                  z734_k = Girdi(z733_girdi, 0);
                  z735_v = Girdi(z733_girdi, 1);
@@ -355,6 +628,25 @@ index 7ffc799..74a3aa4 100644
                  return (Olur(((Ayni(z734_k, D("crit")) || Cagir(_items_isCoef, z734_k)) || Yontem(Desen("Pct$|^(critDmg|acc|ccRes|lock|mpRec|steal|dodge|rep)$", ""), "test", z734_k))) ? Cagir(_items_fmtPct, z735_v) : Metin("", z735_v, ""));
              });
              // items · 791
+@@ -1839,7 +1841,7 @@ namespace Korant.Motor
+                     V z823_k = Yok;
+                     z823_k = Girdi(z822_girdi, 0);
+                     return (D("u:") + z823_k);
+-                }))));
++                }))), Yay(BenzerKimlikleri()));
+             });
+             _tablo_items = Kayit("ARMOR_DEF_K", _items_ARMOR_DEF_K, "ARMOR_NAMES", _items_ARMOR_NAMES, "ARMOR_SETS", _items_ARMOR_SETS, "ARMOR_SLOTS", _items_ARMOR_SLOTS, "ARMOR_TYPES", _items_ARMOR_TYPES, "BOW_ATK", _items_BOW_ATK, "BOW_TYPES", _items_BOW_TYPES, "CLASS_WC", _items_CLASS_WC, "COEF", _items_COEF, "COEF_KEYS", _items_COEF_KEYS, "DROP_FAMILY", _items_DROP_FAMILY, "ELEMENTS", _items_ELEMENTS, "EMBER_MULT", _items_EMBER_MULT, "FOG_UP", _items_FOG_UP, "GRADES", _items_GRADES, "G_UNIQUE", _items_G_UNIQUE, "HIZ_ASKIDA", _items_HIZ_ASKIDA, "IL", _items_IL, "ITEM_GLB", _items_ITEM_GLB, "JEWELS", _items_JEWELS, "JEWEL_NAMES", _items_JEWEL_NAMES, "KO_ARMOR", _items_KO_ARMOR, "KO_ARMOR_IDS", _items_KO_ARMOR_IDS, "KO_EXEMPT", _items_KO_EXEMPT, "KO_JEWELS", _items_KO_JEWELS, "KO_JEWEL_IDS", _items_KO_JEWEL_IDS, "KO_JEWEL_NEW", _items_KO_JEWEL_NEW, "KO_LEGACY_PLUS", _items_KO_LEGACY_PLUS, "KO_SCALE", _items_KO_SCALE, "LEAN", _items_LEAN, "MAGE_JEWEL_LINES", _items_MAGE_JEWEL_LINES, "MAX_PLUS", _items_MAX_PLUS, "MP_REC", _items_MP_REC, "PAPER", _items_PAPER, "PAPER_IDS", _items_PAPER_IDS, "PARCALA_AKCE", _items_PARCALA_AKCE, "PLUS_MULT", _items_PLUS_MULT, "POISON_MIN", _items_POISON_MIN, "REFORGE", _items_REFORGE, "RES_KEYS", _items_RES_KEYS, "RQ_LABEL", _items_RQ_LABEL, "SAFE_PLUS", _items_SAFE_PLUS, "SET_FX", _items_SET_FX, "SET_PIECES", _items_SET_PIECES, "SLOTS", _items_SLOTS, "SLOT_KEYS", _items_SLOT_KEYS, "SPECIAL", _items_SPECIAL, "STARTER", _items_STARTER, "STARTER_WEAPONS", _items_STARTER_WEAPONS, "STAT_LABEL", _items_STAT_LABEL, "STONES", _items_STONES, "SUBS", _items_SUBS, "SUB_KEYS", _items_SUB_KEYS, "SUB_N", _items_SUB_N, "SUB_UP", _items_SUB_UP, "SUB_V", _items_SUB_V, "TIERS", _items_TIERS, "TOZ_TAS", _items_TOZ_TAS, "UNIQUES", _items_UNIQUES, "UP_BREAK", _items_UP_BREAK, "UP_CHANCE", _items_UP_CHANCE, "UP_STONES", _items_UP_STONES, "WEAPONS", _items_WEAPONS, "WEAPON_CLASS", _items_WEAPON_CLASS, "WEAPON_FX", _items_WEAPON_FX, "WEAPON_NAMES", _items_WEAPON_NAMES, "WFX_PCT", _items_WFX_PCT, "allBases", _items_allBases, "commonPool", _items_commonPool, "dustYield", _items_dustYield, "equipPlusCap", _items_equipPlusCap, "equipSlots", _items_equipSlots, "fmtPct", _items_fmtPct, "fmtRate", _items_fmtRate, "fmtSetFx", _items_fmtSetFx, "fmtStat", _items_fmtStat, "fmtSub", _items_fmtSub, "gearDropTier", _items_gearDropTier, "gearGroups", _items_gearGroups, "gearShare", _items_gearShare, "gradeOf", _items_gradeOf, "hasTier", _items_hasTier, "isCoef", _items_isCoef, "isTradable", _items_isTradable, "islenmemis", _items_islenmemis, "itemBase", _items_itemBase, "itemName", _items_itemName, "itemScore", _items_itemScore, "itemStats", _items_itemStats, "mainStats", _items_mainStats, "maxPlusOf", _items_maxPlusOf, "meetsRq", _items_meetsRq, "minPlus", _items_minPlus, "newSeed", _items_newSeed, "normItem", _items_normItem, "oneIn", _items_oneIn, "parcalaBeklenen", _items_parcalaBeklenen, "parcalaSonuc", _items_parcalaSonuc, "pickGear", _items_pickGear, "refPrice", _items_refPrice, "reforgePreview", _items_reforgePreview, "resKey", _items_resKey, "rqOf", _items_rqOf, "seedOf", _items_seedOf, "sellPrice", _items_sellPrice, "setBonus", _items_setBonus, "setMods", _items_setMods, "setsOf", _items_setsOf, "starterBases", _items_starterBases, "stoneGrade", _items_stoneGrade, "subCount", _items_subCount, "subsOf", _items_subsOf, "tierForLevel", _items_tierForLevel, "tozTas", _items_tozTas, "upChance", _items_upChance, "upFee", _items_upFee, "upOdds", _items_upOdds, "variantIds", _items_variantIds, "weaponFx", _items_weaponFx);
+         }
+@@ -2104,6 +2106,9 @@ namespace Korant.Motor
+                             "set", (Olur(z268_V) ? Oku(z268_V, D(0d)) : Oku(Oku(_items_ARMOR_SETS, z263_a), z277_t)),
+                             "icon", z269_e)));
+             }
++            else if (Olur(Ayni(z262_k, D("j"))) && Olur(z270_def = BenzerTaki(z260_b)))
++            {
++            }
+             else if (Olur(((Ayni(z262_k, D("j")) && Oku(_items_JEWELS, z263_a)) && Varsa(Oku(_items_JEWEL_NAMES, z263_a), z281_varsa => Oku(z281_varsa, Sayiya(z264_c))))))
+             {
+                 V z281_J = Yok;
 diff --git a/Assets/Scripts/Motor/Kurallar_karakterGorsel.cs b/Assets/Scripts/Motor/Kurallar_karakterGorsel.cs
 index ad513f9..884d671 100644
 --- a/Assets/Scripts/Motor/Kurallar_karakterGorsel.cs
@@ -741,15 +1033,68 @@ index a2426ed..776b89d 100644
          }
          V Veri_skills_CD_CUT_1() => JsonOku("{\"hucum10\":4,\"hucum13\":4,\"hucum14\":4,\"hancer13\":4,\"yay10\":4,\"yay13\":4,\"ates10\":4,\"ates13\":4,\"yildirim10\":4,\"yildirim13\":5,\"buz8\":4,\"yaran_um3\":6,\"agu_um3\":6,\"bozan_um2\":6,\"alaz_um1\":6,\"alaz_um2\":6,\"boran_um1\":6,\"boran_um2\":6}");
 diff --git a/Assets/Scripts/Motor/Kurallar_taki.cs b/Assets/Scripts/Motor/Kurallar_taki.cs
-index 1381157..a320c71 100644
+index 1381157..26c712a 100644
 --- a/Assets/Scripts/Motor/Kurallar_taki.cs
 +++ b/Assets/Scripts/Motor/Kurallar_taki.cs
-@@ -6,7 +6,7 @@ namespace Korant.Motor
+@@ -6,7 +6,60 @@ namespace Korant.Motor
      internal sealed partial class Kurallar
      {
          // [ad, yuva, düşme seviyesi, { nitelik: [+0, +1, +2, +3] }, var olan kimlik, boş, örsün sınırı]. Düşme seviyesi kuşanma şartı değildir: bütün takılar 1. seviyeden giyilir.
 -        V Veri_takilar() => JsonOku("{\"felankor\":[\"Ring of the Felankor\",\"ring\",65,{\"def\":[50,54,58,65],\"str\":[8,12,16,20],\"vit\":[8,12,16,20],\"dex\":[8,12,16,20],\"int\":[8,12,16,20],\"mp\":[8,12,16,20],\"hp\":[50,75,100,125],\"mana\":[50,75,100,125],\"fire\":[20,20,30,40],\"res\":{\"rFire\":[30,33,36,39]}},null,null,3],\"roc\":[\"Ring of Courage\",\"ring\",45,{\"def\":[30,34,38,45],\"str\":[7,10,14,17],\"vit\":[7,10,14,17],\"hp\":[50,75,100,125],\"res\":{\"rFire\":[20,22,25,30],\"ccRes\":[30,32,35,40]}},null,null,3],\"rol\":[\"Ring of Life\",\"ring\",45,{\"def\":[50,54,58,62],\"vit\":[7,10,13,16],\"dex\":[7,10,13,16],\"hp\":[50,75,100,125],\"mana\":[50,75,100,125],\"res\":{\"rBolt\":[20,22,24,26],\"ccRes\":[30,32,34,36]}},null,null,3],\"rom\":[\"Ring of Magic\",\"ring\",45,{\"def\":[40,44,48,52],\"vit\":[7,10,13,16],\"mp\":[7,10,13,16],\"mana\":[50,75,100,125],\"res\":{\"ccRes\":[30,32,34,36],\"rBolt\":[20,22,24,26]}},null,null,3],\"flamering\":[\"Flame Ring\",\"ring\",50,{\"def\":[20,24,28,35],\"str\":[5,7,10,12],\"vit\":[5,7,10,12],\"mp\":[5,7,10,12],\"fire\":[30,45,60,75],\"res\":{\"rFire\":[20,22,25,30],\"rBolt\":[5,7,10,15]}},null,null,3],\"imirring\":[\"Imir Ring\",\"ring\",50,{\"def\":[20,24,28,35],\"vit\":[5,7,10,12],\"dex\":[5,7,10,12],\"mp\":[5,7,10,12],\"bolt\":[30,45,60,75],\"res\":{\"rFire\":[5,7,10,15],\"rBolt\":[20,22,25,30]}},null,null,3],\"warear\":[\"Warrior Earring\",\"ear\",45,{\"def\":[15,17,19,21],\"str\":[5,7,10,12],\"hp\":[80,120,140,160],\"res\":{\"rPoison\":[30,33,36,39],\"rFire\":[10,12,15,20],\"rBolt\":[10,12,15,20]}},null,null,3],\"platear\":[\"Platinum Earring\",\"ear\",50,{\"def\":[20,24,28,35],\"str\":[5,7,10,12],\"vit\":[5,7,10,12]},null,null,3],\"sirtlankupesi\":[\"Minotaur's Earring\",\"ear\",55,{\"def\":[0,2,4,6],\"str\":[9,11,13,15],\"hp\":[80,120,140,160],\"res\":{\"rPoison\":[10,10,10,10],\"rFire\":[10,12,15,20],\"rBolt\":[10,12,15,20]}},null,null,3],\"eme\":[\"Elf-Metal Earring\",\"ear\",45,{\"def\":[20,24,28,35],\"vit\":[5,7,10,12],\"dex\":[5,7,10,12]},null,null,3],\"mezarkupesi\":[\"Secret Silver Earring\",\"ear\",50,{\"def\":[20,24,28,35],\"vit\":[10,15,20,25]},null,null,3],\"coc\":[\"Cocatris's Earring\",\"ear\",55,{\"def\":[15,17,19,21],\"dex\":[9,11,13,15],\"hp\":[60,100,120,140],\"res\":{\"rFire\":[10,12,15,20],\"rBolt\":[10,12,15,20]}},null,null,3],\"lkp\":[\"Lich King's Earring\",\"ear\",55,{\"def\":[10,12,14,16],\"vit\":[5,7,9,11],\"mp\":[5,7,9,11],\"hp\":[60,100,120,140],\"mana\":[10,40,70,100],\"res\":{\"rFire\":[10,12,15,20],\"rBolt\":[10,12,15,20],\"rMagic\":[10,12,15,20],\"rPoison\":[10,12,15,20]}},null,null,3],\"lillime\":[\"Lillime's Earring\",\"ear\",55,{\"def\":[15,17,19,21],\"str\":[5,7,9,11],\"vit\":[5,7,9,11],\"hp\":[60,100,120,140],\"res\":{\"rMagic\":[30,32,35,40],\"rFire\":[10,12,15,20],\"rBolt\":[10,12,15,20]}},null,null,3],\"clericear\":[\"Cleric Earring\",\"ear\",45,{\"def\":[15,17,19,21],\"int\":[5,7,10,12],\"hp\":[50,75,100,125],\"mana\":[40,60,80,100],\"res\":{\"rFire\":[10,12,15,20],\"rBolt\":[10,12,15,20],\"rMagic\":[10,12,15,20],\"rPoison\":[10,12,15,20]}},null,null,3],\"opalear\":[\"Opal Earring\",\"ear\",45,{\"def\":[10,12,15,20],\"str\":[8,12,16,20]},null,null,3],\"ironbelt\":[\"Iron Belt\",\"belt\",50,{\"def\":[50,52,54,56],\"res\":{\"rDagger\":[10,11,12,13],\"rSword\":[10,11,12,13],\"rAxe\":[10,11,12,13],\"rSpear\":[10,11,12,13],\"rMace\":[10,11,12,13],\"rBow\":[10,11,12,13]}},null,null,3],\"glassbelt\":[\"Glass Belt\",\"belt\",60,{\"def\":[30,32,34,36],\"int\":[10,15,20,25],\"hp\":[50,75,100,125],\"res\":{\"rDagger\":[10,11,12,13],\"rSword\":[10,11,12,13],\"rAxe\":[10,11,12,13],\"rSpear\":[10,11,12,13],\"rMace\":[10,11,12,13],\"rBow\":[10,11,12,13]}},null,null,3],\"beykemeri\":[\"Skeleton Belt\",\"belt\",55,{\"def\":[30,32,34,36],\"res\":{\"atkPct\":[50,50,50,50],\"rDagger\":[10,11,12,13],\"rMace\":[10,11,12,13],\"rSpear\":[10,11,12,13],\"rBolt\":[30,33,36,39]}},null,null,3],\"sos\":[\"String of Skulls\",\"belt\",50,{\"def\":[10,12,14,16],\"str\":[5,9,13,17],\"vit\":[5,9,13,17],\"res\":{\"atkPct\":[50,50,50,50],\"rDagger\":[5,6,8,10],\"rMace\":[5,6,8,10],\"rSpear\":[5,6,8,10],\"rBolt\":[30,33,36,39]}},null,null,3],\"elfbelt\":[\"Elf Belt\",\"belt\",45,{\"def\":[30,32,34,36],\"dex\":[10,15,20,25],\"res\":{\"acc\":[20,22,24,26]}},null,null,3],\"judbelt\":[\"Judicious Belt\",\"belt\",50,{\"def\":[0,2,4,6],\"dex\":[10,14,18,22],\"hp\":[50,75,100,125],\"mana\":[50,75,100,125],\"res\":{\"rFire\":[20,23,28,35],\"rBolt\":[30,33,38,45]}},null,null,3],\"lbol\":[\"Light Belt of Life\",\"belt\",50,{\"def\":[0,2,4,6],\"vit\":[10,14,18,22],\"hp\":[50,75,100,125],\"mana\":[50,75,100,125],\"res\":{\"rFire\":[20,23,28,35],\"rBolt\":[30,33,38,45]}},null,null,3],\"ironneck\":[\"Iron Necklace\",\"neck\",50,{\"str\":[5,7,10,12],\"vit\":[20,25,30,35],\"res\":{\"rDagger\":[10,11,12,13],\"rSword\":[10,11,12,13],\"rAxe\":[10,11,12,13],\"rSpear\":[10,11,12,13],\"rMace\":[10,11,12,13],\"rBow\":[10,11,12,13]}},null,null,3],\"drakistr\":[\"Draki's Pendant (S.S.)\",\"neck\",65,{\"def\":[21,21,21,21],\"str\":[1,3,6,9],\"vit\":[10,15,20,25],\"res\":{\"steal\":[1,3,6,9],\"rDagger\":[1,3,6,9],\"rSword\":[1,3,6,9],\"rMace\":[1,3,6,9],\"rAxe\":[1,3,6,9],\"rSpear\":[1,3,6,9],\"rBow\":[1,3,6,9]}},null,null,3],\"drakidex\":[\"Draki's Pendant (S.D.)\",\"neck\",65,{\"def\":[21,21,21,21],\"vit\":[10,15,20,25],\"dex\":[1,3,6,9],\"res\":{\"steal\":[1,3,6,9],\"rDagger\":[1,3,6,9],\"rSword\":[1,3,6,9],\"rMace\":[1,3,6,9],\"rAxe\":[1,3,6,9],\"rSpear\":[1,3,6,9],\"rBow\":[1,3,6,9]}},null,null,3],\"drakimp\":[\"Draki's Pendant (S.B.)\",\"neck\",65,{\"def\":[21,21,21,21],\"vit\":[10,15,20,25],\"int\":[2,5,8,11],\"mp\":[1,3,6,9],\"res\":{\"steal\":[1,3,6,9],\"rDagger\":[1,3,6,9],\"rSword\":[1,3,6,9],\"rMace\":[1,3,6,9],\"rAxe\":[1,3,6,9],\"rSpear\":[1,3,6,9],\"rBow\":[1,3,6,9]}},null,null,3],\"warpend\":[\"Warrior Pendant\",\"neck\",45,{\"def\":[20,24,28,35],\"str\":[5,7,10,12],\"vit\":[5,7,10,12],\"dex\":[5,7,10,12],\"hp\":[100,150,200,250],\"mana\":[150,225,300,375],\"res\":{\"rFire\":[30,32,35,40],\"rBolt\":[10,12,15,20]}},null,null,3],\"aos\":[\"Amulet of Strength\",\"neck\",50,{\"def\":[0,2,4,6],\"str\":[15,20,25,30],\"hp\":[50,75,100,125]},null,null,3],\"aod\":[\"Amulet of Dexterity\",\"neck\",50,{\"def\":[0,2,4,6],\"dex\":[15,20,25,30],\"mana\":[50,75,100,125]},null,null,3],\"elepend\":[\"Elemental Pendant\",\"neck\",45,{\"def\":[20,24,28,35],\"vit\":[10,15,20,25],\"int\":[5,7,10,12],\"mp\":[5,7,10,12],\"hp\":[150,225,300,375],\"mana\":[100,150,200,250],\"res\":{\"rPoison\":[20,22,25,30],\"ccRes\":[20,22,25,30]}},null,null,3],\"tauruspend\":[\"Taurus's Pendant\",\"neck\",65,{\"hp\":[300,325,350,375],\"mana\":[100,125,150,175],\"res\":{\"rDagger\":[10,11,12,13],\"rSword\":[10,11,12,13],\"rMace\":[10,11,12,13],\"rSpear\":[10,11,12,13]}},null,null,3],\"araratpend\":[\"Ararat's Pendant\",\"neck\",65,{\"res\":{\"rDagger\":[10,11,12,13],\"rSword\":[10,11,12,13],\"rMace\":[10,11,12,13],\"rAxe\":[10,11,12,13],\"rFire\":[20,22,24,26],\"rBolt\":[20,22,24,26]}},null,null,3],\"lobopend\":[\"Lobo Pendant\",\"neck\",55,{\"def\":[20,22,24,26],\"hp\":[50,75,100,125],\"mana\":[50,75,100,125]},null,null,3],\"lupuspend\":[\"Lupus Pendant\",\"neck\",55,{\"def\":[20,22,24,26],\"str\":[10,12,14,16],\"res\":{\"rBolt\":[30,32,34,36]}},null,null,3],\"lycaonpend\":[\"Lycaon Pendant\",\"neck\",55,{\"def\":[30,32,34,36],\"res\":{\"rFire\":[30,32,34,36],\"rBolt\":[15,16,17,18],\"rMagic\":[15,16,17,18],\"ccRes\":[15,16,17,18],\"rPoison\":[15,16,17,18]}},null,null,3],\"kekuri\":[\"Kekuri Ring\",\"ring\",30,{\"dex\":[8,10,12,14],\"res\":{\"rFire\":[15,17,19,21],\"rBolt\":[15,17,19,21]}},null,null,3],\"j_ring_7\":[\"Diamond Ring\",\"ring\",40,{\"def\":[20,24,28,32],\"str\":[10,12,14,16],\"res\":{\"rBolt\":[20,22,24,26],\"rMagic\":[20,22,24,26]}},\"j:ring:7\",null,3],\"j_ring_0\":[\"Silver Ring\",\"ring\",1,{\"def\":[10,12,14,16],\"mana\":[50,75,100,125],\"res\":{\"rFire\":[20,22,24,26],\"ccRes\":[20,22,24,26]}},\"j:ring:0\",null,3],\"j_ring_5\":[\"Ruby Ring\",\"ring\",1,{\"def\":[15,17,19,21],\"hp\":[100,150,200,250],\"res\":{\"rPoison\":[10,12,15,20],\"ccRes\":[20,22,25,30]}},\"j:ring:5\",null,3],\"j_ring_4\":[\"Emerald Ring\",\"ring\",1,{\"def\":[15,17,19,21],\"hp\":[50,75,100,125],\"mana\":[50,75,100,125],\"res\":{\"rPoison\":[10,12,15,20],\"ccRes\":[20,22,25,30]}},\"j:ring:4\",null,3],\"j_ring_6\":[\"Platinum Ring\",\"ring\",20,{\"def\":[20,24,28,32],\"int\":[10,12,14,16],\"mana\":[50,75,100,125],\"res\":{\"rMagic\":[20,22,24,26]}},\"j:ring:6\",null,3],\"j_ear_1\":[\"Silver Earring\",\"ear\",1,{\"dex\":[6,8,10,12]},\"j:ear:1\",null,3],\"j_ear_0\":[\"Bronze Earring\",\"ear\",1,{\"str\":[5,7,9,11]},\"j:ear:0\",null,3],\"j_ear_0_1\":[\"Bronze Earring of Dexterity\",\"ear\",1,{\"dex\":[5,7,9,11]},\"j:ear:0:1\",null,3],\"j_ear_0_2\":[\"Bronze Earring of Vitality\",\"ear\",1,{\"vit\":[5,7,9,11]},\"j:ear:0:2\",null,3],\"j_ear_0_3\":[\"Bronze Earring of Mana\",\"ear\",1,{\"mp\":[5,7,9,11]},\"j:ear:0:3\",null,3],\"j_ear_0_4\":[\"Bronze Earring of Intellect\",\"ear\",1,{\"int\":[5,7,9,11]},\"j:ear:0:4\",null,3],\"j_ear_3\":[\"Golden Earring\",\"ear\",1,{\"vit\":[6,8,10,12]},\"j:ear:3\",null,3],\"j_ear_4\":[\"White-Silver Earring\",\"ear\",20,{\"def\":[5,6,7,8],\"vit\":[4,5,6,7],\"dex\":[6,8,10,12]},\"j:ear:4\",null,3],\"j_ear_2\":[\"Pearl Earring\",\"ear\",1,{\"int\":[6,8,10,12],\"mp\":[6,8,10,12]},\"j:ear:2\",null,3],\"j_belt_3\":[\"Bronze Belt\",\"belt\",1,{\"def\":[15,17,19,21],\"res\":{\"rPoison\":[15,17,19,21],\"rMagic\":[15,17,19,21],\"ccRes\":[15,17,19,21]}},\"j:belt:3\",null,3],\"j_belt_1\":[\"Silver Belt\",\"belt\",10,{\"def\":[20,23,26,29],\"res\":{\"rFire\":[6,7,8,9],\"rBolt\":[6,7,8,9]}},\"j:belt:1\",null,3],\"j_belt_7\":[\"Crystal Belt\",\"belt\",20,{\"def\":[15,17,19,21],\"vit\":[6,8,10,12],\"mp\":[6,8,10,12]},\"j:belt:7\",null,3],\"j_belt_6\":[\"Belt of Dexterity\",\"belt\",30,{\"def\":[10,12,14,16],\"dex\":[8,10,12,14]},\"j:belt:6\",null,3],\"j_belt_5\":[\"Belt of Strength\",\"belt\",30,{\"def\":[10,12,14,16],\"str\":[8,10,12,14]},\"j:belt:5\",null,3],\"j_belt_2\":[\"Belt of Life\",\"belt\",30,{\"def\":[10,12,14,16],\"vit\":[8,10,12,14]},\"j:belt:2\",null,3],\"j_neck_4\":[\"Crystal Necklace\",\"neck\",1,{\"def\":[10,12,14,16],\"vit\":[6,8,10,12],\"mp\":[6,8,10,12],\"res\":{\"rFire\":[6,7,8,9],\"rBolt\":[6,7,8,9]}},\"j:neck:4\",null,3],\"j_neck_6\":[\"Blue Dragon Necklace\",\"neck\",20,{\"def\":[10,12,14,16],\"vit\":[4,5,6,7],\"dex\":[6,8,10,12]},\"j:neck:6\",null,3],\"j_neck_5\":[\"Black Dragon Necklace\",\"neck\",20,{\"def\":[10,12,14,16],\"str\":[6,8,10,12],\"vit\":[4,5,6,7]},\"j:neck:5\",null,3],\"j_neck_7\":[\"White Dragon Necklace\",\"neck\",20,{\"def\":[10,12,14,16],\"int\":[6,8,10,12],\"mp\":[6,8,10,12]},\"j:neck:7\",null,3],\"j_neck_2\":[\"Amulet of Goddess\",\"neck\",10,{\"def\":[10,12,14,16],\"vit\":[6,8,10,12],\"mp\":[6,8,10,12],\"hp\":[50,75,100,125],\"mana\":[50,75,100,125],\"res\":{\"rFire\":[6,7,8,9],\"rBolt\":[6,7,8,9]}},\"j:neck:2\",null,3],\"j_neck_1\":[\"Amulet of Curse\",\"neck\",40,{\"def\":[0,2,4,6],\"str\":[10,15,20,25],\"vit\":[10,15,20,25],\"dex\":[10,15,20,25],\"int\":[10,15,20,25],\"mp\":[10,15,20,25],\"hp\":[-100,-120,-150,-200],\"mana\":[-100,-120,-150,-200]},\"j:neck:1\",null,3],\"rogear\":[\"Rogue Earring\",\"ear\",45,{\"def\":[10,12,14,16],\"dex\":[5,7,10,12],\"hp\":[40,60,80,100],\"mana\":[40,60,80,100],\"res\":{\"rFire\":[10,12,15,20],\"rBolt\":[10,12,15,20]}},null,null,3],\"agate\":[\"Agate Earring\",\"ear\",50,{\"def\":[20,24,28,35],\"vit\":[5,7,10,12],\"mp\":[5,7,10,12]},null,null,3],\"pontusbelt\":[\"Pontus's Belt\",\"belt\",65,{\"def\":[50,52,54,56],\"res\":{\"rDagger\":[10,11,12,13],\"rSword\":[10,11,12,13],\"rMace\":[10,11,12,13],\"rSpear\":[10,11,12,13]}},null,null,3],\"priestpend\":[\"Priest Pendant\",\"neck\",45,{\"def\":[20,24,28,35],\"str\":[5,7,10,12],\"dex\":[10,15,20,25],\"int\":[10,15,20,25],\"mana\":[100,150,200,250],\"res\":{\"rMagic\":[15,17,20,25],\"rPoison\":[15,17,20,25],\"ccRes\":[15,17,20,25]}},null,null,3],\"pontuspend\":[\"Pontus's Pendant\",\"neck\",65,{\"def\":[50,52,54,56],\"res\":{\"rDagger\":[10,11,12,13],\"rMace\":[10,11,12,13],\"rAxe\":[10,11,12,13],\"rSpear\":[10,11,12,13]}},null,null,3]}");
 +        V Veri_takilar() => JsonOku("{\"felankor\":[\"Ring of the Felankor\",\"ring\",65,{\"def\":[50,54,58,65],\"str\":[8,12,16,20],\"vit\":[8,12,16,20],\"dex\":[8,12,16,20],\"int\":[8,12,16,20],\"mp\":[8,12,16,20],\"hp\":[50,75,100,125],\"mana\":[50,75,100,125],\"fire\":[20,20,30,40],\"res\":{\"rFire\":[30,33,36,39]}},null,null,3],\"roc\":[\"Ring of Courage\",\"ring\",45,{\"def\":[30,34,38,45],\"str\":[7,10,14,17],\"vit\":[7,10,14,17],\"hp\":[50,75,100,125],\"res\":{\"rFire\":[20,22,25,30],\"ccRes\":[30,32,35,40]}},null,null,3],\"rol\":[\"Ring of Life\",\"ring\",45,{\"def\":[50,54,58,62],\"vit\":[7,10,13,16],\"dex\":[7,10,13,16],\"hp\":[50,75,100,125],\"mana\":[50,75,100,125],\"res\":{\"rBolt\":[20,22,24,26],\"ccRes\":[30,32,34,36]}},null,null,3],\"rom\":[\"Ring of Magic\",\"ring\",45,{\"def\":[40,44,48,52],\"vit\":[7,10,13,16],\"mp\":[7,10,13,16],\"mana\":[50,75,100,125],\"res\":{\"ccRes\":[30,32,34,36],\"rBolt\":[20,22,24,26]}},null,null,3],\"flamering\":[\"Flame Ring\",\"ring\",50,{\"def\":[20,24,28,35],\"str\":[5,7,10,12],\"vit\":[5,7,10,12],\"mp\":[5,7,10,12],\"fire\":[30,45,60,75],\"res\":{\"rFire\":[20,22,25,30],\"rBolt\":[5,7,10,15]}},null,null,3],\"imirring\":[\"Imir Ring\",\"ring\",50,{\"def\":[20,24,28,35],\"vit\":[5,7,10,12],\"dex\":[5,7,10,12],\"mp\":[5,7,10,12],\"bolt\":[30,45,60,75],\"res\":{\"rFire\":[5,7,10,15],\"rBolt\":[20,22,25,30]}},null,null,3],\"warear\":[\"Warrior Earring\",\"ear\",45,{\"def\":[15,17,19,21],\"str\":[5,7,10,12],\"hp\":[80,120,140,160],\"res\":{\"rPoison\":[30,33,36,39],\"rFire\":[10,12,15,20],\"rBolt\":[10,12,15,20]}},null,null,3],\"platear\":[\"Platinum Earring\",\"ear\",50,{\"def\":[20,24,28,35],\"str\":[5,7,10,12],\"vit\":[5,7,10,12]},null,null,3],\"sirtlankupesi\":[\"Minotaur's Earring\",\"ear\",55,{\"def\":[0,2,4,6],\"str\":[9,11,13,15],\"hp\":[80,120,140,160],\"res\":{\"rPoison\":[10,10,10,10],\"rFire\":[10,12,15,20],\"rBolt\":[10,12,15,20]}},null,null,3],\"eme\":[\"Elf-Metal Earring\",\"ear\",45,{\"def\":[20,24,28,35],\"vit\":[5,7,10,12],\"dex\":[5,7,10,12]},null,null,3],\"mezarkupesi\":[\"Secret Silver Earring\",\"ear\",50,{\"def\":[20,24,28,35],\"vit\":[10,15,20,25]},null,null,3],\"coc\":[\"Cocatris's Earring\",\"ear\",55,{\"def\":[15,17,19,21],\"dex\":[9,11,13,15],\"hp\":[60,100,120,140],\"res\":{\"rFire\":[10,12,15,20],\"rBolt\":[10,12,15,20]}},null,null,3],\"lkp\":[\"Lich King's Earring\",\"ear\",55,{\"def\":[10,12,14,16],\"vit\":[5,7,9,11],\"mp\":[5,7,9,11],\"hp\":[60,100,120,140],\"mana\":[10,40,70,100],\"res\":{\"rFire\":[10,12,15,20],\"rBolt\":[10,12,15,20],\"rMagic\":[10,12,15,20],\"rPoison\":[10,12,15,20]}},null,null,3],\"lillime\":[\"Lillime's Earring\",\"ear\",55,{\"def\":[15,17,19,21],\"str\":[5,7,9,11],\"vit\":[5,7,9,11],\"hp\":[60,100,120,140],\"res\":{\"rMagic\":[30,32,35,40],\"rFire\":[10,12,15,20],\"rBolt\":[10,12,15,20]}},null,null,3],\"clericear\":[\"Cleric Earring\",\"ear\",45,{\"def\":[15,17,19,21],\"int\":[5,7,10,12],\"hp\":[50,75,100,125],\"mana\":[40,60,80,100],\"res\":{\"rFire\":[10,12,15,20],\"rBolt\":[10,12,15,20],\"rMagic\":[10,12,15,20],\"rPoison\":[10,12,15,20]}},null,null,3],\"opalear\":[\"Opal Earring\",\"ear\",45,{\"def\":[10,12,15,20],\"str\":[8,12,16,20]},null,null,3],\"ironbelt\":[\"Iron Belt\",\"belt\",50,{\"def\":[50,52,54,56],\"res\":{\"rDagger\":[10,11,12,13],\"rSword\":[10,11,12,13],\"rAxe\":[10,11,12,13],\"rSpear\":[10,11,12,13],\"rMace\":[10,11,12,13],\"rBow\":[10,11,12,13]}},null,null,3],\"glassbelt\":[\"Glass Belt\",\"belt\",60,{\"def\":[30,32,34,36],\"int\":[10,15,20,25],\"hp\":[50,75,100,125],\"res\":{\"rDagger\":[10,11,12,13],\"rSword\":[10,11,12,13],\"rAxe\":[10,11,12,13],\"rSpear\":[10,11,12,13],\"rMace\":[10,11,12,13],\"rBow\":[10,11,12,13]}},null,null,3],\"beykemeri\":[\"Skeleton Belt\",\"belt\",55,{\"def\":[30,32,34,36],\"res\":{\"acc\":[50,50,50,50],\"rDagger\":[10,11,12,13],\"rMace\":[10,11,12,13],\"rSpear\":[10,11,12,13],\"rBolt\":[30,33,36,39]}},null,null,3],\"sos\":[\"String of Skulls\",\"belt\",50,{\"def\":[10,12,14,16],\"str\":[5,9,13,17],\"vit\":[5,9,13,17],\"res\":{\"acc\":[50,50,50,50],\"rDagger\":[5,6,8,10],\"rMace\":[5,6,8,10],\"rSpear\":[5,6,8,10],\"rBolt\":[30,33,36,39]}},null,null,3],\"elfbelt\":[\"Elf Belt\",\"belt\",45,{\"def\":[30,32,34,36],\"dex\":[10,15,20,25],\"res\":{\"acc\":[20,22,24,26]}},null,null,3],\"judbelt\":[\"Judicious Belt\",\"belt\",50,{\"def\":[0,2,4,6],\"dex\":[10,14,18,22],\"hp\":[50,75,100,125],\"mana\":[50,75,100,125],\"res\":{\"rFire\":[20,23,28,35],\"rBolt\":[30,33,38,45]}},null,null,3],\"lbol\":[\"Light Belt of Life\",\"belt\",50,{\"def\":[0,2,4,6],\"vit\":[10,14,18,22],\"hp\":[50,75,100,125],\"mana\":[50,75,100,125],\"res\":{\"rFire\":[20,23,28,35],\"rBolt\":[30,33,38,45]}},null,null,3],\"ironneck\":[\"Iron Necklace\",\"neck\",50,{\"str\":[5,7,10,12],\"vit\":[20,25,30,35],\"res\":{\"rDagger\":[10,11,12,13],\"rSword\":[10,11,12,13],\"rAxe\":[10,11,12,13],\"rSpear\":[10,11,12,13],\"rMace\":[10,11,12,13],\"rBow\":[10,11,12,13]}},null,null,3],\"drakistr\":[\"Draki's Pendant (S.S.)\",\"neck\",65,{\"def\":[21,21,21,21],\"str\":[1,3,6,9],\"vit\":[10,15,20,25],\"res\":{\"steal\":[1,3,6,9],\"rDagger\":[1,3,6,9],\"rSword\":[1,3,6,9],\"rMace\":[1,3,6,9],\"rAxe\":[1,3,6,9],\"rSpear\":[1,3,6,9],\"rBow\":[1,3,6,9]}},null,null,3],\"drakidex\":[\"Draki's Pendant (S.D.)\",\"neck\",65,{\"def\":[21,21,21,21],\"vit\":[10,15,20,25],\"dex\":[1,3,6,9],\"res\":{\"steal\":[1,3,6,9],\"rDagger\":[1,3,6,9],\"rSword\":[1,3,6,9],\"rMace\":[1,3,6,9],\"rAxe\":[1,3,6,9],\"rSpear\":[1,3,6,9],\"rBow\":[1,3,6,9]}},null,null,3],\"drakimp\":[\"Draki's Pendant (S.B.)\",\"neck\",65,{\"def\":[21,21,21,21],\"vit\":[10,15,20,25],\"int\":[2,5,8,11],\"mp\":[1,3,6,9],\"res\":{\"steal\":[1,3,6,9],\"rDagger\":[1,3,6,9],\"rSword\":[1,3,6,9],\"rMace\":[1,3,6,9],\"rAxe\":[1,3,6,9],\"rSpear\":[1,3,6,9],\"rBow\":[1,3,6,9]}},null,null,3],\"warpend\":[\"Warrior Pendant\",\"neck\",45,{\"def\":[20,24,28,35],\"str\":[5,7,10,12],\"vit\":[5,7,10,12],\"dex\":[5,7,10,12],\"hp\":[100,150,200,250],\"mana\":[150,225,300,375],\"res\":{\"rFire\":[30,32,35,40],\"rBolt\":[10,12,15,20]}},null,null,3],\"aos\":[\"Amulet of Strength\",\"neck\",50,{\"def\":[0,2,4,6],\"str\":[15,20,25,30],\"hp\":[50,75,100,125]},null,null,3],\"aod\":[\"Amulet of Dexterity\",\"neck\",50,{\"def\":[0,2,4,6],\"dex\":[15,20,25,30],\"mana\":[50,75,100,125]},null,null,3],\"elepend\":[\"Elemental Pendant\",\"neck\",45,{\"def\":[20,24,28,35],\"vit\":[10,15,20,25],\"int\":[5,7,10,12],\"mp\":[5,7,10,12],\"hp\":[150,225,300,375],\"mana\":[100,150,200,250],\"res\":{\"rPoison\":[20,22,25,30],\"ccRes\":[20,22,25,30]}},null,null,3],\"tauruspend\":[\"Taurus's Pendant\",\"neck\",65,{\"hp\":[300,325,350,375],\"mana\":[100,125,150,175],\"res\":{\"rDagger\":[10,11,12,13],\"rSword\":[10,11,12,13],\"rMace\":[10,11,12,13],\"rSpear\":[10,11,12,13]}},null,null,3],\"araratpend\":[\"Ararat's Pendant\",\"neck\",65,{\"res\":{\"rDagger\":[10,11,12,13],\"rSword\":[10,11,12,13],\"rMace\":[10,11,12,13],\"rAxe\":[10,11,12,13],\"rFire\":[20,22,24,26],\"rBolt\":[20,22,24,26]}},null,null,3],\"lobopend\":[\"Lobo Pendant\",\"neck\",55,{\"def\":[20,22,24,26],\"hp\":[50,75,100,125],\"mana\":[50,75,100,125]},null,null,3],\"lupuspend\":[\"Lupus Pendant\",\"neck\",55,{\"def\":[20,22,24,26],\"str\":[10,12,14,16],\"res\":{\"rBolt\":[30,32,34,36]}},null,null,3],\"lycaonpend\":[\"Lycaon Pendant\",\"neck\",55,{\"def\":[30,32,34,36],\"res\":{\"rFire\":[30,32,34,36],\"rBolt\":[15,16,17,18],\"rMagic\":[15,16,17,18],\"ccRes\":[15,16,17,18],\"rPoison\":[15,16,17,18]}},null,null,3],\"kekuri\":[\"Kekuri Ring\",\"ring\",30,{\"dex\":[8,10,12,14],\"res\":{\"rFire\":[15,17,19,21],\"rBolt\":[15,17,19,21]}},null,null,3],\"j_ring_7\":[\"Diamond Ring\",\"ring\",40,{\"def\":[20,24,28,32],\"str\":[10,12,14,16],\"res\":{\"rBolt\":[20,22,24,26],\"rMagic\":[20,22,24,26]}},\"j:ring:7\",null,3],\"j_ring_0\":[\"Silver Ring\",\"ring\",1,{\"def\":[10,12,14,16],\"mana\":[50,75,100,125],\"res\":{\"rFire\":[20,22,24,26],\"ccRes\":[20,22,24,26]}},\"j:ring:0\",null,3],\"j_ring_5\":[\"Ruby Ring\",\"ring\",1,{\"def\":[15,17,19,21],\"hp\":[100,150,200,250],\"res\":{\"rPoison\":[10,12,15,20],\"ccRes\":[20,22,25,30]}},\"j:ring:5\",null,3],\"j_ring_4\":[\"Emerald Ring\",\"ring\",1,{\"def\":[15,17,19,21],\"hp\":[50,75,100,125],\"mana\":[50,75,100,125],\"res\":{\"rPoison\":[10,12,15,20],\"ccRes\":[20,22,25,30]}},\"j:ring:4\",null,3],\"j_ring_6\":[\"Platinum Ring\",\"ring\",20,{\"def\":[20,24,28,32],\"int\":[10,12,14,16],\"mana\":[50,75,100,125],\"res\":{\"rMagic\":[20,22,24,26]}},\"j:ring:6\",null,3],\"j_ear_1\":[\"Silver Earring\",\"ear\",1,{\"dex\":[6,8,10,12]},\"j:ear:1\",null,3],\"j_ear_0\":[\"Bronze Earring\",\"ear\",1,{\"str\":[5,7,9,11]},\"j:ear:0\",null,3],\"j_ear_0_1\":[\"Bronze Earring of Dexterity\",\"ear\",1,{\"dex\":[5,7,9,11]},\"j:ear:0:1\",null,3],\"j_ear_0_2\":[\"Bronze Earring of Vitality\",\"ear\",1,{\"vit\":[5,7,9,11]},\"j:ear:0:2\",null,3],\"j_ear_0_3\":[\"Bronze Earring of Mana\",\"ear\",1,{\"mp\":[5,7,9,11]},\"j:ear:0:3\",null,3],\"j_ear_0_4\":[\"Bronze Earring of Intellect\",\"ear\",1,{\"int\":[5,7,9,11]},\"j:ear:0:4\",null,3],\"j_ear_3\":[\"Golden Earring\",\"ear\",1,{\"vit\":[6,8,10,12]},\"j:ear:3\",null,3],\"j_ear_4\":[\"White-Silver Earring\",\"ear\",20,{\"def\":[5,6,7,8],\"vit\":[4,5,6,7],\"dex\":[6,8,10,12]},\"j:ear:4\",null,3],\"j_ear_2\":[\"Pearl Earring\",\"ear\",1,{\"int\":[6,8,10,12],\"mp\":[6,8,10,12]},\"j:ear:2\",null,3],\"j_belt_3\":[\"Bronze Belt\",\"belt\",1,{\"def\":[15,17,19,21],\"res\":{\"rPoison\":[15,17,19,21],\"rMagic\":[15,17,19,21],\"ccRes\":[15,17,19,21]}},\"j:belt:3\",null,3],\"j_belt_1\":[\"Silver Belt\",\"belt\",10,{\"def\":[20,23,26,29],\"res\":{\"rFire\":[6,7,8,9],\"rBolt\":[6,7,8,9]}},\"j:belt:1\",null,3],\"j_belt_7\":[\"Crystal Belt\",\"belt\",20,{\"def\":[15,17,19,21],\"vit\":[6,8,10,12],\"mp\":[6,8,10,12]},\"j:belt:7\",null,3],\"j_belt_6\":[\"Belt of Dexterity\",\"belt\",30,{\"def\":[10,12,14,16],\"dex\":[8,10,12,14]},\"j:belt:6\",null,3],\"j_belt_5\":[\"Belt of Strength\",\"belt\",30,{\"def\":[10,12,14,16],\"str\":[8,10,12,14]},\"j:belt:5\",null,3],\"j_belt_2\":[\"Belt of Life\",\"belt\",30,{\"def\":[10,12,14,16],\"vit\":[8,10,12,14]},\"j:belt:2\",null,3],\"j_neck_4\":[\"Crystal Necklace\",\"neck\",1,{\"def\":[10,12,14,16],\"vit\":[6,8,10,12],\"mp\":[6,8,10,12],\"res\":{\"rFire\":[6,7,8,9],\"rBolt\":[6,7,8,9]}},\"j:neck:4\",null,3],\"j_neck_6\":[\"Blue Dragon Necklace\",\"neck\",20,{\"def\":[10,12,14,16],\"vit\":[4,5,6,7],\"dex\":[6,8,10,12]},\"j:neck:6\",null,3],\"j_neck_5\":[\"Black Dragon Necklace\",\"neck\",20,{\"def\":[10,12,14,16],\"str\":[6,8,10,12],\"vit\":[4,5,6,7]},\"j:neck:5\",null,3],\"j_neck_7\":[\"White Dragon Necklace\",\"neck\",20,{\"def\":[10,12,14,16],\"int\":[6,8,10,12],\"mp\":[6,8,10,12]},\"j:neck:7\",null,3],\"j_neck_2\":[\"Amulet of Goddess\",\"neck\",10,{\"def\":[10,12,14,16],\"vit\":[6,8,10,12],\"mp\":[6,8,10,12],\"hp\":[50,75,100,125],\"mana\":[50,75,100,125],\"res\":{\"rFire\":[6,7,8,9],\"rBolt\":[6,7,8,9]}},\"j:neck:2\",null,3],\"j_neck_1\":[\"Amulet of Curse\",\"neck\",40,{\"def\":[0,2,4,6],\"str\":[10,15,20,25],\"vit\":[10,15,20,25],\"dex\":[10,15,20,25],\"int\":[10,15,20,25],\"mp\":[10,15,20,25],\"hp\":[-100,-120,-150,-200],\"mana\":[-100,-120,-150,-200]},\"j:neck:1\",null,3],\"rogear\":[\"Rogue Earring\",\"ear\",45,{\"def\":[10,12,14,16],\"dex\":[5,7,10,12],\"hp\":[40,60,80,100],\"mana\":[40,60,80,100],\"res\":{\"rFire\":[10,12,15,20],\"rBolt\":[10,12,15,20]}},null,null,3],\"agate\":[\"Agate Earring\",\"ear\",50,{\"def\":[20,24,28,35],\"vit\":[5,7,10,12],\"mp\":[5,7,10,12]},null,null,3],\"pontusbelt\":[\"Pontus's Belt\",\"belt\",65,{\"def\":[50,52,54,56],\"res\":{\"rDagger\":[10,11,12,13],\"rSword\":[10,11,12,13],\"rMace\":[10,11,12,13],\"rSpear\":[10,11,12,13]}},null,null,3],\"priestpend\":[\"Priest Pendant\",\"neck\",45,{\"def\":[20,24,28,35],\"str\":[5,7,10,12],\"dex\":[10,15,20,25],\"int\":[10,15,20,25],\"mana\":[100,150,200,250],\"res\":{\"rMagic\":[15,17,20,25],\"rPoison\":[15,17,20,25],\"ccRes\":[15,17,20,25]}},null,null,3],\"pontuspend\":[\"Pontus's Pendant\",\"neck\",65,{\"def\":[50,52,54,56],\"res\":{\"rDagger\":[10,11,12,13],\"rMace\":[10,11,12,13],\"rAxe\":[10,11,12,13],\"rSpear\":[10,11,12,13]}},null,null,3]}");
++
++        // ---- Boss takılarının zayıf benzerleri (EsyaKatalogu.Benzer.cs) ----
++        // Düşme tablosuna, çarka ve rakip donanımına girmezler; nereden düşecekleri ayrıca kararlaştırılır.
++        void BenzerTakilariKur(V ad,V nitelikler,V enCok)
++        {
++            for(int i=0;i<EsyaKatalogu.Benzerler.Length;i++)
++            {
++                var x=EsyaKatalogu.Benzerler[i];
++                V y=Kayit("z",D(1d),"maxP",enCok,"req",D(1d),"vt",D((double)EsyaKatalogu.TakiKademesi(x.Seviye)));
++                foreach(V k in AlanAdlari(nitelikler))
++                {
++                    V v=Oku(nitelikler,k);
++                    if(!v.IsArray())
++                    {
++                        V r=Kayit();
++                        foreach(V e in AlanAdlari(v)) Yaz(r,e,BenzerDizi(Oku(v,e),x.Yuzde));
++                        v=r;
++                    }
++                    else v=BenzerDizi(v,x.Yuzde);
++                    Yaz(y,k,v);
++                }
++                Yaz(_items_SPECIAL,"j:"+ad.AsString()+":"+i,y);
++            }
++        }
++        static V BenzerDizi(V degerler,int yuzde)
++        {
++            var l=new List<V>();
++            foreach(V v in Gez(degerler)) l.Add(D(EsyaKatalogu.BenzerDeger(v.Sayi,yuzde)));
++            return Dizi(l);
++        }
++        /// <summary>Benzer takının temel kaydı; değerleri özel tablodan gelir. Benzer takı değilse boş.</summary>
++        V BenzerTaki(V kimlik)
++        {
++            string u=EsyaKatalogu.BenzerAsli(kimlik.AsString(),out int i);
++            if(u==null) return Bos;
++            var x=EsyaKatalogu.Benzerler[i];
++            V a=Cagir(_items_itemBase,u);
++            return Kayit("name",x.Asil+" "+Oku(a,"name").AsString(),"kind",D("jewel"),"type",Oku(a,"type"),"slots",Oku(a,"slots"),"hands",D(0d),"cls",Bos,
++                "tier",D((double)EsyaKatalogu.TakiKademesi(x.Seviye)),"req",D(1d),"stats",Kayit(),"icon",Oku(a,"icon"));
++        }
++        static V BenzerKimlikleri()
++        {
++            var l=new List<V>();
++            foreach(string b in EsyaKatalogu.BenzerTakilar()) l.Add(b);
++            return Dizi(l);
++        }
++        /// <summary>Türkçe ad listesine benzer takıları ekler: "Cesaret Yüzüğü" → "Kırık Cesaret Yüzüğü".</summary>
++        static V BenzerAdlari(V adlar)
++        {
++            foreach(string b in EsyaKatalogu.BenzerTakilar())
++                Yaz(adlar,b,EsyaKatalogu.Benzerler[b[b.Length-1]-'0'].Ad+" "+Oku(adlar,EsyaKatalogu.BenzerAsli(b,out _)).AsString());
++            return adlar;
++        }
  
          static V TakiGanimeti(V yuva,V kademe)
          {
@@ -1060,6 +1405,19 @@ index b756327..2df9c17 100644
          /// <summary>URP Unlit/Lit saydamlığı (BaseShaderGUI.SetupMaterialBlendMode'un çalışma anı karşılığı).</summary>
          public static void SaydamYap(Material m)
          {
+diff --git a/Assets/Scripts/Savas/Model/VahranTaki.cs b/Assets/Scripts/Savas/Model/VahranTaki.cs
+index 4085a30..d27bb54 100644
+--- a/Assets/Scripts/Savas/Model/VahranTaki.cs
++++ b/Assets/Scripts/Savas/Model/VahranTaki.cs
+@@ -28,7 +28,7 @@ namespace Korant.Savas
+             var tur=SavasParcasi.Bul(kolye.taban);
+             bool ocak=plan.halk=="ocak";
+             // Taşın rengi kolyenin simgesindeki taşla aynıdır.
+-            Color32 tas=kolye.taban switch
++            Color32 tas=SavasParcasi.AsilTaban(kolye.taban) switch
+             {
+                 "u:drakistr" or "u:warpend" or "u:lupuspend" or "j:neck:5"=>new Color32(199,47,36,255),
+                 "u:drakidex" or "u:aod"=>new Color32(38,176,92,255),
 diff --git a/Assets/Scripts/Savas/Saf/Cizelge/BeceriUnsuru.cs b/Assets/Scripts/Savas/Saf/Cizelge/BeceriUnsuru.cs
 index 9629c45..9f17f8c 100644
 --- a/Assets/Scripts/Savas/Saf/Cizelge/BeceriUnsuru.cs
@@ -1248,6 +1606,59 @@ index fbedfb0..f03c017 100644
                  case "st":
                  {
                      Denetle(d, DurumAlanlari);
+diff --git a/Assets/Scripts/Savas/Saf/SavasParcasi.cs b/Assets/Scripts/Savas/Saf/SavasParcasi.cs
+index cc30463..b75d93d 100644
+--- a/Assets/Scripts/Savas/Saf/SavasParcasi.cs
++++ b/Assets/Scripts/Savas/Saf/SavasParcasi.cs
+@@ -698,8 +698,21 @@ namespace Korant.Savas
+                     return new SavasParcasi("xbow","bow","xbow_5",2,5,2,1);
+                 case "w:xbow:7":
+                     return new SavasParcasi("xbow","bow","xbow_7",2,7,2,1);
+-                default: return default;
++                default:
++                {
++                    string asil=AsilTaban(taban);
++                    return asil==taban?default:Bul(asil);
++                }
+             }
+         }
++
++        /// <summary>Boss takısının zayıf benzeri asıl takının resmini ve parçasını kullanır: "j:roc:0" → "u:roc". Öteki eşyada verilen kimlik döner.</summary>
++        public static string AsilTaban(string taban)
++        {
++            int n=taban?.Length??0;
++            if(n<5 || taban[0]!='j' || taban[1]!=':' || taban[n-2]!=':' || taban[n-1]<'0' || taban[n-1]>'2') return taban;
++            string ad=taban.Substring(2,n-4);
++            return ad=="ear" || ad=="neck" || ad=="ring" || ad=="belt" || ad.IndexOf(':')>=0 || ad.IndexOf('_')>=0 ? taban : "u:"+ad;
++        }
+     }
+ }
+diff --git a/Assets/Scripts/Savas/Veri/EsyaSimgesi.cs b/Assets/Scripts/Savas/Veri/EsyaSimgesi.cs
+index bcda446..616d475 100644
+--- a/Assets/Scripts/Savas/Veri/EsyaSimgesi.cs
++++ b/Assets/Scripts/Savas/Veri/EsyaSimgesi.cs
+@@ -20,11 +20,20 @@ namespace Korant.Savas
+ 
+         public static bool Yolu(string yol) => yol!=null && yol.StartsWith(Klasor,StringComparison.Ordinal);
+ 
++        // Boss takısının zayıf benzerinin ayrı resmi yoktur: "KorantEsya/j_roc_0" → "KorantEsya/u_roc".
++        static string AsilYol(string yol)
++        {
++            string b=yol.Substring(Klasor.Length);
++            if(!b.StartsWith("j_",StringComparison.Ordinal)) return yol;
++            string taban=b.Replace('_',':'),asil=SavasParcasi.AsilTaban(taban);
++            return asil==taban?yol:Klasor+asil.Replace(':','_');
++        }
++
+         /// <summary>"w_sword_0" gibi bir ad ya da "KorantEsya/…" yolu.</summary>
+         public static Texture2D Bul(string ad)
+         {
+             if(string.IsNullOrEmpty(ad))return null;
+-            string yol=Yolu(ad)?ad:Klasor+ad.Replace(':','_');
++            string yol=AsilYol(Yolu(ad)?ad:Klasor+ad.Replace(':','_'));
+             // Takı ve malzemenin halk çizimi yoktur; boşuna aranmaz.
+             if(Kragmir && !tekResim.Contains(yol))
+             {
 diff --git a/Assets/Scripts/Savas/Yonetim/IpucuUygulayici.cs b/Assets/Scripts/Savas/Yonetim/IpucuUygulayici.cs
 index 90159c7..10a6601 100644
 --- a/Assets/Scripts/Savas/Yonetim/IpucuUygulayici.cs
@@ -1314,7 +1725,7 @@ index 89a3220..fc7f6e0 100644
     "ad": "Atak Kırığı",
     "iyi": false,
 diff --git a/Assets/Tests/Savas/TakiListesiTestleri.cs b/Assets/Tests/Savas/TakiListesiTestleri.cs
-index 20515a5..d93515a 100644
+index 20515a5..f05d2ce 100644
 --- a/Assets/Tests/Savas/TakiListesiTestleri.cs
 +++ b/Assets/Tests/Savas/TakiListesiTestleri.cs
 @@ -106,8 +106,8 @@ u:clericear | def 15 17 19 21 | int 5 7 10 12 | hp 50 75 100 125 | mana 40 60 80
@@ -1328,11 +1739,70 @@ index 20515a5..d93515a 100644
  u:elfbelt | def 30 32 34 36 | dex 10 15 20 25 | %acc 20 22 24 26
  u:judbelt | def 0 2 4 6 | dex 10 14 18 22 | hp 50 75 100 125 | mana 50 75 100 125 | %rFire 20 23 28 35 | %rBolt 30 33 38 45
  u:lbol | def 0 2 4 6 | vit 10 14 18 22 | hp 50 75 100 125 | mana 50 75 100 125 | %rFire 20 23 28 35 | %rBolt 30 33 38 45
-@@ -177,14 +177,30 @@ u:drakimp | def 21 21 21 21 | vit 10 15 20 25 | int 2 5 8 11 | mp 1 3 6 9 | %ste
+@@ -162,7 +162,8 @@ u:drakimp | def 21 21 21 21 | vit 10 15 20 25 | int 2 5 8 11 | mp 1 3 6 9 | %ste
+         [Test] public void ButunTakilarBirinciSeviyedenGiyilirVeEnCokUcArtiAlir()
+         {
+             var taki=Regex.Matches(dunya.TestEsyaListesi(),"\\{\"b\":\"([^\"]+)\"").Cast<Match>().Select(m=>m.Groups[1].Value).Where(EsyaKatalogu.TakiMi).Distinct().ToList();
+-            Assert.That(taki.Count,Is.EqualTo(68));
++            // 68 takı ve 42 boss takısının üçer zayıf benzeri
++            Assert.That(taki.Count,Is.EqualTo(68+42*3));
+             Assert.That(Sayi("lvl"),Is.EqualTo(1));
+             string bos=dunya.DepoJson(); int n=0;
+             foreach(string b in taki)
+@@ -177,14 +178,79 @@ u:drakimp | def 21 21 21 21 | vit 10 15 20 25 | int 2 5 8 11 | mp 1 3 6 9 | %ste
              Assert.That(Yap("{\"type\":\"dev.esya\",\"b\":\"u:roc\",\"p\":4}").Tamam,Is.False);
          }
  
 -        [Test] public void SaldiriYuzdesiIsabetVeHasardanCanSavasaGecer()
++        static double Yuzdesi(double v,int y) => Math.Floor(v*y/100+.5+1e-9);
++
++        // Beklenen değer, oyundaki asıl takıdan burada ayrıca hesaplanır.
++        [Test] public void ZayifBenzerlerAsilTakininOtuzKirkAltmisYuzdesidir()
++        {
++            var yuzdeli=new HashSet<string>(Regex.Matches(Beklenen,"%(\\w+)").Cast<Match>().Select(m=>m.Groups[1].Value));
++            var asillar=Regex.Matches(Beklenen,"(?m)^u:(\\w+)").Cast<Match>().Select(m=>m.Groups[1].Value).ToList();
++            Assert.That(asillar.Count,Is.EqualTo(42));
++            var liste=dunya.TestEsyaListesi();
++            string Adi(string b) => Regex.Match(liste,"\\{\"b\":\""+Regex.Escape(b)+"\",\"ad\":\"([^\"]+)\"").Groups[1].Value;
++            foreach(string ad in asillar) for(int i=0;i<3;i++)
++            {
++                string b="j:"+ad+":"+i;
++                Assert.That(Adi(b),Is.EqualTo(new[]{"Kırık ","Eski ","Onarılmış "}[i]+Adi("u:"+ad)));
++                Assert.That(EsyaKatalogu.TakiYuvasi(b),Is.EqualTo(EsyaKatalogu.TakiYuvasi("u:"+ad)));
++                for(int p=0;p<4;p++)
++                {
++                    var bek=Degerler(dunya.TestEsyaDegerleri("u:"+ad,p)).ToDictionary(x=>x.Key,x=>yuzdeli.Contains(x.Key)?Yuzdesi(x.Value*100,new[]{30,40,60}[i])/100:Yuzdesi(x.Value,new[]{30,40,60}[i])).Where(x=>x.Value!=0).ToDictionary(x=>x.Key,x=>x.Value);
++                    var oyun=Degerler(dunya.TestEsyaDegerleri(b,p)).Where(x=>x.Value!=0).ToDictionary(x=>x.Key,x=>x.Value);
++                    Assert.That(oyun.Keys.OrderBy(x=>x,StringComparer.Ordinal),Is.EqualTo(bek.Keys.OrderBy(x=>x,StringComparer.Ordinal)),b+" +"+p);
++                    foreach(var x in bek) Assert.That(oyun[x.Key],Is.EqualTo(x.Value).Within(1e-9),b+" +"+p+" "+x.Key);
++                }
++            }
++        }
++
++        // Elle hesaplanmış örnek: Cesaret Yüzüğü'nün %30'u.
++        [TestCase(0,9,2,15,.06,.09)] [TestCase(1,10,3,23,.07,.10)] [TestCase(2,11,4,30,.08,.11)] [TestCase(3,14,5,38,.09,.12)]
++        public void KirikCesaretYuzugu(int arti,double def,double str,double hp,double ates,double kilit)
++        {
++            var d=Degerler(dunya.TestEsyaDegerleri("j:roc:0",arti));
++            Assert.That(new[]{d["def"],d["str"],d["vit"],d["hp"],d["rFire"],d["ccRes"]},Is.EqualTo(new[]{def,str,str,hp,ates,kilit}).Within(1e-9));
++        }
++
++        [Test] public void ZayifBenzerKayittaKalirVeAsilResminiKullanir()
++        {
++            const string e="{\"items\":[{\"id\":4,\"b\":\"j:roc:2\",\"g\":1,\"p\":3},{\"id\":5,\"b\":\"j:lbol:0\",\"g\":0,\"p\":9}],\"json\":\"{\\\"item\\\":{\\\"b\\\":\\\"j:aos:1\\\",\\\"p\\\":2}}\"}";
++            string y=EsyaKatalogu.Cevir(e);
++            Assert.That(y,Is.EqualTo(e.Replace("\"g\":0,\"p\":9","\"g\":0,\"p\":3")));
++            Assert.That(EsyaKatalogu.BenzerTakilar().Count(),Is.EqualTo(126));
++            foreach(string b in EsyaKatalogu.BenzerTakilar())
++            {
++                Assert.That(SavasParcasi.AsilTaban(b),Is.EqualTo(EsyaKatalogu.BenzerAsli(b,out _)));
++                Assert.That(SavasParcasi.Bul(b).Tur,Is.EqualTo(EsyaKatalogu.TakiYuvasi(b)),b);
++                Assert.That(EsyaKatalogu.Yeni(b),Is.EqualTo(b));
++            }
++            foreach(string b in new[]{"j:ring:0","j:ear:0:1","j:belt:3","u:roc","w:sword:2","j:roc:3","j:kor_ring:0",null})
++                Assert.That(SavasParcasi.AsilTaban(b),Is.EqualTo(b));
++        }
++
 +        // Kaçma şansı = hedefin kaçınması − vuranın isabeti. Büyü ve elementli vuruşta ikisi de işlemez.
 +        [TestCase(.27,0,.26,null,true)] [TestCase(.27,0,.28,null,false)]
 +        [TestCase(.27,.2,.06,null,true)] [TestCase(.27,.2,.08,null,false)]
