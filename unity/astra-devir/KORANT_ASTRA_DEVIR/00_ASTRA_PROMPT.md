@@ -59,7 +59,7 @@ Sonra `veri/` klasöründeki JSON dosyalarını oyununun veri kaynağı yap. De�
 `dogrulama/korant_hesap.py` kuralların çalışan örneğidir. `python3 dogrulama/dogrula.py` komutu onu örneklerle karşılaştırır ve "0 fark" yazar. Kendi kodunu aynı örneklerle sına.
 
 ## Bitti sayılması için
-- 349 eşya ve 10.216 eşya satırı, 154 oyuncu yeteneği, 33 durum, 146 yaratık, 100 bölüm yüklü.
+- 475 eşya ve 11.224 eşya satırı, 154 oyuncu yeteneği, 33 durum, 146 yaratık, 100 bölüm yüklü.
 - 120 karakter ve 1.225 hamle örneğinde fark yok.
 - Kapalı ve silinmiş yetenekler (`veri/yetenekler_kapali.json`) oyunda görünmüyor.
 - `07_ACIK_SORULAR.md` maddelerini bana sordun.

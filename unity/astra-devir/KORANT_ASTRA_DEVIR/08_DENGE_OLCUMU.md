@@ -5,6 +5,7 @@
 Bölüm iki parçadır:
 
 - **A. Yeni ölçüm:** sınıfların farklı eşyalarla güç dengesi. 26 Aralık 2026'da, isabet dahil bütün yeni kararlar işlendikten sonra yapıldı. Yaklaşık 62.000 savaş.
+- Bu ölçümden sonra eklenen 126 zayıf takı (`03_ESYALAR.md` 3.14) bu bölümde yalnız "Zayıf benzer takılar nereye oturuyor" başlığında vardır; aşağıda geçen "68 takı" onlardan öncesidir.
 - **B. Önceki ölçümden kalanlar:** o kararlardan önce ölçülen ve tekrarlanmayan konular. Sayıları bir miktar kaymış olabilir. A ile çelişirse A geçerlidir.
 
 # A. Yeni ölçüm: sınıflar ve eşyalar
@@ -217,6 +218,20 @@ Suikastçı'nın ve rakibin geri kalan donanımı eşsiz. Uzmanlık başına 56 
 - **Kaçınmayı isabet frenliyor.** Rakipte isabet olmasaydı aynı Suikastçı %57–100 kazanırdı.
 - **İsabet beklenenden bol.** Rastgele yan statlar tek başına Orta ve İyi normal donanımda seviyeye göre %11–37 isabet veriyor. Eşsiz donanımda toplam isabet ortalama +5'te %57, +10'da %68: Savaşçı'da en çok (%75–95), Büyücü'de en az (%29–39). Bu yüzden Sv 56'da eşsiz +10 giyen Savaşçı, iki Çapulcu Dişi'nin %59 kaçınmasını çoğu zaman tamamen siliyor.
 - **İskelet Kemer ayrıca fark yaratmadı.** Rakip onu takınca Suikastçı daha az değil, biraz daha çok kazandı; çünkü zaten yeterince isabeti var ve daha faydalı bir kemerden oluyor.
+
+## Zayıf benzer takılar nereye oturuyor
+126 yeni takı (`03_ESYALAR.md` 3.14) için ayrı, küçük bir ölçüm: 9.216 düello. Karakterin zırhı ve silahı Nadir +5, bütün takılar +1. Yalnız takı değişti. Rakip, o seviyede düşebilen normal takıların en iyisini takıyor. Sayılar kazanma oranı.
+
+| Takılan takılar | Sv 10 | Sv 16 | Sv 26 | Sv 36 | Ortalama |
+|---|---|---|---|---|---|
+| Takısız | %0 | %2 | %0 | %1 | **%1** |
+| O seviyenin normal takısı | %56 | %61 | %44 | %49 | **%53** |
+| Kırık (%30) | %38 | %47 | %26 | %42 | **%38** |
+| Eski (%40) | %64 | %68 | %48 | %57 | **%59** |
+| Onarılmış (%60) | %91 | %92 | %74 | %79 | **%84** |
+| Eşsiz | %100 | %100 | %98 | %97 | **%99** |
+
+Karşılaştırmayı ikinci satıra göre yap; şans payı bir kutuda 10 puanı bulabilir. Takım, her uzmanlığın en iyi eşsiz takılarının benzerlerinden kuruldu; rastgele bulunan takılar daha zayıf kalır.
 
 ## PvP: takım savaşı (4'e 4, Anıt kuralları)
 

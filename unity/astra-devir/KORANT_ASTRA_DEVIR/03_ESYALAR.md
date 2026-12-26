@@ -3,16 +3,16 @@
 ## 3.1 Dosyalar
 | Dosya | İçinde |
 |---|---|
-| `veri/esyalar.json` | 349 eşyanın her derecesi, her artısı, su verilmiş ve verilmemiş hâli: 10.216 satır |
+| `veri/esyalar.json` | 475 eşyanın her derecesi, her artısı, su verilmiş ve verilmemiş hâli: 11.224 satır |
 | `tablolar/esyalar/silahlar.csv`, `kalkanlar.csv`, `zirhlar.csv`, `takilar.csv` | Aynı bilgi tablo olarak |
 | `tablolar/esyalar/*_KATALOG.md` | Okunur katalog (su verilmemiş hâl) |
 | `tablolar/esyalar/esya_kaynaklari.csv` | Her eşyanın nereden düştüğü ve şansı |
 | `veri/yan_statlar.json`, `veri/takim_bonuslari.json`, `veri/yukseltme.json` | Yan stat aralıkları, takım bonusları, yükseltme sabitleri |
 
-Sayım: 107 silah, 14 kalkan, 160 zırh parçası, 68 takı. **Değerleri formülden yeniden üretmeye çalışma; tablodaki sayıyı kullan.** Formüller yalnız açıklama içindir.
+Sayım: 107 silah, 14 kalkan, 160 zırh parçası, 194 takı (68 asıl, 126 zayıf benzer; 3.14). **Değerleri formülden yeniden üretmeye çalışma; tablodaki sayıyı kullan.** Formüller yalnız açıklama içindir.
 
 ## 3.2 Kimlikler
-- `w:tür:n` silah, `s:tür` başlangıç silahı ve kalkanı, `a:sınıf:kademe:parça` zırh, `j:tür:n` takı, `u:ad` eşsiz (beyden ya da özel yaratıktan).
+- `w:tür:n` silah, `s:tür` başlangıç silahı ve kalkanı, `a:sınıf:kademe:parça` zırh, `j:tür:n` takı, `j:ad:n` boss takısının zayıf benzeri (3.14), `u:ad` eşsiz (beyden ya da özel yaratıktan).
 - Tek bir eşya nesnesi şunları taşır: kimlik, derece (0 Standart, 1 Nadir, 2 Eşsiz), artı, su verilmiş mi (0/1), yan stat zarının sayısı.
 
 ## 3.3 Yuvalar ve kuşanma
@@ -247,3 +247,19 @@ Tüccar Halvor akçeyle satar. Her maldan günde en çok 3 tane alınır (Kaba t
   - Zırh ve takıda pay, derecedir: Standart 1, Nadir 1,25, Eşsiz 1,6.
   - Silah ve kalkanda pay = 8 x (eşyanın gücü / grubun ortalama gücü) / (kademe + 1). Listedeki eşyada ayrıca derece payıyla çarpılır. Güç, +1'deki saldırı (kalkanda savunma) ile element hasarının toplamıdır. Ortalama, aynı gruptaki listedeki eşyalardan alınır. Gruplar: tek el (kılıç, balta, mızrak, gürz), çift el (kılıç, balta, mızrak, uzun mızrak, gürz), yay ve arbalet, Şifacı silahları (topuz, asa), kalan her tür kendi başına.
 - **Eşya seviyesi** = yuvarla(takılı eşyaların puan toplamı / 13). Çift el silahın puanı iki kez sayılır. Yalnız güç göstergesi ve birkaç kip çarpanında kullanılır (`05`, `06`); savaş hesabına girmez.
+
+## 3.14 Boss takılarının zayıf benzerleri
+Kullanıcı bunları düşük seviyelerde kullanmak için istedi. 42 eşsiz takının her birinden üç tane vardır, toplam 126.
+
+| Kimlik sonu | Adın başı | Kuvvet | Kademe |
+|---|---|---|---|
+| `:0` | Kırık | %30 | 0 |
+| `:1` | Eski | %40 | 2 |
+| `:2` | Onarılmış | %60 | 3 |
+
+- Örnek: `u:roc` Cesaret Yüzüğü'nün benzerleri `j:roc:0` Kırık, `j:roc:1` Eski, `j:roc:2` Onarılmış Cesaret Yüzüğü.
+- **Her değer, asıl takının aynı artıdaki değerinin yüzdesidir**, buçuk yukarı yuvarlanır. Yüzdeli değerler ve direnç puanları da tam sayıya yuvarlanır; sıfıra düşen değer yazılmaz. Asıl takıyı değiştirirsen benzerlerini de yeniden hesapla.
+- Eşsiz değildirler: Standart ve Nadir dereceleri vardır (Nadir'de 2 yan stat). Yan statlar küçültülmez, kademeye göre gelir.
+- Kuşanma seviyesi 1, en çok +3. Kendi resimleri yoktur; asıl takının resmini kullanırlar.
+- **Şu an hiçbir yerden düşmezler, satılmazlar, çarkta ve rakiplerde yokturlar.** `dusmeSeviyesi` boş, `benzer.dusuyor` false'tur. Nereden ve ne şansla düşeceklerini kullanıcı söyleyecek (`07_ACIK_SORULAR.md`); kendin karar verme.
+- Veri dosyasında `benzer: {asil, kuvvetYuzde, dusuyor}` alanıyla ayrılırlar.
