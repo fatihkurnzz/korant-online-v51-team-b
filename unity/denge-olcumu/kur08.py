@@ -223,3 +223,5 @@ s=e(s,'Şimdiki hepsi','O günkü hepsi'); s=e(s,'| Şimdi |','| O gün |'); Y+=
 s=b('## Ölçümün sınırı'); Y+=s.replace('## Ölçümün sınırı','## Önceki ölçümün sınırı')
 Y=re.sub(r'\n{3,}','\n\n',Y).rstrip()+'\n'
 open('../devir/belge/08_DENGE.md','w').write(Y); print(len(Y)); print(Y[Y.index('## Önceki öneriler'):][:2600])
+
+exec(open('ek08.py').read())
