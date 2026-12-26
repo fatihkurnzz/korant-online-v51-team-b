@@ -174,5 +174,13 @@
  "Assets/Scripts/Motor/Kurallar_items.cs": {
   "once": "e4b356a84ea834c075321f4759be238dd156d0f9b86159b6fa71536f9b076878",
   "sonra": "645691ee5361b2ef584070ff74ff30b525038051d05db65452c176beaa9c73d2"
+ },
+ "Assets/Scripts/Motor/Kurallar_taki.cs": {
+  "once": "89695537bec225ac16b1994dcf8606d211bea36a7e9a8859abd0f0e8d2f8d149",
+  "sonra": "0839bd080123b6bd5425639cb74d5a1755347b18f0bbd6ca9c031a90544c6f19"
+ },
+ "Assets/Tests/Savas/TakiListesiTestleri.cs": {
+  "once": "121471ef2b04e02a9e533b41da7fcd843ab31385f820ddc581e1a8dfa9967f04",
+  "sonra": "1940e61c8bad32fe85c6754aa4ce41068c24c6099371b2a98cc39b13363a2039"
  }
 }

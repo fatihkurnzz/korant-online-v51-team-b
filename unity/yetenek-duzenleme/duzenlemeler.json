@@ -144,6 +144,13 @@
       "s": "atkDown",
       "t": 2,
       "to": "t"
+     },
+     {
+      "c": 0.8,
+      "k": "st",
+      "s": "blind",
+      "t": 1,
+      "to": "t"
      }
     ],
     "id": "hancer11",
@@ -157,8 +164,8 @@
    }
   },
   "id": "hancer11",
-  "updatedAt": "2026-12-25T23:36:59.42805Z",
-  "version": 3
+  "updatedAt": "2026-12-26T10:58:16.80204Z",
+  "version": 4
  },
  {
   "data": {
@@ -620,9 +627,6 @@
     ],
     "id": "iz5",
     "ik": 35,
-    "mods": {
-     "defPct": 0.15
-    },
     "n": 77,
     "req": 30,
     "sc": "atk",
@@ -632,8 +636,8 @@
    }
   },
   "id": "iz5",
-  "updatedAt": "2026-12-26T00:09:12.902597Z",
-  "version": 12
+  "updatedAt": "2026-12-26T10:58:16.810867Z",
+  "version": 13
  },
  {
   "data": {
@@ -1111,13 +1115,13 @@
     "lvl": 5,
     "n": 134,
     "sc": "mag",
-    "target": "self",
+    "target": "enemy",
     "type": "active"
    }
   },
   "id": "m_k2",
-  "updatedAt": "2026-12-26T01:09:01.790961Z",
-  "version": 3
+  "updatedAt": "2026-12-26T10:58:16.788792Z",
+  "version": 4
  },
  {
   "data": {
@@ -1510,14 +1514,14 @@
     "n": 71,
     "req": 55,
     "sc": "atk",
-    "target": "self",
+    "target": "enemy",
     "tree": "yay",
     "type": "active"
    }
   },
   "id": "yay12",
-  "updatedAt": "2026-12-26T00:44:56.224015Z",
-  "version": 14
+  "updatedAt": "2026-12-26T10:58:16.795431Z",
+  "version": 15
  },
  {
   "data": {
