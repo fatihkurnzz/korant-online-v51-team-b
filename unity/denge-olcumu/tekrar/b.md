@@ -90,6 +90,7 @@ Hayır. Aynı düellolar eski yeteneklerle de koşuldu, sıralama neredeyse ayn�
 
 {{SANCAK}}
 
+> Bu tablo tek bir oyuncunun yapay arkadaşlarla yapay rakibe karşı oynaması; iki takım da akıllı oynadığında Sancak sonucu yukarıdaki 4'e 4 bölümünde.
 > Orta donanım, takım arkadaşları yapay. Uzmanlık başına 224 savaş; ±3–7 puan. Sancak, yapay rakibe karşı genel olarak kolay.
 
 - Hisar'da arkadaş yok, dört rakiple sırayla bire bir savaşılır. Düello çarpanları işlemez; grup çarpanı ve erken Yorgunluk işler.

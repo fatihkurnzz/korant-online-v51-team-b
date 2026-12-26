@@ -51,6 +51,7 @@ def duy(n,y): return Y_(dort.fazla(dort.sec(D_[n],'anit','serbest'),y))
 def duyana(y): return Y_(dort.fazla(dort.sec(E,'anit','serbest','iyi',(46,65)),y))
 def duysif(n): return Y_(dort.sifacili(dort.sec(E,'anit','serbest','iyi',(46,65)) if n=='ana' else dort.sec(D_[n],'anit','serbest'),PR))
 def dirilt(sv): return od(I['banner']['bozan',sv]['diriltme'])
+def aralik(y): v=[int(x[1:]) for x in [duyana(y)]+[duy(n,y) for n in('m6','m25','otokit')]]; return f'%{min(v)}–{max(v)}'
 def raunt(n): return f"{np.mean([r['r'] for e in (dort.sec(E,'anit','serbest','iyi',(46,65)) if n=='ana' else D_[n].values()) for r in e['v']]):.0f}"
 def ist(kip,y,k): v=I[kip][y][k]; return od(v) if k in('oldurme','olum','diriltme','tur') else yz(v)
 X['DORTTARZ']=tb(['Anıt, Sv 46 ve 65, iyi normal','Asıl ölçüm','Öldürmeye oynar','Anıta koşar','Otomatik yetenek seçimi'],[[ACK[y],duyana(y)]+[duy(n,y) for n in('m6','m25','otokit')] for y in sira]+[['Şifacılı takım, şifacısıza karşı']+[duysif(n) for n in('ana','m6','m25','otokit')]])

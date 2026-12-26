@@ -271,15 +271,21 @@ Sancak ve Anıt başlarken oyun her karakterin canını, saldırısını ve büy
 
 ### Sınıf sınıf
 
+**Anıt'ta ne yapıyorlar?**
+
+<!--boyama-->
 {{DORTDOKANIT}}
 
+**Sancak'ta ne yapıyorlar?**
+
+<!--boyama-->
 {{DORTDOKSANCAK}}
 
 > Yanık, zehir ve kanama hasarı bu paylara katılmadı. Sancak üç nokta sürdüğü için bir karakter birden çok kez ölebilir.
 
 #### Savaşçı: Sur Bekçisi (tank)
 
-- **Anıt <<D.g('anit','sur')>>, Sancak <<D.g('banner','sur')>>.** Sancak'ın en güçlüsü; eşsiz +9'da <<D.g('banner','sur','ust')>>.
+- **Anıt <<D.g('anit','sur')>> (belirsiz), Sancak <<D.g('banner','sur')>>.** Sancak'ın en güçlüsü; eşsiz +9'da <<D.g('banner','sur','ust')>>.
 - **Seviye:** Anıt'ta Sv 26–36'da çok iyi (<<D.g('anit','sur',None,26)>>, <<D.g('anit','sur',None,36)>>), Sv 46'da dibe iniyor (<<D.g('anit','sur',None,46)>>). Sancak'ta seviyeyle güçleniyor: <<D.g('banner','sur',None,46)>> → <<D.g('banner','sur',None,65)>>.
 - **Oyunu:** az hasar verir (Sancak'ta takım hasarının <<D.ist('banner','sur','hasar')>>'u) ama kolay ölmez: Sancak'ta savaş başına <<D.ist('banner','sur','olum')>> ölüm, Alazcı'da <<D.ist('banner','alaz','olum')>>. En çok Bağlama, Şok Dalgası ve Kışkırtma'yı kullandı.
 - **En iyi eşleri:** Anıt'ta <<D.esl('anit','sur',0)>>, Sancak'ta <<D.esl('banner','sur',0)>> ve <<D.esl('banner','sur',1)>>.
@@ -307,14 +313,14 @@ Sancak ve Anıt başlarken oyun her karakterin canını, saldırısını ve büy
 
 #### Şifacı: Otacı (güçlendirici)
 
-- **Anıt <<D.g('anit','otaci')>>, Sancak <<D.g('banner','otaci')>>.** Şifacısız takıma karşı Anıt'ta <<D.sfa('anit',None,{'otaci'})>>, Sancak'ta <<D.sfa('banner',None,{'otaci'})>>.
+- **Anıt <<D.g('anit','otaci')>> (belirsiz), Sancak <<D.g('banner','otaci')>>.** Şifacısız takıma karşı Anıt'ta <<D.sfa('anit',None,{'otaci'})>>, Sancak'ta <<D.sfa('banner',None,{'otaci'})>>.
 - **Seviye:** Sv 36–46'da iyi (Anıt <<D.g('anit','otaci',None,36)>> ve <<D.g('anit','otaci',None,46)>>, Sancak Sv 46 <<D.g('banner','otaci',None,46)>>). Sv 26'da çok zayıf (<<D.g('anit','otaci',None,26)>>).
 - **Donanım:** herkes eşsiz +9 giyince değeri düşüyor; Sancak'ta <<D.g('banner','otaci','iyi')>> → <<D.g('banner','otaci','ust')>>.
 - **Oyunu:** en çok iyileştiren o. Sancak'ta savaş boyunca takımın toplam canının iki katı kadar iyileştiriyor, ama hasarı yok denecek kadar az.
 
 #### Şifacı: Büyübozan (zayıflatıcı)
 
-- **Anıt <<D.g('anit','bozan')>>, Sancak <<D.g('banner','bozan')>>.** Sancak'ta seçilecek Şifacı bu.
+- **Anıt <<D.g('anit','bozan')>> (belirsiz), Sancak <<D.g('banner','bozan')>>.** Sancak'ta seçilecek Şifacı bu.
 - **Seviye:** Sancak'ta seviyeyle güçleniyor (<<D.g('banner','bozan',None,46)>> → <<D.g('banner','bozan',None,65)>>); Sv 56 ve 65'te Resurrection kuşanıyor.
 - **Donanım:** Otacı'nın tersine eşsiz donanımda da işe yarıyor (Sancak <<D.g('banner','bozan','iyi')>> → <<D.g('banner','bozan','ust')>>).
 - **Anıt'ta** Otacı'yla aralarında az fark var (doğrudan karşılaşmada <<D.ik('anit','bozan','otaci')>>).
@@ -344,10 +350,10 @@ Burada yazmayan uzmanlık ve seviyelerde oyunun otomatik seçimi kullanıldı. A
 
 {{DORTTARZ}}
 
-> Oyun tarzı ve yetenek seçimi değişince sonuç ne kadar oynuyor? Sütun başına 600–1.000 savaş, ±5–8 puan.
+> Oyun tarzı ve yetenek seçimi değişince sonuç ne kadar oynuyor? Sütun başına 600–1.000 savaş, ±5–8 puan (şifacı satırında ±10'a kadar). Son sütunda oyuncunun iyileştirmeye verdiği değer de biraz farklıydı; farkın hepsi yetenek seçiminden olmayabilir.
 
 - **Sağlam:** Boran'ın Anıt'taki üstünlüğü, Zırh Yaran ile Ağu'nun Anıt'ta ortalamanın altında kalması.
-- **Tarza bağlı:** Anıt'ta Şifacı ve Sur. Takımlar anıta koşarsa ikisi de değer kaybediyor.
+- **Belirsiz:** Anıt'ta Otacı, Büyübozan ve Sur. Yerleri oyun tarzına göre değişiyor (Otacı <<D.aralik('otaci')>>, Büyübozan <<D.aralik('bozan')>>, Sur <<D.aralik('sur')>>); bu üçünün Anıt sayısına tek başına güvenme.
 - Hamleleri birkaç tur ileri hesaplayan daha ağır bir oyuncu da denendi; bundan iyi oynamadı (120 savaşta %42).
 - Gerçek oyuncular konuşarak ortak hedef seçer; bu ölçülemez.
 

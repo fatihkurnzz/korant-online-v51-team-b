@@ -484,6 +484,8 @@ Sancak ve Anıt başlarken oyun her karakterin canını, saldırısını ve büy
 
 ### Sınıf sınıf
 
+**Anıt'ta ne yapıyorlar?**
+
 | Karakter başına, savaş ortalaması | Takımın rakibe hasarındaki payı | Takımın anıta hasarındaki payı | İyileştirme (takımın toplam canına oranla) | Öldürme | Ölme |
 |---|---|---|---|---|---|
 | Sur Bekçisi (tank) | %6 | %15 | %7 | 0,3 | 0,3 |
@@ -494,6 +496,8 @@ Sancak ve Anıt başlarken oyun her karakterin canını, saldırısını ve büy
 | Otacı (güçlendirici) | %1 | %8 | %69 | 0,1 | 0,0 |
 | Zırh Yaran (balta) | %19 | %34 | %2 | 0,5 | 0,2 |
 | Ağu Ustası (hançer) | %14 | %33 | %3 | 0,5 | 0,5 |
+
+**Sancak'ta ne yapıyorlar?**
 
 | Karakter başına, savaş ortalaması | Takımın rakibe hasarındaki payı | İyileştirme (takımın toplam canına oranla) | Öldürme | Ölme |
 |---|---|---|---|---|
@@ -510,7 +514,7 @@ Sancak ve Anıt başlarken oyun her karakterin canını, saldırısını ve büy
 
 #### Savaşçı: Sur Bekçisi (tank)
 
-- **Anıt %55, Sancak %70.** Sancak'ın en güçlüsü; eşsiz +9'da %76.
+- **Anıt %55 (belirsiz), Sancak %70.** Sancak'ın en güçlüsü; eşsiz +9'da %76.
 - **Seviye:** Anıt'ta Sv 26–36'da çok iyi (%68, %66), Sv 46'da dibe iniyor (%40). Sancak'ta seviyeyle güçleniyor: %61 → %76.
 - **Oyunu:** az hasar verir (Sancak'ta takım hasarının %19'u) ama kolay ölmez: Sancak'ta savaş başına 0,6 ölüm, Alazcı'da 2,3. En çok Bağlama, Şok Dalgası ve Kışkırtma'yı kullandı.
 - **En iyi eşleri:** Anıt'ta Boran Bilgesi (%69), Sancak'ta Büyübozan (%71) ve Alazcı (%68).
@@ -538,14 +542,14 @@ Sancak ve Anıt başlarken oyun her karakterin canını, saldırısını ve büy
 
 #### Şifacı: Otacı (güçlendirici)
 
-- **Anıt %43, Sancak %50.** Şifacısız takıma karşı Anıt'ta %41, Sancak'ta %54.
+- **Anıt %43 (belirsiz), Sancak %50.** Şifacısız takıma karşı Anıt'ta %41, Sancak'ta %54.
 - **Seviye:** Sv 36–46'da iyi (Anıt %55 ve %56, Sancak Sv 46 %63). Sv 26'da çok zayıf (%29).
 - **Donanım:** herkes eşsiz +9 giyince değeri düşüyor; Sancak'ta %57 → %44.
 - **Oyunu:** en çok iyileştiren o. Sancak'ta savaş boyunca takımın toplam canının iki katı kadar iyileştiriyor, ama hasarı yok denecek kadar az.
 
 #### Şifacı: Büyübozan (zayıflatıcı)
 
-- **Anıt %45, Sancak %57.** Sancak'ta seçilecek Şifacı bu.
+- **Anıt %45 (belirsiz), Sancak %57.** Sancak'ta seçilecek Şifacı bu.
 - **Seviye:** Sancak'ta seviyeyle güçleniyor (%47 → %64); Sv 56 ve 65'te Resurrection kuşanıyor.
 - **Donanım:** Otacı'nın tersine eşsiz donanımda da işe yarıyor (Sancak %58 → %56).
 - **Anıt'ta** Otacı'yla aralarında az fark var (doğrudan karşılaşmada %54).
@@ -605,10 +609,10 @@ Burada yazmayan uzmanlık ve seviyelerde oyunun otomatik seçimi kullanıldı. A
 | Ağu Ustası (hançer) | %39 | %35 | %36 | %39 |
 | Şifacılı takım, şifacısıza karşı | %47 | %59 | %45 | %35 |
 
-> Oyun tarzı ve yetenek seçimi değişince sonuç ne kadar oynuyor? Sütun başına 600–1.000 savaş, ±5–8 puan.
+> Oyun tarzı ve yetenek seçimi değişince sonuç ne kadar oynuyor? Sütun başına 600–1.000 savaş, ±5–8 puan (şifacı satırında ±10'a kadar). Son sütunda oyuncunun iyileştirmeye verdiği değer de biraz farklıydı; farkın hepsi yetenek seçiminden olmayabilir.
 
 - **Sağlam:** Boran'ın Anıt'taki üstünlüğü, Zırh Yaran ile Ağu'nun Anıt'ta ortalamanın altında kalması.
-- **Tarza bağlı:** Anıt'ta Şifacı ve Sur. Takımlar anıta koşarsa ikisi de değer kaybediyor.
+- **Belirsiz:** Anıt'ta Otacı, Büyübozan ve Sur. Yerleri oyun tarzına göre değişiyor (Otacı %32–54, Büyübozan %42–59, Sur %34–46); bu üçünün Anıt sayısına tek başına güvenme.
 - Hamleleri birkaç tur ileri hesaplayan daha ağır bir oyuncu da denendi; bundan iyi oynamadı (120 savaşta %42).
 - Gerçek oyuncular konuşarak ortak hedef seçer; bu ölçülemez.
 
@@ -920,6 +924,7 @@ Hayır. Aynı düellolar eski yeteneklerle de koşuldu, sıralama neredeyse ayn�
 | Alazcı (ateş) | %96 | %20 |
 | Boran Bilgesi (yıldırım) | %79 | %7 |
 
+> Bu tablo tek bir oyuncunun yapay arkadaşlarla yapay rakibe karşı oynaması; iki takım da akıllı oynadığında Sancak sonucu yukarıdaki 4'e 4 bölümünde.
 > Orta donanım, takım arkadaşları yapay. Uzmanlık başına 224 savaş; ±3–7 puan. Sancak, yapay rakibe karşı genel olarak kolay.
 
 - Hisar'da arkadaş yok, dört rakiple sırayla bire bir savaşılır. Düello çarpanları işlemez; grup çarpanı ve erken Yorgunluk işler.

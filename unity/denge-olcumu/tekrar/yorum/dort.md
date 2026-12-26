@@ -62,8 +62,14 @@ Sancak ve Anıt başlarken oyun her karakterin canını, saldırısını ve büy
 
 ### Sınıf sınıf
 
+**Anıt'ta ne yapıyorlar?**
+
+<!--boyama-->
 {{DORTDOKANIT}}
 
+**Sancak'ta ne yapıyorlar?**
+
+<!--boyama-->
 {{DORTDOKSANCAK}}
 
 > Yanık, zehir ve kanama hasarı bu paylara katılmadı. Sancak üç nokta sürdüğü için bir karakter birden çok kez ölebilir.
@@ -81,9 +87,9 @@ Burada yazmayan uzmanlık ve seviyelerde oyunun otomatik seçimi kullanıldı. A
 
 {{DORTTARZ}}
 
-> Oyun tarzı ve yetenek seçimi değişince sonuç ne kadar oynuyor? Sütun başına 600–1.000 savaş, ±5–8 puan.
+> Oyun tarzı ve yetenek seçimi değişince sonuç ne kadar oynuyor? Sütun başına 600–1.000 savaş, ±5–8 puan (şifacı satırında ±10'a kadar). Son sütunda oyuncunun iyileştirmeye verdiği değer de biraz farklıydı; farkın hepsi yetenek seçiminden olmayabilir.
 
 - **Sağlam:** Boran'ın Anıt'taki üstünlüğü, Zırh Yaran ile Ağu'nun Anıt'ta ortalamanın altında kalması.
-- **Tarza bağlı:** Anıt'ta Şifacı ve Sur. Takımlar anıta koşarsa ikisi de değer kaybediyor.
+- **Belirsiz:** Anıt'ta Otacı, Büyübozan ve Sur. Yerleri oyun tarzına göre değişiyor (Otacı <<D.aralik('otaci')>>, Büyübozan <<D.aralik('bozan')>>, Sur <<D.aralik('sur')>>); bu üçünün Anıt sayısına tek başına güvenme.
 - Hamleleri birkaç tur ileri hesaplayan daha ağır bir oyuncu da denendi; bundan iyi oynamadı (120 savaşta %42).
 - Gerçek oyuncular konuşarak ortak hedef seçer; bu ölçülemez.
