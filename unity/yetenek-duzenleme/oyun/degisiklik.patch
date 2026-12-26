@@ -369,7 +369,7 @@ index ad513f9..884d671 100644
          }
  
 diff --git a/Assets/Scripts/Motor/Kurallar_silah.cs b/Assets/Scripts/Motor/Kurallar_silah.cs
-index c069b51..320b9f8 100644
+index c069b51..b06d8d9 100644
 --- a/Assets/Scripts/Motor/Kurallar_silah.cs
 +++ b/Assets/Scripts/Motor/Kurallar_silah.cs
 @@ -61,6 +61,213 @@ namespace Korant.Motor
@@ -600,7 +600,7 @@ index c069b51..320b9f8 100644
              foreach(V it in Gez(Cagir(_hero_gearItems,p,id)))
              {
                  var s=it.C==Cins.Nesne && Oku(it,"b").IsString() ? EsyaTablosu.Bul(Oku(it,"b").AsString()) : null;
-@@ -99,12 +306,23 @@ namespace Korant.Motor
+@@ -99,16 +306,34 @@ namespace Korant.Motor
          }
          static bool Fiziksel(V f)=>!Olur(Oku(f,"magic")) && !Olur(Oku(f,"el"));
  
@@ -626,6 +626,17 @@ index c069b51..320b9f8 100644
              Yurut(Yontem(Oku(ev,"fx"),"push",Kayit("k","ward","u",Oku(t,"id"),"s","dodge")));
              return true;
          }
+ 
++        /// <summary>Sınama: verilen zarla tek vuruş kaçar mı. element boşsa vuruş fizikseldir.</summary>
++        internal bool TestKacma(double kacinma,double isabet,double zar,string element=null)
++        {
++            V f=Kayit("k","dmg","m",1d); if(element!=null) Yaz(f,"el",element);
++            return Kacindi(Kayit("rand",Islev((V k,V[] a)=>(V)zar)),Kayit("side","A","mods",Kayit("acc",isabet)),Kayit("id",1d,"side","B","dodge",kacinma),f,Kayit("fx",Dizi()));
++        }
++
+         /// <summary>Aynı hamlede hedefe hiç vuruş değmediyse vuruşun taşıdığı zararlı durum da işlemez.</summary>
+         bool VurusKacti(V ev,V t)
+         {
 diff --git a/Assets/Scripts/Motor/Kurallar_skills.cs b/Assets/Scripts/Motor/Kurallar_skills.cs
 index a2426ed..776b89d 100644
 --- a/Assets/Scripts/Motor/Kurallar_skills.cs
@@ -1303,7 +1314,7 @@ index 89a3220..fc7f6e0 100644
     "ad": "Atak Kırığı",
     "iyi": false,
 diff --git a/Assets/Tests/Savas/TakiListesiTestleri.cs b/Assets/Tests/Savas/TakiListesiTestleri.cs
-index 20515a5..1262a58 100644
+index 20515a5..d93515a 100644
 --- a/Assets/Tests/Savas/TakiListesiTestleri.cs
 +++ b/Assets/Tests/Savas/TakiListesiTestleri.cs
 @@ -106,8 +106,8 @@ u:clericear | def 15 17 19 21 | int 5 7 10 12 | hp 50 75 100 125 | mana 40 60 80
@@ -1317,11 +1328,23 @@ index 20515a5..1262a58 100644
  u:elfbelt | def 30 32 34 36 | dex 10 15 20 25 | %acc 20 22 24 26
  u:judbelt | def 0 2 4 6 | dex 10 14 18 22 | hp 50 75 100 125 | mana 50 75 100 125 | %rFire 20 23 28 35 | %rBolt 30 33 38 45
  u:lbol | def 0 2 4 6 | vit 10 14 18 22 | hp 50 75 100 125 | mana 50 75 100 125 | %rFire 20 23 28 35 | %rBolt 30 33 38 45
-@@ -177,14 +177,16 @@ u:drakimp | def 21 21 21 21 | vit 10 15 20 25 | int 2 5 8 11 | mp 1 3 6 9 | %ste
+@@ -177,14 +177,30 @@ u:drakimp | def 21 21 21 21 | vit 10 15 20 25 | int 2 5 8 11 | mp 1 3 6 9 | %ste
              Assert.That(Yap("{\"type\":\"dev.esya\",\"b\":\"u:roc\",\"p\":4}").Tamam,Is.False);
          }
  
 -        [Test] public void SaldiriYuzdesiIsabetVeHasardanCanSavasaGecer()
++        // Kaçma şansı = hedefin kaçınması − vuranın isabeti. Büyü ve elementli vuruşta ikisi de işlemez.
++        [TestCase(.27,0,.26,null,true)] [TestCase(.27,0,.28,null,false)]
++        [TestCase(.27,.2,.06,null,true)] [TestCase(.27,.2,.08,null,false)]
++        [TestCase(.27,.27,0,null,false)] [TestCase(.27,.5,0,null,false)]
++        [TestCase(.54,.5,.03,null,true)] [TestCase(.54,.5,.05,null,false)]
++        [TestCase(.54,0,0,"bolt",false)]
++        public void IsabetKacinmayiDusurur(double kacinma,double isabet,double zar,string element,bool kacar)
++        {
++            var kurallar=new Kurallar(KuralVerisi.Denge(tablo),BeceriAdlari.Turkce);
++            Assert.That(kurallar.TestKacma(kacinma,isabet,zar,element),Is.EqualTo(kacar));
++        }
++
 +        [Test] public void IsabetVeHasardanCanSavasaGecer()
          {
              string bos=dunya.DepoJson();
@@ -1331,6 +1354,8 @@ index 20515a5..1262a58 100644
 +            Assert.That(Kahraman("atk"),Is.EqualTo(atk));
 +            // Kemerin %50 isabetine en çok bir "İsabet" yan statı eklenebilir (en büyüğü %8,64).
 +            Assert.That(Kahraman("acc"),Is.InRange(.5,.5864));
++            // İsabet zararlı etkinin tutma şansına eklenmez.
++            Assert.That(Kahraman("debuffAcc"),Is.EqualTo(0));
              Olsun("{\"type\":\"item.equip\",\"id\":"+Ver("u:elfbelt",3)+"}");
 -            Assert.That(Kahraman("debuffAcc"),Is.EqualTo(.26).Within(1e-9));
 +            Assert.That(Kahraman("acc"),Is.EqualTo(.26).Within(1e-9));

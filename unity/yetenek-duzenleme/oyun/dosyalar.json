@@ -29,7 +29,7 @@
  },
  "Assets/Scripts/Motor/Kurallar_silah.cs": {
   "once": "15f545a9d7c1ef4079dafeda44d38c4d5b30c7d894bdd310b28054410fe6f734",
-  "sonra": "1e757e042696dc5b9780efeb3817928fde50ef4b497c7880f476ba4efbb5df43"
+  "sonra": "685115b137dd93e421f3256a4926b3d3e9de68ee4d18f8da984368fefdad578f"
  },
  "Assets/Scripts/Motor/Kurallar_skills.cs": {
   "once": "efdd425b0fb6ec19a19c0ed1a52ad0d2e4a8bd648fd8b6a3dfbe3acfca25223d",
@@ -181,6 +181,6 @@
  },
  "Assets/Tests/Savas/TakiListesiTestleri.cs": {
   "once": "121471ef2b04e02a9e533b41da7fcd843ab31385f820ddc581e1a8dfa9967f04",
-  "sonra": "6d61f390b1d1a4841a875f5d5d984a05fab0c37626c04b0de7b59a950b5623e2"
+  "sonra": "1576b76b9b6e87388865184f584b49bbbb4e13a2873f7f9cd739acb34575512b"
  }
 }
