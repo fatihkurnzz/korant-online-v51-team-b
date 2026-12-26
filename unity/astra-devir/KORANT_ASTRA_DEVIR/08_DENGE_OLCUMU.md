@@ -2,7 +2,7 @@
 
 **Astra için not:** Bu bölüm bugünkü dengenin durumunu anlatır. Buradaki hiçbir öneriyi kendiliğinden uygulama; sayılar kullanıcı karar verene kadar `veri/` klasöründeki gibi kalır. Rapor kullanıcıya yazıldı, metindeki "sen" kullanıcıdır.
 
-26 Aralık 2026'da, son yetenek kayıtları ve isabet dahil bütün kararlarla baştan sona yeniden ölçüldü. Yaklaşık 287.000 savaş, hepsi yeni rastgele tohumlarla. Oyunun kendi savaş motoru kullanıldı, iki tarafı da oyunun yapay oyuncusu oynadı. Hiçbir ayar değiştirilmedi.
+26 Aralık 2026'da, son yetenek kayıtları ve isabet dahil bütün kararlarla baştan sona yeniden ölçüldü. Yaklaşık 287.000 savaş, hepsi yeni rastgele tohumlarla. Kural değişikliklerinin etkisini ayırmak için yaklaşık 14.000 kontrol savaşı daha koşuldu. Oyunun kendi savaş motoru kullanıldı, iki tarafı da oyunun yapay oyuncusu oynadı. Hiçbir ayar değiştirilmedi.
 
 - **A. Sınıflar ve eşyalar:** kurallar bir önceki ölçümle aynıydı, yani bu bağımsız bir tekrar.
 - **B. Öbür konular:** bir önceki ölçüm eski kurallarla yapılmıştı; bu sayılar bugünkü kurallarla yeni.
@@ -21,7 +21,7 @@
 - **Denge iki yerde tek seviyede dönüyor.** Sv 19'dan 20'ye geçen Nişancı %12'den %81'e, Ağu %14'ten %93'e; Sv 62'den 63'e geçen Alazcı %21'den %93'e fırlıyor. Eşyalar aynı; sebep gizli düello çarpanlarındaki sıçrama. Hata gibi duruyor.
 - **Yeni zayıf takılar sınıf dengesini bozmuyor.** Güçleri de istediğin sırada: Kırık < normal ≈ Eski < Onarılmış < eşsiz.
 - **Son kural değişiklikleri düelloyu biraz dengeledi, Boran'ı biraz zayıflattı** (B, Yeni kurallarla ne değişti).
-- **Zor kiplerde donanımı eksik oyuncunun kaderini bulduğu eşya belirliyor,** sınıfından çok (B, Zor kipler).
+- **Yaman'da boş yuva çok şeyi değiştiriyor:** en çok iki zırh ve takı yuvası boş olanlar %96, beş ve fazlası boş olanlar %45 kazandı (B, Zor kipler).
 - **Eşsiz takı farkı en büyük tek eşya farkı** (%97). Bu bilerek böyle: senin kararın, eşsiz takılar güçlü ve nadir olacak.
 
 ### Önceki ölçümle karşılaştırma
@@ -473,7 +473,7 @@ Buradaki karakterlerin çoğunu oyunun kendi rakip üreticisi kurdu: eşyayı oy
 
 Bu beş değişikliğin etkisini şanstan ayırmak için, önceki ölçümün aynı karakterleri aynı tohumlarla bugünkü kurallarla yeniden dövüştürüldü. Bu başlıktaki oklar yalnız bu karşılaştırmadır; ilk sayı eski kural, ikincisi bugünkü. Düello dışındakiler 30–88 savaşa dayanıyor, birkaç puanlık farkı ciddiye alma.
 
-- **Fiziksel sınıfların geç oyun hasarı düştü.** Sv 65'te uzun savaşta Sur, Zırh Yaran ve Keskin Nişancı %25–28, Ağu Ustası %23 daha az vuruyor. Sebep iki kemerin +%50 saldırısının gitmesi: denemede geri verilince hasar eski değerine döndü.
+- **Fiziksel sınıfların geç oyun hasarı düştü.** Sv 65'te uzun savaşta Sur, Zırh Yaran ve Keskin Nişancı %25–28, Ağu Ustası %23 daha az vuruyor. Sebep iki kemerin +%50 saldırısının gitmesi: yalnız ölçüm kopyasında geri verilince hasar eski değerine döndü (oyunda değişiklik yok).
 - **Düello dengesi biraz toparlandı.** Sur %77 → %69, Ağu %44 → %35, Zırh Yaran %79 → %76 geriledi; Büyübozan %26 → %34, Otacı %32 → %39, Alazcı %45 → %49 yükseldi.
 - **Boran biraz daha zayıfladı.** 4 Boran'la bey savaşında %70 → %30, 4'e 4 takım savaşında %89 → %78. Kemer bunu etkilemiyor. Büyük olasılıkla sebep, isabetin artık kilit gibi zararlı etkilerin tutma şansına eklenmemesi; Boran gücünün bir kısmını kilitten alıyordu.
 - **Hisar'da Keskin Nişancı yükseldi** (%52 → %70), büyük olasılıkla Karşı Atış artık gerçekten vurduğu için. Zırh Yaran (%59 → %45) ve Ağu (%30 → %18) geriledi.
@@ -498,7 +498,7 @@ Bu beş değişikliğin etkisini şanstan ayırmak için, önceki ölçümün ay
 | Alazcı (ateş) | %100 | %99 | %93 | %90 | %66 | %45 | %50 |
 | Boran Bilgesi (yıldırım) | %100 | %99 | %95 | %88 | %78 | %49 | %73 |
 
-> Yuvaların yaklaşık yarısı dolu, Standart +2. 13.608 savaş, seviye başına 18 ayrı karakter. Oyuncunun seviyesi bölümünkine eşit. Uzmanlıklar Sv 10'da başlıyor; sınıf satırları Sv 1–9'dur, uzmanlıkların ilk sütunu yalnız Sv 10'dur. Bu ve sonraki üç PvE ve parti tablosunda yalnız %85'in altı kırmızı.
+> Silah var, zırh ve takı yuvalarının yaklaşık yarısı dolu, hepsi Standart +2 (Sv 65'te zırh eşsiz +1). 13.608 savaş, seviye başına 18 ayrı karakter. Oyuncunun seviyesi bölümünkine eşit. Uzmanlıklar Sv 10'da başlıyor; sınıf satırları Sv 1–9'dur, uzmanlıkların ilk sütunu yalnız Sv 10'dur. Bu ve sonraki üç PvE ve parti tablosunda yalnız %85'in altı kırmızı.
 
 | Zayıf donanım | 1–10 | 11–20 | 21–30 | 31–40 | 41–50 | 51–59 | 60–65 |
 |---|---|---|---|---|---|---|---|
@@ -514,9 +514,9 @@ Bu beş değişikliğin etkisini şanstan ayırmak için, önceki ölçümün ay
 
 ### Orta ve tam donanım
 
-- Orta donanımla (yuvaların dörtte üçü dolu, Nadir +4) bölümlerin %99,8'i geçiliyor. Tek zayıf nokta Ağu Ustası, Sv 41–50'de %94.
+- Orta donanımla (silah var, zırh ve takı yuvalarının dörtte üçü dolu, Nadir +4; takılar Sv 45'ten sonra çoğunlukla eşsiz) bölümlerin %99,8'i geçiliyor. Tek zayıf nokta Ağu Ustası, Sv 41–50'de %94.
 - Oyuncu bölümden 5 seviye gerideyken bile orta donanımla %97,4; en zor dilim 1–10 (%88). Yani seviyeden çok donanım belirliyor.
-- Tam donanımla (her yuva Nadir +8) 100 bölümde, Çetin'de ve Yaman'da 6.456 savaşta tek kayıp yok. Oyun, donanımını tamamlayana fazla kolay.
+- Tam donanımla (bütün yuvalar dolu, silah ve zırh +8; Sv 45'ten sonra takıların çoğu, Sv 60'tan sonra zırh da eşsiz) 100 bölümde, Çetin'de ve Yaman'da 6.456 savaşta tek kayıp yok. Oyun, donanımını tamamlayana fazla kolay.
 
 ### Zor kipler, donanımı eksik oyuncu
 
@@ -531,10 +531,27 @@ Bu beş değişikliğin etkisini şanstan ayırmak için, önceki ölçümün ay
 | Alazcı (ateş) | %85 | %48 | %97 | %53 | %27 | %98 | %98 |
 | Boran Bilgesi (yıldırım) | %88 | %49 | %96 | %46 | %3 | %99 | %99 |
 
-> Sv 65, orta donanım. Çetin ve Yaman'da uzmanlık başına 30 ayrı karakter ve 600 savaş; hata payı Çetin'de en çok ±10, Yaman'da en çok ±14 puan. Kule ve Ocak'ta donanım biraz daha iyi, kutu başına 60–180 savaş, en çok ±13 puan.
+> Sv 65. Silah Nadir +4, zırh ve takı yuvalarının üçte ikisi dolu ve eşsiz. Çetin ve Yaman'da uzmanlık başına 30 ayrı karakter ve 600 savaş; hata payı Çetin'de en çok ±10, Yaman'da en çok ±14 puan. Kule ve Ocak'ta donanım biraz daha iyi, kutu başına 60–180 savaş, en çok ±13 puan.
 
 - Yaman'da Keskin Nişancı ve Zırh Yaran neredeyse hiç kaybetmiyor; Alazcı, Boran ve Sur savaşların yaklaşık yarısını kaybediyor.
-- **Bulduğun eşya sınıfından önemli.** Aynı seviyede, aynı donanım düzeyinde iki Ağu Ustası'ndan biri Yaman'da hiç kazanamadı, öbürü hiç kaybetmedi. En iyi eşyayla Ağu burada hiç kaybetmiyor (A bölümü), oyunun rastgele dağıttığı eşyayla ortalama %65.
+- **Boş yuva pahalı.** Bu karakterlerin hepsi aynı kalitede eşya giyiyor; aralarındaki fark, kaç zırh ve takı yuvasının boş olduğu. Yaman'da en çok iki yuvası boş olanlar %96, beş ve fazlası boş olanlar %45 kazandı. Keskin Nişancı bundan neredeyse etkilenmiyor.
+- Önceki raporda bu tablo uzmanlık başına yalnız 3 karakterle ölçülmüştü ve fazla iyimserdi (Ağu Yaman'da %100 görünüyordu). Doğrusu yukarıdaki.
+
+### Yaman'da boş yuva sayısına göre kazanma
+
+| Boş zırh ve takı yuvası | 0–2 | 3 | 4 | 5 ve fazlası |
+|---|---|---|---|---|
+| Sur Bekçisi (tank) | %97 | %74 | %44 | %7 |
+| Zırh Yaran (balta) | %100 | %100 | %100 | %77 |
+| Ağu Ustası (hançer) | %93 | %80 | %54 | %16 |
+| Keskin Nişancı (yay) | %100 | %100 | %100 | %97 |
+| Otacı (güçlendirici) | %98 | %89 | %74 | %43 |
+| Büyübozan (zayıflatıcı) | %99 | %98 | %92 | %64 |
+| Alazcı (ateş) | %95 | %70 | %37 | %25 |
+| Boran Bilgesi (yıldırım) | %90 | %53 | %26 | %6 |
+| Hepsi | %96 | %86 | %59 | %45 |
+
+> Aynı 4.800 savaş. Kutu başına yalnız 3–13 karakter var; tek hücreye değil, soldan sağa gidişe bak.
 
 ## Parti: birlikte savaş (Sv 46–65)
 
@@ -595,7 +612,7 @@ Hayır. Aynı düellolar eski yeteneklerle de koşuldu, sıralama neredeyse ayn�
 - **Direnç tavanı büyücüyü eziyor.** Silah savunması, element direnci ve büyü direnci toplanıp en çok %40 kesiyor. Sv 51'den sonra Boran'ın vuruşlarının %88–94'ü, Alazcı'nın %77–79'u bu tavandan kesiliyor. Zırh Yaran, Ağu ve Nişancı'da oran %24–42, Sur'da sıfır.
 - **Boran'ın vuruşu zayıf, kilidi tutmuyor.** Alazcı'nın beşte üçü kadar vuruyor. Bunu kilitlemeyle kapatması gerekirken, kilit şansı da aynı dirençle düşüyor. Stat ve yetenek puanlarını başka türlü dağıtmak da kurtarmadı: denenen dağılımlarda en çok %13 kazandı.
 - **Gizli düello çarpanı eskidi.** Her uzmanlık eşleşmesine ayrı bir hasar çarpanı uygulanıyor ve bunlar düzenlemeden önceki yeteneklere göre ayarlı. Sv 50'de Nişancı Boran'a 1,31 kat, Boran Nişancı'ya 0,76 kat vuruyor.
-- **Düzenlemenin payı:** Nişancı'nın hasarı Sv 40 ve üstünde %45–64 arttı (bunun %6–21'i tek başına Engerek Oku). Boran'ınki %23–29 düştü (Zincir Yıldırım, Gök Patlaması, Yıldırım Çarpması ve Gök Gürültüsü zayıfladı). İkisi de zaten uçtaydı, düzenleme aynı yöne itti.
+- **Düzenlemenin payı:** Nişancı'nın hasarı Sv 40 ve üstünde %45–64 arttı (Engerek Oku tek başına %6–21 katıyor). Boran'ınki %23–29 düştü (Zincir Yıldırım, Gök Patlaması, Yıldırım Çarpması ve Gök Gürültüsü zayıfladı). İkisi de zaten uçtaydı, düzenleme aynı yöne itti.
 
 ## Sancak ve Hisar
 
@@ -669,7 +686,7 @@ Hayır. Aynı düellolar eski yeteneklerle de koşuldu, sıralama neredeyse ayn�
 | İskelet Kemer takınca | %64 | %81 | %69 | %70 | %52 | %50 | %36 |
 | 5 seviye üstün | %100 | %100 | %100 | %98 | %79 | %100 | · |
 
-> Aynı uzmanlıktan iki oyuncu, taban: Nadir, silah ve zırh +5, takı +2. 5.280 düello, kutu başına 64–128, ±9–12 puan. %50 = fark yok.
+> Aynı uzmanlıktan iki oyuncu, taban: bütün yuvalar dolu, Nadir, silah ve zırh +5, takı +2 (Sv 46'dan sonra takıların çoğu, Sv 65'te zırh da eşsiz). 5.280 düello, kutu başına 64–128, ±9–12 puan. %50 = fark yok.
 
 - **Takı her şeyden önemli.** Takısız oyuncu hiçbir seviyede kazanamıyor. Eşsiz takının güçlü olması senin kararın, sorun değildir; onu dengeleyen nadirliğidir.
 - **Yükseltme anlamlı.** +5'ten +8'e çıkmak düelloyu %75–97 kazandırıyor. +10, Sv 11'den sonra neredeyse garanti.

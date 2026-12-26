@@ -10,3 +10,5 @@ Sonuç: `../../astra-devir/KORANT_ASTRA_DEVIR/08_DENGE_OLCUMU.md`.
 - `kontrol/`: `ham0` = önceki turun karakterleri, bugünkü kurallar (kural etkisini şanstan ayırmak için; `ayir.py`). `ham` = bugünkü kurallar ama İskelet Kemer ile Kurukafa Dizisi'ne geçici olarak eski +%50 saldırı verildi (`dog.py`). Bu yalnız ölçüm kopyasında yapıldı, oyunda değil.
 
 Ders: Çetin, Yaman ve parti deneylerinde az karakterle ölçme. İlk turda sınıf başına 3, ikinci turun ilk koşusunda 6 karakter vardı ve sonuç o karakterlerin eşyasına bağlı çıktı. 30 karaktere çıkarıldı.
+
+Karakter dökümü: `kontrol/Olc_dokum.cs` (`dokum` deneyi) her deney karakterinin giydiği eşyayı yazar; `dokum.py` ve `dokum2.py` okur, `bos.py` Yaman sonucunu boş yuva sayısına göre dizer. `kontrol/kemer_yamasi.py` kemer denemesinin yamasıdır; döküm kopyasında uygulanmadı.

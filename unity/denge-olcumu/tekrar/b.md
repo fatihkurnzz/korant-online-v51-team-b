@@ -9,7 +9,7 @@ Buradaki karakterlerin çoğunu oyunun kendi rakip üreticisi kurdu: eşyayı oy
 
 Bu beş değişikliğin etkisini şanstan ayırmak için, önceki ölçümün aynı karakterleri aynı tohumlarla bugünkü kurallarla yeniden dövüştürüldü. Bu başlıktaki oklar yalnız bu karşılaştırmadır; ilk sayı eski kural, ikincisi bugünkü. Düello dışındakiler 30–88 savaşa dayanıyor, birkaç puanlık farkı ciddiye alma.
 
-- **Fiziksel sınıfların geç oyun hasarı düştü.** Sv 65'te uzun savaşta Sur, Zırh Yaran ve Keskin Nişancı <<dusus(['sur','yaran','nisanci'])>>, Ağu Ustası <<dusus(['agu'])>> daha az vuruyor. Sebep iki kemerin +%50 saldırısının gitmesi: denemede geri verilince hasar eski değerine döndü.
+- **Fiziksel sınıfların geç oyun hasarı düştü.** Sv 65'te uzun savaşta Sur, Zırh Yaran ve Keskin Nişancı <<dusus(['sur','yaran','nisanci'])>>, Ağu Ustası <<dusus(['agu'])>> daha az vuruyor. Sebep iki kemerin +%50 saldırısının gitmesi: yalnız ölçüm kopyasında geri verilince hasar eski değerine döndü (oyunda değişiklik yok).
 - **Düello dengesi biraz toparlandı.** Sur <<kd('sur')>>, Ağu <<kd('agu')>>, Zırh Yaran <<kd('yaran')>> geriledi; Büyübozan <<kd('bozan')>>, Otacı <<kd('otaci')>>, Alazcı <<kd('alaz')>> yükseldi.
 - **Boran biraz daha zayıfladı.** 4 Boran'la bey savaşında <<ko('boran+boran+boran+boran')>>, 4'e 4 takım savaşında <<kk('anit','boran')>>. Kemer bunu etkilemiyor. Büyük olasılıkla sebep, isabetin artık kilit gibi zararlı etkilerin tutma şansına eklenmemesi; Boran gücünün bir kısmını kilitten alıyordu.
 - **Hisar'da Keskin Nişancı yükseldi** (<<kk('siege','nisanci')>>), büyük olasılıkla Karşı Atış artık gerçekten vurduğu için. Zırh Yaran (<<kk('siege','yaran')>>) ve Ağu (<<kk('siege','agu')>>) geriledi.
@@ -22,7 +22,7 @@ Bu beş değişikliğin etkisini şanstan ayırmak için, önceki ölçümün ay
 <!--orta=85-->
 {{SEFERZAYIF}}
 
-> Yuvaların yaklaşık yarısı dolu, Standart +2. <<bin_(VB['_nb']['sefer_zayif'])>> savaş, seviye başına 18 ayrı karakter. Oyuncunun seviyesi bölümünkine eşit. Uzmanlıklar Sv 10'da başlıyor; sınıf satırları Sv 1–9'dur, uzmanlıkların ilk sütunu yalnız Sv 10'dur. Bu ve sonraki üç PvE ve parti tablosunda yalnız %85'in altı kırmızı.
+> Silah var, zırh ve takı yuvalarının yaklaşık yarısı dolu, hepsi Standart +2 (Sv 65'te zırh eşsiz +1). <<bin_(VB['_nb']['sefer_zayif'])>> savaş, seviye başına 18 ayrı karakter. Oyuncunun seviyesi bölümünkine eşit. Uzmanlıklar Sv 10'da başlıyor; sınıf satırları Sv 1–9'dur, uzmanlıkların ilk sütunu yalnız Sv 10'dur. Bu ve sonraki üç PvE ve parti tablosunda yalnız %85'in altı kırmızı.
 
 <!--orta=85-->
 {{SEFERTUR}}
@@ -35,19 +35,27 @@ Bu beş değişikliğin etkisini şanstan ayırmak için, önceki ölçümün ay
 
 ### Orta ve tam donanım
 
-- Orta donanımla (yuvaların dörtte üçü dolu, Nadir +4) bölümlerin <<sfh('orta')>>'i geçiliyor. Tek zayıf nokta Ağu Ustası, Sv 41–50'de <<sfu('orta','41–50','agu')>>.
+- Orta donanımla (silah var, zırh ve takı yuvalarının dörtte üçü dolu, Nadir +4; takılar Sv 45'ten sonra çoğunlukla eşsiz) bölümlerin <<sfh('orta')>>'i geçiliyor. Tek zayıf nokta Ağu Ustası, Sv 41–50'de <<sfu('orta','41–50','agu')>>.
 - Oyuncu bölümden 5 seviye gerideyken bile orta donanımla <<sfh('ortageri')>>; en zor dilim 1–10 (<<sf('ortageri','1–10')>>). Yani seviyeden çok donanım belirliyor.
-- Tam donanımla (her yuva Nadir +8) 100 bölümde, Çetin'de ve Yaman'da <<bin_(VB['_nb']['sefer_iyi']+VB['_nb']['tur1_c']+VB['_nb']['tur2_y'])>> savaşta <<kayip()>>. Oyun, donanımını tamamlayana fazla kolay.
+- Tam donanımla (bütün yuvalar dolu, silah ve zırh +8; Sv 45'ten sonra takıların çoğu, Sv 60'tan sonra zırh da eşsiz) 100 bölümde, Çetin'de ve Yaman'da <<bin_(VB['_nb']['sefer_iyi']+VB['_nb']['tur1_c']+VB['_nb']['tur2_y'])>> savaşta <<kayip()>>. Oyun, donanımını tamamlayana fazla kolay.
 
 ### Zor kipler, donanımı eksik oyuncu
 
 <!--orta=85-->
 {{ZORESKI}}
 
-> Sv 65, orta donanım. Çetin ve Yaman'da uzmanlık başına 30 ayrı karakter ve 600 savaş; hata payı Çetin'de en çok ±<<hp_('tur1_corta')>>, Yaman'da en çok ±<<hp_('tur2_yorta')>> puan. Kule ve Ocak'ta donanım biraz daha iyi, kutu başına 60–180 savaş, en çok ±13 puan.
+> Sv 65. Silah Nadir +4, zırh ve takı yuvalarının üçte ikisi dolu ve eşsiz. Çetin ve Yaman'da uzmanlık başına 30 ayrı karakter ve 600 savaş; hata payı Çetin'de en çok ±<<hp_('tur1_corta')>>, Yaman'da en çok ±<<hp_('tur2_yorta')>> puan. Kule ve Ocak'ta donanım biraz daha iyi, kutu başına 60–180 savaş, en çok ±13 puan.
 
 - Yaman'da Keskin Nişancı ve Zırh Yaran neredeyse hiç kaybetmiyor; Alazcı, Boran ve Sur savaşların yaklaşık yarısını kaybediyor.
-- **Bulduğun eşya sınıfından önemli.** Aynı seviyede, aynı donanım düzeyinde iki Ağu Ustası'ndan biri Yaman'da hiç kazanamadı, öbürü hiç kaybetmedi. En iyi eşyayla Ağu burada hiç kaybetmiyor (A bölümü), oyunun rastgele dağıttığı eşyayla ortalama <<zor('yaman','agu')>>.
+- **Boş yuva pahalı.** Bu karakterlerin hepsi aynı kalitede eşya giyiyor; aralarındaki fark, kaç zırh ve takı yuvasının boş olduğu. Yaman'da en çok iki yuvası boş olanlar <<bosk('0–2')>>, beş ve fazlası boş olanlar <<bosk('5 ve fazlası')>> kazandı. Keskin Nişancı bundan neredeyse etkilenmiyor.
+- Önceki raporda bu tablo uzmanlık başına yalnız 3 karakterle ölçülmüştü ve fazla iyimserdi (Ağu Yaman'da %100 görünüyordu). Doğrusu yukarıdaki.
+
+### Yaman'da boş yuva sayısına göre kazanma
+
+<!--orta=85-->
+{{BOSYUVA}}
+
+> Aynı 4.800 savaş. Kutu başına yalnız 3–13 karakter var; tek hücreye değil, soldan sağa gidişe bak.
 
 ## Parti: birlikte savaş (Sv 46–65)
 
@@ -76,7 +84,7 @@ Hayır. Aynı düellolar eski yeteneklerle de koşuldu, sıralama neredeyse ayn�
 - **Direnç tavanı büyücüyü eziyor.** Silah savunması, element direnci ve büyü direnci toplanıp en çok %40 kesiyor. Sv 51'den sonra Boran'ın vuruşlarının <<tv('boran')>>'ü, Alazcı'nın <<tv('alaz')>>'u bu tavandan kesiliyor. Zırh Yaran, Ağu ve Nişancı'da oran <<tv3()>>, Sur'da sıfır.
 - **Boran'ın vuruşu zayıf, kilidi tutmuyor.** Alazcı'nın beşte üçü kadar vuruyor. Bunu kilitlemeyle kapatması gerekirken, kilit şansı da aynı dirençle düşüyor. Stat ve yetenek puanlarını başka türlü dağıtmak da kurtarmadı: denenen dağılımlarda en çok <<boranen()>> kazandı.
 - **Gizli düello çarpanı eskidi.** Her uzmanlık eşleşmesine ayrı bir hasar çarpanı uygulanıyor ve bunlar düzenlemeden önceki yeteneklere göre ayarlı. Sv 50'de Nişancı Boran'a <<cr(50,'nisanci','boran')>> kat, Boran Nişancı'ya <<cr(50,'boran','nisanci')>> kat vuruyor.
-- **Düzenlemenin payı:** Nişancı'nın hasarı Sv 40 ve üstünde <<pay_('nisanci')>> arttı (bunun <<engerek()>>'i tek başına Engerek Oku). Boran'ınki <<pay_('boran')>> düştü (Zincir Yıldırım, Gök Patlaması, Yıldırım Çarpması ve Gök Gürültüsü zayıfladı). İkisi de zaten uçtaydı, düzenleme aynı yöne itti.
+- **Düzenlemenin payı:** Nişancı'nın hasarı Sv 40 ve üstünde <<pay_('nisanci')>> arttı (Engerek Oku tek başına <<engerek()>> katıyor). Boran'ınki <<pay_('boran')>> düştü (Zincir Yıldırım, Gök Patlaması, Yıldırım Çarpması ve Gök Gürültüsü zayıfladı). İkisi de zaten uçtaydı, düzenleme aynı yöne itti.
 
 ## Sancak ve Hisar
 
@@ -111,7 +119,7 @@ Hayır. Aynı düellolar eski yeteneklerle de koşuldu, sıralama neredeyse ayn�
 
 {{ESYAFARK}}
 
-> Aynı uzmanlıktan iki oyuncu, taban: Nadir, silah ve zırh +5, takı +2. <<bin_(VB['_nb']['esya_e'])>> düello, kutu başına 64–128, ±9–12 puan. %50 = fark yok.
+> Aynı uzmanlıktan iki oyuncu, taban: bütün yuvalar dolu, Nadir, silah ve zırh +5, takı +2 (Sv 46'dan sonra takıların çoğu, Sv 65'te zırh da eşsiz). <<bin_(VB['_nb']['esya_e'])>> düello, kutu başına 64–128, ±9–12 puan. %50 = fark yok.
 
 - **Takı her şeyden önemli.** Takısız oyuncu hiçbir seviyede kazanamıyor. Eşsiz takının güçlü olması senin kararın, sorun değildir; onu dengeleyen nadirliğidir.
 - **Yükseltme anlamlı.** +5'ten +8'e çıkmak düelloyu <<ef('Hepsi +8')>> kazandırıyor. +10, Sv 11'den sonra neredeyse garanti.

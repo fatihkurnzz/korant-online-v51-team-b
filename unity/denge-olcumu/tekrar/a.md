@@ -2,7 +2,7 @@
 
 **Astra için not:** Bu bölüm bugünkü dengenin durumunu anlatır. Buradaki hiçbir öneriyi kendiliğinden uygulama; sayılar kullanıcı karar verene kadar `veri/` klasöründeki gibi kalır. Rapor kullanıcıya yazıldı, metindeki "sen" kullanıcıdır.
 
-26 Aralık 2026'da, son yetenek kayıtları ve isabet dahil bütün kararlarla baştan sona yeniden ölçüldü. Yaklaşık <<TOPLAM>> savaş, hepsi yeni rastgele tohumlarla. Oyunun kendi savaş motoru kullanıldı, iki tarafı da oyunun yapay oyuncusu oynadı. Hiçbir ayar değiştirilmedi.
+26 Aralık 2026'da, son yetenek kayıtları ve isabet dahil bütün kararlarla baştan sona yeniden ölçüldü. Yaklaşık <<TOPLAM>> savaş, hepsi yeni rastgele tohumlarla. Kural değişikliklerinin etkisini ayırmak için yaklaşık 14.000 kontrol savaşı daha koşuldu. Oyunun kendi savaş motoru kullanıldı, iki tarafı da oyunun yapay oyuncusu oynadı. Hiçbir ayar değiştirilmedi.
 
 - **A. Sınıflar ve eşyalar:** kurallar bir önceki ölçümle aynıydı, yani bu bağımsız bir tekrar.
 - **B. Öbür konular:** bir önceki ölçüm eski kurallarla yapılmıştı; bu sayılar bugünkü kurallarla yeni.
@@ -21,7 +21,7 @@
 - **Denge iki yerde tek seviyede dönüyor.** Sv 19'dan 20'ye geçen Nişancı <<s20('iyi',19,'nisanci')>>'den <<s20('iyi',20,'nisanci')>>'e, Ağu <<s20('iyi',19,'agu')>>'ten <<s20('iyi',20,'agu')>>'e; Sv 62'den 63'e geçen Alazcı <<s63(62,'alaz')>>'den <<s63(63,'alaz')>>'e fırlıyor. Eşyalar aynı; sebep gizli düello çarpanlarındaki sıçrama. Hata gibi duruyor.
 - **Yeni zayıf takılar sınıf dengesini bozmuyor.** Güçleri de istediğin sırada: Kırık < normal ≈ Eski < Onarılmış < eşsiz.
 - **Son kural değişiklikleri düelloyu biraz dengeledi, Boran'ı biraz zayıflattı** (B, Yeni kurallarla ne değişti).
-- **Zor kiplerde donanımı eksik oyuncunun kaderini bulduğu eşya belirliyor,** sınıfından çok (B, Zor kipler).
+- **Yaman'da boş yuva çok şeyi değiştiriyor:** en çok iki zırh ve takı yuvası boş olanlar <<bosk('0–2')>>, beş ve fazlası boş olanlar <<bosk('5 ve fazlası')>> kazandı (B, Zor kipler).
 - **Eşsiz takı farkı en büyük tek eşya farkı** (<<pr('Yalnız takı eşsiz +2','hep')>>). Bu bilerek böyle: senin kararın, eşsiz takılar güçlü ve nadir olacak.
 
 ### Önceki ölçümle karşılaştırma

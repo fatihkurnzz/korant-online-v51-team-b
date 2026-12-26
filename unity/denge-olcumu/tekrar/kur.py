@@ -88,6 +88,9 @@ def hp_(n): return round(max(v[1] for v in karakter.pay2(n).values())*100)
 def uc(n,y): v=karakter.pay2(n)[y]; return y100(v[3]),y100(v[4])
 def dalga(): return y100(min(ort(r['w']=='A' for r in oku('oda_o') if r['evre']=='wave' and r['kad']==kd_) for kd_ in {r['kad'] for r in oku('oda_o')}))
 def sto(sv,d_,y): q=[r for r in oku('stat_st') if r['sv']==sv and r['d']==d_ and r['y']==y]; return y100(sum(r['g'] for r in q)/sum(r['tp'] for r in q))
+import bos
+X['BOSYUVA']=bos.tablo('tur2_yorta')[0]
+def bosk(g): h,z=X['BOSYUVA'].split('\n')[0],[l for l in X['BOSYUVA'].split('\n') if l.startswith('| Hepsi')][0]; return z.split('|')[[c.strip() for c in h.split('|')].index(g)].strip()
 # metindeki kesin sözlerin denetimi
 def denet():
     s=[]
