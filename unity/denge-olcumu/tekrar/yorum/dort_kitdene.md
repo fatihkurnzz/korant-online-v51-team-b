@@ -1,0 +1,1 @@
+Anıt'ta %56–92, Sancak'ta %69–96

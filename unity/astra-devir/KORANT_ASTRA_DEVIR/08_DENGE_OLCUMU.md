@@ -2,13 +2,13 @@
 
 **Astra için not:** Bu bölüm bugünkü dengenin durumunu anlatır. Buradaki hiçbir öneriyi kendiliğinden uygulama; sayılar kullanıcı karar verene kadar `veri/` klasöründeki gibi kalır. Rapor kullanıcıya yazıldı, metindeki "sen" kullanıcıdır.
 
-26 Aralık 2026'da, son yetenek kayıtları ve isabet dahil bütün kararlarla baştan sona yeniden ölçüldü. Yaklaşık 298.000 savaş, hepsi yeni rastgele tohumlarla. Kural değişikliklerinin etkisini ayırmak için yaklaşık 14.000 kontrol savaşı daha koşuldu. Oyunun kendi savaş motoru kullanıldı, iki tarafı da oyunun yapay oyuncusu oynadı (4'e 4 takım savaşında ölçüm için yazılan daha akıllı bir oyuncu). Ölçüm sırasında hiçbir ayar değiştirilmedi.
+26 Aralık 2026'da, son yetenek kayıtları ve isabet dahil bütün kararlarla baştan sona yeniden ölçüldü. Yaklaşık 332.000 savaş, hepsi yeni rastgele tohumlarla. Kural değişikliklerinin etkisini ayırmak için yaklaşık 14.000 kontrol savaşı daha koşuldu. Oyunun kendi savaş motoru kullanıldı, iki tarafı da oyunun yapay oyuncusu oynadı (4'e 4 takım savaşında ölçüm için yazılan daha akıllı bir oyuncu). Ölçüm sırasında hiçbir ayar değiştirilmedi.
 
 **Ölçümden sonra bir kural kaldırıldı:** Sv 20 altındaki düelloda hançer ve yayı yarıya indiren kural, senin isteğinle. Sv 20 altındaki 51.256 düellonun hepsi aynı karakterler ve tohumlarla yeniden koşuldu; aksi yazmayan bütün tablolar bugünkü hâldir. Sv 20 ve üstündeki düellolar değişmedi. Yaratık, takım, Kule, Ocak ve Taş Yemini savaşlarından 673 örnek önce ve sonra karşılaştırıldı, birebir aynı çıktı.
 
 **Sonra silah, kalkan ve zırhın sınırı +10'dan +9'a indi** (takı +3 kaldı), yine senin isteğinle. +10 kullanan her ölçüm aynı karakterler ve tohumlarla +9'da yeniden koştu (kontrollerle birlikte 41.836 savaş). Artısı +9'u geçmeyen savaşlar değişmedi; bu da ayrıca sınandı.
 
-**En son 4'e 4 takım savaşı baştan ölçüldü,** çünkü eski ölçümü hatalıydı: 16.000 savaş, iki tarafta da akıllı oyuncu, takımda en çok bir Şifacı. Eski 4'e 4 tabloları kaldırıldı.
+**En son 4'e 4 takım savaşı baştan ölçüldü,** çünkü eski ölçümü hatalıydı: 16.000 savaş çarpansız, aynı savaşlar bir de çarpanla; iki tarafta da akıllı oyuncu, takımda en çok bir Şifacı. Eski 4'e 4 tabloları kaldırıldı. **4'e 4 sayıları, oyunun gizli sınıf çarpanı yokmuş gibi** (istediğin gibi); oyunda çarpan hâlâ açık, iki hâl yan yana da yazıldı.
 
 - **A. Sınıflar ve eşyalar:** kurallar bir önceki ölçümle aynıydı, yani bu bağımsız bir tekrar.
 - **B. Öbür konular:** bir önceki ölçüm eski kurallarla yapılmıştı; bu sayılar bugünkü kurallarla yeni.
@@ -20,8 +20,9 @@
 - **Tekrar ölçüm öncekini doğruladı.** Yeni tohumlar aynı tabloyu verdi: uzmanlıkların genel oranı en çok 4 puan oynadı; güçlü olanlar yine güçlü, zayıf olanlar yine zayıf.
 - **PvE'de herkes oynanabilir.** Kendi seviyesinde orta donanım ve üstüyle hiçbir uzmanlık tek savaş kaybetmedi. Fark zor kiplerde açılıyor: orada Keskin Nişancı, Ağu Ustası ve Zırh Yaran önde, iki Büyücü geride.
 - **Bire bir PvP'de denge seviyeye göre savruluyor.** Aynı uzmanlık bir dilimde %90, başka dilimde %10 kazanabiliyor.
-- **Boran Bilgesi her donanımda en zayıf** (düelloların %6–13 kadarını kazanıyor). 4'e 4'te durumu kipe bağlı: Anıt'ta en güçlü (%75), Sancak'ta zayıf (%42).
-- **Zırh Yaran düelloda her donanımda ortalamanın üstünde** (%62–76). 4'e 4'te ise ortalamanın altında (Anıt %42, Sancak %42).
+- **Boran Bilgesi her donanımda en zayıf** (düelloların %6–13 kadarını kazanıyor). 4'e 4'te gizli çarpan kapalıyken ortalamaya yakın (Anıt %56, Sancak %44).
+- **Zırh Yaran düelloda her donanımda ortalamanın üstünde** (%62–76). 4'e 4'te gizli çarpan kapalıyken Anıt'ta %47, Sancak'ta %58.
+- **4'e 4'te iki uzmanlık dengesiz:** Alazcı fazla güçlü (%66 ve %59), Ağu Ustası fazla zayıf (%36 ve %27). Gizli çarpan kapalı.
 - **Eşsiz donanım sıralamayı değiştiriyor:** Sur Bekçisi %46 → %68 (+9'da %75), Alazcı %45 → %26, Ağu Ustası %69 → %54.
 - **Bunu yapan eşsiz takı değil, eşsiz silah, kalkan ve zırh.** Herkese yalnız eşsiz takı verilince Sur'un oranı %28 oluyor, sıralama pek değişmiyor.
 - **Sv 20 altındaki gizli kural kaldırıldı.** Ağu artık Sv 20'de birden fırlamıyor; yükselişi Sv 12–14 arasına kaydı (%38, %57, %81) ve Sv 14–19'da fazla güçlü (iyi normal donanımda %79–92). Zayıf olan Boran daha da geriledi.
@@ -232,24 +233,52 @@ Düelloda Sv 20'nin altında hançer yetenekleri 0,45 (Sv 19'da 0,43), yay yeten
 
 Karakterler neredeyse aynı, eşyalar aynı. Değişen, oyunun düelloda gizlice uyguladığı uzmanlık çifti çarpanı (`06_DUELLO_EKI.md`). Alazcı'nın Savaşçı ve Suikastçı'ya vuruşu Sv 62'de x0,68–0,79 iken Sv 63'te x1,00–1,12 oluyor. Yani bir seviye atlayınca aynı rakibe birden %27–54 daha sert vuruyor, onlardan da %21–35 daha az hasar yiyor. Çarpan kapatılıp denendi: o zaman Alazcı Sv 62'de %88, Sv 63'te %88 kazanıyor, sıçrama kayboluyor.
 
-### Gizli çarpan ne yapıyor
+### Gizli düello çarpanı olmasaydı
 
-|  | İyi normal | İyi normal, çarpan kapalı | Eşsiz +5 | Eşsiz +5, çarpan kapalı |
-|---|---|---|---|---|
-| Sur Bekçisi (tank) | %42 | %22 | %66 | %53 |
-| Zırh Yaran (balta) | %72 | %44 | %63 | %45 |
-| Ağu Ustası (hançer) | %69 | %70 | %53 | %60 |
-| Keskin Nişancı (yay) | %53 | %29 | %64 | %43 |
-| Otacı (güçlendirici) | %58 | %62 | %65 | %65 |
-| Büyübozan (zayıflatıcı) | %46 | %60 | %52 | %62 |
-| Alazcı (ateş) | %48 | %74 | %28 | %49 |
-| Boran Bilgesi (yıldırım) | %12 | %38 | %9 | %22 |
+Düelloda da gizli bir çarpan var: her uzmanlık eşleşmesine, seviye seviye ayrı bir hasar katsayısı. Oyunun kodundaki nota göre, iki uzmanlık arasındaki küçük hasar farkları düellonun sonucunu çok değiştirdiği için konmuş. Bugünkü yetenek ve eşyalara göre ayarlı değil. Aynı karakterlerle aynı düellolar bu çarpan yokmuş gibi tekrar koşuldu (17.640 düello, yalnız ölçüm kopyasında):
 
-> Yalnız uzmanlık çifti çarpanı kapatıldı; yetenek ve vuran-hedef çarpanları açık kaldı. Yedi ölçüm seviyesinde; yukarıdaki tablolar ara seviyeleri de içerdiği için sayılar birkaç puan farklı. Çarpan kapalı sütunlarda uzmanlık başına 196 düello, ±7 puan.
+|  | İyi normal, çarpan açık | **İyi normal, kapalı** | Eşsiz +5, açık | **Eşsiz +5, kapalı** | Eşsiz +9, açık | **Eşsiz +9, kapalı** |
+|---|---|---|---|---|---|---|
+| Alazcı (ateş) | %45 | **%76** | %26 | **%50** | %27 | **%43** |
+| Ağu Ustası (hançer) | %69 | **%70** | %54 | **%61** | %50 | **%55** |
+| Otacı (güçlendirici) | %59 | **%58** | %65 | **%64** | %65 | **%68** |
+| Zırh Yaran (balta) | %76 | **%52** | %65 | **%48** | %62 | **%47** |
+| Büyübozan (zayıflatıcı) | %39 | **%51** | %47 | **%55** | %50 | **%55** |
+| Boran Bilgesi (yıldırım) | %9 | **%38** | %7 | **%21** | %6 | **%20** |
+| Keskin Nişancı (yay) | %57 | **%31** | %68 | **%50** | %65 | **%46** |
+| Sur Bekçisi (tank) | %46 | **%24** | %68 | **%52** | %75 | **%66** |
 
-- Çarpan Savaşçı ve Nişancı'yı yukarı, Büyücü ve Büyübozan'ı aşağı itiyor.
-- Kapatmak da çözüm değil: iyi normal donanımda bu kez Alazcı %74 ile en üste çıkıyor.
-- Çarpan tek bir donanım düzeyine göre ayarlanmış. Eşyalar değişince denge de kayıyor.
+> Yalnız uzmanlık eşleşmesi çarpanı kapatıldı. Düellonun yetenek türüne göre çalışan öbür gizli ayarları açık kaldı. ±2–4 puan.
+
+| İyi normal, çarpan kapalı | 1–10 | 11–20 | 21–30 | 31–40 | 41–50 | 51–59 | 60–62 | 63–65 |
+|---|---|---|---|---|---|---|---|---|
+| Alazcı (ateş) | %61 | %64 | %72 | %85 | %84 | %81 | %83 | %88 |
+| Ağu Ustası (hançer) | %31 | %69 | %90 | %76 | %78 | %90 | %63 | %50 |
+| Otacı (güçlendirici) | %95 | %84 | %76 | %8 | %55 | %38 | %29 | %65 |
+| Zırh Yaran (balta) | %36 | %43 | %43 | %47 | %72 | %71 | %71 | %27 |
+| Büyübozan (zayıflatıcı) | %71 | %61 | %46 | %61 | %21 | %29 | %56 | %77 |
+| Boran Bilgesi (yıldırım) | %61 | %48 | %32 | %57 | %30 | %20 | %14 | %21 |
+| Keskin Nişancı (yay) | %11 | %8 | %33 | %49 | %32 | %51 | %42 | %30 |
+| Sur Bekçisi (tank) | %35 | %23 | %7 | %17 | %28 | %20 | %41 | %42 |
+
+| Eşsiz +9, çarpan kapalı | 1–10 | 11–20 | 21–30 | 31–40 | 41–50 | 51–59 | 60–62 | 63–65 |
+|---|---|---|---|---|---|---|---|---|
+| Alazcı (ateş) | %42 | %39 | %35 | %42 | %51 | %53 | %27 | %45 |
+| Ağu Ustası (hançer) | %12 | %52 | %71 | %70 | %61 | %77 | %50 | %40 |
+| Otacı (güçlendirici) | %98 | %94 | %93 | %38 | %56 | %34 | %51 | %83 |
+| Zırh Yaran (balta) | %21 | %7 | %18 | %69 | %82 | %66 | %76 | %52 |
+| Büyübozan (zayıflatıcı) | %74 | %68 | %52 | %64 | %29 | %37 | %54 | %74 |
+| Boran Bilgesi (yıldırım) | %45 | %40 | %7 | %12 | %1 | %15 | %20 | %12 |
+| Keskin Nişancı (yay) | %24 | %34 | %49 | %68 | %47 | %56 | %54 | %32 |
+| Sur Bekçisi (tank) | %85 | %67 | %75 | %36 | %73 | %62 | %69 | %60 |
+
+> Kutu başına 84–168 düello, ±8–11 puan.
+
+- **Çarpanı kaldırmak düelloyu da dengeye yaklaştırıyor.** Uzmanlıkların %50'den ortalama uzaklığı iyi normalde 15,2 puandan 14,1'e, eşsiz +5'te 17,5'ten 7,9'a, eşsiz +9'da 16,8'den 11,3'e iniyor.
+- **Çarpan Büyücüleri aşağı, Zırh Yaran, Sur ve Nişancı'yı yukarı itiyor.** Kapanınca Alazcı iyi normal donanımda %76 ile birinci oluyor.
+- **Boran çarpansız da en zayıflardan:** iyi normalde %38, eşsiz +9'da %20.
+- **Donanım sıralamayı değiştiriyor.** Sur iyi normalde %24 ile sonuncu, eşsiz +9'da %66.
+- **Seviyeye göre savrulma sürüyor.** Otacı iyi normalde Sv 1–10'da %95, Sv 31–40'ta %8. Yani tek sebebi çarpan değil.
 
 ## PvP: eşya farkı ne kadar kazandırıyor
 
@@ -358,16 +387,16 @@ Kendi seviyesindeki bölümlerde Kırık takı bile yetiyor (%100). 10 seviye ü
 
 | Anıt, Sv 26 ve 36 | İyi normal | Kırık takı | Eski takı | Onarılmış takı |
 |---|---|---|---|---|
-| Sur Bekçisi (tank) | %63 | %61 | %66 | %65 |
-| Boran Bilgesi (yıldırım) | %72 | %78 | %75 | %75 |
-| Alazcı (ateş) | %45 | %49 | %44 | %46 |
-| Büyübozan (zayıflatıcı) | %49 | %43 | %39 | %39 |
-| Keskin Nişancı (yay) | %44 | %43 | %38 | %43 |
-| Otacı (güçlendirici) | %43 | %38 | %44 | %41 |
-| Zırh Yaran (balta) | %38 | %36 | %39 | %35 |
-| Ağu Ustası (hançer) | %53 | %55 | %52 | %52 |
+| Alazcı (ateş) | %67 | %61 | %66 | %64 |
+| Keskin Nişancı (yay) | %52 | %55 | %55 | %53 |
+| Zırh Yaran (balta) | %39 | %41 | %38 | %40 |
+| Sur Bekçisi (tank) | %55 | %62 | %61 | %61 |
+| Büyübozan (zayıflatıcı) | %46 | %41 | %44 | %45 |
+| Boran Bilgesi (yıldırım) | %55 | %56 | %58 | %54 |
+| Otacı (güçlendirici) | %47 | %43 | %40 | %41 |
+| Ağu Ustası (hançer) | %41 | %42 | %43 | %46 |
 
-> 4'e 4 Anıt, akıllı oyuncu. İki takım da aynı donanımda; sayı, takımında o uzmanlıktan rakibinden fazla olan tarafın kazanması. Zayıf takılarda donanım başına 400 savaş, ±8 puan.
+> 4'e 4 Anıt, akıllı oyuncu, gizli çarpan kapalı. İki takım da aynı donanımda; sayı, takımında o uzmanlıktan rakibinden fazla olan tarafın kazanması. Zayıf takılarda donanım başına 400 savaş, ±8 puan.
 
 Zayıf takılar takım savaşındaki dengeyi değiştirmiyor; farklar şans payı içinde.
 
@@ -378,109 +407,113 @@ Zayıf takılar takım savaşındaki dengeyi değiştirmiyor; farklar şans pay�
 - **Oyuncu:** sekiz karakteri de aynı akıllı oyuncu oynatır. Her hamlede kullanabildiği her yeteneği her hedefte, savaşın bir kopyasında altışar kez dener ve en iyisini seçer. Canı, ölümü, anıtı, kilidi, kalkanı ve kışkırtmayı tartar. Aynı takımlarla oyunun basit oyuncusuna karşı %98–99, oyunun hesaplı oyuncusuna karşı %73–74 kazandı.
 - **Takım:** en çok bir Şifacı. İki düzen var: her sınıftan bir karakter (oyunun kurduğu takım) ve serbest takım (yarısında Şifacı var).
 - **Adil karşılaştırma:** her eşleşme taraflar değişerek iki kez oynandı. İlk tarafın payı %50.
+- **Gizli çarpan kapalı:** aşağıdaki sayılar, oyunun takım savaşında uyguladığı gizli sınıf çarpanı yokmuş gibi ölçüldü. Oyunda bu çarpan hâlâ açık; bugünkü hâl "Gizli takım çarpanı" başlığında yan yana duruyor.
 - **Kipler:** Anıt Savaşı ve Sancak Savaşı. İkisi çok farklı sonuç veriyor, o yüzden ayrı yazıldı.
 
 ### Kim güçlü?
 
 | Takımında ondan fazla olan taraf | Anıt, iyi normal | Anıt, eşsiz +9 | **Anıt** | Sancak, iyi normal | Sancak, eşsiz +9 | **Sancak** |
 |---|---|---|---|---|---|---|
-| Sur Bekçisi (tank) | %52 | %59 | **%55** | %65 | %76 | **%70** |
-| Boran Bilgesi (yıldırım) | %77 | %73 | **%75** | %42 | %42 | **%42** |
-| Alazcı (ateş) | %50 | %47 | **%49** | %69 | %58 | **%63** |
-| Büyübozan (zayıflatıcı) | %47 | %43 | **%45** | %58 | %56 | **%57** |
-| Keskin Nişancı (yay) | %48 | %50 | **%49** | %42 | %48 | **%45** |
-| Otacı (güçlendirici) | %46 | %40 | **%43** | %57 | %44 | **%50** |
-| Zırh Yaran (balta) | %40 | %45 | **%42** | %39 | %46 | **%42** |
-| Ağu Ustası (hançer) | %43 | %40 | **%42** | %37 | %33 | **%35** |
+| Alazcı (ateş) | %70 | %63 | **%66** | %65 | %53 | **%59** |
+| Keskin Nişancı (yay) | %52 | %55 | **%53** | %49 | %59 | **%54** |
+| Zırh Yaran (balta) | %42 | %51 | **%47** | %52 | %65 | **%58** |
+| Sur Bekçisi (tank) | %46 | %53 | **%50** | %53 | %55 | **%54** |
+| Büyübozan (zayıflatıcı) | %48 | %41 | **%45** | %55 | %56 | **%56** |
+| Boran Bilgesi (yıldırım) | %57 | %56 | **%56** | %43 | %44 | **%44** |
+| Otacı (güçlendirici) | %46 | %41 | **%43** | %59 | %49 | **%54** |
+| Ağu Ustası (hançer) | %37 | %35 | **%36** | %31 | %22 | **%27** |
 
-> Serbest takımlar. Sayı: takımında o uzmanlıktan rakibinden fazla olan taraf ne kadar kazandı; %50 ortalama. Toplamlarda ±2–3, tek donanımda ±3–5 puan.
+> Gizli çarpan kapalı, serbest takımlar. Sayı: takımında o uzmanlıktan rakibinden fazla olan taraf ne kadar kazandı; %50 ortalama. Toplamlarda ±2–3, tek donanımda ±3–5 puan.
 
 |  | Anıt Sv 26 | Anıt Sv 36 | Anıt Sv 46 | Anıt Sv 56 | Anıt Sv 65 | Sancak Sv 46 | Sancak Sv 56 | Sancak Sv 65 |
 |---|---|---|---|---|---|---|---|---|
-| Sur Bekçisi (tank) | %68 | %66 | %40 | %50 | %53 | %61 | %73 | %76 |
-| Boran Bilgesi (yıldırım) | %66 | %73 | %80 | %75 | %81 | %37 | %44 | %45 |
-| Alazcı (ateş) | %48 | %43 | %55 | %43 | %53 | %72 | %62 | %56 |
-| Büyübozan (zayıflatıcı) | %43 | %52 | %36 | %52 | %44 | %47 | %60 | %64 |
-| Keskin Nişancı (yay) | %40 | %54 | %52 | %59 | %42 | %53 | %52 | %32 |
-| Otacı (güçlendirici) | %29 | %55 | %56 | %33 | %41 | %63 | %43 | %46 |
-| Zırh Yaran (balta) | %40 | %32 | %44 | %55 | %41 | %47 | %41 | %39 |
-| Ağu Ustası (hançer) | %62 | %41 | %36 | %29 | %40 | %31 | %28 | %47 |
+| Alazcı (ateş) | %63 | %67 | %75 | %62 | %63 | %65 | %55 | %56 |
+| Keskin Nişancı (yay) | %42 | %68 | %48 | %59 | %50 | %49 | %58 | %55 |
+| Zırh Yaran (balta) | %38 | %38 | %53 | %52 | %52 | %64 | %55 | %56 |
+| Sur Bekçisi (tank) | %66 | %53 | %36 | %46 | %47 | %50 | %59 | %52 |
+| Büyübozan (zayıflatıcı) | %42 | %46 | %40 | %49 | %47 | %51 | %57 | %59 |
+| Boran Bilgesi (yıldırım) | %56 | %52 | %53 | %56 | %65 | %44 | %44 | %43 |
+| Otacı (güçlendirici) | %28 | %63 | %52 | %37 | %37 | %64 | %51 | %48 |
+| Ağu Ustası (hançer) | %56 | %27 | %31 | %32 | %36 | %26 | %25 | %29 |
 
-> İki donanım birlikte. ±4–6 puan.
+> Gizli çarpan kapalı, iki donanım birlikte. ±4–6 puan.
 
-- **Anıt'ta Boran Bilgesi açık ara önde** (%75); her seviyede ve iki donanımda da ilk iki sırada. Öbür yedi uzmanlık %42–55 arasında.
-- **Sancak'ta Sur Bekçisi (%70) ve Alazcı (%63) önde.** Ağu Ustası en geride (%35).
-- **Zırh Yaran ve Ağu Ustası iki kipte de ortalamanın altında.** Düelloda ikisi de güçlü; takımda bu güç kayboluyor.
+- **Alazcı fazla güçlü:** Anıt %66, Sancak %59. İki kipte de birinci.
+- **Ağu Ustası fazla zayıf:** Anıt %36, Sancak %27. İki kipte de sonuncu.
+- **Öbür altı uzmanlık %43–58 arasında.** Çarpan açıkken aynı altısı %42–75 arasındaydı.
 
 ### Takımda Şifacı olmalı mı?
 
 | Şifacılı takım, şifacısıza karşı | Anıt, iyi normal | Anıt, eşsiz +9 | Sancak, iyi normal | Sancak, eşsiz +9 |
 |---|---|---|---|---|
-| Otacı ile | %45 ±5 | %37 ±5 | %63 ±6 | %45 ±6 |
-| Büyübozan ile | %44 ±5 | %38 ±5 | %62 ±6 | %56 ±6 |
-| İkisinden biri | %45 ±3 | %37 ±3 | %62 ±4 | %50 ±5 |
+| Otacı ile | %48 ±5 | %40 ±5 | %66 ±6 | %53 ±6 |
+| Büyübozan ile | %43 ±5 | %33 ±5 | %57 ±6 | %55 ±7 |
+| İkisinden biri | %46 ±3 | %36 ±3 | %62 ±4 | %54 ±5 |
 
-- **Anıt'ta şifacısız takım biraz önde.** Şifacı anıta verilen hasarın yalnız %8'ini veriyor; akıllı oyuncularla anıt ortalama 9 rauntta yıkılıyor.
-- **Bu, oyun tarzına bağlı.** Takımlar anıta koşmak yerine önce rakibi öldürmeye oynarsa şifacılı takım %59 kazanıyor.
-- **Sancak'ta Şifacı işe yarıyor:** iyi normal donanımda %62. Eşsiz +9'da fark kalmıyor (%50).
-- **Sancak'ta Sv 56'dan sonra Büyübozan, Otacı'dan iyi** (doğrudan karşılaşmada Sv 65'te %69). Resurrection ile savaş başına ortalama 3,8 arkadaşını diriltiyor.
-- **Şifacının yetenek seçimi çok önemli.** Oyunun otomatik seçimi iyileştirmeyi zayıf bırakıyor: Sv 26'da 180, Sv 46'da 240 can iyileştiren yeteneği kuşanıyor. Puanı Şifa ağacına verip Toplu Şifa ve Tam Şifa kuşanınca aynı takım Sv 36'da %88–92, Sv 46'da %77–88 kazandı.
+- **Sancak'ta evet:** şifacılı takım %58 kazanıyor. Eşsiz +9'da fark küçülüyor (%54).
+- **Anıt'ta şifacısız takım önde:** şifacılı takım %41 kazanıyor. Şifacı anıta verilen hasarın yalnız %8'ini veriyor; anıt ortalama 9 rauntta yıkılıyor.
+- **Anıt sonucu oyun tarzına bağlı.** Takımlar anıta koşmak yerine önce rakibi öldürmeye oynarsa şifacılı takım %60 kazanıyor.
+- **Sancak'ta Sv 56'dan sonra Büyübozan daha iyi seçim** (Otacı'ya karşı Sv 65'te %64). Resurrection ile savaş başına ortalama 3,6 arkadaşını diriltiyor.
+- **Şifacının yetenek seçimi çok önemli.** Oyunun otomatik seçimi iyileştirmeyi zayıf bırakıyor: Sv 26'da 180, Sv 46'da 240 can iyileştiren yeteneği kuşanıyor. Puanı Şifa ağacına verip Toplu Şifa ve Tam Şifa kuşanınca aynı takım çok daha sık kazandı (çarpansız denemede Anıt'ta %56–92, Sancak'ta %69–96).
 
 ### Aynı sınıfın iki uzmanlığı
 
 | İkisinden hangisi? | Anıt Sv 26 | Anıt Sv 36 | Anıt Sv 46 | Anıt Sv 56 | Anıt Sv 65 | **Anıt** | Sancak Sv 46 | Sancak Sv 56 | Sancak Sv 65 | **Sancak** |
 |---|---|---|---|---|---|---|---|---|---|---|
-| Sur Bekçisi (Zırh Yaran yerine) | %68 | %92 | %54 | %54 | %67 | **%67** | %60 | %67 | %71 | **%66** |
-| Ağu Ustası (Keskin Nişancı yerine) | %64 | %55 | %35 | %33 | %49 | **%47** | %41 | %36 | %63 | **%47** |
-| Otacı (Büyübozan yerine) | %38 | %50 | %48 | %44 | %48 | **%46** | %54 | %34 | %31 | **%40** |
-| Alazcı (Boran Bilgesi yerine) | %28 | %33 | %27 | %22 | %33 | **%28** | %81 | %60 | %54 | **%65** |
+| Sur Bekçisi (Zırh Yaran yerine) | %69 | %83 | %51 | %51 | %55 | **%62** | %48 | %47 | %47 | **%47** |
+| Ağu Ustası (Keskin Nişancı yerine) | %60 | %33 | %33 | %28 | %34 | **%38** | %40 | %30 | %32 | **%34** |
+| Otacı (Büyübozan yerine) | %39 | %47 | %52 | %42 | %49 | **%46** | %54 | %40 | %36 | **%44** |
+| Alazcı (Boran Bilgesi yerine) | %53 | %63 | %68 | %61 | %64 | **%62** | %65 | %52 | %60 | **%59** |
 
-> Her sınıftan bir karakter. Biri takımında ilkini, öbürü ikincisini oynatınca ilkinin payı. Toplamlarda ±2–3, seviyelerde ±5 puan.
+> Gizli çarpan kapalı, her sınıftan bir karakter. Biri takımında ilkini, öbürü ikincisini oynatınca ilkinin payı. Toplamlarda ±2–3, seviyelerde ±5 puan.
 
-- **Savaşçıda Sur, Yaran'dan iyi:** Anıt'ta %67, Sancak'ta %66. En büyük fark Anıt Sv 36'da (%92).
-- **Büyücüde kip belirliyor:** Anıt'ta Boran (%72), Sancak'ta Alazcı (%65).
-- **Haydutta seviye belirliyor:** Anıt'ta Sv 26–36'da Ağu, Sv 46–56'da Nişancı iyi. Sv 65'te Anıt'ta eşitler, Sancak'ta Ağu önde.
+- **Savaşçı dengeye en yakın:** Anıt'ta Sur önde (%62), Sancak'ta eşitler (%47).
+- **Haydutta Nişancı önde:** Ağu, Anıt'ta %38, Sancak'ta %34 kazanıyor. Tek istisna Anıt Sv 26 (%60).
+- **Büyücüde Alazcı önde:** Anıt'ta %62, Sancak'ta %59.
 
 ### En iyi ve en kötü takımlar
 
 |  | Anıt |  | Sancak |  |
 |---|---|---|---|---|
-| En iyi 1 | Sur Bekçisi, Keskin Nişancı, Otacı, Boran Bilgesi | %74 | Sur Bekçisi, Keskin Nişancı, Büyübozan, Alazcı | %78 |
-| En iyi 2 | Sur Bekçisi, Keskin Nişancı, Büyübozan, Boran Bilgesi | %71 | Sur Bekçisi, Ağu Ustası, Büyübozan, Alazcı | %75 |
-| En iyi 3 | Sur Bekçisi, Ağu Ustası, Büyübozan, Boran Bilgesi | %67 | Sur Bekçisi, Keskin Nişancı, Otacı, Alazcı | %66 |
-| En kötü 3 | Zırh Yaran, Keskin Nişancı, Büyübozan, Alazcı | %33 | Zırh Yaran, Ağu Ustası, Otacı, Alazcı | %39 |
-| En kötü 2 | Zırh Yaran, Keskin Nişancı, Otacı, Alazcı | %33 | Zırh Yaran, Ağu Ustası, Otacı, Boran Bilgesi | %30 |
-| En kötü 1 | Zırh Yaran, Ağu Ustası, Otacı, Alazcı | %28 | Zırh Yaran, Keskin Nişancı, Otacı, Boran Bilgesi | %29 |
+| En iyi 1 | Sur Bekçisi, Keskin Nişancı, Büyübozan, Alazcı | %73 | Sur Bekçisi, Keskin Nişancı, Büyübozan, Alazcı | %65 |
+| En iyi 2 | Sur Bekçisi, Keskin Nişancı, Otacı, Alazcı | %63 | Zırh Yaran, Keskin Nişancı, Büyübozan, Alazcı | %61 |
+| En iyi 3 | Sur Bekçisi, Keskin Nişancı, Otacı, Boran Bilgesi | %60 | Sur Bekçisi, Keskin Nişancı, Otacı, Alazcı | %58 |
+| En kötü 3 | Zırh Yaran, Ağu Ustası, Otacı, Alazcı | %40 | Zırh Yaran, Ağu Ustası, Otacı, Boran Bilgesi | %36 |
+| En kötü 2 | Zırh Yaran, Ağu Ustası, Büyübozan, Boran Bilgesi | %38 | Sur Bekçisi, Ağu Ustası, Büyübozan, Boran Bilgesi | %33 |
+| En kötü 1 | Zırh Yaran, Ağu Ustası, Otacı, Boran Bilgesi | %28 | Sur Bekçisi, Ağu Ustası, Otacı, Boran Bilgesi | %25 |
 
-> Her sınıftan bir karakter, 16 olası takım. ±4–6 puan.
+> Gizli çarpan kapalı, her sınıftan bir karakter, 16 olası takım. ±4–6 puan.
 
 ### Gizli takım çarpanı
 
-Sancak ve Anıt başlarken oyun her karakterin canını, saldırısını ve büyüsünü uzmanlığına göre gizlice çarpıyor. Örneğin Anıt'ta Sv 45'te Boran 1,23, Alazcı 0,82, Sur 1,13. Otacı ile Büyübozan'ın çarpanı yok. Aynı savaşlar çarpan kapatılarak tekrar koşuldu (yalnız ölçüm kopyasında, iyi normal donanım):
+**Neden var?** Oyunun kodundaki nota göre 30 Kasım–1 Aralık 2026'da kondu. Amaç, aynı sınıfın iki uzmanlığını birbirine karşı %45–55'e getirmekti. O günkü ölçümde Alazcı güçlü, Boran zayıf kaldığı için biri kısıldı, öbürü şişirildi; Sur–Yaran ve Ağu–Nişancı için de aynısı yapıldı. Sonra yetenekler ve eşyalar değişti, çarpanlar değişmedi.
 
-|  | Anıt, bugün | Anıt, çarpansız | Sancak, bugün | Sancak, çarpansız |
+**Nasıl çalışıyor?** Sancak ve Anıt başlarken her karakterin canı, saldırısı ve büyüsü çarpılıyor. Örneğin Anıt'ta Sv 45'te Boran 1,23, Alazcı 0,82, Sur 1,13. Otacı ile Büyübozan'ın çarpanı yok. Sancak'ta Sur'a eşyasına göre ikinci bir çarpan daha var.
+
+|  | Anıt, çarpan açık | **Anıt, kapalı** | Sancak, çarpan açık | **Sancak, kapalı** |
 |---|---|---|---|---|
-| Sur Bekçisi (tank) | %52 | %46 | %65 | %54 |
-| Boran Bilgesi (yıldırım) | %77 | %59 | %42 | %45 |
-| Alazcı (ateş) | %50 | %69 | %69 | %70 |
-| Büyübozan (zayıflatıcı) | %47 | %51 | %58 | %56 |
-| Keskin Nişancı (yay) | %48 | %53 | %42 | %47 |
-| Otacı (güçlendirici) | %46 | %43 | %57 | %56 |
-| Zırh Yaran (balta) | %40 | %42 | %39 | %54 |
-| Ağu Ustası (hançer) | %43 | %36 | %37 | %28 |
+| Alazcı (ateş) | %49 | **%66** | %63 | **%59** |
+| Keskin Nişancı (yay) | %49 | **%53** | %45 | **%54** |
+| Zırh Yaran (balta) | %42 | **%47** | %42 | **%58** |
+| Sur Bekçisi (tank) | %55 | **%50** | %70 | **%54** |
+| Büyübozan (zayıflatıcı) | %45 | **%45** | %57 | **%56** |
+| Boran Bilgesi (yıldırım) | %75 | **%56** | %42 | **%44** |
+| Otacı (güçlendirici) | %43 | **%43** | %50 | **%54** |
+| Ağu Ustası (hançer) | %42 | **%36** | %35 | **%27** |
 
-|  | Anıt, bugün | Anıt, çarpansız | Sancak, bugün | Sancak, çarpansız |
+|  | Anıt, çarpan açık | **Anıt, kapalı** | Sancak, çarpan açık | **Sancak, kapalı** |
 |---|---|---|---|---|
-| Sur Bekçisi (Zırh Yaran yerine) | %66 | %66 | %69 | %56 |
-| Ağu Ustası (Keskin Nişancı yerine) | %48 | %42 | %51 | %40 |
-| Otacı (Büyübozan yerine) | %46 | %50 | %43 | %48 |
-| Alazcı (Boran Bilgesi yerine) | %25 | %64 | %72 | %60 |
+| Sur Bekçisi (Zırh Yaran yerine) | %67 | **%62** | %66 | **%47** |
+| Ağu Ustası (Keskin Nişancı yerine) | %47 | **%38** | %47 | **%34** |
+| Otacı (Büyübozan yerine) | %46 | **%46** | %40 | **%44** |
+| Alazcı (Boran Bilgesi yerine) | %28 | **%62** | %65 | **%59** |
 
-> Çarpansız sütunlar ±4–6 puan.
+> Aynı 16.000 savaş, aynı takımlar ve tohumlar; bir çarpan açık (oyunun bugünkü hâli), bir kapalı.
 
-- **Anıt'taki Büyücü sıralamasını bu çarpan ters çeviriyor.** Kapatılınca Boran %77'den %59'a iniyor, Alazcı %50'den %69'a çıkıyor.
-- **Sancak'taki savaşçı farkını da o açıyor.** Kapatılınca Sur %65'ten %54'e iniyor, Zırh Yaran %39'dan %54'e çıkıyor; ikisi eşitleniyor.
-- **Ama çarpanı kapatmak tek başına yetmez.** O zaman Alazcı iki kipte de fazla güçlü (%69 ve %70), Ağu fazla zayıf (%36 ve %28) kalıyor.
+- **Anıt'ta Boran'ı birinci yapan çarpan:** açıkken %75, kapalıyken %56.
+- **Sancak'ta Sur'u birinci, Zırh Yaran'ı zayıf yapan da o:** Sur %70 → %54, Zırh Yaran %42 → %58.
+- **Çarpan Ağu'yu biraz ayakta tutuyordu:** kapanınca Sancak'ta %35'ten %27'ye iniyor.
+- **Çarpanı kaldırmak dengeyi biraz iyileştiriyor.** Uzmanlıkların %50'den ortalama uzaklığı Anıt'ta 7,6 puandan 6,9'a, Sancak'ta 9,6'dan 8,1'e iniyor. Geriye düzeltilecek iki uzmanlık kalıyor: Alazcı ve Ağu.
 
 ### Sınıf sınıf
 
@@ -488,85 +521,86 @@ Sancak ve Anıt başlarken oyun her karakterin canını, saldırısını ve büy
 
 | Karakter başına, savaş ortalaması | Takımın rakibe hasarındaki payı | Takımın anıta hasarındaki payı | İyileştirme (takımın toplam canına oranla) | Öldürme | Ölme |
 |---|---|---|---|---|---|
-| Sur Bekçisi (tank) | %6 | %15 | %7 | 0,3 | 0,3 |
-| Boran Bilgesi (yıldırım) | %52 | %36 | %1 | 0,7 | 0,5 |
-| Alazcı (ateş) | %48 | %26 | %1 | 0,4 | 1,1 |
+| Alazcı (ateş) | %56 | %33 | %1 | 0,7 | 0,8 |
+| Keskin Nişancı (yay) | %35 | %32 | %3 | 0,6 | 0,4 |
+| Zırh Yaran (balta) | %21 | %35 | %2 | 0,6 | 0,1 |
+| Sur Bekçisi (tank) | %6 | %13 | %7 | 0,2 | 0,3 |
 | Büyübozan (zayıflatıcı) | %1 | %8 | %64 | 0,1 | 0,0 |
-| Keskin Nişancı (yay) | %34 | %31 | %3 | 0,6 | 0,5 |
-| Otacı (güçlendirici) | %1 | %8 | %69 | 0,1 | 0,0 |
-| Zırh Yaran (balta) | %19 | %34 | %2 | 0,5 | 0,2 |
-| Ağu Ustası (hançer) | %14 | %33 | %3 | 0,5 | 0,5 |
+| Boran Bilgesi (yıldırım) | %44 | %28 | %1 | 0,5 | 0,8 |
+| Otacı (güçlendirici) | %1 | %8 | %69 | 0,1 | 0,1 |
+| Ağu Ustası (hançer) | %12 | %32 | %3 | 0,4 | 0,5 |
 
 **Sancak'ta ne yapıyorlar?**
 
 | Karakter başına, savaş ortalaması | Takımın rakibe hasarındaki payı | İyileştirme (takımın toplam canına oranla) | Öldürme | Ölme |
 |---|---|---|---|---|
-| Sur Bekçisi (tank) | %19 | %30 | 1,6 | 0,6 |
-| Boran Bilgesi (yıldırım) | %32 | %2 | 1,4 | 2,7 |
-| Alazcı (ateş) | %41 | %1 | 2,4 | 2,3 |
-| Büyübozan (zayıflatıcı) | %1 | %157 | 0,3 | 0,8 |
-| Keskin Nişancı (yay) | %30 | %4 | 1,8 | 2,0 |
-| Otacı (güçlendirici) | %2 | %204 | 0,4 | 0,8 |
-| Zırh Yaran (balta) | %36 | %3 | 2,4 | 1,5 |
-| Ağu Ustası (hançer) | %24 | %6 | 2,0 | 1,8 |
+| Alazcı (ateş) | %39 | %1 | 2,2 | 2,4 |
+| Keskin Nişancı (yay) | %32 | %4 | 2,1 | 1,8 |
+| Zırh Yaran (balta) | %42 | %4 | 3,3 | 1,3 |
+| Sur Bekçisi (tank) | %12 | %26 | 0,9 | 1,0 |
+| Büyübozan (zayıflatıcı) | %2 | %166 | 0,3 | 0,8 |
+| Boran Bilgesi (yıldırım) | %35 | %2 | 1,5 | 2,6 |
+| Otacı (güçlendirici) | %2 | %217 | 0,3 | 0,8 |
+| Ağu Ustası (hançer) | %22 | %5 | 1,6 | 1,9 |
 
 > Yanık, zehir ve kanama hasarı bu paylara katılmadı. Sancak üç nokta sürdüğü için bir karakter birden çok kez ölebilir.
 
+Bu başlıktaki bütün sayılar gizli çarpan kapalıyken ölçüldü; parantez içindeki "açıkken" oyunun bugünkü hâlidir.
+
 #### Savaşçı: Sur Bekçisi (tank)
 
-- **Anıt %55 (belirsiz), Sancak %70.** Sancak'ın en güçlüsü; eşsiz +9'da %76.
-- **Seviye:** Anıt'ta Sv 26–36'da çok iyi (%68, %66), Sv 46'da dibe iniyor (%40). Sancak'ta seviyeyle güçleniyor: %61 → %76.
-- **Oyunu:** az hasar verir (Sancak'ta takım hasarının %19'u) ama kolay ölmez: Sancak'ta savaş başına 0,6 ölüm, Alazcı'da 2,3. En çok Bağlama, Şok Dalgası ve Kışkırtma'yı kullandı.
-- **En iyi eşleri:** Anıt'ta Boran Bilgesi (%69), Sancak'ta Büyübozan (%71) ve Alazcı (%68).
+- **Anıt %50 (açıkken %55), Sancak %54 (açıkken %70).** Çarpansız dengeye yakın.
+- **Seviye:** Anıt'ta Sv 26'da çok iyi (%66), Sv 46'da en kötü (%36). Sancak'ta en iyi yeri Sv 56 (%59).
+- **Oyunu:** az hasar verir (Sancak'ta takım hasarının %12'si). En çok Bağlama, Kılıç Darbesi ve Kışkırtma'yı kullandı. Çarpanı gidince Sancak'ta daha kolay ölüyor (savaş başına 0,6 → 1,0).
+- **En iyi eşi:** Anıt'ta Alazcı (%62), Sancak'ta Zırh Yaran (%62).
 
 #### Savaşçı: Zırh Yaran (balta)
 
-- **Anıt %42, Sancak %42.** Düellonun en güçlülerinden, takımda ortalamanın altında.
-- **Seviye:** Anıt'ta tek iyi yeri Sv 56'da eşsiz +9 (%64). En kötü yeri Sv 36 (%32).
-- **Oyunu:** anıta hasarda en iyilerden (takımın %34'ü), rakibe hasarda geride (%19). Kullandığı bütün vuruşlar tek hedefe.
-- **Zayıf yanı:** karşısında Anıt'ta Boran, Sancak'ta Sur varsa takımı yalnız %22 ve %21 kazanıyor.
+- **Anıt %47 (açıkken %42), Sancak %58 (açıkken %42).** Çarpanın en çok ezdiği uzmanlıklardan; kapanınca Sancak'ın iyilerinden oluyor.
+- **Seviye:** Anıt'ta Sv 26–36'da zayıf (%38), Sv 46'dan sonra dengede (%53). Sancak'ta en iyi yeri Sv 46 (%64).
+- **Donanım:** eşsiz +9 ona yarıyor (Sancak %52 → %65).
+- **Oyunu:** Sancak'ta takım hasarında ve öldürmede birinci (%42, savaş başına 3,3 öldürme). Bütün vuruşları tek hedefe; en çok Kılıç Dansı ve Kılıç Halesi.
 
 #### Haydut: Ağu Ustası (hançer)
 
-- **Anıt %42, Sancak %35.** İki kip birlikte en zayıf uzmanlık.
-- **Seviye:** yalnız Anıt Sv 26'da güçlü (%62). Sv 56'da Anıt'ta %29, Sancak'ta %28. Sv 65'te toparlanıyor (%40 ve %47).
-- **Oyunu:** anıta iyi vurur (%33), rakibe hasarı saldırgan uzmanlıkların en düşüğü (Anıt %14, Sancak %24). Bütün vuruşları tek hedefe.
-- **En iyi eşi:** Anıt'ta Boran, Sancak'ta Sur.
+- **Anıt %36 (açıkken %42), Sancak %27 (açıkken %35).** İki kipte de en zayıf uzmanlık; çarpan bu zayıflığın bir kısmını gizliyordu.
+- **Seviye:** yalnız Anıt Sv 26'da iyi (%56). Sv 36'dan sonra Anıt'ta %27–36, Sancak'ta %25–29.
+- **Donanım:** eşsiz +9 durumu kötüleştiriyor (Sancak %31 → %22).
+- **Oyunu:** anıta iyi vurur (%32), rakibe hasarı saldırgan uzmanlıklar arasında çok düşük (Anıt %12, Sancak %22). Bütün vuruşları tek hedefe; en çok Ölümcül Saplama ve Kanlı Pençe.
 
 #### Haydut: Keskin Nişancı (yay)
 
-- **Anıt %49, Sancak %45.** Ortalamaya en yakın uzmanlıklardan.
-- **Seviye:** en iyi yeri Sv 56 (Anıt %59). Sv 65'te iki kipte de düşüyor (%42 ve %32).
-- **Oyunu:** hasarını rakip ile anıt arasında dengeli bölüyor (Anıt'ta %34 ve %31). En çok Patlayıcı Ok ve Engerek Oku'nu kullandı.
-- **En iyi takımların ikisinde de var:** Anıt'ın ve Sancak'ın birinci takımında haydut Nişancı.
+- **Anıt %53 (açıkken %49), Sancak %54 (açıkken %45).** Dengeye yakın, biraz iyi tarafta.
+- **Seviye:** en iyi yeri Anıt Sv 36 (%68), en kötü yeri Anıt Sv 26 (%42). Açıkken Sv 65'te gördüğümüz düşüş çarpandandı; kapanınca Sancak Sv 65'te %55.
+- **Oyunu:** hasarını rakip ile anıt arasında dengeli bölüyor (%35 ve %32). En çok Patlayıcı Ok ve Engerek Oku.
+- **En iyi takımların hepsinde o var:** iki kipte de ilk üç takımın haydudu Nişancı.
 
 #### Şifacı: Otacı (güçlendirici)
 
-- **Anıt %43 (belirsiz), Sancak %50.** Şifacısız takıma karşı Anıt'ta %41, Sancak'ta %54.
-- **Seviye:** Sv 36–46'da iyi (Anıt %55 ve %56, Sancak Sv 46 %63). Sv 26'da çok zayıf (%29).
-- **Donanım:** herkes eşsiz +9 giyince değeri düşüyor; Sancak'ta %57 → %44.
-- **Oyunu:** en çok iyileştiren o. Sancak'ta savaş boyunca takımın toplam canının iki katı kadar iyileştiriyor, ama hasarı yok denecek kadar az.
+- **Anıt %43, Sancak %54.** Kendi çarpanı yok; açıkken %43 ve %50.
+- **Seviye:** Anıt'ta en iyi yeri Sv 36 (%63), en kötü yeri Sv 26 (%28). Sancak'ta Sv 46'da iyi (%64).
+- **Donanım:** herkes eşsiz +9 giyince değeri düşüyor (Sancak %59 → %49).
+- **Oyunu:** en çok iyileştiren o. Hasarı yok denecek kadar az.
 
 #### Şifacı: Büyübozan (zayıflatıcı)
 
-- **Anıt %45 (belirsiz), Sancak %57.** Sancak'ta seçilecek Şifacı bu.
-- **Seviye:** Sancak'ta seviyeyle güçleniyor (%47 → %64); Sv 56 ve 65'te Resurrection kuşanıyor.
-- **Donanım:** Otacı'nın tersine eşsiz donanımda da işe yarıyor (Sancak %58 → %56).
-- **Anıt'ta** Otacı'yla aralarında az fark var (doğrudan karşılaşmada %54).
+- **Anıt %45, Sancak %56.** Kendi çarpanı yok; açıkken %45 ve %57.
+- **Seviye:** Sancak'ta seviyeyle güçleniyor (%51 → %59); Sv 56 ve 65'te Resurrection kuşanıyor.
+- **Donanım:** Sancak'ta eşsiz +9'da da değerini koruyor (%55 → %56).
 
 #### Büyücü: Alazcı (ateş)
 
-- **Anıt %49, Sancak %63.** Çarpan kapatılınca Anıt'ta da en güçlü: %69.
-- **Seviye:** Sancak'ta Sv 46'da en iyi (%72), Sv 65'e doğru düşüyor (%56).
-- **Donanım:** Sancak'ta eşsiz +9'da geriliyor (%69 → %58).
-- **Oyunu:** rakibe hasarda iki kipte de en iyilerden (Anıt'ta takımın %48'i, Sancak'ta %41'i). Anıt'ta en çok ölen o (savaş başına 1,1; öbürlerinde en çok 0,5). En çok Göktaşı Düşüşü'nü kullandı.
+- **Anıt %66 (açıkken %49), Sancak %59 (açıkken %63).** Çarpan onu Anıt'ta bastırıyordu; kapanınca iki kipte de birinci.
+- **Seviye:** Anıt'ta her seviyede %60'ın üstünde, en çok Sv 46'da (%75). Sancak'ta %55–65.
+- **Donanım:** eşsiz +9'da avantajı azalıyor (Sancak %65 → %53).
+- **Oyunu:** Anıt'ta takımın rakibe hasarının yarısından çoğu onun (%56). Hamlelerinin yaklaşık yarısı birden çok kişiye; en çok Göktaşı Düşüşü ve Alev Halkası. Çabuk ölüyor (Sancak'ta savaş başına 2,4).
 
 #### Büyücü: Boran Bilgesi (yıldırım)
 
-- **Anıt %75, Sancak %42.** Anıt'ın en güçlüsü, Sancak'ta ortalamanın altında. Düelloda ise en zayıf uzmanlık.
-- **Seviye:** Anıt'ta her seviyede üstün (%66–81). Sancak'ta hiçbir seviyede %50'ye ulaşamıyor.
-- **Oyunu:** Anıt'ta hem rakibe hem anıta en çok vuran o (takım hasarının %52'si ve %36'sı). Hamlelerinin yarısı birden çok kişiye: Yıldırım Halkası ve Zincir Yıldırım. Sancak'ta en çok ölen de o (2,7).
-- **Sebep:** üstünlüğünün büyük kısmı gizli çarpandan. Çarpansız Anıt'ta da ortalamanın üstünde (%59), ama Alazcı'nın gerisinde.
+- **Anıt %56 (açıkken %75), Sancak %44 (açıkken %42).** Anıt'taki büyük üstünlüğü çarpandandı; kapanınca biraz iyi seviyeye iniyor.
+- **Seviye:** Anıt'ta en iyi yeri Sv 65 (%65). Sancak'ta her seviyede %43–44.
+- **Oyunu:** çok kişiye vuruyor (Anıt'ta takım hasarının %44'ü), en çok Zincir Yıldırım ve Yıldırım Halkası. Sancak'ta en çok ölen o (2,6).
+- **Alazcı'yla karşılaştırınca:** aynı takımda onun yerine Alazcı olunca Anıt'ta %62, Sancak'ta %59 kazanılıyor.
 
 ### Kullanılan yetenekler
 
@@ -599,21 +633,22 @@ Burada yazmayan uzmanlık ve seviyelerde oyunun otomatik seçimi kullanıldı. A
 
 | Anıt, Sv 46 ve 65, iyi normal | Asıl ölçüm | Öldürmeye oynar | Anıta koşar | Otomatik yetenek seçimi |
 |---|---|---|---|---|
-| Sur Bekçisi (tank) | %45 | %46 | %34 | %38 |
-| Boran Bilgesi (yıldırım) | %83 | %68 | %81 | %79 |
-| Alazcı (ateş) | %54 | %54 | %62 | %58 |
-| Büyübozan (zayıflatıcı) | %42 | %59 | %55 | %47 |
-| Keskin Nişancı (yay) | %47 | %45 | %51 | %53 |
-| Otacı (güçlendirici) | %53 | %54 | %38 | %32 |
-| Zırh Yaran (balta) | %38 | %41 | %37 | %41 |
-| Ağu Ustası (hançer) | %39 | %35 | %36 | %39 |
-| Şifacılı takım, şifacısıza karşı | %47 | %59 | %45 | %35 |
+| Alazcı (ateş) | %70 | %71 | %78 | %76 |
+| Keskin Nişancı (yay) | %49 | %52 | %55 | %55 |
+| Zırh Yaran (balta) | %47 | %48 | %40 | %44 |
+| Sur Bekçisi (tank) | %40 | %43 | %38 | %40 |
+| Büyübozan (zayıflatıcı) | %48 | %61 | %54 | %44 |
+| Boran Bilgesi (yıldırım) | %62 | %48 | %62 | %62 |
+| Otacı (güçlendirici) | %48 | %53 | %41 | %31 |
+| Ağu Ustası (hançer) | %35 | %28 | %31 | %32 |
+| Şifacılı takım, şifacısıza karşı | %47 | %60 | %46 | %32 |
 
-> Oyun tarzı ve yetenek seçimi değişince sonuç ne kadar oynuyor? Sütun başına 600–1.000 savaş, ±5–8 puan (şifacı satırında ±10'a kadar). Son sütunda oyuncunun iyileştirmeye verdiği değer de biraz farklıydı; farkın hepsi yetenek seçiminden olmayabilir.
+> Gizli çarpan kapalı. Oyun tarzı ve yetenek seçimi değişince sonuç ne kadar oynuyor? Sütun başına 600–1.000 savaş, ±5–8 puan (şifacı satırında ±10'a kadar).
 
-- **Sağlam:** Boran'ın Anıt'taki üstünlüğü, Zırh Yaran ile Ağu'nun Anıt'ta ortalamanın altında kalması.
-- **Belirsiz:** Anıt'ta Otacı, Büyübozan ve Sur. Yerleri oyun tarzına göre değişiyor (Otacı %32–54, Büyübozan %42–59, Sur %34–46); bu üçünün Anıt sayısına tek başına güvenme.
-- Hamleleri birkaç tur ileri hesaplayan daha ağır bir oyuncu da denendi; bundan iyi oynamadı (120 savaşta %42).
+- **Sağlam:** Alazcı'nın fazla güçlü (%70–78), Ağu'nun fazla zayıf olması (%28–35). Hangi tarzla oynanırsa oynansın değişmiyor.
+- **Tarza bağlı:** Anıt'ta Boran (%48–62), Büyübozan (%44–61) ve Otacı (%31–53). Bu üçünün Anıt sayısını kesin sayma.
+- **Otomatik yetenek seçimi yalnız Şifacı'yı bozuyor:** Otacı %48'den %31'e, şifacılı takım %47'den %32'ye düşüyor.
+- Çarpan açıkken, hamleleri birkaç tur ileri hesaplayan daha ağır bir oyuncu da denendi; bundan iyi oynamadı (120 savaşta %42).
 - Gerçek oyuncular konuşarak ortak hedef seçer; bu ölçülemez.
 
 ## PvE: tek başına
@@ -755,7 +790,7 @@ Burada yazmayan uzmanlık ve seviyelerde oyunun otomatik seçimi kullanıldı. A
 Hiçbiri uygulanmadı.
 
 1. **Uzmanlık eşleşmesi tablosunun Sv 19–20 ve Sv 62–63 sıçramalarını gider.** Nişancı ile Alazcı'nın tek seviyede dönmesini bu çözer. Sv 12–30 arası hançer artışını da birlikte ele al; Ağu Sv 14–19'da onun yüzünden fazla güçlü.
-2. **Anıt ve Sancak'taki gizli takım çarpanını yeniden ayarla.** Anıt'ta Boran'ı Alazcı'nın önüne geçiren, Sancak'ta Sur'u güçlü ve Zırh Yaran'ı zayıf yapan o. Kapatmak yetmez; Alazcı biraz kısılmalı, Ağu güçlenmeli. Boran'ın düellodaki zayıflığı ayrı bir iş: onun için tek hedefe vuran yeteneklerini güçlendir, birden çok kişiye vuranlara dokunma. Şifacıların otomatik yetenek seçimini de iyileştirme ağırlıklı yap; yapay Şifacılar ve otomatik seçimi kullanan oyuncular bugün zayıf kalıyor.
+2. **Anıt ve Sancak'taki gizli takım çarpanını kaldır, sonra yalnız Alazcı ile Ağu'yu düzelt.** Çarpansız ölçümde öbür altı uzmanlık %43–58 arasında; Alazcı'nın birden çok kişiye vuran yetenekleri biraz kısılmalı, Ağu güçlenmeli. Bu, gizli sayılar yerine oyuncunun gördüğü yetenek değerleriyle yapılabilir. Boran'ın düellodaki zayıflığı ayrı bir iş. Şifacıların otomatik yetenek seçimini de iyileştirme ağırlıklı yap; yapay Şifacılar ve otomatik seçimi kullanan oyuncular bugün zayıf kalıyor.
 3. **Eşsiz asaları güçlendir.** Büyücü eşsiz silah bulunca öbür sınıflar kadar güçlenmiyor.
 4. **Eşya ve yetenek düzenlemen bitince gizli çarpanın tamamını baştan ayarla.** Sıçramalar hemen giderilebilir, ama uzmanlıklar arası ince ayar şimdi boşa gider: her eşya değişikliği dengeyi kaydırıyor.
 5. **Çetin, Yaman ve Kule'yi eşsiz donanıma göre sertleştir.**

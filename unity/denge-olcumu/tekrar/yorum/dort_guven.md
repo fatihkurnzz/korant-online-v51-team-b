@@ -1,0 +1,3 @@
+- **Sağlam:** Alazcı'nın fazla güçlü (<<D.aralik('alaz')>>), Ağu'nun fazla zayıf olması (<<D.aralik('agu')>>). Hangi tarzla oynanırsa oynansın değişmiyor.
+- **Tarza bağlı:** Anıt'ta Boran (<<D.aralik('boran')>>), Büyübozan (<<D.aralik('bozan')>>) ve Otacı (<<D.aralik('otaci')>>). Bu üçünün Anıt sayısını kesin sayma.
+- **Otomatik yetenek seçimi yalnız Şifacı'yı bozuyor:** Otacı <<D.duyana('otaci')>>'den <<D.duy('otokit','otaci')>>'e, şifacılı takım <<D.duysif('ana')>>'den <<D.duysif('otokit')>>'ye düşüyor.

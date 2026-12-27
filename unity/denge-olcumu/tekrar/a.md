@@ -8,7 +8,7 @@
 
 **Sonra silah, kalkan ve zırhın sınırı +10'dan +9'a indi** (takı +3 kaldı), yine senin isteğinle. +10 kullanan her ölçüm aynı karakterler ve tohumlarla +9'da yeniden koştu (kontrollerle birlikte <<bin_(ZIRHSAY)>> savaş). Artısı +9'u geçmeyen savaşlar değişmedi; bu da ayrıca sınandı.
 
-**En son 4'e 4 takım savaşı baştan ölçüldü,** çünkü eski ölçümü hatalıydı: <<bin_(D.SAY)>> savaş, iki tarafta da akıllı oyuncu, takımda en çok bir Şifacı. Eski 4'e 4 tabloları kaldırıldı.
+**En son 4'e 4 takım savaşı baştan ölçüldü,** çünkü eski ölçümü hatalıydı: <<bin_(D.SAY)>> savaş çarpansız, aynı savaşlar bir de çarpanla; iki tarafta da akıllı oyuncu, takımda en çok bir Şifacı. Eski 4'e 4 tabloları kaldırıldı. **4'e 4 sayıları, oyunun gizli sınıf çarpanı yokmuş gibi** (istediğin gibi); oyunda çarpan hâlâ açık, iki hâl yan yana da yazıldı.
 
 - **A. Sınıflar ve eşyalar:** kurallar bir önceki ölçümle aynıydı, yani bu bağımsız bir tekrar.
 - **B. Öbür konular:** bir önceki ölçüm eski kurallarla yapılmıştı; bu sayılar bugünkü kurallarla yeni.
@@ -20,8 +20,9 @@
 - **Tekrar ölçüm öncekini doğruladı.** Yeni tohumlar aynı tabloyu verdi: uzmanlıkların genel oranı en çok <<kayma()>> puan oynadı; güçlü olanlar yine güçlü, zayıf olanlar yine zayıf.
 - **PvE'de herkes oynanabilir.** Kendi seviyesinde orta donanım ve üstüyle hiçbir uzmanlık tek savaş kaybetmedi. Fark zor kiplerde açılıyor: orada Keskin Nişancı, Ağu Ustası ve Zırh Yaran önde, iki Büyücü geride.
 - **Bire bir PvP'de denge seviyeye göre savruluyor.** Aynı uzmanlık bir dilimde %90, başka dilimde %10 kazanabiliyor.
-- **Boran Bilgesi her donanımda en zayıf** (düelloların <<ar('boran')>> kadarını kazanıyor). 4'e 4'te durumu kipe bağlı: Anıt'ta en güçlü (<<D.g('anit','boran')>>), Sancak'ta zayıf (<<D.g('banner','boran')>>).
-- **Zırh Yaran düelloda her donanımda ortalamanın üstünde** (<<ar('yaran')>>). 4'e 4'te ise ortalamanın altında (Anıt <<D.g('anit','yaran')>>, Sancak <<D.g('banner','yaran')>>).
+- **Boran Bilgesi her donanımda en zayıf** (düelloların <<ar('boran')>> kadarını kazanıyor). 4'e 4'te gizli çarpan kapalıyken ortalamaya yakın (Anıt <<D.g('anit','boran')>>, Sancak <<D.g('banner','boran')>>).
+- **Zırh Yaran düelloda her donanımda ortalamanın üstünde** (<<ar('yaran')>>). 4'e 4'te gizli çarpan kapalıyken Anıt'ta <<D.g('anit','yaran')>>, Sancak'ta <<D.g('banner','yaran')>>.
+- **4'e 4'te iki uzmanlık dengesiz:** Alazcı fazla güçlü (<<D.g('anit','alaz')>> ve <<D.g('banner','alaz')>>), Ağu Ustası fazla zayıf (<<D.g('anit','agu')>> ve <<D.g('banner','agu')>>). Gizli çarpan kapalı.
 - **Eşsiz donanım sıralamayı değiştiriyor:** Sur Bekçisi <<h('iyi','sur')>> → <<h('essiz','sur')>> (+9'da <<h('ust','sur')>>), Alazcı <<h('iyi','alaz')>> → <<h('essiz','alaz')>>, Ağu Ustası <<h('iyi','agu')>> → <<h('essiz','agu')>>.
 - **Bunu yapan eşsiz takı değil, eşsiz silah, kalkan ve zırh.** Herkese yalnız eşsiz takı verilince Sur'un oranı <<h('oe','sur')>> oluyor, sıralama pek değişmiyor.
 - **Sv 20 altındaki gizli kural kaldırıldı.** Ağu artık Sv 20'de birden fırlamıyor; yükselişi Sv 12–14 arasına kaydı (<<k1('sonra_12','agu')>>, <<k1('sonra_13','agu')>>, <<k1('sonra_14','agu')>>) ve Sv 14–19'da fazla güçlü (iyi normal donanımda <<arl('sonra','agu',range(14,20))>>). Zayıf olan Boran daha da geriledi.
@@ -133,15 +134,25 @@ Düelloda Sv 20'nin altında hançer yetenekleri 0,45 (Sv 19'da 0,43), yay yeten
 
 Karakterler neredeyse aynı, eşyalar aynı. Değişen, oyunun düelloda gizlice uyguladığı uzmanlık çifti çarpanı (`06_DUELLO_EKI.md`). Alazcı'nın Savaşçı ve Suikastçı'ya vuruşu Sv 62'de x0,68–0,79 iken Sv 63'te x1,00–1,12 oluyor. Yani bir seviye atlayınca aynı rakibe birden %27–54 daha sert vuruyor, onlardan da %21–35 daha az hasar yiyor. Çarpan kapatılıp denendi: o zaman Alazcı Sv 62'de <<z63(62,'alaz')>>, Sv 63'te <<z63(63,'alaz')>> kazanıyor, sıçrama kayboluyor.
 
-### Gizli çarpan ne yapıyor
+### Gizli düello çarpanı olmasaydı
 
-{{CARPAN}}
+Düelloda da gizli bir çarpan var: her uzmanlık eşleşmesine, seviye seviye ayrı bir hasar katsayısı. Oyunun kodundaki nota göre, iki uzmanlık arasındaki küçük hasar farkları düellonun sonucunu çok değiştirdiği için konmuş. Bugünkü yetenek ve eşyalara göre ayarlı değil. Aynı karakterlerle aynı düellolar bu çarpan yokmuş gibi tekrar koşuldu (<<bin_(DZ.SAYD)>> düello, yalnız ölçüm kopyasında):
 
-> Yalnız uzmanlık çifti çarpanı kapatıldı; yetenek ve vuran-hedef çarpanları açık kaldı. Yedi ölçüm seviyesinde; yukarıdaki tablolar ara seviyeleri de içerdiği için sayılar birkaç puan farklı. Çarpan kapalı sütunlarda uzmanlık başına 196 düello, ±7 puan.
+{{DUZSINIF}}
 
-- Çarpan Savaşçı ve Nişancı'yı yukarı, Büyücü ve Büyübozan'ı aşağı itiyor.
-- Kapatmak da çözüm değil: iyi normal donanımda bu kez Alazcı <<z('iyi','alaz')>> ile en üste çıkıyor.
-- Çarpan tek bir donanım düzeyine göre ayarlanmış. Eşyalar değişince denge de kayıyor.
+> Yalnız uzmanlık eşleşmesi çarpanı kapatıldı. Düellonun yetenek türüne göre çalışan öbür gizli ayarları açık kaldı. ±2–4 puan.
+
+{{DUZSEV}}
+
+{{DUZSEVU}}
+
+> Kutu başına 84–168 düello, ±8–11 puan.
+
+- **Çarpanı kaldırmak düelloyu da dengeye yaklaştırıyor.** Uzmanlıkların %50'den ortalama uzaklığı iyi normalde <<DZ.uz('iyi',True)>> puandan <<DZ.uz('iyi')>>'e, eşsiz +5'te <<DZ.uz('essiz',True)>>'ten <<DZ.uz('essiz')>>'a, eşsiz +9'da <<DZ.uz('ust',True)>>'den <<DZ.uz('ust')>>'e iniyor.
+- **Çarpan Büyücüleri aşağı, Zırh Yaran, Sur ve Nişancı'yı yukarı itiyor.** Kapanınca Alazcı iyi normal donanımda <<DZ.p('iyi','alaz')>> ile birinci oluyor.
+- **Boran çarpansız da en zayıflardan:** iyi normalde <<DZ.p('iyi','boran')>>, eşsiz +9'da <<DZ.p('ust','boran')>>.
+- **Donanım sıralamayı değiştiriyor.** Sur iyi normalde <<DZ.p('iyi','sur')>> ile sonuncu, eşsiz +9'da <<DZ.p('ust','sur')>>.
+- **Seviyeye göre savrulma sürüyor.** Otacı iyi normalde Sv 1–10'da <<y100(DZ.s('iyi','otaci',[10]))>>, Sv 31–40'ta <<y100(DZ.s('iyi','otaci',[36,39]))>>. Yani tek sebebi çarpan değil.
 
 ## PvP: eşya farkı ne kadar kazandırıyor
 
@@ -202,7 +213,7 @@ Kendi seviyesindeki bölümlerde Kırık takı bile yetiyor (<<bp('o0')>>). 10 s
 
 {{DORTZAYIF}}
 
-> 4'e 4 Anıt, akıllı oyuncu. İki takım da aynı donanımda; sayı, takımında o uzmanlıktan rakibinden fazla olan tarafın kazanması. Zayıf takılarda donanım başına 400 savaş, ±8 puan.
+> 4'e 4 Anıt, akıllı oyuncu, gizli çarpan kapalı. İki takım da aynı donanımda; sayı, takımında o uzmanlıktan rakibinden fazla olan tarafın kazanması. Zayıf takılarda donanım başına 400 savaş, ±8 puan.
 
 Zayıf takılar takım savaşındaki dengeyi değiştirmiyor; farklar şans payı içinde.
 
@@ -213,61 +224,65 @@ Zayıf takılar takım savaşındaki dengeyi değiştirmiyor; farklar şans pay�
 - **Oyuncu:** sekiz karakteri de aynı akıllı oyuncu oynatır. Her hamlede kullanabildiği her yeteneği her hedefte, savaşın bir kopyasında altışar kez dener ve en iyisini seçer. Canı, ölümü, anıtı, kilidi, kalkanı ve kışkırtmayı tartar. Aynı takımlarla oyunun basit oyuncusuna karşı %98–99, oyunun hesaplı oyuncusuna karşı %73–74 kazandı.
 - **Takım:** en çok bir Şifacı. İki düzen var: her sınıftan bir karakter (oyunun kurduğu takım) ve serbest takım (yarısında Şifacı var).
 - **Adil karşılaştırma:** her eşleşme taraflar değişerek iki kez oynandı. İlk tarafın payı %50.
+- **Gizli çarpan kapalı:** aşağıdaki sayılar, oyunun takım savaşında uyguladığı gizli sınıf çarpanı yokmuş gibi ölçüldü. Oyunda bu çarpan hâlâ açık; bugünkü hâl "Gizli takım çarpanı" başlığında yan yana duruyor.
 - **Kipler:** Anıt Savaşı ve Sancak Savaşı. İkisi çok farklı sonuç veriyor, o yüzden ayrı yazıldı.
 
 ### Kim güçlü?
 
 {{DORTGENEL}}
 
-> Serbest takımlar. Sayı: takımında o uzmanlıktan rakibinden fazla olan taraf ne kadar kazandı; %50 ortalama. Toplamlarda ±2–3, tek donanımda ±3–5 puan.
+> Gizli çarpan kapalı, serbest takımlar. Sayı: takımında o uzmanlıktan rakibinden fazla olan taraf ne kadar kazandı; %50 ortalama. Toplamlarda ±2–3, tek donanımda ±3–5 puan.
 
 {{DORTSEVIYE}}
 
-> İki donanım birlikte. ±4–6 puan.
+> Gizli çarpan kapalı, iki donanım birlikte. ±4–6 puan.
 
-- **Anıt'ta Boran Bilgesi açık ara önde** (<<D.g('anit','boran')>>); her seviyede ve iki donanımda da ilk iki sırada. Öbür yedi uzmanlık <<D.g('anit','agu')>>–<<D.g('anit','sur')[1:]>> arasında.
-- **Sancak'ta Sur Bekçisi (<<D.g('banner','sur')>>) ve Alazcı (<<D.g('banner','alaz')>>) önde.** Ağu Ustası en geride (<<D.g('banner','agu')>>).
-- **Zırh Yaran ve Ağu Ustası iki kipte de ortalamanın altında.** Düelloda ikisi de güçlü; takımda bu güç kayboluyor.
+- **Alazcı fazla güçlü:** Anıt <<D.g('anit','alaz')>>, Sancak <<D.g('banner','alaz')>>. İki kipte de birinci.
+- **Ağu Ustası fazla zayıf:** Anıt <<D.g('anit','agu')>>, Sancak <<D.g('banner','agu')>>. İki kipte de sonuncu.
+- **Öbür altı uzmanlık <<D.arasi()>> arasında.** Çarpan açıkken aynı altısı <<D.arasi(True)>> arasındaydı.
 
 ### Takımda Şifacı olmalı mı?
 
 {{DORTSIFACI}}
 
-- **Anıt'ta şifacısız takım biraz önde.** Şifacı anıta verilen hasarın yalnız <<D.ist('anit','otaci','anit')>>'ini veriyor; akıllı oyuncularla anıt ortalama 9 rauntta yıkılıyor.
-- **Bu, oyun tarzına bağlı.** Takımlar anıta koşmak yerine önce rakibi öldürmeye oynarsa şifacılı takım <<D.duysif('m6')>> kazanıyor.
-- **Sancak'ta Şifacı işe yarıyor:** iyi normal donanımda <<D.sfa('banner','iyi')>>. Eşsiz +9'da fark kalmıyor (<<D.sfa('banner','ust')>>).
-- **Sancak'ta Sv 56'dan sonra Büyübozan, Otacı'dan iyi** (doğrudan karşılaşmada Sv 65'te <<D.ik('banner','bozan','otaci',None,65)>>). Resurrection ile savaş başına ortalama <<D.dirilt(56)>> arkadaşını diriltiyor.
-- **Şifacının yetenek seçimi çok önemli.** Oyunun otomatik seçimi iyileştirmeyi zayıf bırakıyor: Sv 26'da 180, Sv 46'da 240 can iyileştiren yeteneği kuşanıyor. Puanı Şifa ağacına verip Toplu Şifa ve Tam Şifa kuşanınca aynı takım Sv 36'da %88–92, Sv 46'da %77–88 kazandı.
+- **Sancak'ta evet:** şifacılı takım <<D.sfa('banner')>> kazanıyor. Eşsiz +9'da fark küçülüyor (<<D.sfa('banner','ust')>>).
+- **Anıt'ta şifacısız takım önde:** şifacılı takım <<D.sfa('anit')>> kazanıyor. Şifacı anıta verilen hasarın yalnız <<D.ist('anit','otaci','anit')>>'ini veriyor; anıt ortalama 9 rauntta yıkılıyor.
+- **Anıt sonucu oyun tarzına bağlı.** Takımlar anıta koşmak yerine önce rakibi öldürmeye oynarsa şifacılı takım <<D.duysif('m6')>> kazanıyor.
+- **Sancak'ta Sv 56'dan sonra Büyübozan daha iyi seçim** (Otacı'ya karşı Sv 65'te <<D.ik('banner','bozan','otaci',None,65)>>). Resurrection ile savaş başına ortalama <<D.dirilt(56)>> arkadaşını diriltiyor.
+- **Şifacının yetenek seçimi çok önemli.** Oyunun otomatik seçimi iyileştirmeyi zayıf bırakıyor: Sv 26'da 180, Sv 46'da 240 can iyileştiren yeteneği kuşanıyor. Puanı Şifa ağacına verip Toplu Şifa ve Tam Şifa kuşanınca aynı takım çok daha sık kazandı (çarpansız denemede Anıt'ta %56–92, Sancak'ta %69–96).
 
 ### Aynı sınıfın iki uzmanlığı
 
 {{DORTIKILI}}
 
-> Her sınıftan bir karakter. Biri takımında ilkini, öbürü ikincisini oynatınca ilkinin payı. Toplamlarda ±2–3, seviyelerde ±5 puan.
+> Gizli çarpan kapalı, her sınıftan bir karakter. Biri takımında ilkini, öbürü ikincisini oynatınca ilkinin payı. Toplamlarda ±2–3, seviyelerde ±5 puan.
 
-- **Savaşçıda Sur, Yaran'dan iyi:** Anıt'ta <<D.ik('anit','sur','yaran')>>, Sancak'ta <<D.ik('banner','sur','yaran')>>. En büyük fark Anıt Sv 36'da (<<D.ik('anit','sur','yaran',None,36)>>).
-- **Büyücüde kip belirliyor:** Anıt'ta Boran (<<D.ik('anit','boran','alaz')>>), Sancak'ta Alazcı (<<D.ik('banner','alaz','boran')>>).
-- **Haydutta seviye belirliyor:** Anıt'ta Sv 26–36'da Ağu, Sv 46–56'da Nişancı iyi. Sv 65'te Anıt'ta eşitler, Sancak'ta Ağu önde.
+- **Savaşçı dengeye en yakın:** Anıt'ta Sur önde (<<D.ik('anit','sur','yaran')>>), Sancak'ta eşitler (<<D.ik('banner','sur','yaran')>>).
+- **Haydutta Nişancı önde:** Ağu, Anıt'ta <<D.ik('anit','agu','nisanci')>>, Sancak'ta <<D.ik('banner','agu','nisanci')>> kazanıyor. Tek istisna Anıt Sv 26 (<<D.ik('anit','agu','nisanci',None,26)>>).
+- **Büyücüde Alazcı önde:** Anıt'ta <<D.ik('anit','alaz','boran')>>, Sancak'ta <<D.ik('banner','alaz','boran')>>.
 
 ### En iyi ve en kötü takımlar
 
 {{DORTTAKIM}}
 
-> Her sınıftan bir karakter, 16 olası takım. ±4–6 puan.
+> Gizli çarpan kapalı, her sınıftan bir karakter, 16 olası takım. ±4–6 puan.
 
 ### Gizli takım çarpanı
 
-Sancak ve Anıt başlarken oyun her karakterin canını, saldırısını ve büyüsünü uzmanlığına göre gizlice çarpıyor. Örneğin Anıt'ta Sv 45'te Boran 1,23, Alazcı 0,82, Sur 1,13. Otacı ile Büyübozan'ın çarpanı yok. Aynı savaşlar çarpan kapatılarak tekrar koşuldu (yalnız ölçüm kopyasında, iyi normal donanım):
+**Neden var?** Oyunun kodundaki nota göre 30 Kasım–1 Aralık 2026'da kondu. Amaç, aynı sınıfın iki uzmanlığını birbirine karşı %45–55'e getirmekti. O günkü ölçümde Alazcı güçlü, Boran zayıf kaldığı için biri kısıldı, öbürü şişirildi; Sur–Yaran ve Ağu–Nişancı için de aynısı yapıldı. Sonra yetenekler ve eşyalar değişti, çarpanlar değişmedi.
+
+**Nasıl çalışıyor?** Sancak ve Anıt başlarken her karakterin canı, saldırısı ve büyüsü çarpılıyor. Örneğin Anıt'ta Sv 45'te Boran 1,23, Alazcı 0,82, Sur 1,13. Otacı ile Büyübozan'ın çarpanı yok. Sancak'ta Sur'a eşyasına göre ikinci bir çarpan daha var.
 
 {{DORTCARPAN}}
 
 {{DORTCARPIKI}}
 
-> Çarpansız sütunlar ±4–6 puan.
+> Aynı 16.000 savaş, aynı takımlar ve tohumlar; bir çarpan açık (oyunun bugünkü hâli), bir kapalı.
 
-- **Anıt'taki Büyücü sıralamasını bu çarpan ters çeviriyor.** Kapatılınca Boran <<D.g('anit','boran','iyi')>>'den <<D.c('anit','boran')>>'a iniyor, Alazcı <<D.g('anit','alaz','iyi')>>'den <<D.c('anit','alaz')>>'a çıkıyor.
-- **Sancak'taki savaşçı farkını da o açıyor.** Kapatılınca Sur <<D.g('banner','sur','iyi')>>'ten <<D.c('banner','sur')>>'e iniyor, Zırh Yaran <<D.g('banner','yaran','iyi')>>'dan <<D.c('banner','yaran')>>'e çıkıyor; ikisi eşitleniyor.
-- **Ama çarpanı kapatmak tek başına yetmez.** O zaman Alazcı iki kipte de fazla güçlü (<<D.c('anit','alaz')>> ve <<D.c('banner','alaz')>>), Ağu fazla zayıf (<<D.c('anit','agu')>> ve <<D.c('banner','agu')>>) kalıyor.
+- **Anıt'ta Boran'ı birinci yapan çarpan:** açıkken <<D.c('anit','boran')>>, kapalıyken <<D.g('anit','boran')>>.
+- **Sancak'ta Sur'u birinci, Zırh Yaran'ı zayıf yapan da o:** Sur <<D.c('banner','sur')>> → <<D.g('banner','sur')>>, Zırh Yaran <<D.c('banner','yaran')>> → <<D.g('banner','yaran')>>.
+- **Çarpan Ağu'yu biraz ayakta tutuyordu:** kapanınca Sancak'ta <<D.c('banner','agu')>>'ten <<D.g('banner','agu')>>'ye iniyor.
+- **Çarpanı kaldırmak dengeyi biraz iyileştiriyor.** Uzmanlıkların %50'den ortalama uzaklığı Anıt'ta <<D.uzak('anit',True)>> puandan <<D.uzak('anit')>>'a, Sancak'ta <<D.uzak('banner',True)>>'dan <<D.uzak('banner')>>'e iniyor. Geriye düzeltilecek iki uzmanlık kalıyor: Alazcı ve Ağu.
 
 ### Sınıf sınıf
 
@@ -283,61 +298,62 @@ Sancak ve Anıt başlarken oyun her karakterin canını, saldırısını ve büy
 
 > Yanık, zehir ve kanama hasarı bu paylara katılmadı. Sancak üç nokta sürdüğü için bir karakter birden çok kez ölebilir.
 
+Bu başlıktaki bütün sayılar gizli çarpan kapalıyken ölçüldü; parantez içindeki "açıkken" oyunun bugünkü hâlidir.
+
 #### Savaşçı: Sur Bekçisi (tank)
 
-- **Anıt <<D.g('anit','sur')>> (belirsiz), Sancak <<D.g('banner','sur')>>.** Sancak'ın en güçlüsü; eşsiz +9'da <<D.g('banner','sur','ust')>>.
-- **Seviye:** Anıt'ta Sv 26–36'da çok iyi (<<D.g('anit','sur',None,26)>>, <<D.g('anit','sur',None,36)>>), Sv 46'da dibe iniyor (<<D.g('anit','sur',None,46)>>). Sancak'ta seviyeyle güçleniyor: <<D.g('banner','sur',None,46)>> → <<D.g('banner','sur',None,65)>>.
-- **Oyunu:** az hasar verir (Sancak'ta takım hasarının <<D.ist('banner','sur','hasar')>>'u) ama kolay ölmez: Sancak'ta savaş başına <<D.ist('banner','sur','olum')>> ölüm, Alazcı'da <<D.ist('banner','alaz','olum')>>. En çok Bağlama, Şok Dalgası ve Kışkırtma'yı kullandı.
-- **En iyi eşleri:** Anıt'ta <<D.esl('anit','sur',0)>>, Sancak'ta <<D.esl('banner','sur',0)>> ve <<D.esl('banner','sur',1)>>.
+- **Anıt <<D.g('anit','sur')>> (açıkken <<D.c('anit','sur')>>), Sancak <<D.g('banner','sur')>> (açıkken <<D.c('banner','sur')>>).** Çarpansız dengeye yakın.
+- **Seviye:** Anıt'ta Sv 26'da çok iyi (<<D.g('anit','sur',None,26)>>), Sv 46'da en kötü (<<D.g('anit','sur',None,46)>>). Sancak'ta en iyi yeri Sv 56 (<<D.g('banner','sur',None,56)>>).
+- **Oyunu:** az hasar verir (Sancak'ta takım hasarının <<D.ist('banner','sur','hasar')>>'si). En çok Bağlama, Kılıç Darbesi ve Kışkırtma'yı kullandı. Çarpanı gidince Sancak'ta daha kolay ölüyor (savaş başına 0,6 → <<D.ist('banner','sur','olum')>>).
+- **En iyi eşi:** Anıt'ta <<D.esl('anit','sur',0)>>, Sancak'ta <<D.esl('banner','sur',0)>>.
 
 #### Savaşçı: Zırh Yaran (balta)
 
-- **Anıt <<D.g('anit','yaran')>>, Sancak <<D.g('banner','yaran')>>.** Düellonun en güçlülerinden, takımda ortalamanın altında.
-- **Seviye:** Anıt'ta tek iyi yeri Sv 56'da eşsiz +9 (<<D.g('anit','yaran','ust',56)>>). En kötü yeri Sv 36 (<<D.g('anit','yaran',None,36)>>).
-- **Oyunu:** anıta hasarda en iyilerden (takımın <<D.ist('anit','yaran','anit')>>'ü), rakibe hasarda geride (<<D.ist('anit','yaran','hasar')>>). Kullandığı bütün vuruşlar tek hedefe.
-- **Zayıf yanı:** karşısında Anıt'ta Boran, Sancak'ta Sur varsa takımı yalnız <<D.rkp('anit','yaran',-1)[-5:].strip(' ()')>> ve <<D.rkp('banner','yaran',-1)[-5:].strip(' ()')>> kazanıyor.
+- **Anıt <<D.g('anit','yaran')>> (açıkken <<D.c('anit','yaran')>>), Sancak <<D.g('banner','yaran')>> (açıkken <<D.c('banner','yaran')>>).** Çarpanın en çok ezdiği uzmanlıklardan; kapanınca Sancak'ın iyilerinden oluyor.
+- **Seviye:** Anıt'ta Sv 26–36'da zayıf (<<D.g('anit','yaran',None,26)>>), Sv 46'dan sonra dengede (<<D.g('anit','yaran',None,46)>>). Sancak'ta en iyi yeri Sv 46 (<<D.g('banner','yaran',None,46)>>).
+- **Donanım:** eşsiz +9 ona yarıyor (Sancak <<D.g('banner','yaran','iyi')>> → <<D.g('banner','yaran','ust')>>).
+- **Oyunu:** Sancak'ta takım hasarında ve öldürmede birinci (<<D.ist('banner','yaran','hasar')>>, savaş başına <<D.ist('banner','yaran','oldurme')>> öldürme). Bütün vuruşları tek hedefe; en çok Kılıç Dansı ve Kılıç Halesi.
 
 #### Haydut: Ağu Ustası (hançer)
 
-- **Anıt <<D.g('anit','agu')>>, Sancak <<D.g('banner','agu')>>.** İki kip birlikte en zayıf uzmanlık.
-- **Seviye:** yalnız Anıt Sv 26'da güçlü (<<D.g('anit','agu',None,26)>>). Sv 56'da Anıt'ta <<D.g('anit','agu',None,56)>>, Sancak'ta <<D.g('banner','agu',None,56)>>. Sv 65'te toparlanıyor (<<D.g('anit','agu',None,65)>> ve <<D.g('banner','agu',None,65)>>).
-- **Oyunu:** anıta iyi vurur (<<D.ist('anit','agu','anit')>>), rakibe hasarı saldırgan uzmanlıkların en düşüğü (Anıt <<D.ist('anit','agu','hasar')>>, Sancak <<D.ist('banner','agu','hasar')>>). Bütün vuruşları tek hedefe.
-- **En iyi eşi:** Anıt'ta Boran, Sancak'ta Sur.
+- **Anıt <<D.g('anit','agu')>> (açıkken <<D.c('anit','agu')>>), Sancak <<D.g('banner','agu')>> (açıkken <<D.c('banner','agu')>>).** İki kipte de en zayıf uzmanlık; çarpan bu zayıflığın bir kısmını gizliyordu.
+- **Seviye:** yalnız Anıt Sv 26'da iyi (<<D.g('anit','agu',None,26)>>). Sv 36'dan sonra Anıt'ta <<D.g('anit','agu',None,36)>>–<<D.g('anit','agu',None,65)[1:]>>, Sancak'ta <<D.g('banner','agu',None,56)>>–<<D.g('banner','agu',None,65)[1:]>>.
+- **Donanım:** eşsiz +9 durumu kötüleştiriyor (Sancak <<D.g('banner','agu','iyi')>> → <<D.g('banner','agu','ust')>>).
+- **Oyunu:** anıta iyi vurur (<<D.ist('anit','agu','anit')>>), rakibe hasarı saldırgan uzmanlıklar arasında çok düşük (Anıt <<D.ist('anit','agu','hasar')>>, Sancak <<D.ist('banner','agu','hasar')>>). Bütün vuruşları tek hedefe; en çok Ölümcül Saplama ve Kanlı Pençe.
 
 #### Haydut: Keskin Nişancı (yay)
 
-- **Anıt <<D.g('anit','nisanci')>>, Sancak <<D.g('banner','nisanci')>>.** Ortalamaya en yakın uzmanlıklardan.
-- **Seviye:** en iyi yeri Sv 56 (Anıt <<D.g('anit','nisanci',None,56)>>). Sv 65'te iki kipte de düşüyor (<<D.g('anit','nisanci',None,65)>> ve <<D.g('banner','nisanci',None,65)>>).
-- **Oyunu:** hasarını rakip ile anıt arasında dengeli bölüyor (Anıt'ta <<D.ist('anit','nisanci','hasar')>> ve <<D.ist('anit','nisanci','anit')>>). En çok Patlayıcı Ok ve Engerek Oku'nu kullandı.
-- **En iyi takımların ikisinde de var:** Anıt'ın ve Sancak'ın birinci takımında haydut Nişancı.
+- **Anıt <<D.g('anit','nisanci')>> (açıkken <<D.c('anit','nisanci')>>), Sancak <<D.g('banner','nisanci')>> (açıkken <<D.c('banner','nisanci')>>).** Dengeye yakın, biraz iyi tarafta.
+- **Seviye:** en iyi yeri Anıt Sv 36 (<<D.g('anit','nisanci',None,36)>>), en kötü yeri Anıt Sv 26 (<<D.g('anit','nisanci',None,26)>>). Açıkken Sv 65'te gördüğümüz düşüş çarpandandı; kapanınca Sancak Sv 65'te <<D.g('banner','nisanci',None,65)>>.
+- **Oyunu:** hasarını rakip ile anıt arasında dengeli bölüyor (<<D.ist('anit','nisanci','hasar')>> ve <<D.ist('anit','nisanci','anit')>>). En çok Patlayıcı Ok ve Engerek Oku.
+- **En iyi takımların hepsinde o var:** iki kipte de ilk üç takımın haydudu Nişancı.
 
 #### Şifacı: Otacı (güçlendirici)
 
-- **Anıt <<D.g('anit','otaci')>> (belirsiz), Sancak <<D.g('banner','otaci')>>.** Şifacısız takıma karşı Anıt'ta <<D.sfa('anit',None,{'otaci'})>>, Sancak'ta <<D.sfa('banner',None,{'otaci'})>>.
-- **Seviye:** Sv 36–46'da iyi (Anıt <<D.g('anit','otaci',None,36)>> ve <<D.g('anit','otaci',None,46)>>, Sancak Sv 46 <<D.g('banner','otaci',None,46)>>). Sv 26'da çok zayıf (<<D.g('anit','otaci',None,26)>>).
-- **Donanım:** herkes eşsiz +9 giyince değeri düşüyor; Sancak'ta <<D.g('banner','otaci','iyi')>> → <<D.g('banner','otaci','ust')>>.
-- **Oyunu:** en çok iyileştiren o. Sancak'ta savaş boyunca takımın toplam canının iki katı kadar iyileştiriyor, ama hasarı yok denecek kadar az.
+- **Anıt <<D.g('anit','otaci')>>, Sancak <<D.g('banner','otaci')>>.** Kendi çarpanı yok; açıkken <<D.c('anit','otaci')>> ve <<D.c('banner','otaci')>>.
+- **Seviye:** Anıt'ta en iyi yeri Sv 36 (<<D.g('anit','otaci',None,36)>>), en kötü yeri Sv 26 (<<D.g('anit','otaci',None,26)>>). Sancak'ta Sv 46'da iyi (<<D.g('banner','otaci',None,46)>>).
+- **Donanım:** herkes eşsiz +9 giyince değeri düşüyor (Sancak <<D.g('banner','otaci','iyi')>> → <<D.g('banner','otaci','ust')>>).
+- **Oyunu:** en çok iyileştiren o. Hasarı yok denecek kadar az.
 
 #### Şifacı: Büyübozan (zayıflatıcı)
 
-- **Anıt <<D.g('anit','bozan')>> (belirsiz), Sancak <<D.g('banner','bozan')>>.** Sancak'ta seçilecek Şifacı bu.
+- **Anıt <<D.g('anit','bozan')>>, Sancak <<D.g('banner','bozan')>>.** Kendi çarpanı yok; açıkken <<D.c('anit','bozan')>> ve <<D.c('banner','bozan')>>.
 - **Seviye:** Sancak'ta seviyeyle güçleniyor (<<D.g('banner','bozan',None,46)>> → <<D.g('banner','bozan',None,65)>>); Sv 56 ve 65'te Resurrection kuşanıyor.
-- **Donanım:** Otacı'nın tersine eşsiz donanımda da işe yarıyor (Sancak <<D.g('banner','bozan','iyi')>> → <<D.g('banner','bozan','ust')>>).
-- **Anıt'ta** Otacı'yla aralarında az fark var (doğrudan karşılaşmada <<D.ik('anit','bozan','otaci')>>).
+- **Donanım:** Sancak'ta eşsiz +9'da da değerini koruyor (<<D.g('banner','bozan','iyi')>> → <<D.g('banner','bozan','ust')>>).
 
 #### Büyücü: Alazcı (ateş)
 
-- **Anıt <<D.g('anit','alaz')>>, Sancak <<D.g('banner','alaz')>>.** Çarpan kapatılınca Anıt'ta da en güçlü: <<D.c('anit','alaz')>>.
-- **Seviye:** Sancak'ta Sv 46'da en iyi (<<D.g('banner','alaz',None,46)>>), Sv 65'e doğru düşüyor (<<D.g('banner','alaz',None,65)>>).
-- **Donanım:** Sancak'ta eşsiz +9'da geriliyor (<<D.g('banner','alaz','iyi')>> → <<D.g('banner','alaz','ust')>>).
-- **Oyunu:** rakibe hasarda iki kipte de en iyilerden (Anıt'ta takımın <<D.ist('anit','alaz','hasar')>>'i, Sancak'ta <<D.ist('banner','alaz','hasar')>>'i). Anıt'ta en çok ölen o (savaş başına <<D.ist('anit','alaz','olum')>>; öbürlerinde en çok <<D.ist('anit','boran','olum')>>). En çok Göktaşı Düşüşü'nü kullandı.
+- **Anıt <<D.g('anit','alaz')>> (açıkken <<D.c('anit','alaz')>>), Sancak <<D.g('banner','alaz')>> (açıkken <<D.c('banner','alaz')>>).** Çarpan onu Anıt'ta bastırıyordu; kapanınca iki kipte de birinci.
+- **Seviye:** Anıt'ta her seviyede %60'ın üstünde, en çok Sv 46'da (<<D.g('anit','alaz',None,46)>>). Sancak'ta <<D.g('banner','alaz',None,56)>>–<<D.g('banner','alaz',None,46)[1:]>>.
+- **Donanım:** eşsiz +9'da avantajı azalıyor (Sancak <<D.g('banner','alaz','iyi')>> → <<D.g('banner','alaz','ust')>>).
+- **Oyunu:** Anıt'ta takımın rakibe hasarının yarısından çoğu onun (<<D.ist('anit','alaz','hasar')>>). Hamlelerinin yaklaşık yarısı birden çok kişiye; en çok Göktaşı Düşüşü ve Alev Halkası. Çabuk ölüyor (Sancak'ta savaş başına <<D.ist('banner','alaz','olum')>>).
 
 #### Büyücü: Boran Bilgesi (yıldırım)
 
-- **Anıt <<D.g('anit','boran')>>, Sancak <<D.g('banner','boran')>>.** Anıt'ın en güçlüsü, Sancak'ta ortalamanın altında. Düelloda ise en zayıf uzmanlık.
-- **Seviye:** Anıt'ta her seviyede üstün (<<D.g('anit','boran',None,26)>>–<<D.g('anit','boran',None,65)[1:]>>). Sancak'ta hiçbir seviyede %50'ye ulaşamıyor.
-- **Oyunu:** Anıt'ta hem rakibe hem anıta en çok vuran o (takım hasarının <<D.ist('anit','boran','hasar')>>'si ve <<D.ist('anit','boran','anit')>>'sı). Hamlelerinin yarısı birden çok kişiye: Yıldırım Halkası ve Zincir Yıldırım. Sancak'ta en çok ölen de o (<<D.ist('banner','boran','olum')>>).
-- **Sebep:** üstünlüğünün büyük kısmı gizli çarpandan. Çarpansız Anıt'ta da ortalamanın üstünde (<<D.c('anit','boran')>>), ama Alazcı'nın gerisinde.
+- **Anıt <<D.g('anit','boran')>> (açıkken <<D.c('anit','boran')>>), Sancak <<D.g('banner','boran')>> (açıkken <<D.c('banner','boran')>>).** Anıt'taki büyük üstünlüğü çarpandandı; kapanınca biraz iyi seviyeye iniyor.
+- **Seviye:** Anıt'ta en iyi yeri Sv 65 (<<D.g('anit','boran',None,65)>>). Sancak'ta her seviyede <<D.g('banner','boran',None,65)>>–<<D.g('banner','boran',None,46)[1:]>>.
+- **Oyunu:** çok kişiye vuruyor (Anıt'ta takım hasarının <<D.ist('anit','boran','hasar')>>'ü), en çok Zincir Yıldırım ve Yıldırım Halkası. Sancak'ta en çok ölen o (<<D.ist('banner','boran','olum')>>).
+- **Alazcı'yla karşılaştırınca:** aynı takımda onun yerine Alazcı olunca Anıt'ta <<D.ik('anit','alaz','boran')>>, Sancak'ta <<D.ik('banner','alaz','boran')>> kazanılıyor.
 
 ### Kullanılan yetenekler
 
@@ -350,11 +366,12 @@ Burada yazmayan uzmanlık ve seviyelerde oyunun otomatik seçimi kullanıldı. A
 
 {{DORTTARZ}}
 
-> Oyun tarzı ve yetenek seçimi değişince sonuç ne kadar oynuyor? Sütun başına 600–1.000 savaş, ±5–8 puan (şifacı satırında ±10'a kadar). Son sütunda oyuncunun iyileştirmeye verdiği değer de biraz farklıydı; farkın hepsi yetenek seçiminden olmayabilir.
+> Gizli çarpan kapalı. Oyun tarzı ve yetenek seçimi değişince sonuç ne kadar oynuyor? Sütun başına 600–1.000 savaş, ±5–8 puan (şifacı satırında ±10'a kadar).
 
-- **Sağlam:** Boran'ın Anıt'taki üstünlüğü, Zırh Yaran ile Ağu'nun Anıt'ta ortalamanın altında kalması.
-- **Belirsiz:** Anıt'ta Otacı, Büyübozan ve Sur. Yerleri oyun tarzına göre değişiyor (Otacı <<D.aralik('otaci')>>, Büyübozan <<D.aralik('bozan')>>, Sur <<D.aralik('sur')>>); bu üçünün Anıt sayısına tek başına güvenme.
-- Hamleleri birkaç tur ileri hesaplayan daha ağır bir oyuncu da denendi; bundan iyi oynamadı (120 savaşta %42).
+- **Sağlam:** Alazcı'nın fazla güçlü (<<D.aralik('alaz')>>), Ağu'nun fazla zayıf olması (<<D.aralik('agu')>>). Hangi tarzla oynanırsa oynansın değişmiyor.
+- **Tarza bağlı:** Anıt'ta Boran (<<D.aralik('boran')>>), Büyübozan (<<D.aralik('bozan')>>) ve Otacı (<<D.aralik('otaci')>>). Bu üçünün Anıt sayısını kesin sayma.
+- **Otomatik yetenek seçimi yalnız Şifacı'yı bozuyor:** Otacı <<D.duyana('otaci')>>'den <<D.duy('otokit','otaci')>>'e, şifacılı takım <<D.duysif('ana')>>'den <<D.duysif('otokit')>>'ye düşüyor.
+- Çarpan açıkken, hamleleri birkaç tur ileri hesaplayan daha ağır bir oyuncu da denendi; bundan iyi oynamadı (120 savaşta %42).
 - Gerçek oyuncular konuşarak ortak hedef seçer; bu ölçülemez.
 
 ## PvE: tek başına
@@ -435,7 +452,7 @@ Burada yazmayan uzmanlık ve seviyelerde oyunun otomatik seçimi kullanıldı. A
 Hiçbiri uygulanmadı.
 
 1. **Uzmanlık eşleşmesi tablosunun Sv 19–20 ve Sv 62–63 sıçramalarını gider.** Nişancı ile Alazcı'nın tek seviyede dönmesini bu çözer. Sv 12–30 arası hançer artışını da birlikte ele al; Ağu Sv 14–19'da onun yüzünden fazla güçlü.
-2. **Anıt ve Sancak'taki gizli takım çarpanını yeniden ayarla.** Anıt'ta Boran'ı Alazcı'nın önüne geçiren, Sancak'ta Sur'u güçlü ve Zırh Yaran'ı zayıf yapan o. Kapatmak yetmez; Alazcı biraz kısılmalı, Ağu güçlenmeli. Boran'ın düellodaki zayıflığı ayrı bir iş: onun için tek hedefe vuran yeteneklerini güçlendir, birden çok kişiye vuranlara dokunma. Şifacıların otomatik yetenek seçimini de iyileştirme ağırlıklı yap; yapay Şifacılar ve otomatik seçimi kullanan oyuncular bugün zayıf kalıyor.
+2. **Anıt ve Sancak'taki gizli takım çarpanını kaldır, sonra yalnız Alazcı ile Ağu'yu düzelt.** Çarpansız ölçümde öbür altı uzmanlık <<D.arasi()>> arasında; Alazcı'nın birden çok kişiye vuran yetenekleri biraz kısılmalı, Ağu güçlenmeli. Bu, gizli sayılar yerine oyuncunun gördüğü yetenek değerleriyle yapılabilir. Boran'ın düellodaki zayıflığı ayrı bir iş. Şifacıların otomatik yetenek seçimini de iyileştirme ağırlıklı yap; yapay Şifacılar ve otomatik seçimi kullanan oyuncular bugün zayıf kalıyor.
 3. **Eşsiz asaları güçlendir.** Büyücü eşsiz silah bulunca öbür sınıflar kadar güçlenmiyor.
 4. **Eşya ve yetenek düzenlemen bitince gizli çarpanın tamamını baştan ayarla.** Sıçramalar hemen giderilebilir, ama uzmanlıklar arası ince ayar şimdi boşa gider: her eşya değişikliği dengeyi kaydırıyor.
 5. **Çetin, Yaman ve Kule'yi eşsiz donanıma göre sertleştir.**
