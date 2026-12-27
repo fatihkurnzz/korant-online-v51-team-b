@@ -1,0 +1,48 @@
+aday_c1a - 0 4 dnpve 6 _ana TO=9000 ONERI=@hucum:0.75,@yay:0.75,@ates:0.65,@hancer:1.1,p_k1:2,p_k3:2,p_basic:2
+aday_c1a - 1 4 dnpve 6 _ana TO=9000 ONERI=@hucum:0.75,@yay:0.75,@ates:0.65,@hancer:1.1,p_k1:2,p_k3:2,p_basic:2
+aday_c1a - 2 4 dnpve 6 _ana TO=9000 ONERI=@hucum:0.75,@yay:0.75,@ates:0.65,@hancer:1.1,p_k1:2,p_k3:2,p_basic:2
+aday_c1a - 3 4 dnpve 6 _ana TO=9000 ONERI=@hucum:0.75,@yay:0.75,@ates:0.65,@hancer:1.1,p_k1:2,p_k3:2,p_basic:2
+aday_c1a - 0 4 dnpve 18 _zor ZOR=1 TO=9000 ONERI=@hucum:0.75,@yay:0.75,@ates:0.65,@hancer:1.1,p_k1:2,p_k3:2,p_basic:2
+aday_c1a - 1 4 dnpve 18 _zor ZOR=1 TO=9000 ONERI=@hucum:0.75,@yay:0.75,@ates:0.65,@hancer:1.1,p_k1:2,p_k3:2,p_basic:2
+aday_c1a - 2 4 dnpve 18 _zor ZOR=1 TO=9000 ONERI=@hucum:0.75,@yay:0.75,@ates:0.65,@hancer:1.1,p_k1:2,p_k3:2,p_basic:2
+aday_c1a - 3 4 dnpve 18 _zor ZOR=1 TO=9000 ONERI=@hucum:0.75,@yay:0.75,@ates:0.65,@hancer:1.1,p_k1:2,p_k3:2,p_basic:2
+aday_c1 hepsi 0 8 dnpvp 8 _ana TO=9000 ONERI=@hucum:0.75,@yay:0.75,@ates:0.65,@hancer:1.1,p_k1:2,p_k3:2,p_basic:2
+aday_c1 hepsi 1 8 dnpvp 8 _ana TO=9000 ONERI=@hucum:0.75,@yay:0.75,@ates:0.65,@hancer:1.1,p_k1:2,p_k3:2,p_basic:2
+aday_c1 hepsi 2 8 dnpvp 8 _ana TO=9000 ONERI=@hucum:0.75,@yay:0.75,@ates:0.65,@hancer:1.1,p_k1:2,p_k3:2,p_basic:2
+aday_c1 hepsi 3 8 dnpvp 8 _ana TO=9000 ONERI=@hucum:0.75,@yay:0.75,@ates:0.65,@hancer:1.1,p_k1:2,p_k3:2,p_basic:2
+aday_c1 hepsi 4 8 dnpvp 8 _ana TO=9000 ONERI=@hucum:0.75,@yay:0.75,@ates:0.65,@hancer:1.1,p_k1:2,p_k3:2,p_basic:2
+aday_c1 hepsi 5 8 dnpvp 8 _ana TO=9000 ONERI=@hucum:0.75,@yay:0.75,@ates:0.65,@hancer:1.1,p_k1:2,p_k3:2,p_basic:2
+aday_c1 hepsi 6 8 dnpvp 8 _ana TO=9000 ONERI=@hucum:0.75,@yay:0.75,@ates:0.65,@hancer:1.1,p_k1:2,p_k3:2,p_basic:2
+aday_c1 hepsi 7 8 dnpvp 8 _ana TO=9000 ONERI=@hucum:0.75,@yay:0.75,@ates:0.65,@hancer:1.1,p_k1:2,p_k3:2,p_basic:2
+aday_c1 hepsi 0 4 dnpvp 4 _ara DB=iyi,essiz,ust DL=12,19,29,39,49,52,59,60,62 TO=9000 ONERI=@hucum:0.75,@yay:0.75,@ates:0.65,@hancer:1.1,p_k1:2,p_k3:2,p_basic:2
+aday_c1 hepsi 1 4 dnpvp 4 _ara DB=iyi,essiz,ust DL=12,19,29,39,49,52,59,60,62 TO=9000 ONERI=@hucum:0.75,@yay:0.75,@ates:0.65,@hancer:1.1,p_k1:2,p_k3:2,p_basic:2
+aday_c1 hepsi 2 4 dnpvp 4 _ara DB=iyi,essiz,ust DL=12,19,29,39,49,52,59,60,62 TO=9000 ONERI=@hucum:0.75,@yay:0.75,@ates:0.65,@hancer:1.1,p_k1:2,p_k3:2,p_basic:2
+aday_c1 hepsi 3 4 dnpvp 4 _ara DB=iyi,essiz,ust DL=12,19,29,39,49,52,59,60,62 TO=9000 ONERI=@hucum:0.75,@yay:0.75,@ates:0.65,@hancer:1.1,p_k1:2,p_k3:2,p_basic:2
+aday_c1 hepsi 0 4 dnpvp 4 _sic DB=iyi,essiz DL=18,19,20,21,61,62,63,64 TO=9000 ONERI=@hucum:0.75,@yay:0.75,@ates:0.65,@hancer:1.1,p_k1:2,p_k3:2,p_basic:2
+aday_c1 hepsi 1 4 dnpvp 4 _sic DB=iyi,essiz DL=18,19,20,21,61,62,63,64 TO=9000 ONERI=@hucum:0.75,@yay:0.75,@ates:0.65,@hancer:1.1,p_k1:2,p_k3:2,p_basic:2
+aday_c1 hepsi 2 4 dnpvp 4 _sic DB=iyi,essiz DL=18,19,20,21,61,62,63,64 TO=9000 ONERI=@hucum:0.75,@yay:0.75,@ates:0.65,@hancer:1.1,p_k1:2,p_k3:2,p_basic:2
+aday_c1 hepsi 3 4 dnpvp 4 _sic DB=iyi,essiz DL=18,19,20,21,61,62,63,64 TO=9000 ONERI=@hucum:0.75,@yay:0.75,@ates:0.65,@hancer:1.1,p_k1:2,p_k3:2,p_basic:2
+aday_c1/anit_sinif hepsi 0 4 tana 24 KIP=anit DIZ=sinif DB=iyi,ust SV=26,36,46,56,65 KIT1=aday/secim_anit.txt TO=59000 ONERI=@hucum:0.75,@yay:0.75,@ates:0.65,@hancer:1.1,p_k1:2,p_k3:2,p_basic:2
+aday_c1/anit_sinif hepsi 1 4 tana 24 KIP=anit DIZ=sinif DB=iyi,ust SV=26,36,46,56,65 KIT1=aday/secim_anit.txt TO=59000 ONERI=@hucum:0.75,@yay:0.75,@ates:0.65,@hancer:1.1,p_k1:2,p_k3:2,p_basic:2
+aday_c1/anit_sinif hepsi 2 4 tana 24 KIP=anit DIZ=sinif DB=iyi,ust SV=26,36,46,56,65 KIT1=aday/secim_anit.txt TO=59000 ONERI=@hucum:0.75,@yay:0.75,@ates:0.65,@hancer:1.1,p_k1:2,p_k3:2,p_basic:2
+aday_c1/anit_sinif hepsi 3 4 tana 24 KIP=anit DIZ=sinif DB=iyi,ust SV=26,36,46,56,65 KIT1=aday/secim_anit.txt TO=59000 ONERI=@hucum:0.75,@yay:0.75,@ates:0.65,@hancer:1.1,p_k1:2,p_k3:2,p_basic:2
+aday_c1/anit_serbest hepsi 0 4 tana 24 KIP=anit DIZ=serbest DB=iyi,ust SV=26,36,46,56,65 KIT1=aday/secim_anit.txt TO=59000 ONERI=@hucum:0.75,@yay:0.75,@ates:0.65,@hancer:1.1,p_k1:2,p_k3:2,p_basic:2
+aday_c1/anit_serbest hepsi 1 4 tana 24 KIP=anit DIZ=serbest DB=iyi,ust SV=26,36,46,56,65 KIT1=aday/secim_anit.txt TO=59000 ONERI=@hucum:0.75,@yay:0.75,@ates:0.65,@hancer:1.1,p_k1:2,p_k3:2,p_basic:2
+aday_c1/anit_serbest hepsi 2 4 tana 24 KIP=anit DIZ=serbest DB=iyi,ust SV=26,36,46,56,65 KIT1=aday/secim_anit.txt TO=59000 ONERI=@hucum:0.75,@yay:0.75,@ates:0.65,@hancer:1.1,p_k1:2,p_k3:2,p_basic:2
+aday_c1/anit_serbest hepsi 3 4 tana 24 KIP=anit DIZ=serbest DB=iyi,ust SV=26,36,46,56,65 KIT1=aday/secim_anit.txt TO=59000 ONERI=@hucum:0.75,@yay:0.75,@ates:0.65,@hancer:1.1,p_k1:2,p_k3:2,p_basic:2
+aday_c1/banner_sinif hepsi 0 4 tana 24 KIP=banner DIZ=sinif DB=iyi,ust SV=46,56,65 KIT1=aday/secim_banner.txt TO=59000 ONERI=@hucum:0.75,@yay:0.75,@ates:0.65,@hancer:1.1,p_k1:2,p_k3:2,p_basic:2
+aday_c1/banner_sinif hepsi 1 4 tana 24 KIP=banner DIZ=sinif DB=iyi,ust SV=46,56,65 KIT1=aday/secim_banner.txt TO=59000 ONERI=@hucum:0.75,@yay:0.75,@ates:0.65,@hancer:1.1,p_k1:2,p_k3:2,p_basic:2
+aday_c1/banner_sinif hepsi 2 4 tana 24 KIP=banner DIZ=sinif DB=iyi,ust SV=46,56,65 KIT1=aday/secim_banner.txt TO=59000 ONERI=@hucum:0.75,@yay:0.75,@ates:0.65,@hancer:1.1,p_k1:2,p_k3:2,p_basic:2
+aday_c1/banner_sinif hepsi 3 4 tana 24 KIP=banner DIZ=sinif DB=iyi,ust SV=46,56,65 KIT1=aday/secim_banner.txt TO=59000 ONERI=@hucum:0.75,@yay:0.75,@ates:0.65,@hancer:1.1,p_k1:2,p_k3:2,p_basic:2
+aday_c1/banner_serbest hepsi 0 4 tana 24 KIP=banner DIZ=serbest DB=iyi,ust SV=46,56,65 KIT1=aday/secim_banner.txt TO=59000 ONERI=@hucum:0.75,@yay:0.75,@ates:0.65,@hancer:1.1,p_k1:2,p_k3:2,p_basic:2
+aday_c1/banner_serbest hepsi 1 4 tana 24 KIP=banner DIZ=serbest DB=iyi,ust SV=46,56,65 KIT1=aday/secim_banner.txt TO=59000 ONERI=@hucum:0.75,@yay:0.75,@ates:0.65,@hancer:1.1,p_k1:2,p_k3:2,p_basic:2
+aday_c1/banner_serbest hepsi 2 4 tana 24 KIP=banner DIZ=serbest DB=iyi,ust SV=46,56,65 KIT1=aday/secim_banner.txt TO=59000 ONERI=@hucum:0.75,@yay:0.75,@ates:0.65,@hancer:1.1,p_k1:2,p_k3:2,p_basic:2
+aday_c1/banner_serbest hepsi 3 4 tana 24 KIP=banner DIZ=serbest DB=iyi,ust SV=46,56,65 KIT1=aday/secim_banner.txt TO=59000 ONERI=@hucum:0.75,@yay:0.75,@ates:0.65,@hancer:1.1,p_k1:2,p_k3:2,p_basic:2
+aday_c1s sinif 0 4 dnpve 6 _ana TO=9000 ONERI=@hucum:0.75,@yay:0.75,@ates:0.65,@hancer:1.1,p_k1:2,p_k3:2,p_basic:2
+aday_c1s sinif 1 4 dnpve 6 _ana TO=9000 ONERI=@hucum:0.75,@yay:0.75,@ates:0.65,@hancer:1.1,p_k1:2,p_k3:2,p_basic:2
+aday_c1s sinif 2 4 dnpve 6 _ana TO=9000 ONERI=@hucum:0.75,@yay:0.75,@ates:0.65,@hancer:1.1,p_k1:2,p_k3:2,p_basic:2
+aday_c1s sinif 3 4 dnpve 6 _ana TO=9000 ONERI=@hucum:0.75,@yay:0.75,@ates:0.65,@hancer:1.1,p_k1:2,p_k3:2,p_basic:2
+aday_c1s sinif 0 4 dnpve 18 _zor ZOR=1 TO=9000 ONERI=@hucum:0.75,@yay:0.75,@ates:0.65,@hancer:1.1,p_k1:2,p_k3:2,p_basic:2
+aday_c1s sinif 1 4 dnpve 18 _zor ZOR=1 TO=9000 ONERI=@hucum:0.75,@yay:0.75,@ates:0.65,@hancer:1.1,p_k1:2,p_k3:2,p_basic:2
+aday_c1s sinif 2 4 dnpve 18 _zor ZOR=1 TO=9000 ONERI=@hucum:0.75,@yay:0.75,@ates:0.65,@hancer:1.1,p_k1:2,p_k3:2,p_basic:2
+aday_c1s sinif 3 4 dnpve 18 _zor ZOR=1 TO=9000 ONERI=@hucum:0.75,@yay:0.75,@ates:0.65,@hancer:1.1,p_k1:2,p_k3:2,p_basic:2

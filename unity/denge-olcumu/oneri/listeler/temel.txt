@@ -1,0 +1,178 @@
+acik - 0 12 dnpvp 12 _ana TO=5000
+acik - 1 12 dnpvp 12 _ana TO=5000
+acik - 2 12 dnpvp 12 _ana TO=5000
+acik - 3 12 dnpvp 12 _ana TO=5000
+acik - 4 12 dnpvp 12 _ana TO=5000
+acik - 5 12 dnpvp 12 _ana TO=5000
+acik - 6 12 dnpvp 12 _ana TO=5000
+acik - 7 12 dnpvp 12 _ana TO=5000
+acik - 8 12 dnpvp 12 _ana TO=5000
+acik - 9 12 dnpvp 12 _ana TO=5000
+acik - 10 12 dnpvp 12 _ana TO=5000
+acik - 11 12 dnpvp 12 _ana TO=5000
+acik - 0 6 dnpvp 6 _ara DB=iyi,essiz,ust DL=12,19,29,39,49,52,59,60,62 TO=5000
+acik - 1 6 dnpvp 6 _ara DB=iyi,essiz,ust DL=12,19,29,39,49,52,59,60,62 TO=5000
+acik - 2 6 dnpvp 6 _ara DB=iyi,essiz,ust DL=12,19,29,39,49,52,59,60,62 TO=5000
+acik - 3 6 dnpvp 6 _ara DB=iyi,essiz,ust DL=12,19,29,39,49,52,59,60,62 TO=5000
+acik - 4 6 dnpvp 6 _ara DB=iyi,essiz,ust DL=12,19,29,39,49,52,59,60,62 TO=5000
+acik - 5 6 dnpvp 6 _ara DB=iyi,essiz,ust DL=12,19,29,39,49,52,59,60,62 TO=5000
+acik - 0 4 dnpvp 6 _sic DB=iyi,essiz DL=18,19,20,21,61,62,63,64 TO=5000
+acik - 1 4 dnpvp 6 _sic DB=iyi,essiz DL=18,19,20,21,61,62,63,64 TO=5000
+acik - 2 4 dnpvp 6 _sic DB=iyi,essiz DL=18,19,20,21,61,62,63,64 TO=5000
+acik - 3 4 dnpvp 6 _sic DB=iyi,essiz DL=18,19,20,21,61,62,63,64 TO=5000
+acik/anit_sinif - 0 8 tana 40 KIP=anit DIZ=sinif DB=iyi,ust KIT1=aday/secim_anit.txt TO=50000
+acik/anit_sinif - 1 8 tana 40 KIP=anit DIZ=sinif DB=iyi,ust KIT1=aday/secim_anit.txt TO=50000
+acik/anit_sinif - 2 8 tana 40 KIP=anit DIZ=sinif DB=iyi,ust KIT1=aday/secim_anit.txt TO=50000
+acik/anit_sinif - 3 8 tana 40 KIP=anit DIZ=sinif DB=iyi,ust KIT1=aday/secim_anit.txt TO=50000
+acik/anit_sinif - 4 8 tana 40 KIP=anit DIZ=sinif DB=iyi,ust KIT1=aday/secim_anit.txt TO=50000
+acik/anit_sinif - 5 8 tana 40 KIP=anit DIZ=sinif DB=iyi,ust KIT1=aday/secim_anit.txt TO=50000
+acik/anit_sinif - 6 8 tana 40 KIP=anit DIZ=sinif DB=iyi,ust KIT1=aday/secim_anit.txt TO=50000
+acik/anit_sinif - 7 8 tana 40 KIP=anit DIZ=sinif DB=iyi,ust KIT1=aday/secim_anit.txt TO=50000
+acik/anit_serbest - 0 8 tana 40 KIP=anit DIZ=serbest DB=iyi,ust KIT1=aday/secim_anit.txt TO=50000
+acik/anit_serbest - 1 8 tana 40 KIP=anit DIZ=serbest DB=iyi,ust KIT1=aday/secim_anit.txt TO=50000
+acik/anit_serbest - 2 8 tana 40 KIP=anit DIZ=serbest DB=iyi,ust KIT1=aday/secim_anit.txt TO=50000
+acik/anit_serbest - 3 8 tana 40 KIP=anit DIZ=serbest DB=iyi,ust KIT1=aday/secim_anit.txt TO=50000
+acik/anit_serbest - 4 8 tana 40 KIP=anit DIZ=serbest DB=iyi,ust KIT1=aday/secim_anit.txt TO=50000
+acik/anit_serbest - 5 8 tana 40 KIP=anit DIZ=serbest DB=iyi,ust KIT1=aday/secim_anit.txt TO=50000
+acik/anit_serbest - 6 8 tana 40 KIP=anit DIZ=serbest DB=iyi,ust KIT1=aday/secim_anit.txt TO=50000
+acik/anit_serbest - 7 8 tana 40 KIP=anit DIZ=serbest DB=iyi,ust KIT1=aday/secim_anit.txt TO=50000
+acik/banner_sinif - 0 8 tana 40 KIP=banner DIZ=sinif DB=iyi,ust KIT1=aday/secim_banner.txt TO=50000
+acik/banner_sinif - 1 8 tana 40 KIP=banner DIZ=sinif DB=iyi,ust KIT1=aday/secim_banner.txt TO=50000
+acik/banner_sinif - 2 8 tana 40 KIP=banner DIZ=sinif DB=iyi,ust KIT1=aday/secim_banner.txt TO=50000
+acik/banner_sinif - 3 8 tana 40 KIP=banner DIZ=sinif DB=iyi,ust KIT1=aday/secim_banner.txt TO=50000
+acik/banner_sinif - 4 8 tana 40 KIP=banner DIZ=sinif DB=iyi,ust KIT1=aday/secim_banner.txt TO=50000
+acik/banner_sinif - 5 8 tana 40 KIP=banner DIZ=sinif DB=iyi,ust KIT1=aday/secim_banner.txt TO=50000
+acik/banner_sinif - 6 8 tana 40 KIP=banner DIZ=sinif DB=iyi,ust KIT1=aday/secim_banner.txt TO=50000
+acik/banner_sinif - 7 8 tana 40 KIP=banner DIZ=sinif DB=iyi,ust KIT1=aday/secim_banner.txt TO=50000
+acik/banner_serbest - 0 8 tana 40 KIP=banner DIZ=serbest DB=iyi,ust KIT1=aday/secim_banner.txt TO=50000
+acik/banner_serbest - 1 8 tana 40 KIP=banner DIZ=serbest DB=iyi,ust KIT1=aday/secim_banner.txt TO=50000
+acik/banner_serbest - 2 8 tana 40 KIP=banner DIZ=serbest DB=iyi,ust KIT1=aday/secim_banner.txt TO=50000
+acik/banner_serbest - 3 8 tana 40 KIP=banner DIZ=serbest DB=iyi,ust KIT1=aday/secim_banner.txt TO=50000
+acik/banner_serbest - 4 8 tana 40 KIP=banner DIZ=serbest DB=iyi,ust KIT1=aday/secim_banner.txt TO=50000
+acik/banner_serbest - 5 8 tana 40 KIP=banner DIZ=serbest DB=iyi,ust KIT1=aday/secim_banner.txt TO=50000
+acik/banner_serbest - 6 8 tana 40 KIP=banner DIZ=serbest DB=iyi,ust KIT1=aday/secim_banner.txt TO=50000
+acik/banner_serbest - 7 8 tana 40 KIP=banner DIZ=serbest DB=iyi,ust KIT1=aday/secim_banner.txt TO=50000
+hepsi hepsi 0 12 dnpvp 12 _ana TO=5000
+hepsi hepsi 1 12 dnpvp 12 _ana TO=5000
+hepsi hepsi 2 12 dnpvp 12 _ana TO=5000
+hepsi hepsi 3 12 dnpvp 12 _ana TO=5000
+hepsi hepsi 4 12 dnpvp 12 _ana TO=5000
+hepsi hepsi 5 12 dnpvp 12 _ana TO=5000
+hepsi hepsi 6 12 dnpvp 12 _ana TO=5000
+hepsi hepsi 7 12 dnpvp 12 _ana TO=5000
+hepsi hepsi 8 12 dnpvp 12 _ana TO=5000
+hepsi hepsi 9 12 dnpvp 12 _ana TO=5000
+hepsi hepsi 10 12 dnpvp 12 _ana TO=5000
+hepsi hepsi 11 12 dnpvp 12 _ana TO=5000
+hepsi hepsi 0 6 dnpvp 6 _ara DB=iyi,essiz,ust DL=12,19,29,39,49,52,59,60,62 TO=5000
+hepsi hepsi 1 6 dnpvp 6 _ara DB=iyi,essiz,ust DL=12,19,29,39,49,52,59,60,62 TO=5000
+hepsi hepsi 2 6 dnpvp 6 _ara DB=iyi,essiz,ust DL=12,19,29,39,49,52,59,60,62 TO=5000
+hepsi hepsi 3 6 dnpvp 6 _ara DB=iyi,essiz,ust DL=12,19,29,39,49,52,59,60,62 TO=5000
+hepsi hepsi 4 6 dnpvp 6 _ara DB=iyi,essiz,ust DL=12,19,29,39,49,52,59,60,62 TO=5000
+hepsi hepsi 5 6 dnpvp 6 _ara DB=iyi,essiz,ust DL=12,19,29,39,49,52,59,60,62 TO=5000
+hepsi hepsi 0 4 dnpvp 6 _sic DB=iyi,essiz DL=18,19,20,21,61,62,63,64 TO=5000
+hepsi hepsi 1 4 dnpvp 6 _sic DB=iyi,essiz DL=18,19,20,21,61,62,63,64 TO=5000
+hepsi hepsi 2 4 dnpvp 6 _sic DB=iyi,essiz DL=18,19,20,21,61,62,63,64 TO=5000
+hepsi hepsi 3 4 dnpvp 6 _sic DB=iyi,essiz DL=18,19,20,21,61,62,63,64 TO=5000
+hepsi/anit_sinif hepsi 0 8 tana 40 KIP=anit DIZ=sinif DB=iyi,ust KIT1=aday/secim_anit.txt TO=50000
+hepsi/anit_sinif hepsi 1 8 tana 40 KIP=anit DIZ=sinif DB=iyi,ust KIT1=aday/secim_anit.txt TO=50000
+hepsi/anit_sinif hepsi 2 8 tana 40 KIP=anit DIZ=sinif DB=iyi,ust KIT1=aday/secim_anit.txt TO=50000
+hepsi/anit_sinif hepsi 3 8 tana 40 KIP=anit DIZ=sinif DB=iyi,ust KIT1=aday/secim_anit.txt TO=50000
+hepsi/anit_sinif hepsi 4 8 tana 40 KIP=anit DIZ=sinif DB=iyi,ust KIT1=aday/secim_anit.txt TO=50000
+hepsi/anit_sinif hepsi 5 8 tana 40 KIP=anit DIZ=sinif DB=iyi,ust KIT1=aday/secim_anit.txt TO=50000
+hepsi/anit_sinif hepsi 6 8 tana 40 KIP=anit DIZ=sinif DB=iyi,ust KIT1=aday/secim_anit.txt TO=50000
+hepsi/anit_sinif hepsi 7 8 tana 40 KIP=anit DIZ=sinif DB=iyi,ust KIT1=aday/secim_anit.txt TO=50000
+hepsi/anit_serbest hepsi 0 8 tana 40 KIP=anit DIZ=serbest DB=iyi,ust KIT1=aday/secim_anit.txt TO=50000
+hepsi/anit_serbest hepsi 1 8 tana 40 KIP=anit DIZ=serbest DB=iyi,ust KIT1=aday/secim_anit.txt TO=50000
+hepsi/anit_serbest hepsi 2 8 tana 40 KIP=anit DIZ=serbest DB=iyi,ust KIT1=aday/secim_anit.txt TO=50000
+hepsi/anit_serbest hepsi 3 8 tana 40 KIP=anit DIZ=serbest DB=iyi,ust KIT1=aday/secim_anit.txt TO=50000
+hepsi/anit_serbest hepsi 4 8 tana 40 KIP=anit DIZ=serbest DB=iyi,ust KIT1=aday/secim_anit.txt TO=50000
+hepsi/anit_serbest hepsi 5 8 tana 40 KIP=anit DIZ=serbest DB=iyi,ust KIT1=aday/secim_anit.txt TO=50000
+hepsi/anit_serbest hepsi 6 8 tana 40 KIP=anit DIZ=serbest DB=iyi,ust KIT1=aday/secim_anit.txt TO=50000
+hepsi/anit_serbest hepsi 7 8 tana 40 KIP=anit DIZ=serbest DB=iyi,ust KIT1=aday/secim_anit.txt TO=50000
+hepsi/banner_sinif hepsi 0 8 tana 40 KIP=banner DIZ=sinif DB=iyi,ust KIT1=aday/secim_banner.txt TO=50000
+hepsi/banner_sinif hepsi 1 8 tana 40 KIP=banner DIZ=sinif DB=iyi,ust KIT1=aday/secim_banner.txt TO=50000
+hepsi/banner_sinif hepsi 2 8 tana 40 KIP=banner DIZ=sinif DB=iyi,ust KIT1=aday/secim_banner.txt TO=50000
+hepsi/banner_sinif hepsi 3 8 tana 40 KIP=banner DIZ=sinif DB=iyi,ust KIT1=aday/secim_banner.txt TO=50000
+hepsi/banner_sinif hepsi 4 8 tana 40 KIP=banner DIZ=sinif DB=iyi,ust KIT1=aday/secim_banner.txt TO=50000
+hepsi/banner_sinif hepsi 5 8 tana 40 KIP=banner DIZ=sinif DB=iyi,ust KIT1=aday/secim_banner.txt TO=50000
+hepsi/banner_sinif hepsi 6 8 tana 40 KIP=banner DIZ=sinif DB=iyi,ust KIT1=aday/secim_banner.txt TO=50000
+hepsi/banner_sinif hepsi 7 8 tana 40 KIP=banner DIZ=sinif DB=iyi,ust KIT1=aday/secim_banner.txt TO=50000
+hepsi/banner_serbest hepsi 0 8 tana 40 KIP=banner DIZ=serbest DB=iyi,ust KIT1=aday/secim_banner.txt TO=50000
+hepsi/banner_serbest hepsi 1 8 tana 40 KIP=banner DIZ=serbest DB=iyi,ust KIT1=aday/secim_banner.txt TO=50000
+hepsi/banner_serbest hepsi 2 8 tana 40 KIP=banner DIZ=serbest DB=iyi,ust KIT1=aday/secim_banner.txt TO=50000
+hepsi/banner_serbest hepsi 3 8 tana 40 KIP=banner DIZ=serbest DB=iyi,ust KIT1=aday/secim_banner.txt TO=50000
+hepsi/banner_serbest hepsi 4 8 tana 40 KIP=banner DIZ=serbest DB=iyi,ust KIT1=aday/secim_banner.txt TO=50000
+hepsi/banner_serbest hepsi 5 8 tana 40 KIP=banner DIZ=serbest DB=iyi,ust KIT1=aday/secim_banner.txt TO=50000
+hepsi/banner_serbest hepsi 6 8 tana 40 KIP=banner DIZ=serbest DB=iyi,ust KIT1=aday/secim_banner.txt TO=50000
+hepsi/banner_serbest hepsi 7 8 tana 40 KIP=banner DIZ=serbest DB=iyi,ust KIT1=aday/secim_banner.txt TO=50000
+acik - 0 6 dnpve 12 _ana TO=5000
+acik - 1 6 dnpve 12 _ana TO=5000
+acik - 2 6 dnpve 12 _ana TO=5000
+acik - 3 6 dnpve 12 _ana TO=5000
+acik - 4 6 dnpve 12 _ana TO=5000
+acik - 5 6 dnpve 12 _ana TO=5000
+sinif sinif 0 6 dnpve 12 _ana TO=5000
+sinif sinif 1 6 dnpve 12 _ana TO=5000
+sinif sinif 2 6 dnpve 12 _ana TO=5000
+sinif sinif 3 6 dnpve 12 _ana TO=5000
+sinif sinif 4 6 dnpve 12 _ana TO=5000
+sinif sinif 5 6 dnpve 12 _ana TO=5000
+hepsi hepsi 0 6 dnpve 12 _ana TO=5000
+hepsi hepsi 1 6 dnpve 12 _ana TO=5000
+hepsi hepsi 2 6 dnpve 12 _ana TO=5000
+hepsi hepsi 3 6 dnpve 12 _ana TO=5000
+hepsi hepsi 4 6 dnpve 12 _ana TO=5000
+hepsi hepsi 5 6 dnpve 12 _ana TO=5000
+acik - 0 6 dnpve 24 _zor ZOR=1 TO=5000
+acik - 1 6 dnpve 24 _zor ZOR=1 TO=5000
+acik - 2 6 dnpve 24 _zor ZOR=1 TO=5000
+acik - 3 6 dnpve 24 _zor ZOR=1 TO=5000
+acik - 4 6 dnpve 24 _zor ZOR=1 TO=5000
+acik - 5 6 dnpve 24 _zor ZOR=1 TO=5000
+acik - 0 4 sefer 4 0.6 orta TO=5000
+acik - 1 4 sefer 4 0.6 orta TO=5000
+acik - 2 4 sefer 4 0.6 orta TO=5000
+acik - 3 4 sefer 4 0.6 orta TO=5000
+acik - 0 4 sefer 4 0.3 zayif TO=5000
+acik - 1 4 sefer 4 0.3 zayif TO=5000
+acik - 2 4 sefer 4 0.3 zayif TO=5000
+acik - 3 4 sefer 4 0.3 zayif TO=5000
+acik - 0 4 tur1 4 0.5 corta TO=5000
+acik - 1 4 tur1 4 0.5 corta TO=5000
+acik - 2 4 tur1 4 0.5 corta TO=5000
+acik - 3 4 tur1 4 0.5 corta TO=5000
+acik - 0 4 tur2 4 1 y TO=5000
+acik - 1 4 tur2 4 1 y TO=5000
+acik - 2 4 tur2 4 1 y TO=5000
+acik - 3 4 tur2 4 1 y TO=5000
+acik - 0 4 derin 6 0.7 d TO=5000
+acik - 1 4 derin 6 0.7 d TO=5000
+acik - 2 4 derin 6 0.7 d TO=5000
+acik - 3 4 derin 6 0.7 d TO=5000
+sinif sinif 0 6 dnpve 24 _zor ZOR=1 TO=5000
+sinif sinif 1 6 dnpve 24 _zor ZOR=1 TO=5000
+sinif sinif 2 6 dnpve 24 _zor ZOR=1 TO=5000
+sinif sinif 3 6 dnpve 24 _zor ZOR=1 TO=5000
+sinif sinif 4 6 dnpve 24 _zor ZOR=1 TO=5000
+sinif sinif 5 6 dnpve 24 _zor ZOR=1 TO=5000
+sinif sinif 0 4 sefer 4 0.6 orta TO=5000
+sinif sinif 1 4 sefer 4 0.6 orta TO=5000
+sinif sinif 2 4 sefer 4 0.6 orta TO=5000
+sinif sinif 3 4 sefer 4 0.6 orta TO=5000
+sinif sinif 0 4 sefer 4 0.3 zayif TO=5000
+sinif sinif 1 4 sefer 4 0.3 zayif TO=5000
+sinif sinif 2 4 sefer 4 0.3 zayif TO=5000
+sinif sinif 3 4 sefer 4 0.3 zayif TO=5000
+sinif sinif 0 4 tur1 4 0.5 corta TO=5000
+sinif sinif 1 4 tur1 4 0.5 corta TO=5000
+sinif sinif 2 4 tur1 4 0.5 corta TO=5000
+sinif sinif 3 4 tur1 4 0.5 corta TO=5000
+sinif sinif 0 4 tur2 4 1 y TO=5000
+sinif sinif 1 4 tur2 4 1 y TO=5000
+sinif sinif 2 4 tur2 4 1 y TO=5000
+sinif sinif 3 4 tur2 4 1 y TO=5000
+sinif sinif 0 4 derin 6 0.7 d TO=5000
+sinif sinif 1 4 derin 6 0.7 d TO=5000
+sinif sinif 2 4 derin 6 0.7 d TO=5000
+sinif sinif 3 4 derin 6 0.7 d TO=5000

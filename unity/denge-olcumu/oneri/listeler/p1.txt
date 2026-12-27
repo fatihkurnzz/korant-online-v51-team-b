@@ -1,0 +1,32 @@
+p_kont - 0 4 dnpve 12 _zor ZOR=1 TO=9000 YAR=hp:1,atk:1,mag:1
+p_kont - 1 4 dnpve 12 _zor ZOR=1 TO=9000 YAR=hp:1,atk:1,mag:1
+p_kont - 2 4 dnpve 12 _zor ZOR=1 TO=9000 YAR=hp:1,atk:1,mag:1
+p_kont - 3 4 dnpve 12 _zor ZOR=1 TO=9000 YAR=hp:1,atk:1,mag:1
+p_can13 - 0 4 dnpve 12 _zor ZOR=1 TO=9000 BIRIM=mage.hp:1.3
+p_can13 - 1 4 dnpve 12 _zor ZOR=1 TO=9000 BIRIM=mage.hp:1.3
+p_can13 - 2 4 dnpve 12 _zor ZOR=1 TO=9000 BIRIM=mage.hp:1.3
+p_can13 - 3 4 dnpve 12 _zor ZOR=1 TO=9000 BIRIM=mage.hp:1.3
+p_can15 - 0 4 dnpve 12 _zor ZOR=1 TO=9000 BIRIM=mage.hp:1.5
+p_can15 - 1 4 dnpve 12 _zor ZOR=1 TO=9000 BIRIM=mage.hp:1.5
+p_can15 - 2 4 dnpve 12 _zor ZOR=1 TO=9000 BIRIM=mage.hp:1.5
+p_can15 - 3 4 dnpve 12 _zor ZOR=1 TO=9000 BIRIM=mage.hp:1.5
+p_yar13 - 0 4 dnpve 12 _zor ZOR=1 TO=9000 YAR=hp:1.3,atk:1.3,mag:1.3
+p_yar13 - 1 4 dnpve 12 _zor ZOR=1 TO=9000 YAR=hp:1.3,atk:1.3,mag:1.3
+p_yar13 - 2 4 dnpve 12 _zor ZOR=1 TO=9000 YAR=hp:1.3,atk:1.3,mag:1.3
+p_yar13 - 3 4 dnpve 12 _zor ZOR=1 TO=9000 YAR=hp:1.3,atk:1.3,mag:1.3
+p_yar16 - 0 4 dnpve 12 _zor ZOR=1 TO=9000 YAR=hp:1.6,atk:1.6,mag:1.6
+p_yar16 - 1 4 dnpve 12 _zor ZOR=1 TO=9000 YAR=hp:1.6,atk:1.6,mag:1.6
+p_yar16 - 2 4 dnpve 12 _zor ZOR=1 TO=9000 YAR=hp:1.6,atk:1.6,mag:1.6
+p_yar16 - 3 4 dnpve 12 _zor ZOR=1 TO=9000 YAR=hp:1.6,atk:1.6,mag:1.6
+p_yar20 - 0 4 dnpve 12 _zor ZOR=1 TO=9000 YAR=hp:2,atk:2,mag:2
+p_yar20 - 1 4 dnpve 12 _zor ZOR=1 TO=9000 YAR=hp:2,atk:2,mag:2
+p_yar20 - 2 4 dnpve 12 _zor ZOR=1 TO=9000 YAR=hp:2,atk:2,mag:2
+p_yar20 - 3 4 dnpve 12 _zor ZOR=1 TO=9000 YAR=hp:2,atk:2,mag:2
+p_can13d - 0 4 dnpvp 6 _ana TO=9000 BIRIM=mage.hp:1.3
+p_can13d - 1 4 dnpvp 6 _ana TO=9000 BIRIM=mage.hp:1.3
+p_can13d - 2 4 dnpvp 6 _ana TO=9000 BIRIM=mage.hp:1.3
+p_can13d - 3 4 dnpvp 6 _ana TO=9000 BIRIM=mage.hp:1.3
+p_kontd - 0 4 dnpvp 6 _ana TO=9000
+p_kontd - 1 4 dnpvp 6 _ana TO=9000
+p_kontd - 2 4 dnpvp 6 _ana TO=9000
+p_kontd - 3 4 dnpvp 6 _ana TO=9000

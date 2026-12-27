@@ -1,0 +1,132 @@
+687c687
+<                 return (Olur((Oku(z179_kendi, "grp") && z181_t)) ? Yontem(Temel_Math, "max", D(0d), Yontem(Temel_Math, "min", D(1d), (D(1d) - (((Oku(z181_t, "ft") || D(0d)) - z182_at) / z183_len)))) : D(1d));
+---
+>                 return CY!="" ? D(1d) : (Olur((Oku(z179_kendi, "grp") && z181_t)) ? Yontem(Temel_Math, "max", D(0d), Yontem(Temel_Math, "min", D(1d), (D(1d) - (((Oku(z181_t, "ft") || D(0d)) - z182_at) / z183_len)))) : D(1d));
+2154c2154
+<                 return (Olur((BuyukEsit(Oku(z670_kendi, "v"), D(91d)) && Yontem(z670_kendi, "soloPvp"))) ? (Yontem(_battle_WC_KEYS, "reduce", Islev((V z674_kendi, V[] z675_girdi) =>
+---
+>                 return (Olur((BuyukEsit(Oku(z670_kendi, "v"), D(91d)) && (WC_ORT ? Yontem(z670_kendi, "soloPvp") : Yanlis))) ? (Yontem(_battle_WC_KEYS, "reduce", Islev((V z674_kendi, V[] z675_girdi) =>
+2188c2188
+<                 if (Olur((Degil(Yontem(z686_kendi, "soloPvp")) || Kucuk(Oku(z686_kendi, "v"), D(43d)))))
+---
+>                 if (Olur((Degil(SoloC(z686_kendi)) || Kucuk(Oku(z686_kendi, "v"), D(43d)))))
+2210c2210
+<                 if (Olur((Degil(Yontem(z693_kendi, "soloPvp")) || Kucuk(Oku(z693_kendi, "v"), D(43d)))))
+---
+>                 if (Olur((Degil(SoloC(z693_kendi)) || Kucuk(Oku(z693_kendi, "v"), D(43d)))))
+2231c2231
+<                 if (Olur((Degil(Yontem(z698_kendi, "soloPvp")) || Kucuk(Oku(z698_kendi, "v"), D(43d)))))
+---
+>                 if (Olur((Degil(SoloC(z698_kendi)) || Kucuk(Oku(z698_kendi, "v"), D(43d)))))
+2260c2260
+<                 if (Olur((Degil(Yontem(z706_kendi, "soloPvp")) || Kucuk(Oku(z706_kendi, "v"), D(43d)))))
+---
+>                 if (Olur((Degil(SoloC(z706_kendi)) || Kucuk(Oku(z706_kendi, "v"), D(43d)))))
+3256c3256
+<                     if (Olur((BuyukEsit(Oku(z985_kendi, "v"), D(32d)) && Yontem(z985_kendi, "soloPvp"))))
+---
+>                     if (Olur((BuyukEsit(Oku(z985_kendi, "v"), D(32d)) && SoloC(z985_kendi))))
+3265c3265
+<                     if (Olur((BuyukEsit(Oku(z985_kendi, "v"), D(33d)) && Yontem(z985_kendi, "soloPvp"))))
+---
+>                     if (Olur((BuyukEsit(Oku(z985_kendi, "v"), D(33d)) && SoloC(z985_kendi))))
+3274c3274
+<                     if (Olur((BuyukEsit(Oku(z985_kendi, "v"), D(36d)) && Yontem(z985_kendi, "soloPvp"))))
+---
+>                     if (Olur((BuyukEsit(Oku(z985_kendi, "v"), D(36d)) && SoloC(z985_kendi))))
+3283c3283
+<                     if (Olur((BuyukEsit(Oku(z985_kendi, "v"), D(37d)) && Yontem(z985_kendi, "soloPvp"))))
+---
+>                     if (Olur((BuyukEsit(Oku(z985_kendi, "v"), D(37d)) && SoloC(z985_kendi))))
+3315c3315
+<                     if (Olur((BuyukEsit(Oku(z985_kendi, "v"), D(38d)) && Yontem(z985_kendi, "soloPvp"))))
+---
+>                     if (Olur((BuyukEsit(Oku(z985_kendi, "v"), D(38d)) && SoloC(z985_kendi))))
+3343c3343
+<                     if (Olur((((BuyukEsit(Oku(z985_kendi, "v"), D(39d)) && Yontem(z985_kendi, "soloPvp")) && Ayni(Oku(z988_S, "tree"), D("ates"))) && Ayni(Oku(z988_S, "sc"), D("mag")))))
+---
+>                     if (Olur((((BuyukEsit(Oku(z985_kendi, "v"), D(39d)) && SoloC(z985_kendi)) && Ayni(Oku(z988_S, "tree"), D("ates"))) && Ayni(Oku(z988_S, "sc"), D("mag")))))
+3355c3355
+<                     if (Olur(((BuyukEsit(Oku(z985_kendi, "v"), D(39d)) && Yontem(z985_kendi, "soloPvp")) && Ayni(Oku(z988_S, "tree"), D("hancer")))))
+---
+>                     if (Olur(((BuyukEsit(Oku(z985_kendi, "v"), D(39d)) && SoloC(z985_kendi)) && Ayni(Oku(z988_S, "tree"), D("hancer")))))
+3369c3369
+<                     if (Olur(((BuyukEsit(Oku(z985_kendi, "v"), D(40d)) && Kucuk(Oku(z985_kendi, "v"), D(94d))) && Yontem(z985_kendi, "soloPvp"))))
+---
+>                     if (Olur(((BuyukEsit(Oku(z985_kendi, "v"), D(40d)) && Kucuk(Oku(z985_kendi, "v"), D(94d))) && SoloC(z985_kendi))))
+3384c3384
+<                     if (Olur(((BuyukEsit(Oku(z985_kendi, "v"), D(45d)) && Yontem(z985_kendi, "soloPvp")) && Buyuk(Oku(z987_u, "lvl"), D(20d)))))
+---
+>                     if (Olur(((BuyukEsit(Oku(z985_kendi, "v"), D(45d)) && SoloC(z985_kendi)) && Buyuk(Oku(z987_u, "lvl"), D(20d)))))
+3412c3412
+<                     if (Olur(((BuyukEsit(Oku(z985_kendi, "v"), D(47d)) && Yontem(z985_kendi, "soloPvp")) && Buyuk(Oku(z987_u, "lvl"), D(20d)))))
+---
+>                     if (Olur(((BuyukEsit(Oku(z985_kendi, "v"), D(47d)) && SoloC(z985_kendi)) && Buyuk(Oku(z987_u, "lvl"), D(20d)))))
+3448c3448
+<                     if (Olur((((Ayni(Oku(z985_kendi, "v"), D(49d)) && Yontem(z985_kendi, "soloPvp")) && Buyuk(Oku(z987_u, "lvl"), D(20d))) && Ayni(Oku(z988_S, "tree"), D("hancer")))))
+---
+>                     if (Olur((((Ayni(Oku(z985_kendi, "v"), D(49d)) && SoloC(z985_kendi)) && Buyuk(Oku(z987_u, "lvl"), D(20d))) && Ayni(Oku(z988_S, "tree"), D("hancer")))))
+3474c3474
+<                     if (Olur(((((BuyukEsit(Oku(z985_kendi, "v"), D(50d)) && Yontem(z985_kendi, "soloPvp")) && Buyuk(Oku(z987_u, "lvl"), D(20d))) && Ayni(Oku(z988_S, "tree"), D("hancer"))) && Farkli(Oku(z988_S, "sc"), D("mag")))))
+---
+>                     if (Olur(((((BuyukEsit(Oku(z985_kendi, "v"), D(50d)) && SoloC(z985_kendi)) && Buyuk(Oku(z987_u, "lvl"), D(20d))) && Ayni(Oku(z988_S, "tree"), D("hancer"))) && Farkli(Oku(z988_S, "sc"), D("mag")))))
+3480c3480
+<                     if (Olur(((BuyukEsit(Oku(z985_kendi, "v"), D(51d)) && Yontem(z985_kendi, "soloPvp")) && Buyuk(Oku(z987_u, "lvl"), D(20d)))))
+---
+>                     if (Olur(((BuyukEsit(Oku(z985_kendi, "v"), D(51d)) && SoloC(z985_kendi)) && Buyuk(Oku(z987_u, "lvl"), D(20d)))))
+3509c3509
+<                     if (Olur((BuyukEsit(Oku(z985_kendi, "v"), D(52d)) && Yontem(z985_kendi, "soloPvp"))))
+---
+>                     if (Olur((BuyukEsit(Oku(z985_kendi, "v"), D(52d)) && SoloC(z985_kendi))))
+3539c3539
+<                     if (Olur(((BuyukEsit(Oku(z985_kendi, "v"), D(53d)) && Yontem(z985_kendi, "soloPvp")) && Farkli(Oku(z988_S, "sc"), D("mag")))))
+---
+>                     if (Olur(((BuyukEsit(Oku(z985_kendi, "v"), D(53d)) && SoloC(z985_kendi)) && Farkli(Oku(z988_S, "sc"), D("mag")))))
+3554c3554
+<                     if (Olur((BuyukEsit(Oku(z985_kendi, "v"), D(54d)) && Yontem(z985_kendi, "soloPvp"))))
+---
+>                     if (Olur((BuyukEsit(Oku(z985_kendi, "v"), D(54d)) && SoloC(z985_kendi))))
+3579c3579
+<                     if (Olur((BuyukEsit(Oku(z985_kendi, "v"), D(57d)) && Yontem(z985_kendi, "soloPvp"))))
+---
+>                     if (Olur((BuyukEsit(Oku(z985_kendi, "v"), D(57d)) && SoloC(z985_kendi))))
+3588c3588
+<                     else if (Olur((BuyukEsit(Oku(z985_kendi, "v"), D(56d)) && Yontem(z985_kendi, "soloPvp"))))
+---
+>                     else if (Olur((BuyukEsit(Oku(z985_kendi, "v"), D(56d)) && SoloC(z985_kendi))))
+3597c3597
+<                     if (Olur((BuyukEsit(Oku(z985_kendi, "v"), D(65d)) && Yontem(z985_kendi, "soloPvp"))))
+---
+>                     if (Olur((BuyukEsit(Oku(z985_kendi, "v"), D(65d)) && SoloC(z985_kendi))))
+3637c3637
+<                     if (Olur((BuyukEsit(Oku(z985_kendi, "v"), D(70d)) && Yontem(z985_kendi, "soloPvp"))))
+---
+>                     if (Olur((BuyukEsit(Oku(z985_kendi, "v"), D(70d)) && SoloC(z985_kendi))))
+3650c3650
+<                     if (Olur(((((BuyukEsit(Oku(z985_kendi, "v"), D(82d)) && Yontem(z985_kendi, "soloPvp")) && Ayni(Yontem(z985_kendi, "defSpec", z987_u), D("otaci"))) && Farkli(Oku(z988_S, "sc"), D("mag"))) && Kucuk(Oku(z987_u, "lvl"), D(50d)))))
+---
+>                     if (Olur(((((BuyukEsit(Oku(z985_kendi, "v"), D(82d)) && SoloC(z985_kendi)) && Ayni(Yontem(z985_kendi, "defSpec", z987_u), D("otaci"))) && Farkli(Oku(z988_S, "sc"), D("mag"))) && Kucuk(Oku(z987_u, "lvl"), D(50d)))))
+3660c3660
+<                     if (Olur(((((BuyukEsit(Oku(z985_kendi, "v"), D(74d)) && Yontem(z985_kendi, "soloPvp")) && Ayni(Yontem(z985_kendi, "defSpec", z987_u), D("otaci"))) && Farkli(Oku(z988_S, "sc"), D("mag"))) && BuyukEsit(Oku(z987_u, "lvl"), D(50d)))))
+---
+>                     if (Olur(((((BuyukEsit(Oku(z985_kendi, "v"), D(74d)) && SoloC(z985_kendi)) && Ayni(Yontem(z985_kendi, "defSpec", z987_u), D("otaci"))) && Farkli(Oku(z988_S, "sc"), D("mag"))) && BuyukEsit(Oku(z987_u, "lvl"), D(50d)))))
+3687c3687
+<                     if (Olur((BuyukEsit(Oku(z985_kendi, "v"), D(76d)) && Yontem(z985_kendi, "soloPvp"))))
+---
+>                     if (Olur((BuyukEsit(Oku(z985_kendi, "v"), D(76d)) && SoloC(z985_kendi))))
+3812c3812
+<                             if (Olur((((BuyukEsit(Oku(z985_kendi, "v"), D(33d)) && Yontem(z985_kendi, "soloPvp")) && Yontem(Dizi(D("stun"), D("freeze")), "includes", Oku(z989_f, "s"))) && Yontem(Desen("^(yildirim|buz|boran_um)", ""), "test", Oku(z988_S, "id")))))
+---
+>                             if (Olur((((BuyukEsit(Oku(z985_kendi, "v"), D(33d)) && SoloC(z985_kendi)) && Yontem(Dizi(D("stun"), D("freeze")), "includes", Oku(z989_f, "s"))) && Yontem(Desen("^(yildirim|buz|boran_um)", ""), "test", Oku(z988_S, "id")))))
+3876c3876
+<                             if (Olur((((BuyukEsit(Oku(z985_kendi, "v"), D(33d)) && Yontem(z985_kendi, "soloPvp")) && Ayni(Oku(z989_f, "s"), D("burn"))) && Yontem(Desen("^(ates|alaz_um)", ""), "test", Oku(z988_S, "id")))))
+---
+>                             if (Olur((((BuyukEsit(Oku(z985_kendi, "v"), D(33d)) && SoloC(z985_kendi)) && Ayni(Oku(z989_f, "s"), D("burn"))) && Yontem(Desen("^(ates|alaz_um)", ""), "test", Oku(z988_S, "id")))))
+4307c4307
+<                 z1265_dmg = ((((z1255_power * Oku(z1256_f, "m")) * Oku(z1261_dmDef, "dmgMult")) * (z1264_K / (z1264_K + z1262_def))) * (D(0.95d) + (Yontem(z1251_kendi, "rand") * D(0.1d))));
+---
+>                 z1265_dmg = ((((z1255_power * (Oku(z1256_f, "m") * PvKat(z1256_f, z1254_t))) * Oku(z1261_dmDef, "dmgMult")) * (z1264_K / (z1264_K + z1262_def))) * (D(0.95d) + (Yontem(z1251_kendi, "rand") * D(0.1d))));
+4679c4679
+<                     Yurut(Yaz(z1329_u, "hp", (Oku(z1329_u, "hp") + (Olur((Yontem(z1327_kendi, "soloPvp") && BuyukEsit(Oku(z1327_kendi, "v"), D(43d)))) ? Yontem(Temel_Math, "round", ((z1336_wu - z1332_cu) * Yontem(z1327_kendi, "defSoloHpUpFill"))) : (Olur(Oku(z1327_kendi, "grp")) ? Yontem(Temel_Math, "round", (((z1336_wu - z1332_cu) * _battle_HPUP_FILL_GRP) * Yontem(z1327_kendi, "dampOf", z1329_u))) : (z1336_wu - z1332_cu))))));
+---
+>                     Yurut(Yaz(z1329_u, "hp", (Oku(z1329_u, "hp") + (Olur((SoloC(z1327_kendi) && BuyukEsit(Oku(z1327_kendi, "v"), D(43d)))) ? Yontem(Temel_Math, "round", ((z1336_wu - z1332_cu) * Yontem(z1327_kendi, "defSoloHpUpFill"))) : (Olur(Oku(z1327_kendi, "grp")) ? Yontem(Temel_Math, "round", (((z1336_wu - z1332_cu) * _battle_HPUP_FILL_GRP) * Yontem(z1327_kendi, "dampOf", z1329_u))) : (z1336_wu - z1332_cu))))));

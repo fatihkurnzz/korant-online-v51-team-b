@@ -1,0 +1,12 @@
+KIT|2|26|otaci|sifa7,sifa4,sifa6,p_k1,p_k2
+KIT|2|56|otaci|sifa8,sifa6,sifa7,kutsama14,kutsama15
+KIT|2|36|otaci|sifa8,sifa7,sifa6,sifa4,p_k3
+KIT|2|46|otaci|sifa8,sifa7,sifa6,sifa4,kutsama14
+KIT|2|65|otaci|sifa8,sifa6,sifa7,kutsama17,kutsama15
+KIT|2|36|bozan|sifa8,sifa7,sifa6,sifa4,p_k3
+KIT|2|46|bozan|sifa8,sifa7,sifa6,sifa4,lanet14
+KIT|2|56|bozan|sifa8,sifa6,lanet7,sifa7,lanet15
+KIT|2|65|bozan|sifa8,sifa6,lanet10,sifa7,lanet7
+KIT||65|alaz|ates13,ates10,buz8,buz7,ates12
+KIT||65|boran|yildirim11,yildirim10,buz8,buz7,yildirim12
+KIT||26|agu|hancer7,r_k2,hancer2,hancer5,hancer4

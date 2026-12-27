@@ -25,6 +25,7 @@ Mobil, **sıra tabanlı** rol yapma oyunu. Her birimin sıra sayacı vardır; s�
 7. `07_ACIK_SORULAR.md`: bana sorman gereken noktalar
 8. `08_DENGE_OLCUMU.md`: bugünkü dengenin ölçümü. Yalnız bilgidir, **kendiliğinden uygulama**
 9. `09_CARPANSIZ_OLCUM.md`: gizli çarpanlar kapalıyken aynı testler. Bu da yalnız bilgidir, **çarpanları kendiliğinden kaldırma**
+10. `10_YENI_OLCUM_VE_ONERI.md`: 27 Aralık'taki yeniden ölçüm ve öneriler. Onaylanmadı, **kendiliğinden uygulama**
 
 Sonra `veri/` klasöründeki JSON dosyalarını oyununun veri kaynağı yap. Değerleri elle yeniden yazma, dosyadan yükle.
 

@@ -1,0 +1,50 @@
+                   Sur  Yaran    Ağu  Nişan  Otacı  Bozan   Alaz  Boran
+  A.sur:1.05 A.yaran:0.70 A.agu:1.05 A.nisanci:0.85 A.otaci:2.40 A.bozan:1.00 A.alaz:0.65 A.boran:1.10 B.yaran:0.40 B.agu:0.60 B.nisanci:0.60 B.alaz:0.60 B.boran:0.70 alan.yaran:0.80 alan.agu:0.70 alan.nisanci:1.00 alan.alaz:1.00 alan.boran:0.80
+0 1e1 10-16         43     15     46     19     79     90     52     57
+0 1e1 20-30         38     27     53     74     54     65     42     48
+0 1e1 36-40         62     46     55     79     31     39     45     44
+0 1e1 46-65         63     70     40     66     38     32     51     41
+0 anit              53     42     37     55     49     58     54     53
+0 sancak            38     57     36     55     58     76     43     56
+   kutu uzaklığı 13.7
+  A.sur:1.00 A.yaran:0.84 A.agu:1.16 A.nisanci:0.82 A.otaci:2.36 A.bozan:0.82 A.alaz:0.67 A.boran:1.07 B.yaran:0.25 B.agu:0.59 B.nisanci:0.28 B.alaz:0.58 B.boran:0.86 alan.yaran:0.79 alan.agu:0.81 alan.nisanci:1.21 alan.alaz:0.97 alan.boran:0.71
+1 1e1 10-16         35     34     49     26     68     87     57     45
+1 1e1 20-30         28     48     46     79     51     60     42     46
+1 1e1 36-40         59     59     57     85     27     27     41     44
+1 1e1 46-65         58     71     54     77     30     29     41     41
+1 anit              44     40     54     54     45     58     52     57
+1 sancak            32     51     45     55     68     76     45     55
+   kutu uzaklığı 13.8
+  A.sur:1.04 A.yaran:0.92 A.agu:1.14 A.nisanci:0.78 A.otaci:2.35 A.bozan:0.71 A.alaz:0.68 A.boran:1.08 B.yaran:0.25 B.agu:0.49 B.nisanci:0.25 B.alaz:0.65 B.boran:0.92 alan.yaran:0.92 alan.agu:0.83 alan.nisanci:1.63 alan.alaz:0.90 alan.boran:0.62
+2 1e1 10-16         48     62     58     25     70     73     38     28
+2 1e1 20-30         29     55     37     87     51     54     38     49
+2 1e1 36-40         57     66     51     91     25     32     38     41
+2 1e1 46-65         59     80     39     90     26     27     43     36
+2 anit              39     54     64     51     40     60     55     42
+2 sancak            45     66     37     67     77     60     39     30
+   kutu uzaklığı 15.9
+  A.sur:1.04 A.yaran:0.84 A.agu:1.09 A.nisanci:0.74 A.otaci:2.40 A.bozan:0.67 A.alaz:0.75 A.boran:1.22 B.yaran:0.25 B.agu:0.49 B.nisanci:0.25 B.alaz:0.66 B.boran:0.88 alan.yaran:0.96 alan.agu:0.78 alan.nisanci:2.00 alan.alaz:0.85 alan.boran:0.65
+3 1e1 10-16         43     41     53     24     73     79     46     41
+3 1e1 20-30         29     46     32     90     47     57     43     55
+3 1e1 36-40         57     56     46     97     23     27     46     47
+3 1e1 46-65         57     74     30     89     25     29     48     49
+3 anit              35     52     52     67     55     43     40     53
+3 sancak            43     46     50     79     46     79     39     49
+   kutu uzaklığı 14.8
+  A.sur:1.10 A.yaran:0.84 A.agu:1.12 A.nisanci:0.64 A.otaci:2.49 A.bozan:0.66 A.alaz:0.79 A.boran:1.22 B.yaran:0.25 B.agu:0.52 B.nisanci:0.25 B.alaz:0.68 B.boran:0.89 alan.yaran:1.03 alan.agu:0.70 alan.nisanci:2.00 alan.alaz:0.89 alan.boran:0.65
+4 1e1 10-16         41     36     45     21     76     87     49     46
+4 1e1 20-30         30     39     35     81     51     58     43     63
+4 1e1 36-40         48     45     52     86     26     32     54     57
+4 1e1 46-65         63     72     32     83     29     32     44     45
+4 anit              43     51     57     52     54     53     49     46
+4 sancak            43     50     30     80     84     80     38     49
+   kutu uzaklığı 14.5
+  A.sur:1.14 A.yaran:0.85 A.agu:1.15 A.nisanci:0.61 A.otaci:2.43 A.bozan:0.63 A.alaz:0.80 A.boran:1.22 B.yaran:0.25 B.agu:0.53 B.nisanci:0.25 B.alaz:0.67 B.boran:0.87 alan.yaran:1.04 alan.agu:0.69 alan.nisanci:2.00 alan.alaz:0.90 alan.boran:0.67
+5 1e1 10-16         43     32     50     19     71     79     61     45
+5 1e1 20-30         40     42     39     74     50     55     44     56
+5 1e1 36-40         55     56     51     87     23     29     50     48
+5 1e1 46-65         65     71     33     83     27     26     52     42
+5 anit              38     54     40     51     57     47     61     57
+5 sancak            48     56     33     74     65     44     44     35
+   kutu uzaklığı 13.6
+son A.sur:1.15 A.yaran:0.87 A.agu:1.19 A.nisanci:0.59 A.otaci:2.40 A.bozan:0.62 A.alaz:0.77 A.boran:1.24 B.yaran:0.25 B.agu:0.60 B.nisanci:0.25 B.alaz:0.69 B.boran:0.87 alan.yaran:1.05 alan.agu:0.71 alan.nisanci:2.00 alan.alaz:0.88 alan.boran:0.68
