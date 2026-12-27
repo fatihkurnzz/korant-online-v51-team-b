@@ -9,13 +9,16 @@
 - PvE sınıf gücü: `soloHero`, `lowGearHero`, `yamanBossHero`, `avciDeepHero`, `nobetUnit`.
 - PvE yaratık ayarı: `soloWaves`.
 
+**8. bölümden farkı:** orada düellonun "çarpan kapalı" sütunu yalnız `duelMultSpec`/`duelMult` tablosunu kapatır (Zırh Yaran %52). Burada bütün gizli ayarlar kapalıdır (Zırh Yaran %81).
 
-Oyunun bütün gizli çarpanları kapatıldı ve PvP ile PvE testlerinin hepsi baştan koşuldu: 223.308 savaş. Oyuna dokunulmadı; her şey ayrı bir ölçüm kopyasında yapıldı.
+
+Gizli çarpanlar kapatıldı ve PvP ile PvE testleri baştan koşuldu: yaklaşık 217.000 savaş. PvE iki kez ölçüldü: yalnız sınıf gücü kapalıyken ve hepsi kapalıyken. Oyuna dokunulmadı; her şey ayrı bir ölçüm kopyasında yapıldı.
 
 ## Kısa sonuç
 
-- **1'e 1'de güç yer değiştiriyor.** Alazcı (%87) ve Zırh Yaran (%81) herkesi eziyor, Şifacılar %15–18'e düşüyor.
-- **Şifacılar çarpansız düelloyu kazanamıyor.** Yeteneklerini yeniden seçince de öyle: dörtte üçü berabere, 1.680 düellodan yalnız 7'sini kazandılar.
+- **1'e 1'de güç yer değiştiriyor.** Alazcı (%87) ve Zırh Yaran (%81) herkesi eziyor.
+- **Şifacılar çarpansız düelloyu kazanamıyor:** iyi normalde %1–2, üçte biri berabere. Yeteneklerini yeniden seçince de öyle: 1.560 düellodan yalnız 7'sini kazandılar, dörtte üçü berabere.
+- **Seviye sıçramaları büyük ölçüde kayboluyor.** Bir seviyede ortalama 32–35 puanlık savrulma 6–9 puana iniyor.
 - **Bir şey düzeliyor: Boran.** Düelloda %9'dan %55'e çıkıyor.
 - **4'e 4'te denge biraz iyileşiyor.** Boran'ın Anıt'taki üstünlüğü bitiyor (%75 → %56); en güçlü Alazcı, en zayıf Ağu.
 - **PvE'de bugünkü kolaylığın kaynağı gizli ayarlar.** Yalnız sınıf gücü kapanınca iyi normal giyen kendi seviyesini yine geçiyor (%98), zor kiplerde takılıyor. Yaratık ayarı da kapanınca %50'ye düşüyor.
@@ -42,14 +45,14 @@ Oyunun bütün gizli çarpanları kapatıldı ve PvP ile PvE testlerinin hepsi b
 
 > Ok işaretinin solu bugünkü oyun, sağı çarpansız.
 
-- **Alazcı:** gizli ayarların en çok bastırdığı sınıf. Düelloda %45'ten %87'ye çıkıyor, 4'e 4'te birinci. PvE'de tersine: gizli can eki gidince zor kiplerde eriyor.
-- **Zırh Yaran:** her yerde güçlü. Düelloda iki numara, PvE'de birinci; eşsiz +5 ile çarpansız Kule 100'ü %100 geçiyor.
-- **Keskin Nişancı:** çarpanlardan en az etkilenen. Düelloda, 4'e 4'te ve PvE'de ortanın üstünde.
+- **Alazcı:** gizli ayarların en çok bastırdığı sınıf. Düelloda %45'ten %87'ye çıkıyor, 4'e 4'te birinci. PvE'de tersine: sınıf gücü kapanınca Çetin'i geçme oranı %88'den %19'a iniyor.
+- **Zırh Yaran:** düelloda iki numara, PvE'de birinci, Sancak'ta ikinci; Anıt'ta ortada (%47). Eşsiz +5 ile çarpansız Kule 100'ü %100 geçiyor.
+- **Keskin Nişancı:** düelloda çarpanlardan en az etkilenen. Düelloda, 4'e 4'te ve PvE'de ortanın üstünde.
 - **Boran Bilgesi:** düelloda canlanıyor, Anıt'ta normale dönüyor. PvE'de çok kırılgan: iyi normalle Çetin %94'ten %2'ye.
 - **Ağu Ustası:** düelloda ortaya, 4'e 4'te sona. Seviye arttıkça zayıflıyor; eşsiz donanımla PvE'de ise çok iyi.
-- **Sur Bekçisi:** iyi normalle zayıf (%34), eşsizle iyi. 4'e 4'te ortada. PvE'de dayanıyor ama yavaş öldürüyor.
-- **Otacı:** düelloda %59'dan %18'e. Şifa yetenekleri seçerse ölmüyor ama öldüremiyor da; çoğu berabere. Sancak'ta takıma değer katıyor.
-- **Büyübozan:** düelloda %39'dan %15'e; Otacı gibi, en iyi ihtimalle berabere. 4'e 4'te en iyi takımın parçası. PvE'de gizli vuruş eki en yüksek olan (2,5 kata kadar), o yüzden en çok gerileyenlerden.
+- **Sur Bekçisi:** iyi normalle zayıf (%34), eşsizle iyi. 4'e 4'te ortada. PvE'de Çetin %100'den %75'e iniyor.
+- **Otacı:** düelloda %59'dan %18'e; kazandığı yalnız %1, gerisi beraberlik. Şifa yetenekleri seçerse ölmüyor ama öldüremiyor da; çoğu berabere. Sancak'ta takıma değer katıyor.
+- **Büyübozan:** düelloda %39'dan %15'e; Otacı gibi, en iyi ihtimalle berabere. 4'e 4'te en iyi takımın parçası. PvE'de gizli vuruş eki en yüksek olan (2,5 kata kadar) ve o kapanınca en çok gerileyenlerden.
 
 ## Ne kapatıldı, ne açık kaldı
 
@@ -59,6 +62,8 @@ Oyunun bütün gizli çarpanları kapatıldı ve PvP ile PvE testlerinin hepsi b
 - **4'e 4:** Anıt, Sancak ve Hisar'daki sınıf çarpanları, eşyaya göre ek çarpan, mühürlerin takımda bölünmesi, Can Artışı'nın eksik dolması, uzayan savaşta gelen Yorgunluk.
 - **PvE, sınıf gücü:** tek başına oynayana verilen can, vuruş ve savunma eki; düşük eşya desteği; Yaman, Avcı ve Nöbet için ek güç.
 - **PvE, yaratık ayarı:** yaratıkların can ve saldırısını düşüren tablo, dalgada en çok 3 yaratık kuralı, kiplere göre zorluk çarpanı.
+
+**Önceki rapordan farkı:** orada düelloda yalnız sınıf eşleşme tablosu kapatılmıştı. Burada bütün ayarlar kapalı, o yüzden sayılar farklı.
 
 **Açık kalanlar.** Bunlar çarpan değil, oyun kuralı: düelloda ölenin son karşılığı, 45 hamlede beraberlik, direnç tavanı (%40), Büyücü'nün rakip savunmasının %80'ini yok sayması, beyin öfkelenmesi, otomatik oynatmanın seçim kuralları.
 
@@ -98,9 +103,25 @@ Oyunun bütün gizli çarpanları kapatıldı ve PvP ile PvE testlerinin hepsi b
 > Uzmanlık ve donanım başına 966–1.134 düello, ±3 puan. Beraberlik yarım sayılır.
 
 - **Çarpansız iki güçlü var:** Alazcı ve Zırh Yaran. Alazcı iyi normalde %87.
-- **Şifacılar çöküyor.** Otacı %59'dan %18'e, Büyübozan %39'dan %15'e iniyor. Vuruşları rakibi öldürmeye yetmiyor.
+- **Şifacılar çöküyor.** Otacı %59'dan %18'e, Büyübozan %39'dan %15'e iniyor. Bu puanın neredeyse tamamı beraberlikten geliyor (aşağıda).
 - **Boran canlanıyor:** %9'dan %55'e. Boran'ı düelloda ezen, yetenekleri değil gizli ayarlar.
 - **Aynı yeteneklerle oynanırsa denge bozuluyor.** Uzmanlıkların %50'den ortalama uzaklığı iyi normalde 15 puandan 21 puana çıkıyor. Eşsiz +5'te değişmiyor (18 puan); yalnız kimin güçlü kimin zayıf olduğu değişiyor.
+
+### Kaçını kazanıyor, kaçı berabere?
+
+| Çarpansız | İyi normal, kazandı | İyi normal, berabere | Eşsiz +5, kazandı | Eşsiz +5, berabere | Bugün kazandığı, iyi normal |
+|---|---|---|---|---|---|
+| Alazcı (ateş) | %87 | yüzde 0 | %75 | yüzde 0 | %45 |
+| Zırh Yaran (balta) | %80 | yüzde 4 | %68 | yüzde 7 | %75 |
+| Keskin Nişancı (yay) | %59 | yüzde 1 | %72 | yüzde 0 | %59 |
+| Boran Bilgesi (yıldırım) | %50 | yüzde 5 | %41 | yüzde 6 | %9 |
+| Ağu Ustası (hançer) | %47 | yüzde 8 | %44 | yüzde 6 | %72 |
+| Sur Bekçisi (tank) | %28 | yüzde 16 | %42 | yüzde 22 | %43 |
+| Büyübozan (zayıflatıcı) | %2 | yüzde 27 | %2 | yüzde 34 | %41 |
+| Otacı (güçlendirici) | %1 | yüzde 31 | %0 | yüzde 36 | %57 |
+
+- **Şifacılar düelloyu neredeyse hiç kazanamıyor:** iyi normalde %1–2. Üçte biri 45 hamlede bitmeyip berabere kalıyor.
+- Bugünkü oyunda beraberlik yok denecek kadar az (en çok %5).
 
 ### Hangi gizli ayar ne yapıyor?
 
@@ -115,7 +136,7 @@ Oyunun bütün gizli çarpanları kapatıldı ve PvP ile PvE testlerinin hepsi b
 
 > İyi normal donanım, satır başına 784 düello, ±7 puan. Her satırda yalnız yazılan ayar geri açıldı.
 
-- **Şifacıları düelloda ayakta tutan tek şey gizli vuruş gücü.** Yalnız o açılınca Otacı %13'ten %62'ye, Büyübozan %14'ten %65'e çıkıyor. Bu ayar Şifacı'nın hasarını 1,38–1,65 katına çıkarıyor ve rakip savunmasının %45–79'unu yok sayıyor.
+- **Şifacıları düelloda ayakta tutan tek şey gizli vuruş gücü.** Yalnız o açılınca Otacı %13'ten %62'ye, Büyübozan %14'ten %65'e çıkıyor. Bu ayar Şifacı'nın hasarını 1,38–1,65 katına çıkarıyor ve rakip savunmasının %45–74'ünü yok sayıyor.
 - **Boran'ı ezen iki ayar:** eşleşme tablosu Şifacı dışındakilere karşı (%36 → %13), Şifacı'nın gizli gücü de Şifacılara karşı (%94 → %20).
 - **Alazcı'yı kısan** da aynı ikisi: Şifacı dışındakilere karşı %76 → %55, Şifacılara karşı %100 → %55.
 - Kalkan, zırh mührü, Can Artışı ve kilit-yanık kısıtları tek başına açılınca sonuç değişmedi (en çok 1 puan).
@@ -152,6 +173,23 @@ Oyunun bütün gizli çarpanları kapatıldı ve PvP ile PvE testlerinin hepsi b
 - **Mid (21–40):** Alazcı ve Zırh Yaran.
 - **Late ve end (41–65):** Zırh Yaran ve Alazcı açık ara; eşsiz +5 giyen Zırh Yaran Sv 60 üstünde neredeyse hiç kaybetmiyor. Ağu ve Boran seviye arttıkça düşüyor.
 
+### Seviye sıçramaları kayboluyor
+
+| İyi normal | Sv 19 → 20, bugün | Sv 19 → 20, çarpansız | Sv 62 → 63, bugün | Sv 62 → 63, çarpansız |
+|---|---|---|---|---|
+| Sur Bekçisi (tank) | %57 → %14 | %30 → %24 | %55 → %48 | %54 → %40 |
+| Zırh Yaran (balta) | %79 → %57 | %76 → %67 | %79 → %52 | %98 → %98 |
+| Ağu Ustası (hançer) | %86 → %93 | %64 → %45 | %74 → %26 | %38 → %38 |
+| Keskin Nişancı (yay) | %33 → %81 | %64 → %74 | %88 → %29 | %64 → %74 |
+| Otacı (güçlendirici) | %83 → %45 | %6 → %6 | %33 → %48 | %13 → %26 |
+| Büyübozan (zayıflatıcı) | %29 → %2 | %10 → %15 | %45 → %83 | %7 → %7 |
+| Alazcı (ateş) | %31 → %67 | %93 → %95 | %21 → %93 | %83 → %83 |
+| Boran Bilgesi (yıldırım) | %2 → %40 | %57 → %74 | %5 → %21 | %43 → %33 |
+
+> Seviye başına 42 düello, ±15 puan. Tek tek kutulara değil genel düzene bak.
+
+- **Bir seviyede savrulmanın sebebi gizli ayarlar.** Bir uzmanlığın oranı Sv 19'dan 20'ye geçerken bugün ortalama 32 puan oynuyor, çarpansız 9. Sv 62'den 63'e bugün 35, çarpansız 6. Çarpansız kalan oynama ölçüm hatası boyunda.
+
 ### Kim kimi yeniyor: iyi normal, Sv 41–65
 
 | Satırdaki, sütundakini | Sur | Yaran | Ağu | Nişancı | Otacı | Bozan | Alaz | Boran |
@@ -167,7 +205,7 @@ Oyunun bütün gizli çarpanları kapatıldı ve PvP ile PvE testlerinin hepsi b
 
 ### Yetenekler çarpansız oyuna göre seçilirse
 
-Buraya kadarki düellolarda karakterler, eski kurallara göre seçilmiş yeteneklerle oynadı. Her uzmanlığa çarpansız oyunda işe yarayan yetenekler yeniden arandı (5 seviye); yenisi en az 4 puan iyiyse o alındı. 40 seçimin 18 tanesi değişti.
+Buraya kadarki düellolarda karakterler, eski kurallara göre seçilmiş yeteneklerle oynadı. Her uzmanlığa çarpansız oyunda işe yarayan yetenekler yeniden arandı (5 seviye); yenisi eski rakiplere karşı en az 4 puan iyiyse o alındı. 40 seçimin 18 tanesi değişti.
 
 | Sv 26–65 | İyi normal, oyunun seçtiği yetenekler | **İyi normal, yeniden seçilmiş** | Berabere | Eşsiz +5, oyunun seçtiği | **Eşsiz +5, yeniden seçilmiş** | Berabere  |
 |---|---|---|---|---|---|---|
@@ -185,6 +223,7 @@ Buraya kadarki düellolarda karakterler, eski kurallara göre seçilmiş yetenek
 - **Şifacılar toparlanıyor gibi görünüyor.** Şifa ağırlıklı yeteneklerle Otacı %14'ten %40'a, Büyübozan %16'dan %39'a çıkıyor.
 - **Ama kazanarak değil, ölmeyerek.** Şifacı düellolarının dörtte üçü berabere bitiyor: rakip Şifacı'yı 45 hamlede öldüremiyor, Şifacı da rakibi. 840 düelloda Otacı 1, Büyübozan 6 kez kazandı.
 - **Alazcı ve Zırh Yaran yine önde** (%85 ve %72), Ağu Ustası sona düşüyor (%30).
+- **Bu tek turluk bir deneme.** Herkes yeteneğini eski rakibe göre seçti; rakipler de değişince Ağu gibi bazılarının yeni seçimi işe yaramadı. Oturmuş bir tablo değil.
 - **Ortalamaya bakınca çarpansız düello bugünkünden kötü değil,** ama Şifacıların beraberlikleri onu güzel gösteriyor. %50'den ortalama uzaklık iyi normalde bugün 15, çarpansız 15 puan; eşsiz +5'te bugün 17, çarpansız 13.
 
 ### Zayıf ve orta donanım
@@ -326,7 +365,7 @@ Kırık, Eski ve Onarılmış takıyla (Sv 26 ve 36, 1.200 savaş) sonuç, yaln�
 
 > Uzmanlık ve donanım başına 72–84 savaş, en çok ±12 puan.
 
-- **Bugünkü kolaylık iki ayardan geliyor.** Yalnız sınıf gücü kapanınca iyi normal giyen kendi seviyesini yine geçiyor (%98), ama canı daha az kalıyor. Yaratık ayarı da kapanınca %50.
+- **Bugünkü kolaylık iki ayardan geliyor.** Yalnız sınıf gücü kapanınca iyi normal giyen kendi seviyesini yine geçiyor (%98), ama savaşı daha az canla bitiriyor (%77 yerine %63). Yaratık ayarı da kapanınca %50.
 - **Sınıf gücü olmadan PvE'nin en güçlüsü Zırh Yaran,** en zayıfı Büyübozan ve Boran.
 - **Hepsi kapalıyken Büyücüler ve Büyübozan geride:** Alazcı %26, Boran %27, Büyübozan %38; Zırh Yaran %75.
 - **Eşsiz +5 her durumda yetiyor:** hepsi kapalıyken bile kendi seviyesinde %96.
@@ -442,6 +481,37 @@ Kırık, Eski ve Onarılmış takıyla (Sv 26 ve 36, 1.200 savaş) sonuç, yaln�
 - **Şifacılar Kule'de bitiyor.** Hepsi kapalıyken eşsiz +5 ile bile Kule 60'ı hiç geçemediler.
 - Taş Yemini her durumda %100; yanındaki üç yapay arkadaş yetiyor.
 
+### Tam donanımla Çetin ve Yaman
+
+| Tam donanım, Sv 65 | Çetin, sınıf gücü kapalı | Çetin, hepsi kapalı | Yaman, sınıf gücü kapalı | Yaman, hepsi kapalı |
+|---|---|---|---|---|
+| Sur Bekçisi (tank) | %100 | %54 | %100 | %30 |
+| Zırh Yaran (balta) | %100 | %100 | %100 | %100 |
+| Ağu Ustası (hançer) | %100 | %43 | %99 | %2 |
+| Keskin Nişancı (yay) | %100 | %100 | %100 | %95 |
+| Otacı (güçlendirici) | %99 | %30 | %62 | %30 |
+| Büyübozan (zayıflatıcı) | %100 | %30 | %70 | %25 |
+| Alazcı (ateş) | %100 | %98 | %100 | %79 |
+| Boran Bilgesi (yıldırım) | %100 | %71 | %100 | %9 |
+
+### Eksik donanımla Çetin ve Yaman
+
+| Yuvaların üçte ikisi dolu, Sv 65 | Çetin, bugün | Çetin, sınıf gücü kapalı | Çetin, hepsi kapalı | Yaman, bugün | Yaman, sınıf gücü kapalı | Yaman, hepsi kapalı |
+|---|---|---|---|---|---|---|
+| Sur Bekçisi (tank) | %85 | %53 | %7 | %53 | %20 | %0 |
+| Zırh Yaran (balta) | %100 | %93 | %22 | %95 | %72 | %1 |
+| Ağu Ustası (hançer) | %86 | %17 | %0 | %65 | %8 | %0 |
+| Keskin Nişancı (yay) | %100 | %70 | %16 | %99 | %46 | %5 |
+| Otacı (güçlendirici) | %97 | %35 | %19 | %71 | %26 | %6 |
+| Büyübozan (zayıflatıcı) | %99 | %35 | %6 | %90 | %16 | %0 |
+| Alazcı (ateş) | %85 | %22 | %0 | %48 | %7 | %0 |
+| Boran Bilgesi (yıldırım) | %88 | %10 | %0 | %49 | %0 | %0 |
+
+> Sv 65. Tam: bütün yuvalar dolu, takıların çoğu ve zırh eşsiz, silah ve zırh +8; bugün herkes %100. Eksik: silah Nadir +4, yuvaların üçte ikisi dolu. Uzmanlık başına 120 savaş, en çok ±14 puan.
+
+- **Tam donanımlı oyuncu sınıf gücü olmadan da geçiyor;** yalnız Şifacılar Yaman'da zorlanıyor (%62 ve %70).
+- **Eksik donanımda fark büyük:** Zırh Yaran Çetin'de %93, Boran %10.
+
 ## PvE: etkinlikler (ilk kez ölçüldü)
 
 | Kazanma | İyi normal, bugün | İyi normal, sınıf gücü kapalı | İyi normal, hepsi kapalı | Eşsiz +5, bugün | Eşsiz +5, sınıf gücü kapalı | Eşsiz +5, hepsi kapalı |
@@ -486,6 +556,23 @@ Kırık, Eski ve Onarılmış takıyla (Sv 26 ve 36, 1.200 savaş) sonuç, yaln�
 - **Bugün etkinliklerin hepsi çok kolay:** iyi normal giyen neredeyse hiç kaybetmiyor.
 - **Sınıf gücü kapanınca Akın'da Büyücüler düşüyor** (%11), Nişancı da %58'e iniyor.
 - **Hasar yarışında Şifacıların katkısı neredeyse tamamen gizli güçten geliyor.** Otacı Oba Avı'nda bugün 43 bin vuruyor, sınıf gücü kapalıyken 8 bin. Zırh Yaran'da bu 66'dan 52 bine iniyor.
+
+## Yapay arkadaşlarla Anıt ve Sancak
+
+|  | Anıt, bugün | Anıt, çarpansız | Sancak, bugün | Sancak, çarpansız |
+|---|---|---|---|---|
+| Sur Bekçisi (tank) | %71 | %65 | %87 | %77 |
+| Zırh Yaran (balta) | %79 | %75 | %86 | %82 |
+| Ağu Ustası (hançer) | %62 | %53 | %84 | %82 |
+| Keskin Nişancı (yay) | %80 | %81 | %94 | %100 |
+| Otacı (güçlendirici) | %51 | %57 | %69 | %79 |
+| Büyübozan (zayıflatıcı) | %54 | %49 | %81 | %70 |
+| Alazcı (ateş) | %72 | %74 | %96 | %95 |
+| Boran Bilgesi (yıldırım) | %81 | %64 | %79 | %77 |
+
+> Tek oyuncu, yapay arkadaşlarla yapay rakibe karşı. Orta donanım, çarpansız sütunlarda uzmanlık başına 88 ve 56 savaş, ±11–13 puan.
+
+- Boran Anıt'ta burada da geriliyor (%81 → %64). Sancak yapay rakibe karşı hâlâ kolay.
 
 ## Hisar
 
@@ -538,7 +625,7 @@ Kırık, Eski ve Onarılmış takıyla (Sv 26 ve 36, 1.200 savaş) sonuç, yaln�
 - **Tek büyük fark 4 Otacı:** bugün beyi süresinde öldüremiyor (%8), çarpansız %97.
 - Şifacılı karışık kadrolar her iki durumda da en sağlamı.
 
-## Eşya, takı ve kaçınma
+## Eşya, takı, silah ve kaçınma
 
 | İyi normal giyen rakibe karşı | Bugün | **Çarpansız** |
 |---|---|---|
@@ -558,6 +645,50 @@ Kırık, Eski ve Onarılmış takıyla (Sv 26 ve 36, 1.200 savaş) sonuç, yaln�
 | Normal takı | %49 | **%48** |
 | Eşsiz takı | %99 | **%89** |
 
+### Yeni takılar herkesteyken, 1'e 1
+
+|  | Kırık, bugün | Kırık, çarpansız | Eski, bugün | Eski, çarpansız | Onarılmış, bugün | Onarılmış, çarpansız |
+|---|---|---|---|---|---|---|
+| Sur Bekçisi (tank) | %46 | %44 | %44 | %39 | %39 | %33 |
+| Zırh Yaran (balta) | %74 | %82 | %77 | %82 | %77 | %81 |
+| Ağu Ustası (hançer) | %63 | %50 | %65 | %51 | %70 | %52 |
+| Keskin Nişancı (yay) | %47 | %51 | %48 | %52 | %53 | %59 |
+| Otacı (güçlendirici) | %59 | %21 | %58 | %21 | %58 | %20 |
+| Büyübozan (zayıflatıcı) | %46 | %20 | %45 | %20 | %45 | %19 |
+| Alazcı (ateş) | %48 | %79 | %45 | %81 | %44 | %80 |
+| Boran Bilgesi (yıldırım) | %18 | %53 | %16 | %55 | %15 | %56 |
+
+### Yeni takılarla PvE
+
+| Kazanma | Kendi seviye, bugün | Kendi seviye, sınıf gücü kapalı | Kendi seviye, hepsi kapalı | +10 seviye, bugün | +10 seviye, sınıf gücü kapalı | +10 seviye, hepsi kapalı |
+|---|---|---|---|---|---|---|
+| Kırık takı | %100 | %93 | %16 | %93 | %48 | %0 |
+| Eski takı | %100 | %96 | %27 | %97 | %62 | %0 |
+| Onarılmış takı | %100 | %97 | %49 | %99 | %82 | %2 |
+
+### Silah türü
+
+|  | Silah | Bugün | **Çarpansız** |
+|---|---|---|---|
+| Sur Bekçisi (tank) | tek el + kalkan | %38 | **%37** |
+| Sur Bekçisi (tank) | iki tek el silah | %48 | **%50** |
+| Sur Bekçisi (tank) | çift el | %36 | **%38** |
+| Zırh Yaran (balta) | tek el + kalkan | %58 | **%82** |
+| Zırh Yaran (balta) | iki tek el silah | %63 | **%89** |
+| Zırh Yaran (balta) | çift el | %48 | **%81** |
+| Ağu Ustası (hançer) | iki hançer | %47 | **%38** |
+| Ağu Ustası (hançer) | yay | %42 | **%31** |
+| Keskin Nişancı (yay) | iki hançer | %69 | **%71** |
+| Keskin Nişancı (yay) | yay | %62 | **%65** |
+| Otacı (güçlendirici) | topuz + kalkan | %41 | **%11** |
+| Otacı (güçlendirici) | iki topuz | %34 | **%8** |
+| Büyübozan (zayıflatıcı) | topuz + kalkan | %42 | **%11** |
+| Büyübozan (zayıflatıcı) | iki topuz | %32 | **%8** |
+
+> 1'e 1, Sv 26, 46 ve 65; satır başına 252 düello, ±6 puan.
+
+### Kaçınma
+
 |  | Bugün | **Çarpansız** |
 |---|---|---|
 | Ağu, Kıymık Hançer | %21 | **%27** |
@@ -569,6 +700,7 @@ Kırık, Eski ve Onarılmış takıyla (Sv 26 ve 36, 1.200 savaş) sonuç, yaln�
 
 - **Eşsiz takı çarpansız da belirleyici:** %97 yerine %88. Aradaki fark Şifacılardan; öbür sınıflarda %96–100.
 - **Yeni takıların sırası korunuyor:** Kırık < Eski < Onarılmış < Eşsiz.
+- **Silah tercihi değişmiyor:** Sur ve Zırh Yaran'da iki tek el silah, Suikastçı'da iki hançer, Şifacı'da topuz ve kalkan yine en iyisi.
 - **Çapulcu Dişi:** Nişancı'da çarpansız da çok güçlü, Ağu'da biraz zayıflıyor.
 
 ## Ne kadar güvenilir?
@@ -578,4 +710,6 @@ Kırık, Eski ve Onarılmış takıyla (Sv 26 ve 36, 1.200 savaş) sonuç, yaln�
 - **Aynı karakterler, aynı zarlar.** Bugünkü ve çarpansız sütunlar aynı savaşların iki hâli.
 - **Silah savunması ortalaması** düelloda açık bırakıldı; o da kapatılınca sonuçlar en çok 6 puan oynadı.
 - **Yetenekler ve donanım eski kurallara göre seçilmişti.** 1'e 1 için yeniden seçilip denendi; 4'e 4 ve PvE'de eskiler kaldı. Çarpansız oyunda oyuncular başka dizilişler bulabilir.
+- **Kuklaya karşı ham güç ölçümleri de tekrarlandı** (silah, yetenek, nitelik ve ağaç dağılımı; 1.760 ölçüm). Hasar değerleri birebir aynı çıktı, çünkü gizli ayarlar oraya işlemiyor. Tabloları önceki raporda.
+- **Raporda yer almayan tekrarlar:** eski yetenek seçimleriyle yapılan yedek düellolar, yeni takılara karşı tam eşsiz donanım ve kaçınması sıfırlanmış hançer denemesi. Kayıtları depoda.
 - Bütün savaşları otomatik oynatma oynadı; iyi bir oyuncu daha iyisini yapabilir.
