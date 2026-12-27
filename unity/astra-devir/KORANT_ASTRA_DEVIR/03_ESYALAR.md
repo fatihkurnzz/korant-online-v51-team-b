@@ -114,15 +114,15 @@ Orta değerler (kademe 0-7):
 ## 3.8 Takım bonusları
 Aynı sınıf ve kademenin zırhından 2, 4 ve 5 parça takınca bonus gelir; üçü birikir.
 - 2 parça: Savaşçı ve Suikastçı saldırı, Şifacı can, Büyücü büyü yüzdesi: %4 + kademe başına %1.
-- 4 parça: kademe ve sınıfa göre can çalma, kritik hasarı, hasar azaltma, iyileştirme, kritikte yanık, hız, isabet ya da kilit direnci.
+- 4 parça: kademe ve sınıfa göre can çalma, kritik hasarı, hasar azaltma, iyileştirme, kritikte yanık, isabet ya da kilit direnci. Dört takımın 4 parça bonusu **yoktur** (tabloda "-"): Ağır Levha (Savaşçı), Zımbalı Gölge (Suikastçı), Kabuk Otacı (Şifacı / Şaman) ve Gümüş Kâhin (Büyücü). Bunlar hız veriyordu, hız kapalı olduğu için kullanıcı kaldırdı (27 Aralık); 2 ve 5 parça bonusları durur. Yerlerine kendiliğinden bonus koyma.
 - 5 parça: can ve savunma yüzdesi: %5 + kademe başına %0,8.
 
 | 4 parça bonusu | Kademe 0 | Kademe 1 | Kademe 2 | Kademe 3 | Kademe 4 | Kademe 5 | Kademe 6 | Kademe 7 |
 |---|---|---|---|---|---|---|---|---|
-| Savaşçı | Can çalma %5 | Kritik hasarı %14 | Hasar azaltma %5 | İyileştirme %12,5 | Kritikte yanık şansı %42 | Hız 9 | İsabet %14 | Direnç %15 |
-| Suikastçı | İyileştirme %8 | Kritikte yanık şansı %33 | Hız 6 | İsabet %11 | Direnç %12 | Can çalma %8 | Kritik hasarı %24 | Hasar azaltma %7,5 |
-| Şifacı / Şaman | İsabet %8 | Direnç %9 | Can çalma %6,2 | Kritik hasarı %18 | Hasar azaltma %6 | İyileştirme %15,5 | Kritikte yanık şansı %48 | Hız 11 |
-| Büyücü | Kritik hasarı %12 | Hasar azaltma %4,5 | İyileştirme %11 | Kritikte yanık şansı %39 | Hız 8 | İsabet %13 | Direnç %14 | Can çalma %9,2 |
+| Savaşçı | Can çalma %5 | Kritik hasarı %14 | Hasar azaltma %5 | İyileştirme %12,5 | Kritikte yanık şansı %42 | - | İsabet %14 | Direnç %15 |
+| Suikastçı | İyileştirme %8 | Kritikte yanık şansı %33 | - | İsabet %11 | Direnç %12 | Can çalma %8 | Kritik hasarı %24 | Hasar azaltma %7,5 |
+| Şifacı / Şaman | İsabet %8 | Direnç %9 | Can çalma %6,2 | Kritik hasarı %18 | Hasar azaltma %6 | İyileştirme %15,5 | Kritikte yanık şansı %48 | - |
+| Büyücü | Kritik hasarı %12 | Hasar azaltma %4,5 | İyileştirme %11 | Kritikte yanık şansı %39 | - | İsabet %13 | Direnç %14 | Can çalma %9,2 |
 
 
 ## 3.9 Yükseltme
@@ -226,11 +226,12 @@ Bu 8 eşya da yaşıtı normallerden belirgin güçlüdür, ama seviyeleri düş
 ## 3.12 Tüccar
 Tüccar Halvor akçeyle satar. Her maldan günde en çok 3 tane alınır (Kaba taş 5).
 
+**Kitin takımı (`u:set7_`) tüccarda satılmaz** (kullanıcı kararı, 27 Aralık); yalnız beylerden düşer.
+
 | Raf | Ne satar |
 |---|---|
 | Silah ve kalkan | Her türün, oyuncunun kuşanabildiği en yüksek seviyeli **dolgu** silahı. Seviyenin 30'dan çok gerisinde kalan tür rafta olmaz |
 | Zırh | Oyuncunun kademesindeki (en çok 5) `a:` zırhlarından her gün rastgele 12 parça |
-| Kitin takımı | 55. seviyeden sonra `u:set7_` kimlikli 20 parçanın hepsi, her gün |
 | Bileği taşı | Kaba taş, 1.500 akçe |
 | İksir | Can ve mana iksiri, 1, 5 ya da 10 tane |
 | Parşömen | Enerji (+20, günde 2, 60 + 8 x seviye akçe), Meydan hakkı (+1, günde 1, 120 + 10 x seviye akçe) |

@@ -1,5 +1,5 @@
 {
- "aciklama": "Aynı sınıf ve kademedeki zırhtan 2, 4 ve 5 parça kuşanınca işler; bonuslar birikir (5 parçada üçü birden).",
+ "aciklama": "Aynı sınıf ve kademedeki zırhtan 2, 4 ve 5 parça kuşanınca işler; bonuslar birikir. 4 parça listesi boş olan takımın 4 parça bonusu yoktur (hız bonusu kaldırıldı).",
  "satirlar": [
   {
    "sinif": "warrior",
@@ -172,13 +172,7 @@
       "deger": 0.09
      }
     ],
-    "4": [
-     {
-      "stat": "spd",
-      "ad": "Hız",
-      "deger": 9
-     }
-    ],
+    "4": [],
     "5": [
      {
       "stat": "hpPct",
@@ -332,13 +326,7 @@
       "deger": 0.06
      }
     ],
-    "4": [
-     {
-      "stat": "spd",
-      "ad": "Hız",
-      "deger": 6
-     }
-    ],
+    "4": [],
     "5": [
      {
       "stat": "hpPct",
@@ -748,13 +736,7 @@
       "deger": 0.11
      }
     ],
-    "4": [
-     {
-      "stat": "spd",
-      "ad": "Hız",
-      "deger": 11
-     }
-    ],
+    "4": [],
     "5": [
      {
       "stat": "hpPct",
@@ -908,13 +890,7 @@
       "deger": 0.08
      }
     ],
-    "4": [
-     {
-      "stat": "spd",
-      "ad": "Hız",
-      "deger": 8
-     }
-    ],
+    "4": [],
     "5": [
      {
       "stat": "hpPct",

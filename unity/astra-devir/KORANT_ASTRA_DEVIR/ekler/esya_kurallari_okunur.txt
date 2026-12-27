@@ -902,7 +902,8 @@ void Kur_items_3()
             }
         }
     }
-    PAPER_IDS = KO_ARMOR_IDS.filter(fn Girdi(girdi, 0).startsWith("u:set7_"));
+    // Tüccarın sattığı eşsiz zırhlar. Kullanıcı kararı (27.12): Kitin (u:set7_) satılmaz, yalnız düşer; liste boş. Raf, raf fiyatı ve eşya kitabındaki satıcı satırı buradan okur.
+    PAPER_IDS = [];
     // items · 534
     foreach (V oge in Gez([["lycaonstaff", "Elder Wolf Staff", "rFire"]]))
     {
@@ -1741,7 +1742,8 @@ V Kural_items_setBonus(V kendi, V[] girdi)
 { cls=arg0; t=arg1;
     fx = SET_FX[((t + (CLS_I[cls] * 3)) % SET_FX.length)];
     main = SET_MAIN[cls];
-    return {2: [{k: main, v: r4((0.04 + (0.01 * t))), name: SET_MAIN_NAME[main]}], 4: [{k: fx.k, v: (fx.flat ? fx.v(t) : r4(fx.v(t))), name: fx.name, flat: !(!(fx.flat))}], 5: [{k: "hpPct", v: r4((0.05 + (0.008 * t))), name: "Can"}, {k: "defPct", v: r4((0.05 + (0.008 * t))), name: "Savunma"}]};
+    // Kullanıcı kararı (27.12): hız veren 4 parça bonusu kalktı. Sıra SET_FX'ten sayıldığı için hız satırı listede durur; silinirse öbür takımların bonusu kayar.
+    return {2: [{k: main, v: r4((0.04 + (0.01 * t))), name: SET_MAIN_NAME[main]}], 4: fx.k === "spd" ? [] : [{k: fx.k, v: (fx.flat ? fx.v(t) : r4(fx.v(t))), name: fx.name, flat: !(!(fx.flat))}], 5: [{k: "hpPct", v: r4((0.05 + (0.008 * t))), name: "Can"}, {k: "defPct", v: r4((0.05 + (0.008 * t))), name: "Savunma"}]};
 }
 // items · 745
 V Kural_items_setsOf(V kendi, V[] girdi)

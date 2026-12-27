@@ -2,7 +2,7 @@
 
 Bunlar veride **olduğu gibi** bırakıldı. Kendiliğinden düzeltme; kullanıcıya sor.
 
-## Karara bağlananlar (26 Aralık 2026, veriye işlendi; yeniden sorma)
+## Karara bağlananlar (26 ve 27 Aralık 2026, veriye işlendi; yeniden sorma)
 
 - **Atik Adım (`m_k2`)** ve **Karşı Atış (`yay12`)** artık kullanana değil **tek düşmana** vurur. Sayıları değişmedi.
 - **Körlük**, Suikastçı'nın 60 puanlık **Kör Etme (`hancer11`)** yeteneğine bağlandı: %80 şansla, 1 yetenek boyunca. Yetenekteki Zayıflık (%80, 2 tur) duruyor.
@@ -11,6 +11,8 @@ Bunlar veride **olduğu gibi** bırakıldı. Kendiliğinden düzeltme; kullanıc
 - **İsabet** yalnız fiziksel vuruşa işler ve kaçınmanın tersidir: hedefin kaçınmasından düşer. Zararlı etkilerin tutma şansına artık eklenmez.
 - **Eşsiz takıların normal takılardan çok güçlü olması bilerek böyledir.** Kullanıcının kararı: güçlü kalacaklar, çünkü nadir olacaklar. Statlarını düşürme, seviye şartı koyma.
 - **Silah, kalkan ve zırh en fazla +9 olur** (eşsizler dahil). Takı +3 kalır. Eski kayıttaki +10 eşya +9'a iner. Son ana görevin (`m64`, "Taşa Kazınan Ad") hedefi de +10'dan +9'a indi, yoksa bitirilemezdi; ödülü aynı.
+- **Takımların hız bonusu kalktı** (27 Aralık): Ağır Levha, Zımbalı Gölge, Kabuk Otacı ve Gümüş Kâhin'in 4 parça bonusu yok. 2 ve 5 parça bonusları aynı.
+- **Kitin takımı tüccarda satılmaz** (27 Aralık). Yalnız Megantereon (3-5) ve Trol Kralı'ndan (3-10) düşer; düşme şansı değişmedi.
 
 ## Sorulacaklar
 
