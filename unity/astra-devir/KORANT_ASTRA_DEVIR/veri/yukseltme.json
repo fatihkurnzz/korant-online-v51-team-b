@@ -19,13 +19,25 @@
   1,
   1,
   1,
-  0.9,
-  0.85,
+  0.8,
+  0.7,
   0.6,
-  0.45,
-  0.35,
-  0.25
+  0.3,
+  0.05,
+  0.02
  ],
+ "sansTavKozuIle": [
+  1,
+  1,
+  1,
+  1,
+  1,
+  0.7,
+  0.4,
+  0.15,
+  0.05
+ ],
+ "basarisizOlursa": "eşya yok olur; taş, akçe ve Tav Közü de gider",
  "tasAdedi": [
   1,
   1,
@@ -37,19 +49,6 @@
   5,
   8
  ],
- "kirilma": [
-  0,
-  0,
-  0,
-  0,
-  0,
-  0,
-  0,
-  0,
-  0
- ],
- "guvenliArti": 5,
- "tavKozuCarpani": 1.2,
  "sis": {
   "rel": 0.05,
   "cap": 0.03

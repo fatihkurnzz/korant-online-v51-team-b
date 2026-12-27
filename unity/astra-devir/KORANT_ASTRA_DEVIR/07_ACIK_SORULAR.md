@@ -13,6 +13,7 @@ Bunlar veride **olduğu gibi** bırakıldı. Kendiliğinden düzeltme; kullanıc
 - **Silah, kalkan ve zırh en fazla +9 olur** (eşsizler dahil). Takı +3 kalır. Eski kayıttaki +10 eşya +9'a iner. Son ana görevin (`m64`, "Taşa Kazınan Ad") hedefi de +10'dan +9'a indi, yoksa bitirilemezdi; ödülü aynı.
 - **Takımların hız bonusu kalktı** (27 Aralık): Ağır Levha, Zımbalı Gölge, Kabuk Otacı ve Gümüş Kâhin'in 4 parça bonusu yok. 2 ve 5 parça bonusları aynı.
 - **Şifacı'nın altı saldırısının yalnız yaratığa işlemesi bilerek böyledir** (27 Aralık): `kutsama14`-`16` ve `lanet14`-`16`. Oyuncuya açma.
+- **Örs kuralı değişti** (27 Aralık): yeni şanslar 3.9'daki tabloda, başarısız olan deneme eşyayı **yok eder**. Kırılma Muskası oyundan kalktı, muska veren ödüller Tav Közü verir. Tav Közü dükkânlarda satılmaz. Bu kuralı yumuşatma, koruma ekleme.
 - **Kitin takımı tüccarda satılmaz** (27 Aralık). Yalnız Megantereon (3-5) ve Trol Kralı'ndan (3-10) düşer; düşme şansı değişmedi.
 
 ## Sorulacaklar

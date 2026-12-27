@@ -1101,7 +1101,7 @@ Eşsizleri nadir yapan tek şey az yerden düşmeleri. Doğru yaratığı bilen 
 | Normal | %100 | %100 | %90 | %85 | %60 | %45 | %35 | %25 |
 | Eşsiz | %100 | %100 | %90 | %85 | %60 | %45 | %35 | %25 |
 
-Silah, kalkan ve zırh +9’da, takı +3’te durur. Şanslar birebir aynı. +6’ya kadar başarısızlıkta artı düşmüyor, +7 ve üstünü denerken başarısızlık bir artı düşürüyor. Eşya hiç kırılmıyor. Tek fark eşsizin daha pahalı taş istemesi.
+Silah, kalkan ve zırh +9’da, takı +3’te durur. Şanslar birebir aynı. +6’ya kadar başarısızlıkta artı düşmüyor, +7 ve üstünü denerken başarısızlık bir artı düşürüyor. Eşya hiç kırılmıyor. (Bu, ölçüm günündeki kuraldı. 27 Aralık'ta değişti: yeni şanslar 3.9'da, başarısız olan eşya yok olur.) Tek fark eşsizin daha pahalı taş istemesi.
 
 ### Eşyada boşluklar
 
