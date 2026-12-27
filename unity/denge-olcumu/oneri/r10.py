@@ -5,7 +5,10 @@ AA=dict(sur='Sur Bekçisi (tank)',yaran='Zırh Yaran (balta)',agu='Ağu Ustası 
 def du(d): return L(W+d+'/dnpvp_*.jsonl')
 def b1(R,b,f=lambda r:True): g=puan([r for r in R if r['b']==b and f(r)]); return {y:100*ort(g[y,None]) for y in Y}
 def d4(d,kip):
-    E=dort.oku(W+d+f'/{kip}_serbest'); E=[e for q,e in E.items() if kip=='anit' or q[3]>=46] if isinstance(E,dict) else E
+    import os
+    E=dort.oku(W+d+f'/{kip}_serbest')
+    if os.path.isdir(W+d+f'/{kip}_serbest_2'): E={**E,**{('ek',)+tuple(q)[1:] if 0 else (q if q not in E else q+('ek',)):e for q,e in dort.oku(W+d+f'/{kip}_serbest_2').items()}}
+    E=[e for q,e in E.items() if kip=='anit' or q[3]>=46] if isinstance(E,dict) else E
     return {y:dort.fazla(E,y) for y in Y}
 def sicra(R,b='iyi'):
     svs=[18,19,20,21,59,60,61,62,63,64]; g=puan([r for r in R if r['b']==b],lambda r:r['sv']); f=[]

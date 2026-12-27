@@ -6,7 +6,7 @@ def tablo(us):
         if t['uz'] not in us: continue
         k=f"{t['kez']}× " if t['kez']>1 else ''; o.append(f"| {t['ad']} | {k}{s(t['eski'])} | {k}{s(t['yeni'])}{', bütün düşmanlara' if t['alan'] else ''} |")
     return '\n'.join(o)
-M=f'''PvE, 1'e 1, 4'e 4 ve sekiz uzmanlık bugünkü oyunla baştan ölçüldü: yaklaşık 100.000 savaş. Düzeltme fikirleri ayrıca yaklaşık 180.000 savaşta denendi. **Oyunda hiçbir şey değişmedi;** denemeler ayrı bir ölçüm kopyasında yapıldı.
+M=f'''PvE, 1'e 1, 4'e 4 ve sekiz uzmanlık baştan ölçüldü: bugünkü oyunla ve gizli çarpanlar kapalıyken toplam yaklaşık 100.000 savaş. Düzeltme fikirleri ayrıca yaklaşık 180.000 savaşta denendi. **Oyunda hiçbir şey değişmedi;** denemeler ayrı bir ölçüm kopyasında yapıldı.
 
 ## Kısa sonuç
 
@@ -18,7 +18,7 @@ M=f'''PvE, 1'e 1, 4'e 4 ve sekiz uzmanlık bugünkü oyunla baştan ölçüldü:
 
 **Önerim, önem sırasıyla**
 
-1. PvP'deki gizli çarpanları kaldır, gücü yetenek kartında yazan sayıya taşı. Balta ve Hançer'e birer alan vuruşu ver.
+1. PvP'deki gizli çarpanları kaldır, gücü yetenek kartında yazan sayıya taşı. Balta ve Hançer'e birer alan vuruşu ver. Denediğim ilk değerler genel dengeyi düzeltiyor, ama **Sv 60–65'te yeni bir dengesizlik çıkarıyor;** oyuna girmeden bir tur daha ayar istiyor.
 2. Büyücü'yü yalnız yaratığa karşı daha dayanıklı yap.
 3. Eşsiz eşyası olanlar için Yaman'ın üstüne yeni bir zorluk ekle.
 
@@ -28,16 +28,31 @@ Kazanma oranları. Dengeli bir sınıfın PvP oranı %50'ye yakın olur.
 
 | | 1’e 1, iyi normal | 1’e 1, eşsiz +5 | 4’e 4 Anıt | 4’e 4 Sancak |
 |---|---|---|---|---|
-| Sur Bekçisi (tank) | %43 | %67 | %60 | %69 |
-| Zırh Yaran (balta) | %73 | %62 | %44 | %47 |
-| Ağu Ustası (hançer) | %69 | %57 | %38 | %34 |
-| Keskin Nişancı (yay) | %59 | %67 | %51 | %56 |
-| Otacı (güçlendirici) | %55 | %61 | %43 | %50 |
-| Büyübozan (zayıflatıcı) | %42 | %50 | %45 | %49 |
-| Alazcı (ateş) | %49 | %29 | %46 | %56 |
-| Boran Bilgesi (yıldırım) | %11 | %7 | %76 | %46 |
+| Sur Bekçisi (tank) | %43 | %67 | %60 | %66 |
+| Zırh Yaran (balta) | %73 | %62 | %44 | %45 |
+| Ağu Ustası (hançer) | %69 | %57 | %38 | %37 |
+| Keskin Nişancı (yay) | %59 | %67 | %51 | %52 |
+| Otacı (güçlendirici) | %55 | %61 | %43 | %54 |
+| Büyübozan (zayıflatıcı) | %42 | %50 | %45 | %50 |
+| Alazcı (ateş) | %49 | %29 | %46 | %59 |
+| Boran Bilgesi (yıldırım) | %11 | %7 | %76 | %44 |
 
 > 1'e 1'de yanılma payı yaklaşık ±3 puan, 4'e 4'te ±4–7 puan. Sancak yalnız Sv 46 ve üstünde ölçüldü, çünkü Sv 40'ta açılıyor. Takımda en fazla bir Şifacı var.
+
+**En üst seviyeler (Sv 60–65), 1'e 1**
+
+| | İyi normal | Eşsiz +5 | En iyi donanım (+9) |
+|---|---|---|---|
+| Sur Bekçisi | %50 | %69 | %76 |
+| Zırh Yaran | %64 | %73 | %75 |
+| Ağu Ustası | %49 | %46 | %46 |
+| Keskin Nişancı | %58 | %57 | %55 |
+| Otacı | %35 | %36 | %40 |
+| Büyübozan | %69 | %69 | %65 |
+| Alazcı | %63 | %41 | %37 |
+| Boran Bilgesi | %12 | %8 | %7 |
+
+- **Eşsiz ve +9 donanımda Savaşçı önde, Büyücü en geride.** Donanım iyileştikçe Savaşçı ile Büyücü arasındaki fark açılıyor.
 
 **Aynı sınıfın iki uzmanlığı (4'e 4)**
 
@@ -78,7 +93,7 @@ Bugün aynı Boran düelloda bastırılıyor, Anıt'ta güçlü kalıyor. Yetene
 **Ne değişecek**
 
 - 1'e 1 ve 4'e 4'teki bütün gizli çarpanlar kalkacak.
-- Vuruşların oyuncuya karşı ayrı bir değeri olacak ve bu değer yetenek kartında açıkça yazacak. Yaratığa karşı değer aynı kalacak.
+- Vuruşların oyuncuya karşı ayrı bir değeri olacak ve bu değer yetenek kartında açıkça yazacak. Yaratığa karşı değer, iki alan vuruşu dışında aynı kalacak.
 - **Geniş Yarma** (Balta) ve **Kanlı Pençe** (Hançer) bütün düşmanlara vuracak.
 - Şifacı'nın oyuncuya da işleyen üç vuruşu güçlenecek: Topuz Darbesi, Rün Vuruşu ve Çarpışma. Büyübozan'ın Işık Darbesi ve Kara Işın'ı ise kısılacak. Yalnız yaratığa işleyen saldırılarına dokunulmadı, onlar senin istediğin gibi kalıyor.
 
@@ -86,32 +101,45 @@ Bugün aynı Boran düelloda bastırılıyor, Anıt'ta güçlü kalıyor. Yetene
 
 | | 1’e 1, iyi normal | 1’e 1, eşsiz +5 | 4’e 4 Anıt | 4’e 4 Sancak |
 |---|---|---|---|---|
-| Sur Bekçisi | %43 → %42 | %67 → %68 | %60 → %37 | %69 → %46 |
-| Zırh Yaran | %73 → %65 | %62 → %56 | %44 → %52 | %47 → %54 |
-| Ağu Ustası | %69 → %55 | %57 → %45 | %38 → %50 | %34 → %42 |
-| Keskin Nişancı | %59 → %45 | %67 → %62 | %51 → %52 | %56 → %54 |
-| Otacı | %55 → %42 | %61 → %39 | %43 → %47 | %50 → %68 |
-| Büyübozan | %42 → %39 | %50 → %49 | %45 → %53 | %49 → %66 |
-| Alazcı | %49 → %57 | %29 → %42 | %46 → %50 | %56 → %39 |
-| Boran Bilgesi | %11 → %55 | %7 → %38 | %76 → %57 | %46 → %48 |
+| Sur Bekçisi | %43 → %42 | %67 → %68 | %60 → %37 | %66 → %46 |
+| Zırh Yaran | %73 → %65 | %62 → %56 | %44 → %52 | %45 → %54 |
+| Ağu Ustası | %69 → %55 | %57 → %45 | %38 → %50 | %37 → %42 |
+| Keskin Nişancı | %59 → %45 | %67 → %62 | %51 → %52 | %52 → %54 |
+| Otacı | %55 → %42 | %61 → %39 | %43 → %47 | %54 → %68 |
+| Büyübozan | %42 → %39 | %50 → %49 | %45 → %53 | %50 → %66 |
+| Alazcı | %49 → %57 | %29 → %42 | %46 → %50 | %59 → %39 |
+| Boran Bilgesi | %11 → %55 | %7 → %38 | %76 → %57 | %44 → %48 |
 
 > Solda bugünkü oyun, sağda öneri. Öneri, değerler aranırken kullanılmamış yeni savaşlarla ölçüldü.
 
-- **1'e 1'in uçları daralıyor:** iyi normalde %11–73 aralığı %39–65'e iniyor.
+- **1'e 1'in uçları daralıyor:** iyi normalde, bütün seviyelerin ortalamasında, %11–73 aralığı %39–65'e iniyor.
 - **Aynı sınıfın iki uzmanlığı eşitleniyor:** Anıt'ta %28–69 aralığı %42–51'e, Sancak'ta %39–66 aralığı %41–49'a iniyor.
-- **Sıçramalar azalıyor:** bir seviyede ortalama değişim 11 puandan 7'ye düşüyor. 20 puandan büyük sıçrama 48 geçişte 9'dan 4'e iniyor; kalan dördünün hepsi Sv 19'dan 20'ye geçişte.
-- **PvE'de kimse gerilemiyor, bazıları kolaylaşıyor.** Balta, Hançer ve Şifacı Yaman'ı yaklaşık üçte bir daha az hamlede bitiriyor. Kule 100'ü iyi normalle geçme oranı Ağu Ustası'nda %60'tan %92'ye, Büyübozan'da %0'dan %58'e çıkıyor.
+- **PvE'de kimse gerilemiyor.** Büyücü aynı kalıyor, Otacı ve Büyübozan Yaman'ı yaklaşık üçte bir daha az hamlede bitiriyor; Büyübozan iyi normalle Kule 100'ü de %0 yerine %58 geçiyor. Balta ve Hançer'in de kolaylaşmaması için iki alan vuruşunun yaratığa karşı değeri düşürüldü: Geniş Yarma 2'den 1,2'ye, Kanlı Pençe 2,5'ten 1,5'e. Böyle denendi, ikisinin PvE gücü bugünküyle aynı kaldı.
 - **Üst yetenek seçmek yine kârlı.** Bir uzmanlığa üst yetenekleri yerine Sv 20 yeteneklerini verince yedisi belirgin geriledi. Yalnız eşsiz giyen Zırh Yaran'da fark yok; bugünkü oyunda da böyle.
 
-**Çözmediği yerler**
+**Çözmediği ve yeni çıkardığı sorunlar**
 
-- Sur Bekçisi, Sv 30'a kadar iyi normal donanımla zayıf kalıyor (%11–16). O seviyelerde saldırı yeteneği çok az; ona erken açılan bir vuruş gerekebilir. Bunu denemedim.
-- Keskin Nişancı ilk 10 seviyede çok zayıf (%5, az savaş). Bugün de %17.
-- Otacı Sv 30'dan sonra düelloda geriliyor (%19–46), ama Sancak'ta %68 ile en değerli uzmanlık.
-- Sur Bekçisi 4'e 4 Anıt'ta %37'ye iniyor.
-- Oyunun otomatik yetenek seçimi Büyübozan'a Sv 61'den sonra kötü yetenek veriyor. Sv 60'taki seçimiyle devam edince kazanma oranı Sv 61–65'te %47. Bu kural da birlikte düzeltilmeli, yoksa yapay rakipler zayıf kalır.
+En önemlisi Sv 60–65. Orada Savaşçı fazla güçleniyor, Şifacı bugünkünden de zayıf kalıyor:
 
-Yani bu tablo bitmiş bir ayar değil, iyi bir başlangıç. Değerler oyuna girince aynı ölçüm bir kez daha koşulmalı.
+| 1'e 1, Sv 60–65 | İyi normal | Eşsiz +5 |
+|---|---|---|
+| Sur Bekçisi | %50 → %77 | %69 → %85 |
+| Zırh Yaran | %64 → %73 | %73 → %87 |
+| Ağu Ustası | %49 → %47 | %46 → %50 |
+| Keskin Nişancı | %58 → %53 | %57 → %65 |
+| Otacı | %35 → %26 | %36 → %20 |
+| Büyübozan | %69 → %11 | %69 → %22 |
+| Alazcı | %63 → %60 | %41 → %31 |
+| Boran Bilgesi | %12 → %52 | %8 → %39 |
+
+- **Büyübozan'ın düşüşünün bir kısmı yetenek seçiminden.** Oyunun yapay rakipler için kullandığı hazır seçim, eski değerlere göre hazırlanmış. Sv 60'taki seçimiyle devam edince %47 (iyi normal) ve %42 (eşsiz) kazanıyor. Bu hazır seçim de yenilenmeli.
+- **Zırh Yaran'ın gücü seviyeye göre çok değişiyor:** eşsizle Sv 20'ye kadar %12–14, Sv 41'den sonra %76–88.
+- **Seviye sıçramaları neredeyse aynı kalıyor.** 64 geçişte 20 puandan büyük sıçrama bugün 9, öneride 7. En büyüğü Büyübozan'da: Sv 60'ta %79, Sv 61'de %9. Çarpanlar yalnızca kaldırılınca bu sayı 1'e iniyor, yani sıçramaları bu değerler ve hazır yetenek seçimi geri getiriyor.
+- **Sancak'ta Şifacı fazla değerli oluyor:** Otacı %68, Büyübozan %66. Şifacısı olmayan takım geride kalıyor.
+- **Sur Bekçisi iki uçta:** Sv 30'a kadar iyi normalle %11–16, Anıt'ta %37. Erken seviyede saldırı yeteneği çok az.
+- **Keskin Nişancı ilk 10 seviyede çok zayıf:** %5 (az savaş). Bugün de %17.
+
+**Bu değerleri olduğu gibi oyuna koymanı önermiyorum.** Yön doğru görünüyor, ama yalnız yetenek sayısıyla bütün seviyeler birden oturmuyor. Sıradaki tur, sınıfların seviyeyle büyüyen can, saldırı ve savunmasını da ayarlamalı ve önce Sv 60–65'i oturtmalı. Bunu henüz denemedim.
 
 ## 2. öneri: Büyücü yaratığa karşı daha dayanıklı olsun
 
@@ -148,13 +176,13 @@ Eşsiz +5 giyen oyuncuya Çetin ve Yaman'da zorluk kalmıyor. Yaratıkların can
 
 ## Denediğim ama önermediklerim
 
-- **Bütün ağacı aynı oranda kısmak** (Balta ve Yay 0,75, Ateş 0,65 kat): ortalama düzeliyor, ama Balta alt seviyelerde çöküp Sv 41'den sonra %80–98 kazanıyor.
+- **Bütün ağacı aynı oranda kısmak** (Balta ve Yay 0,75, Ateş 0,65 kat): ortalama düzeliyor, ama Balta'daki seviye farkı daha da büyüyor: Sv 20'ye kadar %0–32, Sv 41'den sonra %80–98.
 - **Alt yetenekleri güçlendirip üst yetenekleri çok kısmak:** aramada en düz tablo buydu. Ama Şaşırtma, İleri Saplama'dan iki kat güçlü oluyor ve üst yetenek açmanın anlamı kalmıyor.
 - **PvE'deki gizli sınıf gücünü kaldırmak:** Çetin'de Büyücü %4–8'e düşüyor. Kalmasını öneririm.
 
-## Denenen yetenek değerleri
+## Denenen yetenek değerleri (ilk taslak)
 
-Sayılar saldırı ya da büyü gücünün kaç katı vurduğunu gösterir. Yaratığa karşı bugünkü değer geçerli; iki yeni alan vuruşu yaratıkta da bütün düşmanlara işler. **Yalnız Şifacı'nın değerleri herkese karşı geçerli.**
+Sayılar saldırı ya da büyü gücünün kaç katı vurduğunu gösterir. Yaratığa karşı bugünkü değer geçerli; yalnız Geniş Yarma 1,2'ye, Kanlı Pençe 1,5'e iner ve ikisi yaratıkta da bütün düşmanlara işler. **Yalnız Şifacı'nın değerleri herkese karşı geçerli.**
 
 **Sur Bekçisi**
 

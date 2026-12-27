@@ -7,4 +7,5 @@ Sonuç: `../../astra-devir/KORANT_ASTRA_DEVIR/10_YENI_OLCUM_VE_ONERI.md`. Oyunda
 - `CY=` bugünkü oyun, `CY=hepsi` bütün gizli çarpanlar kapalı, `CY=sinif` yalnız PvE sınıf gücü kapalı.
 - `listeler/`: koşulan bütün işler ve arama günlükleri. `ham.tar.xz`: savaş sonuçları. Önerilen değerler `aday_c8` klasöründe ve `oneri_c8.json` dosyasında.
 - `ara8.py`: yetenek sıralamasını koruyan arama; doğrulama aramada kullanılmayan tohumlarla (`TO=9000`, 4'e 4 için `59000`, PvE için `13000`) yapıldı.
-- `r10.py`, `rapor10.py`: tablolar ve rapor metni. Yollar o oturumun geçici klasörüne bakar.
+- `r10.py`, `rapor10.py`, `bolum10.py`: tablolar, rapor metni ve paketin 10. bölümü. Yollar o oturumun geçici klasörüne bakar.
+- `aday_c9` (`aday/c9.env`): aynı öneri, iki alan vuruşunun yaratığa karşı değeri 0,6 kat. PvE satırları bununla ölçüldü (`h/q_c9`).
