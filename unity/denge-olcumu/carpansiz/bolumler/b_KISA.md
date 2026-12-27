@@ -1,0 +1,12 @@
+- **1'e 1'de güç yer değiştiriyor.** Alazcı (%87) ve Zırh Yaran (%81) herkesi eziyor, Şifacılar %15–18'e düşüyor.
+- **Şifacılar çarpansız düelloyu kazanamıyor.** Yeteneklerini yeniden seçince de öyle: dörtte üçü berabere, 1.680 düellodan yalnız 7'sini kazandılar.
+- **Bir şey düzeliyor: Boran.** Düelloda %9'dan %55'e çıkıyor.
+- **4'e 4'te denge biraz iyileşiyor.** Boran'ın Anıt'taki üstünlüğü bitiyor (%75 → %56); en güçlü Alazcı, en zayıf Ağu.
+- **PvE'de bugünkü kolaylığın kaynağı gizli ayarlar.** Yalnız sınıf gücü kapanınca iyi normal giyen kendi seviyesini yine geçiyor (%98), zor kiplerde takılıyor. Yaratık ayarı da kapanınca %50'ye düşüyor.
+- **PvE'nin en güçlüsü Zırh Yaran.** En çok Büyücüler ve Büyübozan geriliyor.
+
+**Önerim**
+
+- **4'e 4 sınıf çarpanı kaldırılabilir;** denge biraz iyileşiyor.
+- **1'e 1 çarpanları tek başına kaldırılmasın.** Önce Alazcı ve Zırh Yaran kısılmalı, Şifacı'ya rakibi bitirecek vuruş verilmeli.
+- **PvE'deki yaratık ayarı kalmalı.** Onsuz oyuncu, dört kişilik düşmana tek başına giriyor. Sınıf gücü ise yeteneklere ve eşyaya açıkça yedirilebilir.

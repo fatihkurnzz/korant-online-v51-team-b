@@ -1,0 +1,192 @@
+hepsi 0 dnpvp 12 - - X=1
+hepsi 1 dnpvp 12 - - X=1
+hepsi 2 dnpvp 12 - - X=1
+hepsi 3 dnpvp 12 - - X=1
+hepsi 0 dnpve 12 - - X=1
+hepsi 1 dnpve 12 - - X=1
+hepsi 2 dnpve 12 - - X=1
+hepsi 3 dnpve 12 - - X=1
+sinif 0 dnpve 12 - - X=1
+sinif 1 dnpve 12 - - X=1
+sinif 2 dnpve 12 - - X=1
+sinif 3 dnpve 12 - - X=1
+hepsi 0 dnpve 48 - _zor ZOR=1
+hepsi 1 dnpve 48 - _zor ZOR=1
+hepsi 2 dnpve 48 - _zor ZOR=1
+hepsi 3 dnpve 48 - _zor ZOR=1
+sinif 0 dnpve 48 - _zor ZOR=1
+sinif 1 dnpve 48 - _zor ZOR=1
+sinif 2 dnpve 48 - _zor ZOR=1
+sinif 3 dnpve 48 - _zor ZOR=1
+hepsi 0 takim 8 0.5 t X=1
+hepsi 1 takim 8 0.5 t X=1
+hepsi 2 takim 8 0.5 t X=1
+hepsi 3 takim 8 0.5 t X=1
+sinif 0 takim 8 0.5 t X=1
+sinif 1 takim 8 0.5 t X=1
+sinif 2 takim 8 0.5 t X=1
+sinif 3 takim 8 0.5 t X=1
+hepsi 0 derin 6 0.7 d X=1
+hepsi 1 derin 6 0.7 d X=1
+hepsi 2 derin 6 0.7 d X=1
+hepsi 3 derin 6 0.7 d X=1
+sinif 0 derin 6 0.7 d X=1
+sinif 1 derin 6 0.7 d X=1
+sinif 2 derin 6 0.7 d X=1
+sinif 3 derin 6 0.7 d X=1
+hepsi 0 oda 6 0.6 o X=1
+hepsi 1 oda 6 0.6 o X=1
+hepsi 2 oda 6 0.6 o X=1
+hepsi 3 oda 6 0.6 o X=1
+hepsi 0 duello 12 1 iyi X=1
+hepsi 1 duello 12 1 iyi X=1
+hepsi 2 duello 12 1 iyi X=1
+hepsi 3 duello 12 1 iyi X=1
+hepsi 0 duello 8 0.5 orta X=1
+hepsi 1 duello 8 0.5 orta X=1
+hepsi 2 duello 8 0.5 orta X=1
+hepsi 3 duello 8 0.5 orta X=1
+hepsi 0 duello 8 1 eski ESKI=1
+hepsi 1 duello 8 1 eski ESKI=1
+hepsi 2 duello 8 1 eski ESKI=1
+hepsi 3 duello 8 1 eski ESKI=1
+hepsi 0 dnpvp 6 - _wc0 WC=0 DB=iyi,essiz
+hepsi 1 dnpvp 6 - _wc0 WC=0 DB=iyi,essiz
+hepsi 2 dnpvp 6 - _wc0 WC=0 DB=iyi,essiz
+hepsi 3 dnpvp 6 - _wc0 WC=0 DB=iyi,essiz
+hepsi 0 dnpvp 6 - _ara DB=iyi,essiz,ust DL=12,19,29,39,49,52,59,60,62
+hepsi 1 dnpvp 6 - _ara DB=iyi,essiz,ust DL=12,19,29,39,49,52,59,60,62
+hepsi 2 dnpvp 6 - _ara DB=iyi,essiz,ust DL=12,19,29,39,49,52,59,60,62
+hepsi 3 dnpvp 6 - _ara DB=iyi,essiz,ust DL=12,19,29,39,49,52,59,60,62
+hepsi 0 dnpvp 12 - _benzer DB=o0,o1,o2,oe
+hepsi 1 dnpvp 12 - _benzer DB=o0,o1,o2,oe
+hepsi 2 dnpvp 12 - _benzer DB=o0,o1,o2,oe
+hepsi 3 dnpvp 12 - _benzer DB=o0,o1,o2,oe
+sinif 0 dnpve 12 - _benzer DB=o0,o1,o2
+sinif 1 dnpve 12 - _benzer DB=o0,o1,o2
+sinif 2 dnpve 12 - _benzer DB=o0,o1,o2
+sinif 3 dnpve 12 - _benzer DB=o0,o1,o2
+hepsi 0 dnpve 12 - _benzer DB=o0,o1,o2
+hepsi 1 dnpve 12 - _benzer DB=o0,o1,o2
+hepsi 2 dnpve 12 - _benzer DB=o0,o1,o2
+hepsi 3 dnpve 12 - _benzer DB=o0,o1,o2
+hepsi 0 dnfark 4 - - X=1
+hepsi 1 dnfark 4 - - X=1
+hepsi 2 dnfark 4 - - X=1
+hepsi 3 dnfark 4 - - X=1
+hepsi 0 dnfark 4 - _n10e DR=essiz DB=normal10
+hepsi 1 dnfark 4 - _n10e DR=essiz DB=normal10
+hepsi 2 dnfark 4 - _n10e DR=essiz DB=normal10
+hepsi 3 dnfark 4 - _n10e DR=essiz DB=normal10
+hepsi 0 dnfark 4 - _parca DB=esilah,etaki,ezirh
+hepsi 1 dnfark 4 - _parca DB=esilah,etaki,ezirh
+hepsi 2 dnfark 4 - _parca DB=esilah,etaki,ezirh
+hepsi 3 dnfark 4 - _parca DB=esilah,etaki,ezirh
+hepsi 0 dnfark 4 - _benzer DB=o0,o1,o2,oe DR=orta
+hepsi 1 dnfark 4 - _benzer DB=o0,o1,o2,oe DR=orta
+hepsi 2 dnfark 4 - _benzer DB=o0,o1,o2,oe DR=orta
+hepsi 3 dnfark 4 - _benzer DB=o0,o1,o2,oe DR=orta
+sinif 0 sefer 6 1 iyi X=1
+sinif 1 sefer 6 1 iyi X=1
+sinif 2 sefer 6 1 iyi X=1
+sinif 3 sefer 6 1 iyi X=1
+hepsi 0 sefer 6 1 iyi X=1
+hepsi 1 sefer 6 1 iyi X=1
+hepsi 2 sefer 6 1 iyi X=1
+hepsi 3 sefer 6 1 iyi X=1
+sinif 0 sefer 6 0.6 orta X=1
+sinif 1 sefer 6 0.6 orta X=1
+sinif 2 sefer 6 0.6 orta X=1
+sinif 3 sefer 6 0.6 orta X=1
+hepsi 0 sefer 6 0.6 orta X=1
+hepsi 1 sefer 6 0.6 orta X=1
+hepsi 2 sefer 6 0.6 orta X=1
+hepsi 3 sefer 6 0.6 orta X=1
+sinif 0 sefer 6 0.3 zayif X=1
+sinif 1 sefer 6 0.3 zayif X=1
+sinif 2 sefer 6 0.3 zayif X=1
+sinif 3 sefer 6 0.3 zayif X=1
+hepsi 0 sefer 6 0.3 zayif X=1
+hepsi 1 sefer 6 0.3 zayif X=1
+hepsi 2 sefer 6 0.3 zayif X=1
+hepsi 3 sefer 6 0.3 zayif X=1
+sinif 0 sefer 6 0.6 ortageri GERI=5
+sinif 1 sefer 6 0.6 ortageri GERI=5
+sinif 2 sefer 6 0.6 ortageri GERI=5
+sinif 3 sefer 6 0.6 ortageri GERI=5
+sinif 0 tur1 6 1 c X=1
+sinif 1 tur1 6 1 c X=1
+sinif 2 tur1 6 1 c X=1
+sinif 3 tur1 6 1 c X=1
+hepsi 0 tur1 6 1 c X=1
+hepsi 1 tur1 6 1 c X=1
+hepsi 2 tur1 6 1 c X=1
+hepsi 3 tur1 6 1 c X=1
+sinif 0 tur2 6 1 y X=1
+sinif 1 tur2 6 1 y X=1
+sinif 2 tur2 6 1 y X=1
+sinif 3 tur2 6 1 y X=1
+hepsi 0 tur2 6 1 y X=1
+hepsi 1 tur2 6 1 y X=1
+hepsi 2 tur2 6 1 y X=1
+hepsi 3 tur2 6 1 y X=1
+sinif 0 tur1 6 0.5 corta X=1
+sinif 1 tur1 6 0.5 corta X=1
+sinif 2 tur1 6 0.5 corta X=1
+sinif 3 tur1 6 0.5 corta X=1
+sinif 0 tur2 6 0.5 yorta X=1
+sinif 1 tur2 6 0.5 yorta X=1
+sinif 2 tur2 6 0.5 yorta X=1
+sinif 3 tur2 6 0.5 yorta X=1
+hepsi 0 dnkac 8 - - X=1
+hepsi 1 dnkac 8 - - X=1
+hepsi 2 dnkac 8 - - X=1
+hepsi 3 dnkac 8 - - X=1
+hepsi 0 dnkac 8 - _sifir DK=sifir DS=cift
+hepsi 1 dnkac 8 - _sifir DK=sifir DS=cift
+hepsi 2 dnkac 8 - _sifir DK=sifir DS=cift
+hepsi 3 dnkac 8 - _sifir DK=sifir DS=cift
+hepsi 0 dnpvp 6 - _sicrama DB=iyi,essiz DL=61,62,63,64
+hepsi 1 dnpvp 6 - _sicrama DB=iyi,essiz DL=61,62,63,64
+hepsi 2 dnpvp 6 - _sicrama DB=iyi,essiz DL=61,62,63,64
+hepsi 3 dnpvp 6 - _sicrama DB=iyi,essiz DL=61,62,63,64
+hepsi 0 dnpvp 6 - _s20 DB=iyi,essiz DL=18,19,20,21
+hepsi 1 dnpvp 6 - _s20 DB=iyi,essiz DL=18,19,20,21
+hepsi 2 dnpvp 6 - _s20 DB=iyi,essiz DL=18,19,20,21
+hepsi 3 dnpvp 6 - _s20 DB=iyi,essiz DL=18,19,20,21
+hepsi 0 dntur 6 - - X=1
+hepsi 1 dntur 6 - - X=1
+hepsi 2 dntur 6 - - X=1
+hepsi 3 dntur 6 - - X=1
+hepsi 0 benzer 6 - - X=1
+hepsi 1 benzer 6 - - X=1
+hepsi 2 benzer 6 - - X=1
+hepsi 3 benzer 6 - - X=1
+hepsi 0 esya 8 1 e X=1
+hepsi 1 esya 8 1 e X=1
+hepsi 2 esya 8 1 e X=1
+hepsi 3 esya 8 1 e X=1
+hepsi 0 stat 3 1 st X=1
+hepsi 1 stat 3 1 st X=1
+hepsi 2 stat 3 1 st X=1
+hepsi 3 stat 3 1 st X=1
+hepsi 0 agac 4 1 ag X=1
+hepsi 1 agac 4 1 ag X=1
+hepsi 2 agac 4 1 ag X=1
+hepsi 3 agac 4 1 ag X=1
+hepsi 0 kukla 6 1 iyi X=1
+hepsi 1 kukla 6 1 iyi X=1
+hepsi 2 kukla 6 1 iyi X=1
+hepsi 3 kukla 6 1 iyi X=1
+hepsi 0 silah 2 1 s X=1
+hepsi 1 silah 2 1 s X=1
+hepsi 2 silah 2 1 s X=1
+hepsi 3 silah 2 1 s X=1
+hepsi 0 tek 1 1 tk X=1
+hepsi 1 tek 1 1 tk X=1
+hepsi 2 tek 1 1 tk X=1
+hepsi 3 tek 1 1 tk X=1
+hepsi 0 duello 2 1 kes X=1
+hepsi 1 duello 2 1 kes X=1
+hepsi 2 duello 2 1 kes X=1
+hepsi 3 duello 2 1 kes X=1

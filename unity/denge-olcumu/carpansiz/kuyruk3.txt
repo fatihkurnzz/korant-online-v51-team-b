@@ -1,0 +1,16 @@
+hepsi 0 dnpvp 12 - _kit IKILI=ck2 KITD=dkit.txt DB=iyi,essiz DL=26,36,46,56,65
+hepsi 0 sefer 6 0.6 ortageri GERI=5
+hepsi 0 tur1 6 0.5 corta X=1
+hepsi 0 tur2 6 0.5 yorta X=1
+hepsi 1 dnpvp 12 - _kit IKILI=ck2 KITD=dkit.txt DB=iyi,essiz DL=26,36,46,56,65
+hepsi 1 sefer 6 0.6 ortageri GERI=5
+hepsi 1 tur1 6 0.5 corta X=1
+hepsi 1 tur2 6 0.5 yorta X=1
+hepsi 2 dnpvp 12 - _kit IKILI=ck2 KITD=dkit.txt DB=iyi,essiz DL=26,36,46,56,65
+hepsi 2 sefer 6 0.6 ortageri GERI=5
+hepsi 2 tur1 6 0.5 corta X=1
+hepsi 2 tur2 6 0.5 yorta X=1
+hepsi 3 dnpvp 12 - _kit IKILI=ck2 KITD=dkit.txt DB=iyi,essiz DL=26,36,46,56,65
+hepsi 3 sefer 6 0.6 ortageri GERI=5
+hepsi 3 tur1 6 0.5 corta X=1
+hepsi 3 tur2 6 0.5 yorta X=1

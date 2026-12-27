@@ -1,0 +1,136 @@
+hepsi 0 8 ck2 kip cykip 12 X=1
+hepsi 1 8 ck2 kip cykip 12 X=1
+hepsi 2 8 ck2 kip cykip 12 X=1
+hepsi 3 8 ck2 kip cykip 12 X=1
+hepsi 4 8 ck2 kip cykip 12 X=1
+hepsi 5 8 ck2 kip cykip 12 X=1
+hepsi 6 8 ck2 kip cykip 12 X=1
+hepsi 7 8 ck2 kip cykip 12 X=1
+sinif 0 8 ck2 kip cykip 12 X=1
+sinif 1 8 ck2 kip cykip 12 X=1
+sinif 2 8 ck2 kip cykip 12 X=1
+sinif 3 8 ck2 kip cykip 12 X=1
+sinif 4 8 ck2 kip cykip 12 X=1
+sinif 5 8 ck2 kip cykip 12 X=1
+sinif 6 8 ck2 kip cykip 12 X=1
+sinif 7 8 ck2 kip cykip 12 X=1
+acik 0 8 ck2 kip cykip 12 X=1
+acik 1 8 ck2 kip cykip 12 X=1
+acik 2 8 ck2 kip cykip 12 X=1
+acik 3 8 ck2 kip cykip 12 X=1
+acik 4 8 ck2 kip cykip 12 X=1
+acik 5 8 ck2 kip cykip 12 X=1
+acik 6 8 ck2 kip cykip 12 X=1
+acik 7 8 ck2 kip cykip 12 X=1
+hepsi 0 40 ck2 dkit cydkit 14 X=1
+hepsi 1 40 ck2 dkit cydkit 14 X=1
+hepsi 2 40 ck2 dkit cydkit 14 X=1
+hepsi 3 40 ck2 dkit cydkit 14 X=1
+hepsi 4 40 ck2 dkit cydkit 14 X=1
+hepsi 5 40 ck2 dkit cydkit 14 X=1
+hepsi 6 40 ck2 dkit cydkit 14 X=1
+hepsi 7 40 ck2 dkit cydkit 14 X=1
+hepsi 8 40 ck2 dkit cydkit 14 X=1
+hepsi 9 40 ck2 dkit cydkit 14 X=1
+hepsi 10 40 ck2 dkit cydkit 14 X=1
+hepsi 11 40 ck2 dkit cydkit 14 X=1
+hepsi 12 40 ck2 dkit cydkit 14 X=1
+hepsi 13 40 ck2 dkit cydkit 14 X=1
+hepsi 14 40 ck2 dkit cydkit 14 X=1
+hepsi 15 40 ck2 dkit cydkit 14 X=1
+hepsi 16 40 ck2 dkit cydkit 14 X=1
+hepsi 17 40 ck2 dkit cydkit 14 X=1
+hepsi 18 40 ck2 dkit cydkit 14 X=1
+hepsi 19 40 ck2 dkit cydkit 14 X=1
+hepsi 20 40 ck2 dkit cydkit 14 X=1
+hepsi 21 40 ck2 dkit cydkit 14 X=1
+hepsi 22 40 ck2 dkit cydkit 14 X=1
+hepsi 23 40 ck2 dkit cydkit 14 X=1
+hepsi 24 40 ck2 dkit cydkit 14 X=1
+hepsi 25 40 ck2 dkit cydkit 14 X=1
+hepsi 26 40 ck2 dkit cydkit 14 X=1
+hepsi 27 40 ck2 dkit cydkit 14 X=1
+hepsi 28 40 ck2 dkit cydkit 14 X=1
+hepsi 29 40 ck2 dkit cydkit 14 X=1
+hepsi 30 40 ck2 dkit cydkit 14 X=1
+hepsi 31 40 ck2 dkit cydkit 14 X=1
+hepsi 32 40 ck2 dkit cydkit 14 X=1
+hepsi 33 40 ck2 dkit cydkit 14 X=1
+hepsi 34 40 ck2 dkit cydkit 14 X=1
+hepsi 35 40 ck2 dkit cydkit 14 X=1
+hepsi 36 40 ck2 dkit cydkit 14 X=1
+hepsi 37 40 ck2 dkit cydkit 14 X=1
+hepsi 38 40 ck2 dkit cydkit 14 X=1
+hepsi 39 40 ck2 dkit cydkit 14 X=1
+hepsi 0 8 cm as1 tana 100 TO=100000 KIT1=/tmp/claude-0/s/333146627877/scratchpad/denge2/gt/aday/secim_anit.txt KIP=anit DIZ=sinif
+hepsi 1 8 cm as1 tana 100 TO=100000 KIT1=/tmp/claude-0/s/333146627877/scratchpad/denge2/gt/aday/secim_anit.txt KIP=anit DIZ=sinif
+hepsi 2 8 cm as1 tana 100 TO=100000 KIT1=/tmp/claude-0/s/333146627877/scratchpad/denge2/gt/aday/secim_anit.txt KIP=anit DIZ=sinif
+hepsi 3 8 cm as1 tana 100 TO=100000 KIT1=/tmp/claude-0/s/333146627877/scratchpad/denge2/gt/aday/secim_anit.txt KIP=anit DIZ=sinif
+hepsi 4 8 cm as1 tana 100 TO=100000 KIT1=/tmp/claude-0/s/333146627877/scratchpad/denge2/gt/aday/secim_anit.txt KIP=anit DIZ=sinif
+hepsi 5 8 cm as1 tana 100 TO=100000 KIT1=/tmp/claude-0/s/333146627877/scratchpad/denge2/gt/aday/secim_anit.txt KIP=anit DIZ=sinif
+hepsi 6 8 cm as1 tana 100 TO=100000 KIT1=/tmp/claude-0/s/333146627877/scratchpad/denge2/gt/aday/secim_anit.txt KIP=anit DIZ=sinif
+hepsi 7 8 cm as1 tana 100 TO=100000 KIT1=/tmp/claude-0/s/333146627877/scratchpad/denge2/gt/aday/secim_anit.txt KIP=anit DIZ=sinif
+hepsi 0 8 cm af1 tana 100 TO=100000 KIT1=/tmp/claude-0/s/333146627877/scratchpad/denge2/gt/aday/secim_anit.txt KIP=anit DIZ=serbest
+hepsi 1 8 cm af1 tana 100 TO=100000 KIT1=/tmp/claude-0/s/333146627877/scratchpad/denge2/gt/aday/secim_anit.txt KIP=anit DIZ=serbest
+hepsi 2 8 cm af1 tana 100 TO=100000 KIT1=/tmp/claude-0/s/333146627877/scratchpad/denge2/gt/aday/secim_anit.txt KIP=anit DIZ=serbest
+hepsi 3 8 cm af1 tana 100 TO=100000 KIT1=/tmp/claude-0/s/333146627877/scratchpad/denge2/gt/aday/secim_anit.txt KIP=anit DIZ=serbest
+hepsi 4 8 cm af1 tana 100 TO=100000 KIT1=/tmp/claude-0/s/333146627877/scratchpad/denge2/gt/aday/secim_anit.txt KIP=anit DIZ=serbest
+hepsi 5 8 cm af1 tana 100 TO=100000 KIT1=/tmp/claude-0/s/333146627877/scratchpad/denge2/gt/aday/secim_anit.txt KIP=anit DIZ=serbest
+hepsi 6 8 cm af1 tana 100 TO=100000 KIT1=/tmp/claude-0/s/333146627877/scratchpad/denge2/gt/aday/secim_anit.txt KIP=anit DIZ=serbest
+hepsi 7 8 cm af1 tana 100 TO=100000 KIT1=/tmp/claude-0/s/333146627877/scratchpad/denge2/gt/aday/secim_anit.txt KIP=anit DIZ=serbest
+hepsi 0 8 cm bs1 tana 100 TO=100000 KIT1=/tmp/claude-0/s/333146627877/scratchpad/denge2/gt/aday/secim_banner.txt KIP=banner SV=46,56,65 DIZ=sinif
+hepsi 1 8 cm bs1 tana 100 TO=100000 KIT1=/tmp/claude-0/s/333146627877/scratchpad/denge2/gt/aday/secim_banner.txt KIP=banner SV=46,56,65 DIZ=sinif
+hepsi 2 8 cm bs1 tana 100 TO=100000 KIT1=/tmp/claude-0/s/333146627877/scratchpad/denge2/gt/aday/secim_banner.txt KIP=banner SV=46,56,65 DIZ=sinif
+hepsi 3 8 cm bs1 tana 100 TO=100000 KIT1=/tmp/claude-0/s/333146627877/scratchpad/denge2/gt/aday/secim_banner.txt KIP=banner SV=46,56,65 DIZ=sinif
+hepsi 4 8 cm bs1 tana 100 TO=100000 KIT1=/tmp/claude-0/s/333146627877/scratchpad/denge2/gt/aday/secim_banner.txt KIP=banner SV=46,56,65 DIZ=sinif
+hepsi 5 8 cm bs1 tana 100 TO=100000 KIT1=/tmp/claude-0/s/333146627877/scratchpad/denge2/gt/aday/secim_banner.txt KIP=banner SV=46,56,65 DIZ=sinif
+hepsi 6 8 cm bs1 tana 100 TO=100000 KIT1=/tmp/claude-0/s/333146627877/scratchpad/denge2/gt/aday/secim_banner.txt KIP=banner SV=46,56,65 DIZ=sinif
+hepsi 7 8 cm bs1 tana 100 TO=100000 KIT1=/tmp/claude-0/s/333146627877/scratchpad/denge2/gt/aday/secim_banner.txt KIP=banner SV=46,56,65 DIZ=sinif
+hepsi 0 8 cm bf1 tana 100 TO=100000 KIT1=/tmp/claude-0/s/333146627877/scratchpad/denge2/gt/aday/secim_banner.txt KIP=banner SV=46,56,65 DIZ=serbest
+hepsi 1 8 cm bf1 tana 100 TO=100000 KIT1=/tmp/claude-0/s/333146627877/scratchpad/denge2/gt/aday/secim_banner.txt KIP=banner SV=46,56,65 DIZ=serbest
+hepsi 2 8 cm bf1 tana 100 TO=100000 KIT1=/tmp/claude-0/s/333146627877/scratchpad/denge2/gt/aday/secim_banner.txt KIP=banner SV=46,56,65 DIZ=serbest
+hepsi 3 8 cm bf1 tana 100 TO=100000 KIT1=/tmp/claude-0/s/333146627877/scratchpad/denge2/gt/aday/secim_banner.txt KIP=banner SV=46,56,65 DIZ=serbest
+hepsi 4 8 cm bf1 tana 100 TO=100000 KIT1=/tmp/claude-0/s/333146627877/scratchpad/denge2/gt/aday/secim_banner.txt KIP=banner SV=46,56,65 DIZ=serbest
+hepsi 5 8 cm bf1 tana 100 TO=100000 KIT1=/tmp/claude-0/s/333146627877/scratchpad/denge2/gt/aday/secim_banner.txt KIP=banner SV=46,56,65 DIZ=serbest
+hepsi 6 8 cm bf1 tana 100 TO=100000 KIT1=/tmp/claude-0/s/333146627877/scratchpad/denge2/gt/aday/secim_banner.txt KIP=banner SV=46,56,65 DIZ=serbest
+hepsi 7 8 cm bf1 tana 100 TO=100000 KIT1=/tmp/claude-0/s/333146627877/scratchpad/denge2/gt/aday/secim_banner.txt KIP=banner SV=46,56,65 DIZ=serbest
+hepsi 0 8 cm as2 tana 150 TO=200000 KIT1=/tmp/claude-0/s/333146627877/scratchpad/denge2/gt/aday/secim_anit.txt KIP=anit DIZ=sinif
+hepsi 1 8 cm as2 tana 150 TO=200000 KIT1=/tmp/claude-0/s/333146627877/scratchpad/denge2/gt/aday/secim_anit.txt KIP=anit DIZ=sinif
+hepsi 2 8 cm as2 tana 150 TO=200000 KIT1=/tmp/claude-0/s/333146627877/scratchpad/denge2/gt/aday/secim_anit.txt KIP=anit DIZ=sinif
+hepsi 3 8 cm as2 tana 150 TO=200000 KIT1=/tmp/claude-0/s/333146627877/scratchpad/denge2/gt/aday/secim_anit.txt KIP=anit DIZ=sinif
+hepsi 4 8 cm as2 tana 150 TO=200000 KIT1=/tmp/claude-0/s/333146627877/scratchpad/denge2/gt/aday/secim_anit.txt KIP=anit DIZ=sinif
+hepsi 5 8 cm as2 tana 150 TO=200000 KIT1=/tmp/claude-0/s/333146627877/scratchpad/denge2/gt/aday/secim_anit.txt KIP=anit DIZ=sinif
+hepsi 6 8 cm as2 tana 150 TO=200000 KIT1=/tmp/claude-0/s/333146627877/scratchpad/denge2/gt/aday/secim_anit.txt KIP=anit DIZ=sinif
+hepsi 7 8 cm as2 tana 150 TO=200000 KIT1=/tmp/claude-0/s/333146627877/scratchpad/denge2/gt/aday/secim_anit.txt KIP=anit DIZ=sinif
+hepsi 0 8 cm af2 tana 150 TO=200000 KIT1=/tmp/claude-0/s/333146627877/scratchpad/denge2/gt/aday/secim_anit.txt KIP=anit DIZ=serbest
+hepsi 1 8 cm af2 tana 150 TO=200000 KIT1=/tmp/claude-0/s/333146627877/scratchpad/denge2/gt/aday/secim_anit.txt KIP=anit DIZ=serbest
+hepsi 2 8 cm af2 tana 150 TO=200000 KIT1=/tmp/claude-0/s/333146627877/scratchpad/denge2/gt/aday/secim_anit.txt KIP=anit DIZ=serbest
+hepsi 3 8 cm af2 tana 150 TO=200000 KIT1=/tmp/claude-0/s/333146627877/scratchpad/denge2/gt/aday/secim_anit.txt KIP=anit DIZ=serbest
+hepsi 4 8 cm af2 tana 150 TO=200000 KIT1=/tmp/claude-0/s/333146627877/scratchpad/denge2/gt/aday/secim_anit.txt KIP=anit DIZ=serbest
+hepsi 5 8 cm af2 tana 150 TO=200000 KIT1=/tmp/claude-0/s/333146627877/scratchpad/denge2/gt/aday/secim_anit.txt KIP=anit DIZ=serbest
+hepsi 6 8 cm af2 tana 150 TO=200000 KIT1=/tmp/claude-0/s/333146627877/scratchpad/denge2/gt/aday/secim_anit.txt KIP=anit DIZ=serbest
+hepsi 7 8 cm af2 tana 150 TO=200000 KIT1=/tmp/claude-0/s/333146627877/scratchpad/denge2/gt/aday/secim_anit.txt KIP=anit DIZ=serbest
+hepsi 0 8 cm bs2 tana 150 TO=200000 KIT1=/tmp/claude-0/s/333146627877/scratchpad/denge2/gt/aday/secim_banner.txt KIP=banner SV=46,56,65 DIZ=sinif
+hepsi 1 8 cm bs2 tana 150 TO=200000 KIT1=/tmp/claude-0/s/333146627877/scratchpad/denge2/gt/aday/secim_banner.txt KIP=banner SV=46,56,65 DIZ=sinif
+hepsi 2 8 cm bs2 tana 150 TO=200000 KIT1=/tmp/claude-0/s/333146627877/scratchpad/denge2/gt/aday/secim_banner.txt KIP=banner SV=46,56,65 DIZ=sinif
+hepsi 3 8 cm bs2 tana 150 TO=200000 KIT1=/tmp/claude-0/s/333146627877/scratchpad/denge2/gt/aday/secim_banner.txt KIP=banner SV=46,56,65 DIZ=sinif
+hepsi 4 8 cm bs2 tana 150 TO=200000 KIT1=/tmp/claude-0/s/333146627877/scratchpad/denge2/gt/aday/secim_banner.txt KIP=banner SV=46,56,65 DIZ=sinif
+hepsi 5 8 cm bs2 tana 150 TO=200000 KIT1=/tmp/claude-0/s/333146627877/scratchpad/denge2/gt/aday/secim_banner.txt KIP=banner SV=46,56,65 DIZ=sinif
+hepsi 6 8 cm bs2 tana 150 TO=200000 KIT1=/tmp/claude-0/s/333146627877/scratchpad/denge2/gt/aday/secim_banner.txt KIP=banner SV=46,56,65 DIZ=sinif
+hepsi 7 8 cm bs2 tana 150 TO=200000 KIT1=/tmp/claude-0/s/333146627877/scratchpad/denge2/gt/aday/secim_banner.txt KIP=banner SV=46,56,65 DIZ=sinif
+hepsi 0 8 cm bf2 tana 150 TO=200000 KIT1=/tmp/claude-0/s/333146627877/scratchpad/denge2/gt/aday/secim_banner.txt KIP=banner SV=46,56,65 DIZ=serbest
+hepsi 1 8 cm bf2 tana 150 TO=200000 KIT1=/tmp/claude-0/s/333146627877/scratchpad/denge2/gt/aday/secim_banner.txt KIP=banner SV=46,56,65 DIZ=serbest
+hepsi 2 8 cm bf2 tana 150 TO=200000 KIT1=/tmp/claude-0/s/333146627877/scratchpad/denge2/gt/aday/secim_banner.txt KIP=banner SV=46,56,65 DIZ=serbest
+hepsi 3 8 cm bf2 tana 150 TO=200000 KIT1=/tmp/claude-0/s/333146627877/scratchpad/denge2/gt/aday/secim_banner.txt KIP=banner SV=46,56,65 DIZ=serbest
+hepsi 4 8 cm bf2 tana 150 TO=200000 KIT1=/tmp/claude-0/s/333146627877/scratchpad/denge2/gt/aday/secim_banner.txt KIP=banner SV=46,56,65 DIZ=serbest
+hepsi 5 8 cm bf2 tana 150 TO=200000 KIT1=/tmp/claude-0/s/333146627877/scratchpad/denge2/gt/aday/secim_banner.txt KIP=banner SV=46,56,65 DIZ=serbest
+hepsi 6 8 cm bf2 tana 150 TO=200000 KIT1=/tmp/claude-0/s/333146627877/scratchpad/denge2/gt/aday/secim_banner.txt KIP=banner SV=46,56,65 DIZ=serbest
+hepsi 7 8 cm bf2 tana 150 TO=200000 KIT1=/tmp/claude-0/s/333146627877/scratchpad/denge2/gt/aday/secim_banner.txt KIP=banner SV=46,56,65 DIZ=serbest
+hepsi 0 8 cm zayif tana 100 TO=300000 KIP=anit KIT1=/tmp/claude-0/s/333146627877/scratchpad/denge2/gt/aday/secim_anit.txt DIZ=serbest SV=26,36 DB=o0,o1,o2
+hepsi 1 8 cm zayif tana 100 TO=300000 KIP=anit KIT1=/tmp/claude-0/s/333146627877/scratchpad/denge2/gt/aday/secim_anit.txt DIZ=serbest SV=26,36 DB=o0,o1,o2
+hepsi 2 8 cm zayif tana 100 TO=300000 KIP=anit KIT1=/tmp/claude-0/s/333146627877/scratchpad/denge2/gt/aday/secim_anit.txt DIZ=serbest SV=26,36 DB=o0,o1,o2
+hepsi 3 8 cm zayif tana 100 TO=300000 KIP=anit KIT1=/tmp/claude-0/s/333146627877/scratchpad/denge2/gt/aday/secim_anit.txt DIZ=serbest SV=26,36 DB=o0,o1,o2
+hepsi 4 8 cm zayif tana 100 TO=300000 KIP=anit KIT1=/tmp/claude-0/s/333146627877/scratchpad/denge2/gt/aday/secim_anit.txt DIZ=serbest SV=26,36 DB=o0,o1,o2
+hepsi 5 8 cm zayif tana 100 TO=300000 KIP=anit KIT1=/tmp/claude-0/s/333146627877/scratchpad/denge2/gt/aday/secim_anit.txt DIZ=serbest SV=26,36 DB=o0,o1,o2
+hepsi 6 8 cm zayif tana 100 TO=300000 KIP=anit KIT1=/tmp/claude-0/s/333146627877/scratchpad/denge2/gt/aday/secim_anit.txt DIZ=serbest SV=26,36 DB=o0,o1,o2
+hepsi 7 8 cm zayif tana 100 TO=300000 KIP=anit KIT1=/tmp/claude-0/s/333146627877/scratchpad/denge2/gt/aday/secim_anit.txt DIZ=serbest SV=26,36 DB=o0,o1,o2

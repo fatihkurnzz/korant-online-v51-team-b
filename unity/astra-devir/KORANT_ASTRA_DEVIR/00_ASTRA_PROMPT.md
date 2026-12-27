@@ -24,6 +24,7 @@ Mobil, **sıra tabanlı** rol yapma oyunu. Her birimin sıra sayacı vardır; s�
 6. `06_DUELLO_EKI.md`: bire bir savaşın ek denge çarpanları (en son, isteğe bağlı)
 7. `07_ACIK_SORULAR.md`: bana sorman gereken noktalar
 8. `08_DENGE_OLCUMU.md`: bugünkü dengenin ölçümü. Yalnız bilgidir, **kendiliğinden uygulama**
+9. `09_CARPANSIZ_OLCUM.md`: gizli çarpanlar kapalıyken aynı testler. Bu da yalnız bilgidir, **çarpanları kendiliğinden kaldırma**
 
 Sonra `veri/` klasöründeki JSON dosyalarını oyununun veri kaynağı yap. Değerleri elle yeniden yazma, dosyadan yükle.
 
