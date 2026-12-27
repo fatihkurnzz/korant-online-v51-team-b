@@ -182,13 +182,15 @@ index 13bdba9..dc032dc 100644
              "yay10" => "Patlayıcı Ok",
              "yay11" => "Engerek Oku",
 diff --git a/Assets/Scripts/Motor/DunyaMotoru.cs b/Assets/Scripts/Motor/DunyaMotoru.cs
-index 6ea7356..1e739ec 100644
+index 6ea7356..7b358a7 100644
 --- a/Assets/Scripts/Motor/DunyaMotoru.cs
 +++ b/Assets/Scripts/Motor/DunyaMotoru.cs
-@@ -99,6 +99,8 @@ namespace Korant.Motor
+@@ -99,6 +99,10 @@ namespace Korant.Motor
          internal string TestEsyaBilgisi(string esya,int arti) => _motor.TestEsyaBilgisi(esya,arti);
          internal string TestEsyaDegerleri(string esya,int arti) => _motor.TestEsyaDegerleri(esya,arti);
          internal string TestKahraman(string oyuncu) => _motor.TestKahraman(oyuncu);
++        internal string TestTakimBonusu(string sinif,int kademe) => _motor.TestTakimBonusu(sinif,kademe);
++        internal string TestTakimSatirlari(string oyuncu,int esya) => _motor.TestTakimSatirlari(oyuncu,esya);
 +        internal string TestYapayDuyurular(int kac) => _motor.TestYapayDuyurular(kac);
 +        internal double TestDuelloCarpani(double surum,double seviye,string agac) => _motor.TestDuelloCarpani(surum,seviye,agac);
  
@@ -319,7 +321,7 @@ index 2e67ad1..7beb289 100644
                      Yurut(Yontem(Oku(z37_S, "fx"), "forEach", Islev((V z38_kendi, V[] z39_girdi) =>
                      {
 diff --git a/Assets/Scripts/Motor/Kurallar_OyunDunyasi.cs b/Assets/Scripts/Motor/Kurallar_OyunDunyasi.cs
-index a6ea7c7..b10d86f 100644
+index a6ea7c7..13a6ed0 100644
 --- a/Assets/Scripts/Motor/Kurallar_OyunDunyasi.cs
 +++ b/Assets/Scripts/Motor/Kurallar_OyunDunyasi.cs
 @@ -444,7 +444,7 @@ namespace Korant.Motor
@@ -331,6 +333,15 @@ index a6ea7c7..b10d86f 100644
              // OyunDunyasi · 3861
              _OyunDunyasi_turkceSetAdlari = Veri_OyunDunyasi_turkceSetAdlari_3();
              // OyunDunyasi · 3912
+@@ -11491,7 +11491,7 @@ namespace Korant.Motor
+                     {
+                         continue;
+                     }
+-                    z3197_etkiler = Yontem(Oku(_tablo_items, "SET_PIECES"), "map", Islev((V z3200_kendi, V[] z3201_girdi) =>
++                    z3197_etkiler = Yontem(Yontem(Oku(_tablo_items, "SET_PIECES"), "filter", Islev((V z3200_bos, V[] z3200_esik) => Buyuk(Oku(Oku(Oku((z3196_y || z3195_x), "bonus"), Girdi(z3200_esik, 0)), "length"), D(0d)))), "map", Islev((V z3200_kendi, V[] z3201_girdi) =>
+                     {
+                         V z3202_esik = Yok;
+                         z3202_esik = Girdi(z3201_girdi, 0);
 @@ -12278,7 +12278,7 @@ namespace Korant.Motor
              z3484_pasif = Ayni(Oku(z3482_s, "type"), D("passive"));
              z3485_aktif = Ayni(Oku(z3482_s, "type"), D("active"));
@@ -707,7 +718,7 @@ index 71d08aa..ef7d084 100644
      }
  }
 diff --git a/Assets/Scripts/Motor/Kurallar_items.cs b/Assets/Scripts/Motor/Kurallar_items.cs
-index 7ffc799..db9f4cc 100644
+index 7ffc799..051d0f5 100644
 --- a/Assets/Scripts/Motor/Kurallar_items.cs
 +++ b/Assets/Scripts/Motor/Kurallar_items.cs
 @@ -987,7 +987,7 @@ namespace Korant.Motor
@@ -719,7 +730,17 @@ index 7ffc799..db9f4cc 100644
              // items · 390
              _items_maxPlusOf = Islev((V z316_kendi, V[] z317_girdi) =>
              {
-@@ -1357,6 +1357,7 @@ namespace Korant.Motor
+@@ -1301,7 +1301,8 @@ namespace Korant.Motor
+                     }
+                 }
+             }
+-            _items_PAPER_IDS = Yontem(_items_KO_ARMOR_IDS, "filter", Islev((V z447_kendi, V[] z447_girdi) => Yontem(Girdi(z447_girdi, 0), "startsWith", D("u:set7_"))));
++            // Tüccarın sattığı eşsiz zırhlar. Kullanıcı kararı (27.12): Kitin (u:set7_) satılmaz, yalnız düşer; liste boş. Raf, raf fiyatı ve eşya kitabındaki satıcı satırı buradan okur.
++            _items_PAPER_IDS = Dizi();
+             // items · 534
+             foreach (V z448_oge in Gez(Dizi(Dizi(D("lycaonstaff"), D("Elder Wolf Staff"), D("rFire")))))
+             {
+@@ -1357,6 +1358,7 @@ namespace Korant.Motor
                      if (Olur(Degil(z469_base)))
                      {
                          Yurut(Yaz(_items_UNIQUES, z464_id, Kayit("name", z465_name, "jewel", z466_jewel, "req", z467_req, "ko", Dogru)));
@@ -727,7 +748,7 @@ index 7ffc799..db9f4cc 100644
                      }
                      Yurut(Yaz(_items_SPECIAL, (z469_base || Metin("u:", z464_id, "")), Birlestir("z", D(1d), "maxP", Oku(z471_ayir, 6), Yay(z468_X), "req", D(1d), "vt", D((double)EsyaKatalogu.TakiKademesi((int)z467_req.Sayi)))));
                  }
-@@ -1435,7 +1436,7 @@ namespace Korant.Motor
+@@ -1435,7 +1437,7 @@ namespace Korant.Motor
              _items_rqOf = Islev((V z511_kendi, V[] z512_girdi) =>
              {
                  V z513_it = Yok;
@@ -736,7 +757,7 @@ index 7ffc799..db9f4cc 100644
                  return (Olur(Varsa(Oku(_items_SPECIAL, Varsa(z513_it, z514_varsa => Oku(z514_varsa, "b"))), z515_varsa => Oku(z515_varsa, "rq"))) ? Cagir(_items_rqAt, Oku(_items_SPECIAL, Oku(z513_it, "b")), Oku(z513_it, "p")) : (Varsa(Cagir(_items_itemBase, Oku(z513_it, "b")), z516_varsa => Oku(z516_varsa, "rq")) || Bos));
              });
              // items · 632
-@@ -1760,6 +1761,7 @@ namespace Korant.Motor
+@@ -1760,6 +1762,7 @@ namespace Korant.Motor
                  V z735_v = Yok;
                  z734_k = Girdi(z733_girdi, 0);
                  z735_v = Girdi(z733_girdi, 1);
@@ -744,7 +765,7 @@ index 7ffc799..db9f4cc 100644
                  return (Olur(((Ayni(z734_k, D("crit")) || Cagir(_items_isCoef, z734_k)) || Yontem(Desen("Pct$|^(critDmg|acc|ccRes|lock|mpRec|steal|dodge|rep)$", ""), "test", z734_k))) ? Cagir(_items_fmtPct, z735_v) : Metin("", z735_v, ""));
              });
              // items · 791
-@@ -1839,7 +1841,7 @@ namespace Korant.Motor
+@@ -1839,7 +1842,7 @@ namespace Korant.Motor
                      V z823_k = Yok;
                      z823_k = Girdi(z822_girdi, 0);
                      return (D("u:") + z823_k);
@@ -753,7 +774,7 @@ index 7ffc799..db9f4cc 100644
              });
              _tablo_items = Kayit("ARMOR_DEF_K", _items_ARMOR_DEF_K, "ARMOR_NAMES", _items_ARMOR_NAMES, "ARMOR_SETS", _items_ARMOR_SETS, "ARMOR_SLOTS", _items_ARMOR_SLOTS, "ARMOR_TYPES", _items_ARMOR_TYPES, "BOW_ATK", _items_BOW_ATK, "BOW_TYPES", _items_BOW_TYPES, "CLASS_WC", _items_CLASS_WC, "COEF", _items_COEF, "COEF_KEYS", _items_COEF_KEYS, "DROP_FAMILY", _items_DROP_FAMILY, "ELEMENTS", _items_ELEMENTS, "EMBER_MULT", _items_EMBER_MULT, "FOG_UP", _items_FOG_UP, "GRADES", _items_GRADES, "G_UNIQUE", _items_G_UNIQUE, "HIZ_ASKIDA", _items_HIZ_ASKIDA, "IL", _items_IL, "ITEM_GLB", _items_ITEM_GLB, "JEWELS", _items_JEWELS, "JEWEL_NAMES", _items_JEWEL_NAMES, "KO_ARMOR", _items_KO_ARMOR, "KO_ARMOR_IDS", _items_KO_ARMOR_IDS, "KO_EXEMPT", _items_KO_EXEMPT, "KO_JEWELS", _items_KO_JEWELS, "KO_JEWEL_IDS", _items_KO_JEWEL_IDS, "KO_JEWEL_NEW", _items_KO_JEWEL_NEW, "KO_LEGACY_PLUS", _items_KO_LEGACY_PLUS, "KO_SCALE", _items_KO_SCALE, "LEAN", _items_LEAN, "MAGE_JEWEL_LINES", _items_MAGE_JEWEL_LINES, "MAX_PLUS", _items_MAX_PLUS, "MP_REC", _items_MP_REC, "PAPER", _items_PAPER, "PAPER_IDS", _items_PAPER_IDS, "PARCALA_AKCE", _items_PARCALA_AKCE, "PLUS_MULT", _items_PLUS_MULT, "POISON_MIN", _items_POISON_MIN, "REFORGE", _items_REFORGE, "RES_KEYS", _items_RES_KEYS, "RQ_LABEL", _items_RQ_LABEL, "SAFE_PLUS", _items_SAFE_PLUS, "SET_FX", _items_SET_FX, "SET_PIECES", _items_SET_PIECES, "SLOTS", _items_SLOTS, "SLOT_KEYS", _items_SLOT_KEYS, "SPECIAL", _items_SPECIAL, "STARTER", _items_STARTER, "STARTER_WEAPONS", _items_STARTER_WEAPONS, "STAT_LABEL", _items_STAT_LABEL, "STONES", _items_STONES, "SUBS", _items_SUBS, "SUB_KEYS", _items_SUB_KEYS, "SUB_N", _items_SUB_N, "SUB_UP", _items_SUB_UP, "SUB_V", _items_SUB_V, "TIERS", _items_TIERS, "TOZ_TAS", _items_TOZ_TAS, "UNIQUES", _items_UNIQUES, "UP_BREAK", _items_UP_BREAK, "UP_CHANCE", _items_UP_CHANCE, "UP_STONES", _items_UP_STONES, "WEAPONS", _items_WEAPONS, "WEAPON_CLASS", _items_WEAPON_CLASS, "WEAPON_FX", _items_WEAPON_FX, "WEAPON_NAMES", _items_WEAPON_NAMES, "WFX_PCT", _items_WFX_PCT, "allBases", _items_allBases, "commonPool", _items_commonPool, "dustYield", _items_dustYield, "equipPlusCap", _items_equipPlusCap, "equipSlots", _items_equipSlots, "fmtPct", _items_fmtPct, "fmtRate", _items_fmtRate, "fmtSetFx", _items_fmtSetFx, "fmtStat", _items_fmtStat, "fmtSub", _items_fmtSub, "gearDropTier", _items_gearDropTier, "gearGroups", _items_gearGroups, "gearShare", _items_gearShare, "gradeOf", _items_gradeOf, "hasTier", _items_hasTier, "isCoef", _items_isCoef, "isTradable", _items_isTradable, "islenmemis", _items_islenmemis, "itemBase", _items_itemBase, "itemName", _items_itemName, "itemScore", _items_itemScore, "itemStats", _items_itemStats, "mainStats", _items_mainStats, "maxPlusOf", _items_maxPlusOf, "meetsRq", _items_meetsRq, "minPlus", _items_minPlus, "newSeed", _items_newSeed, "normItem", _items_normItem, "oneIn", _items_oneIn, "parcalaBeklenen", _items_parcalaBeklenen, "parcalaSonuc", _items_parcalaSonuc, "pickGear", _items_pickGear, "refPrice", _items_refPrice, "reforgePreview", _items_reforgePreview, "resKey", _items_resKey, "rqOf", _items_rqOf, "seedOf", _items_seedOf, "sellPrice", _items_sellPrice, "setBonus", _items_setBonus, "setMods", _items_setMods, "setsOf", _items_setsOf, "starterBases", _items_starterBases, "stoneGrade", _items_stoneGrade, "subCount", _items_subCount, "subsOf", _items_subsOf, "tierForLevel", _items_tierForLevel, "tozTas", _items_tozTas, "upChance", _items_upChance, "upFee", _items_upFee, "upOdds", _items_upOdds, "variantIds", _items_variantIds, "weaponFx", _items_weaponFx);
          }
-@@ -2104,6 +2106,9 @@ namespace Korant.Motor
+@@ -2104,6 +2107,9 @@ namespace Korant.Motor
                              "set", (Olur(z268_V) ? Oku(z268_V, D(0d)) : Oku(Oku(_items_ARMOR_SETS, z263_a), z277_t)),
                              "icon", z269_e)));
              }
@@ -763,7 +784,7 @@ index 7ffc799..db9f4cc 100644
              else if (Olur(((Ayni(z262_k, D("j")) && Oku(_items_JEWELS, z263_a)) && Varsa(Oku(_items_JEWEL_NAMES, z263_a), z281_varsa => Oku(z281_varsa, Sayiya(z264_c))))))
              {
                  V z281_J = Yok;
-@@ -2378,7 +2383,7 @@ namespace Korant.Motor
+@@ -2378,7 +2384,7 @@ namespace Korant.Motor
          V Kural_items_hamAnaDeger(V z541_kendi, V[] z542_girdi)
          {
              V z543_it = Yok;
@@ -772,6 +793,16 @@ index 7ffc799..db9f4cc 100644
              V z544_X = Yok;
              V z545_B = Yok;
              V z546_G = Yok;
+@@ -2535,7 +2541,8 @@ namespace Korant.Motor
+             V z667_main = Yok;
+             z666_fx = Oku(_items_SET_FX, ((z665_t + (Oku(_items_CLS_I, z664_cls) * D(3d))) % Oku(_items_SET_FX, "length")));
+             z667_main = Oku(_items_SET_MAIN, z664_cls);
+-            return Kayit("2", Dizi(Kayit("k", z667_main, "v", Cagir(_items_r4, (D(0.04d) + (D(0.01d) * z665_t))), "name", Oku(_items_SET_MAIN_NAME, z667_main))), "4", Dizi(Kayit("k", Oku(z666_fx, "k"), "v", (Olur(Oku(z666_fx, "flat")) ? Yontem(z666_fx, "v", z665_t) : Cagir(_items_r4, Yontem(z666_fx, "v", z665_t))), "name", Oku(z666_fx, "name"), "flat", Degil(Degil(Oku(z666_fx, "flat"))))), "5", Dizi(Kayit("k", D("hpPct"), "v", Cagir(_items_r4, (D(0.05d) + (D(0.008d) * z665_t))), "name", D("Can")), Kayit("k", D("defPct"), "v", Cagir(_items_r4, (D(0.05d) + (D(0.008d) * z665_t))), "name", D("Savunma"))));
++            // Kullanıcı kararı (27.12): hız veren 4 parça bonusu kalktı. Sıra SET_FX'ten sayıldığı için hız satırı listede durur; silinirse öbür takımların bonusu kayar.
++            return Kayit("2", Dizi(Kayit("k", z667_main, "v", Cagir(_items_r4, (D(0.04d) + (D(0.01d) * z665_t))), "name", Oku(_items_SET_MAIN_NAME, z667_main))), "4", Olur(Ayni(Oku(z666_fx, "k"), D("spd"))) ? Dizi() : Dizi(Kayit("k", Oku(z666_fx, "k"), "v", (Olur(Oku(z666_fx, "flat")) ? Yontem(z666_fx, "v", z665_t) : Cagir(_items_r4, Yontem(z666_fx, "v", z665_t))), "name", Oku(z666_fx, "name"), "flat", Degil(Degil(Oku(z666_fx, "flat"))))), "5", Dizi(Kayit("k", D("hpPct"), "v", Cagir(_items_r4, (D(0.05d) + (D(0.008d) * z665_t))), "name", D("Can")), Kayit("k", D("defPct"), "v", Cagir(_items_r4, (D(0.05d) + (D(0.008d) * z665_t))), "name", D("Savunma"))));
+             return Yok;
+         }
+ 
 diff --git a/Assets/Scripts/Motor/Kurallar_karakterGorsel.cs b/Assets/Scripts/Motor/Kurallar_karakterGorsel.cs
 index ad513f9..884d671 100644
 --- a/Assets/Scripts/Motor/Kurallar_karakterGorsel.cs
@@ -1273,6 +1304,33 @@ index 1381157..26c712a 100644
 +        }
  
          static V TakiGanimeti(V yuva,V kademe)
+         {
+diff --git a/Assets/Scripts/Motor/Kurallar_testPaneli.cs b/Assets/Scripts/Motor/Kurallar_testPaneli.cs
+index ba8103e..d4d12fd 100644
+--- a/Assets/Scripts/Motor/Kurallar_testPaneli.cs
++++ b/Assets/Scripts/Motor/Kurallar_testPaneli.cs
+@@ -178,6 +178,22 @@ namespace Korant.Motor
+             V it=Kayit("b",kimlik,"g",Cagir(_items_gradeOf,kimlik),"p",(double)arti);
+             return Yontem(Temel_JSON,"stringify",Kayit("s",Cagir(_items_itemStats,it),"req",Oku(Cagir(_items_itemBase,kimlik),"req"),"enCok",Cagir(_items_maxPlusOf,it))).AsString();
+         }
++        /// <summary>Sınama için: bir takımın 2, 4 ve 5 parça bonusları (JSON).</summary>
++        internal string TestTakimBonusu(string sinif,int kademe)=>Yontem(Temel_JSON,"stringify",Cagir(_items_setBonus,sinif,(double)kademe)).AsString();
++        /// <summary>Sınama için: çantadaki eşya kuşanılınca eşya farkı ekranında çıkan takım satırları (JSON).</summary>
++        internal string TestTakimSatirlari(string oyuncu,int esya)
++        {
++            V p=Yontem(Temel_JSON,"parse",oyuncu),eski=Dizi(),yeni=Dizi(),gelen=Dizi();
++            var takili=new HashSet<double>();
++            foreach(V k in Gez(Yontem(Temel_Object,"values",Oku(p,"heroes")))) foreach(V no in Gez(Yontem(Temel_Object,"values",Yedek(Oku(k,"eq"),()=>Kayit())))) if(Olur(no)) takili.Add(no.Sayi);
++            foreach(V it in Gez(Oku(p,"items")))
++            {
++                double no=Oku(it,"id").Sayi;
++                if(takili.Contains(no)) { DiziEkle(eski,it); DiziEkle(yeni,it); }
++                else if(no==esya) { DiziEkle(yeni,it); DiziEkle(gelen,it); }
++            }
++            return Yontem(Temel_JSON,"stringify",Cagir(_OyunDunyasi_setKarsilastir,eski,yeni,gelen)).AsString();
++        }
+         /// <summary>Sınama için: kayıttaki kahramanın savaşa giren değerleri (JSON).</summary>
+         internal string TestKahraman(string oyuncu)
          {
 diff --git a/Assets/Scripts/Sahne/OlayOynatici.cs b/Assets/Scripts/Sahne/OlayOynatici.cs
 index cb05481..e6a97d4 100644
@@ -1940,7 +1998,7 @@ index 11c0a73..75314a0 100644
              Assert.AreEqual(SesGrubu.Arayuz, SesAyarlari.Kanal("hub.knock"));
          }
 diff --git a/Assets/Tests/Savas/TakiListesiTestleri.cs b/Assets/Tests/Savas/TakiListesiTestleri.cs
-index 20515a5..07d76bd 100644
+index 20515a5..3abf06a 100644
 --- a/Assets/Tests/Savas/TakiListesiTestleri.cs
 +++ b/Assets/Tests/Savas/TakiListesiTestleri.cs
 @@ -106,8 +106,8 @@ u:clericear | def 15 17 19 21 | int 5 7 10 12 | hp 50 75 100 125 | mana 40 60 80
@@ -1964,7 +2022,7 @@ index 20515a5..07d76bd 100644
              Assert.That(Sayi("lvl"),Is.EqualTo(1));
              string bos=dunya.DepoJson(); int n=0;
              foreach(string b in taki)
-@@ -177,14 +178,183 @@ u:drakimp | def 21 21 21 21 | vit 10 15 20 25 | int 2 5 8 11 | mp 1 3 6 9 | %ste
+@@ -177,14 +178,240 @@ u:drakimp | def 21 21 21 21 | vit 10 15 20 25 | int 2 5 8 11 | mp 1 3 6 9 | %ste
              Assert.That(Yap("{\"type\":\"dev.esya\",\"b\":\"u:roc\",\"p\":4}").Tamam,Is.False);
          }
  
@@ -2132,6 +2190,63 @@ index 20515a5..07d76bd 100644
 +            Assert.That(p,Is.EqualTo(9)); Assert.That(sekizde,Is.True);
 +            Olsun(al);
 +            Assert.That(Yap(al).Kod,Is.EqualTo("claimed"));
++        }
++
++        // Kullanıcı kararı (27.12): hız kapalı olduğu için takımların 4 parçalık hız bonusu kalktı. Öbür bonuslar yerinde.
++        [Test] public void TakimlarHizBonusuVermez()
++        {
++            var bos=new List<string>(); int dolu=0;
++            foreach(string sinif in new[]{"warrior","rogue","priest","mage"}) for(int t=0;t<8;t++)
++            {
++                string b=dunya.TestTakimBonusu(sinif,t),ad=sinif+":"+t;
++                Assert.That(b,Does.Not.Contain("\"spd\"").And.Not.Contain("Hız"),ad);
++                Assert.That(b,Does.Match("\"2\":\\[\\{").And.Match("\"5\":\\[\\{[^]]*hpPct[^]]*defPct"),ad);
++                if(b.Contains("\"4\":[]")) bos.Add(ad); else { Assert.That(b,Does.Match("\"4\":\\[\\{\"k\""),ad); dolu++; }
++            }
++            Assert.That(bos,Is.EquivalentTo(new[]{"warrior:5","rogue:2","priest:7","mage:4"})); Assert.That(dolu,Is.EqualTo(28));
++        }
++
++        // Dört parça Ağır Levha giyince ekranda yalnız 2 ve 5 parça satırı çıkar; öbür takımda üç satır kalır.
++        [TestCase("a:warrior:5:",false)]
++        [TestCase("a:warrior:4:",true)]
++        public void BosTakimSatiriYazilmaz(string takim,bool dort)
++        {
++            Olsun("{\"type\":\"dev.seviye\",\"lvl\":65}");
++            double once=Kahraman("spd"); string satir="";
++            foreach(string yer in new[]{"helm","chest","legs","gloves"})
++            {
++                int no=Ver(takim+yer,7);
++                satir=dunya.TestTakimSatirlari(Durum,no);
++                Olsun("{\"type\":\"item.equip\",\"id\":"+no+"}");
++            }
++            Assert.That(Regex.IsMatch(satir,"\"esik\":2"),Is.True,satir); Assert.That(Regex.IsMatch(satir,"\"esik\":5"),Is.True,satir);
++            Assert.That(Regex.IsMatch(satir,"\"esik\":4"),Is.EqualTo(dort),satir);
++            Assert.That(satir,Does.Not.Contain("\"etki\":\"\""));
++            Assert.That(Kahraman("spd"),Is.EqualTo(once));
++        }
++
++        // Kullanıcı kararı (27.12): Kitin zırhı tüccarda satılmaz, yalnız düşer.
++        [TestCase(55)]
++        [TestCase(65)]
++        public void KitinTuccardaSatilmaz(int seviye)
++        {
++            Olsun("{\"type\":\"dev.seviye\",\"lvl\":"+seviye+"}"); Olsun("{\"type\":\"dev.ver\",\"ne\":\"akce\",\"n\":100000}");
++            string raf=dunya.Menu(Durum,"tezgah:zirh",ortam.Simdi);
++            Assert.That(raf,Does.Not.Contain("Kitin"));
++            Assert.That(Regex.Matches(raf,"\"npc.buy\"|npc\\.buy").Count,Is.EqualTo(12),raf);
++            int parca=0;
++            foreach(string s in new[]{"w","r","p","m"}) foreach(string yer in new[]{"helm","chest","legs","gloves","boots"})
++            {
++                string k="set7_"+s+"_"+yer;
++                var r=Yap("{\"type\":\"npc.buy\",\"id\":\"p:"+k+"\"}");
++                Assert.That(r.Tamam,Is.False,k); Assert.That(r.Kod,Is.EqualTo("bad-item"),k);
++                string yol="kitapEsya:2:u:"+k; r=Yap(Ansiklopedi.Sorgu(yol)); Assert.That(r.Tamam,Is.True,r.Mesaj);
++                string kaynak=dunya.Menu(Durum,yol,ortam.Simdi,r.SonucJson);
++                if(parca++==0) TestContext.WriteLine(kaynak);
++                Assert.That(kaynak,Does.Not.Contain("Zırhçı Korhan"),k);
++                Assert.That(kaynak,Does.Contain("Megantereon").And.Contain("Trol Kralı"),k);
++            }
++            Assert.That(parca,Is.EqualTo(20));
 +        }
 +
 +        [Test] public void IsabetVeHasardanCanSavasaGecer()
