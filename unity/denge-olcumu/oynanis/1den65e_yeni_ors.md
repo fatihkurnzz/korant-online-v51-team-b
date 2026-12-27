@@ -4,11 +4,11 @@ Sekiz uzmanlığın hepsini Sv 1'den Sv 65'e kadar oynattım. Her uzmanlıktan �
 
 ## Kısa sonuç
 
-- **Yeni Örs'te gerçek tavan +6.** 24 karakterin 21'i oyunu +6 silahla bitirdi, ikisi +7, biri +8 yaptı. +9 yapan olmadı. Eski Örs'te 24'ünün de silahı +9'du.
+- **Silahlar artık çoğunlukla +6'da kalıyor.** 24 karakterin 21'i oyunu +6 silahla bitirdi, ikisi +7, biri +8 yaptı. +9 yapan olmadı. Eski Örs'te 24'ünün de silahı +9'du.
 - **Seviye hızı değişmedi.** Sv 40 üçüncü günde, Sv 65 yine 19–20. günde geliyor. Eşya zayıfladı ama ilerlemeyi yavaşlatmadı.
 - **Asıl zorluk Sv 20–30 arasında.** Seferdeki yenilgilerin yarısından fazlası burada geldi. En sert duvarlar 2-15 ve 2-20. Sv 35'ten sonra oyun kolaylaşıyor.
 - **100 bölümlük sefer 2–3. günde bitiyor.** Kalan 16–17 gün aynı işlerin tekrarı.
-- **Para birikiyor, harcayacak yer yok.** Sv 65'te ortalama 5,5 milyon akçe boşta kalıyor.
+- **Para birikiyor.** Sv 65'te ortalama 5,5 milyon akçe boşta kalıyor. Klan, karaborsa ve Premium'u oynamadım, bir kısmı oralarda harcanabilir.
 - **En rahat sınıf Zırh Yaran, en yavaş sınıf Otacı.** En çok boss yenilgisini Sur Bekçisi aldı.
 
 ## Nasıl oynandı
@@ -49,9 +49,11 @@ Skill sayfasında yaptığın 69 düzenlemeyi oyuna işlenmiş saydım. Yani bu 
 
 - **+5'e kadar rahat.** Tav Közü'yle +4 ve +5 kesin tutuyor, köz de bunlara yetiyor.
 - **Kayıpların çoğu +6 denemesinde.** 252 eşya yok oldu, 143'ü +5'ten +6'ya geçerken gitti.
-- **Karakter başına ortalama 10–11 eşya kayboldu.** Bunların 3'ü üstünde takılı olandı. Yedek hazır olduğunda yıkıcı değil, can sıkıcı.
+- **Karakter başına ortalama 10–11 eşya kayboldu.** Bunların 3'ü üstünde takılı olandı. Yedek hazır olduğunda yıkıcı değil, can sıkıcı. Görevler için basılan yaklaşık 9 ucuz eşya bu sayıya dahil değil.
 - **Tav Közü yetiyor.** 19 günde ortalama 76 köz geldi, 48'i harcandı.
-- **+7'yi durduran para değil, yedek silah.** Aynı işi parasını çok daha rahat harcayan sekiz karakterle denedim: yine yedisi +6'da, biri +7'de kaldı ve ortalama 5,6 milyon akçe arttı. Ayrıntısına baktığım karakterlerde pazar ve tüccar çoğu gün basmaya değer silah satmıyordu.
+- **Közlü +6 bu koşuda biraz şanssızdı:** %70 yerine %63 tuttu. Kuralın doğru işlediğini ayrıca ölçtüm: 20.000 denemede %69,5 tutuyor.
+- **+7'yi durduran para değil, yedek silah.** Aynı işi, daha pahalı alışverişe de razı olan sekiz karakterle denedim: yedisi +6'da, biri +7'de kaldı, para yine arttı. Ayrıntısına baktığım birkaç karakterde pazar ve tüccar çoğu gün basmaya değer silah satmıyordu.
+- **Sabırlı bir oyuncu +7'yi daha sık görür.** Yapay oyuncu, iyi bir yedeği yokken elindeki silahı riske atmadı. Köz ve yedek biriktirip üst üste deneyen biri bunun üstüne çıkabilir.
 
 **Eski Örs'le fark**
 
@@ -74,7 +76,7 @@ Koşu sonunda ortalama can yaklaşık %11 düştü (11.900'den 10.600'e). Boss y
 | +8 | 24 eşya | 198 eşya |
 | +9 | 476 eşya | 9.921 eşya |
 
-+9 için Tav Közü'yle bile yaklaşık 1.900 köz gerekiyor. Oyuncu 19 günde 76 köz topluyor.
+Köz olarak: +7 yaklaşık 13, +8 yaklaşık 95, +9 yaklaşık 1.900 köz istiyor. Oyuncu 19 günde 76 köz topluyor.
 
 **Ana görevler:** "+5 yap", "+6 yap" ve "+7 yap" görevleri ucuz eşyayla bitiyor. +7 görevi ortalama 5 eşya ve 53 bin akçe tuttu. "+8 yap" görevini 24 karakterden yalnız biri bitirdi, "+9 yap" görevini hiçbiri bitiremedi. Bu iki görev başka görevi kilitlemiyor.
 
@@ -95,7 +97,7 @@ Bossu geçmek için gereken ortalama deneme:
 | 4-20 Mareşal Marven | 3,0 | 1,0 | 2,0 | 1,0 | 1,0 | 2,3 | 1,3 | 1,3 |
 
 - **En sert duvar 2-15 Kertenkele Yüzbaşı.** Sur Bekçisi ortalama 6 kez denedi.
-- **Şifacı'nın iki uzmanlığı da Sv 6'da 1-7 Solucan'a yenildi.** Altı karakterin altısında da oldu. Yeni başlayan bir oyuncu için erken bir engel.
+- **Şifacı, Sv 6'da 1-7 Solucan'a yenildi.** Altı Şifacı'nın altısında da oldu. Uzmanlık Sv 10'da seçildiği için bu, sınıfın genel bir sorunu. Yeni başlayan bir oyuncu için erken bir engel.
 - **En uzun duvar iki gün sürdü.** Birkaç seviye alıp dönen her karakter geçti.
 
 **Kolay gelen yerler:** günlük bosslar, mühürler, Avcı Seferi ve Ocak neredeyse hiç kaybedilmedi (%97–100). 4-5, 4-10 ve 4-25 bossları çoğunlukla ilk denemede geçildi. Avcı Seferi'ni her karakter sonuna kadar bitirdi.
@@ -129,6 +131,7 @@ Bossu geçmek için gereken ortalama deneme:
 
 - **Eşsiz eşya:** karakter başına 18–37 tane düştü, çoğunluğu günlük bosslardan. İlk eşsiz genelde ikinci gün, Sv 30 civarında geldi. Oyun sonunda ortalama 5 eşsiz kuşanılıydı. Nadir olmasını istediğin için bu sayı yüksek gelebilir.
 - **Düşen eşyanın çoğu boşa gidiyor:** karakter başına yaklaşık 2.700 eşya düştü, bunların ancak 6–66 tanesi işe yarar silahtı.
+- **Enerji:** ilk hafta 3.000–4.000 enerji birikiyor, harcamaya yetişilmiyor. Sv 65'e doğru tükeniyor.
 - **Akçe:** en büyük gider Örs, toplam 1 milyon. Eski kuralda 2,8 milyondu. Yeni kural parayı değil eşyayı tüketiyor.
 - **Gizli güçlendirmeler:** oyun, yaratığa karşı ekranda görünmeyen çarpanlarla kolaylaşıyor. Eski Örs'le, her uzmanlıktan birer karakterle yaptığım denemede bunlar kapanınca yenilgiler iki katına çıktı ve sefer Ağu Ustası'nda 3 yerine 7 günde bitti.
 
@@ -137,5 +140,6 @@ Bossu geçmek için gereken ortalama deneme:
 - Pazardaki yapay satıcılar hâlâ +7'ye kadar eşya satıyor. Hazır +7 almak, kendin basmaktan kolay olabilir.
 - "+8 bastı!" duyuruları ve Meydan rakiplerinin eşyaları da eski hâlinde. Oyuncular +6'dayken bunlar gerçekçi durmayabilir.
 - +8 ve +9 eşyaların pazar değeri çok yükseldi. Örneğin bir kılıç +7'de 205 bin, +8'de 1,6 milyon, +9'da 32 milyon akçe. Pazarın 20 milyonluk tavanı +9'u karşılamıyor.
-- **Denenmeyenler:** klan ve klan savaşları, Anıt, Sancak, Canlı Meydan, nöbet, baskın, kule, Premium ve karaborsa. Yapay oyuncu tek başına oynadı.
+- Çark hâlâ Tav Közü verebiliyor, Sis de Örs şansını biraz artırıyor. Örs basmadan önce ayrıca "emin misin" diye sormuyor, yalnız kırmızı uyarı gösteriyor.
+- **Denenmeyenler:** klan ve klan savaşları, Anıt, Sancak, Canlı Meydan, nöbet, akın, baskın, birlikte oynanan savaşlar, Taş Yemini, kule, Premium ve karaborsa. Yapay oyuncu tek başına oynadı.
 

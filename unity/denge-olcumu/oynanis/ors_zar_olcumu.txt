@@ -1,0 +1,16 @@
++5 → +6 közsüz 3056/5000 = %61.1  motorun söylediği şans 0.6
++5 → +6 közlü 3463/5000 = %69.3  motorun söylediği şans 0.7
++6 → +7 közsüz 1520/5000 = %30.4  motorun söylediği şans 0.3
++6 → +7 közlü 2011/5000 = %40.2  motorun söylediği şans 0.4
++5 → +6 közsüz 3004/5000 = %60.1  motorun söylediği şans 0.6
++5 → +6 közlü 3451/5000 = %69  motorun söylediği şans 0.7
++6 → +7 közsüz 1486/5000 = %29.7  motorun söylediği şans 0.3
++6 → +7 közlü 1946/5000 = %38.9  motorun söylediği şans 0.4
++5 → +6 közsüz 2985/5000 = %59.7  motorun söylediği şans 0.6
++5 → +6 közlü 3483/5000 = %69.7  motorun söylediği şans 0.7
++6 → +7 közsüz 1557/5000 = %31.1  motorun söylediği şans 0.3
++6 → +7 közlü 1962/5000 = %39.2  motorun söylediği şans 0.4
++5 → +6 közsüz 2979/5000 = %59.6  motorun söylediği şans 0.6
++5 → +6 közlü 3502/5000 = %70  motorun söylediği şans 0.7
++6 → +7 közsüz 1523/5000 = %30.5  motorun söylediği şans 0.3
++6 → +7 közlü 1983/5000 = %39.7  motorun söylediği şans 0.4
