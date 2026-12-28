@@ -47,9 +47,13 @@
   "once": "32e875ebb5dfd8e5c53025463490e2bb0a323180b4c146b29d2594adcce1c3b3",
   "sonra": "3088256e16af61e213aa61134f5cc217e279d411e1b69ff32fbf575f6f5f18c2"
  },
+ "Assets/Scripts/Motor/Kurallar_Mekan.cs": {
+  "once": "fceea0cafdb5135a6e0256e2fa92c24b235ce6033bc767c53effce896a7e694e",
+  "sonra": "93b710a141cb6e70f6981022f2eddb9b0fdcce34952f24814f09d43e72423caa"
+ },
  "Assets/Scripts/Motor/Kurallar_OyunDunyasi.cs": {
   "once": "2c4de3b4c4e44029e4a15266042f828411b01b662b222786c93ee01c0e85abe7",
-  "sonra": "900b6681055371812ae8c77fb8732fe34c92d6ee9a8dbcdaaad7fc63411aae8e"
+  "sonra": "de4c80255efa11a3a194985511cb3c8baab6a4ac972d4cb66c76c2b4745ac308"
  },
  "Assets/Scripts/Motor/Kurallar_V2Savas.cs": {
   "once": "8e7ae0e13498befaa86da90b98021efcde2b159acbc3f894d1dcd910573873c3",
@@ -59,21 +63,29 @@
   "once": "18c8062d1f918712a3d7b8ddf818d1b61c7977bdccd99aec05fc2e0191f08374",
   "sonra": "d6ae0ad311476604461967682dde2186982645332629ee6ca32c4f93a8da592f"
  },
+ "Assets/Scripts/Motor/Kurallar_baskin.cs": {
+  "once": "8de2554a2f7bc03a20cef2e1a9b2a8f8cf486b3afb212f7f018084994eb25629",
+  "sonra": "c21693d54ca78ace3b540da3da65a640b1bcd810649b8476cf8b52ca0f354ccf"
+ },
  "Assets/Scripts/Motor/Kurallar_battle.cs": {
   "once": "82bfd29c1a6bc65d171f2fa57e933004dadbbde0e446e7b38998a51dd3832af7",
   "sonra": "27b598254b17b11226d567a6718337a82d7f7a8e46b1e239ef17df3a145f04a2"
  },
  "Assets/Scripts/Motor/Kurallar_clan.cs": {
   "once": "c2861a18e37213f76a093f487ec980be8945345af47426adc274a6319f5e13b0",
-  "sonra": "d6673a3518de796322e3f87a8427fd9320ff9d69edd221920bdd9adf4605ca4a"
+  "sonra": "ce6aee43202b662d7d1b6b06aea7136e2e375c7f32babd302210a95f3391c1ab"
  },
  "Assets/Scripts/Motor/Kurallar_collection.cs": {
   "once": "09c34055750e3a212f78a8e5c0671344d88ab8ce3d43416e015667c0323722ba",
-  "sonra": "8047f25bf32dd507d68a70331eab8c56be65d66aef8ac6740198cf570def26fb"
+  "sonra": "0ae0ab9d42d3646c96b7d9ce1522f390283440abf6cab7de1bc441f4fea326fd"
+ },
+ "Assets/Scripts/Motor/Kurallar_config_storePrices.cs": {
+  "once": "1df5938c1c8617805e12d7d4784ee7ba44dde061d5555f8f118f2221d6f71755",
+  "sonra": "c02478a8fc48b739c373b1b8e8897a8dea54e82a26cdc6d4a31f98374de7437a"
  },
  "Assets/Scripts/Motor/Kurallar_content.cs": {
   "once": "02ef776d59e204dc89a4e5fd4ab71bf2582498fd6d89e0171edc5076083bbba5",
-  "sonra": "a5c889247e70f7f166cc89ce171f5562c446d0f91aab3a9bf3c328b6c88a6fad"
+  "sonra": "e67b40fbf0bf72fa12ef3e1389c99f355548bbbd3bec82c70d8ea06f86b3f382"
  },
  "Assets/Scripts/Motor/Kurallar_daily.cs": {
   "once": "d2c380e0710abb65ff11b1f3db487aad3e43c512b31dd82a2f68e1d9f037907b",
@@ -81,7 +93,7 @@
  },
  "Assets/Scripts/Motor/Kurallar_drops.cs": {
   "once": "87ef1010dda659e3eb4c6eec2ecfdf3e36f63ee7614733d80357baad3d57cccc",
-  "sonra": "8ad8f1b50be300370eb507d15c8bc45204082157dae4ea682853044e3f644dc6"
+  "sonra": "1dfb97a6b85edc19200f10ca51f623e2373acbaf320c4b024c62ad155b90bae0"
  },
  "Assets/Scripts/Motor/Kurallar_duyuru.cs": {
   "once": "cfbcea7d10dc17200c82c442913b5f46db4e2b2ac4d3ce176884d1255fd2d572",
@@ -93,7 +105,7 @@
  },
  "Assets/Scripts/Motor/Kurallar_guard.cs": {
   "once": "bc5ed880b3d93e872c023e4af1fb51927c91503fb565b271eaa31abbedc77346",
-  "sonra": "eac3862e76e90f8d630cee8384650600184762f50d077b78b5fa39475dc65876"
+  "sonra": "e79fe5b55d90bdf1b41b6ce4f713ef12b9919f6b9d58bb0b814b90f23b526778"
  },
  "Assets/Scripts/Motor/Kurallar_hero.cs": {
   "once": "8b7fad04d30df5d3fbdbbf958d7acdd443481a293f60e522ed60514033611302",
@@ -115,9 +127,37 @@
   "once": "3d5c5328c133bf5ce61b448195a4800f7dc2a813f48479b01d55e31054d895c3",
   "sonra": "e3d6028931db4f984269eef275368c3b48d12934cda2819ae6cfe570265dfbe1"
  },
+ "Assets/Scripts/Motor/Kurallar_katki.cs": {
+  "once": "be611b79d3d125a7d660f020cc0b5fa39ea5711e625d48ba53587bb5c02d7985",
+  "sonra": "bc29e09ea433a47a34c090343a5251ebc8a8616baf2567e798056474c534bb6b"
+ },
+ "Assets/Scripts/Motor/Kurallar_koz.cs": {
+  "once": null,
+  "sonra": "4ed045bfdd2932c6eb246faba64d6a74a612f6270f02ec6d8f2de58371e3f58f"
+ },
+ "Assets/Scripts/Motor/Kurallar_koz.cs.meta": {
+  "once": null,
+  "sonra": "e3f57cd0a2403102f9b822da6c858649ab7e137d1eeef075de8187d6f3628c1b"
+ },
  "Assets/Scripts/Motor/Kurallar_meta.cs": {
   "once": "3c047c459c511176e0afc0f0045b839f3bb501aa12ef25b71b1f888616483554",
-  "sonra": "c27d841b6fa710b4a867c60abf8dd9e7ce30ba9e195204ae9719c417d8f7960a"
+  "sonra": "a2ce38d6b1708f80b5248bb5c1922be323f5848148911da462ad0b49bd75316f"
+ },
+ "Assets/Scripts/Motor/Kurallar_modes.cs": {
+  "once": "74b9a70714a5ffb593c69c8dde8b6bcce6626cec3fde91dd93836e46e4d11c27",
+  "sonra": "c2d6d11d82d39ab1a4ba969557cb7f08749a3ed642477db02b3808c768b058b6"
+ },
+ "Assets/Scripts/Motor/Kurallar_nobet.cs": {
+  "once": "8a7c28d7cc34317fe3036a17ac28c6bef287443d818f32262bba7a07330c4c63",
+  "sonra": "654ef50e1a178e503548bdd3f72724224546eac2644eafefff63b9de423cd280"
+ },
+ "Assets/Scripts/Motor/Kurallar_pay.cs": {
+  "once": "97adac1d57fdddac3270e3f015cfd054a809cb1523e739643029c53e6154212a",
+  "sonra": "4033f00329620e08d112971f746f46b7d0537359fded7145a3be95b473b720db"
+ },
+ "Assets/Scripts/Motor/Kurallar_pazarGorsel.cs": {
+  "once": "ccf10ec3aceeec2ed4a0c9a077bb57e796f56b52288e26e42ad4cf7f51403f6e",
+  "sonra": "684b9fed8dd898fd090fb705e0c9947175e4e07dc78547a7a508afc0f4c81fb3"
  },
  "Assets/Scripts/Motor/Kurallar_premium.cs": {
   "once": "3600ccffb1f673787d3bf94ea54893ba0c9deb5fd452f646e1bbaa04b4ce82c3",
@@ -125,11 +165,15 @@
  },
  "Assets/Scripts/Motor/Kurallar_promo.cs": {
   "once": "fa9307b4e93d0e51f997ac17dcd5ca5f53b5d24be775db7f974ae7d7f359fc3c",
-  "sonra": "6aa90abd3859f81cca397195fe16d81d3d70aa793ab79ba712f392749cd1678f"
+  "sonra": "93b5f5a225c57f571a63189b29d5a38b40679aace7c45908e1a352a93f7410f6"
  },
  "Assets/Scripts/Motor/Kurallar_pvp.cs": {
   "once": "5fe14b348fbb6daec4bdf2a8d791db9b9bada726a1a425a3dc7d3c78e650870f",
-  "sonra": "8d8caa4fecbe36d05f5ae99cc2f66e7952916da4ee4b3c29bb73d2b49a34a0e0"
+  "sonra": "a36dd4089e7e114ae197c28f4ee6c82e7d40eef828bb4fd4ebe02f81179fdb60"
+ },
+ "Assets/Scripts/Motor/Kurallar_rules.cs": {
+  "once": "6f0341d7fd625d298edfe7e015fbcf260332d3bf967d81fccb86e5a6c02936f2",
+  "sonra": "44cd5daebb342ad8f74501d731b13fa048682e1db0bf29483591d4060998f436"
  },
  "Assets/Scripts/Motor/Kurallar_silah.cs": {
   "once": "15f545a9d7c1ef4079dafeda44d38c4d5b30c7d894bdd310b28054410fe6f734",
@@ -155,6 +199,14 @@
   "once": "1e08c4798de6982997bbda4b43ebe61825d566039c637fb9408fe9544edb1232",
   "sonra": "a32f30596d15be55d12c5f1e1cfa8fcbfc65159a549fac8630aec22b4a7140b6"
  },
+ "Assets/Scripts/Motor/Kurallar_world.cs": {
+  "once": "a160da7aaf84aeffca5a5fa87e474ce944aa5157bd79afb8d939e77e3b32b029",
+  "sonra": "c63c06ab2d825c1ff01ce0130591d8e4f560a5dd9543e41f7a82b37b7f283443"
+ },
+ "Assets/Scripts/Motor/ToplulukSorgusu.cs": {
+  "once": "e0240e058fac98fcdb3cab68f33668954b3fefd90652d367182692f525502951",
+  "sonra": "8090b876dbae0664ccb9cbc916f8157e0e39943a0bcf4fd4a6055c6c55e03c78"
+ },
  "Assets/Scripts/Sahne/KorantTema.cs": {
   "once": "89ffbd0cfdbe703781fa0d83cca8d10178a953b025b593170efb85ee075c07b1",
   "sonra": "c7401d70dc5d9ef55a66b6ea734a62582da10ff6ba28723b1d39021661619265"
@@ -165,23 +217,27 @@
  },
  "Assets/Scripts/Sahne/YerelGiris.Canta.cs": {
   "once": "54caaf0de60eeb6ff6834269f554131d976977af2aa1ee0793a162963b914874",
-  "sonra": "36c2c75cd3c5a5428b89f336d1a82aa0fbc8b8cad849b016620366ba7ed847e5"
+  "sonra": "7e2171aedd92120f2d45514a1a2866508a244786b4ece82661ca68a51dbb7fbc"
  },
  "Assets/Scripts/Sahne/YerelGiris.Defter.cs": {
   "once": "ec1fe380dad829a8573aecc99eac30fc4f67a9f3a295b38cc2cab93e4fc6c2dc",
-  "sonra": "612655fc8b7598802375c3061da3b7d27a465f6697d07dc2b57678ed1017925f"
+  "sonra": "2d08f018ba9cd5ae0154fd565b47a86873d7a506a07cefeb6a94a9e9479de096"
  },
  "Assets/Scripts/Sahne/YerelGiris.Duzen.cs": {
   "once": "159ed68f9143f62d97af34fad9832405633293c7ea54fb93e0cb67dfd306026d",
-  "sonra": "f0f96b2dc9eb334f853d28994f12d0d72f03f89fcbbfcc08db76e430306fca9f"
+  "sonra": "3e913f82abcc77973496f03388870290227dda0968a5305328f04591a880a6e7"
  },
  "Assets/Scripts/Sahne/YerelGiris.EkranMagaza.cs": {
   "once": "4d954da90724c390f5ef6171c64f4963eaeb8b8eafc4a548d3b8d97bd90b1855",
-  "sonra": "dc3032a3c0b9ead3a9a6cffb577e98a71c5ba6e187bf784a1572a7818a688bd7"
+  "sonra": "badda045f5fcbd24741cb6fc2808017f77467f338d2357dbd6db457709a5b361"
  },
  "Assets/Scripts/Sahne/YerelGiris.EkranMekan.cs": {
   "once": "dca7adf8a8b767bc8229e19f7b9092b99a8b5b924198e52a83b59fffb4cea9d7",
-  "sonra": "77839bee10cf3a9a0e532a72cb4926ef479dfb17c9c7b552cbf4e4ed054ccb25"
+  "sonra": "bf680e6507084afe3e9380f1ca9eee98fd4b93266fb12fa04ff11bbc5b86db42"
+ },
+ "Assets/Scripts/Sahne/YerelGiris.EkranPazar.cs": {
+  "once": "0aaf3155b1f0f81445af0d88b0cc237f3565529d025d64f06bb2da451f0ca883",
+  "sonra": "ca9dc527213d65ae5fecfc27fd4819382a617f3324a64ab1c29072f9a1d79f8d"
  },
  "Assets/Scripts/Sahne/YerelGiris.EkranRehber.cs": {
   "once": "784a445c95fe171b113ed83420ceb32017da55446260cd2e9fa643d7abf3ec3b",
@@ -197,15 +253,19 @@
  },
  "Assets/Scripts/Sahne/YerelGiris.Ors.cs": {
   "once": "43bb93e6c0a4463e93b207e23784aae7fdbea5b68faf3498c19d3c7251d074fa",
-  "sonra": "d4a5bfb60d556662cbf36f4944ce67f3ce9817c89419f1fb7619bed02e29b479"
+  "sonra": "db7549abb0e871d7aace3e424b61afed18489e6a54537d979f0752d3f73dee5a"
  },
  "Assets/Scripts/Sahne/YerelGiris.TestPaneli.cs": {
   "once": "e7ba167e1f354a376468105c773afcf7c5b416718b9812a68a0a8e11c18fd83b",
   "sonra": "4970b77f7e498e8766012c30a6f55fda65758f70f4c1bd1633241e8f45148f80"
  },
+ "Assets/Scripts/Sahne/YerelGiris.Topluluk.cs": {
+  "once": "30ca6f1ae2985c6f379df0714952115b3b5cbd75fefab668888792f1e945cb65",
+  "sonra": "e8457843191a28010b351ca5abc37dde1e7a1a1e1bbe64abaa57a75aade43f82"
+ },
  "Assets/Scripts/Sahne/YerelGiris.V2Konusma.cs": {
   "once": "90af20affdb30cbc9bdf4d06406b2c6952a9f9d0c022b34b1969e678ef7ece80",
-  "sonra": "5dfd3a55e8a4448818c8b6b4e517754bbfb1d24b0a0685d03fa959d251ad978c"
+  "sonra": "d8c77bac827a7cbaafdbebac83e533374f2d41ec7d2653ab077c60d4246bd3f0"
  },
  "Assets/Scripts/Sahne/YerelGiris.V2Takvim.cs": {
   "once": "cd1e9182747df846dc54472fba58fc9533db54dcc4cee4bc501d96ed6d5a1be7",
@@ -295,6 +355,14 @@
   "once": "29e884028ff33661441ff2bb9dfe2db0edcca6af5c2331e2147b78e2fd403458",
   "sonra": "b1786e5751e2ed237d9e6179b2ae4462f6bbda429ac4c5b7426f68f146a1fbff"
  },
+ "Assets/Tests/Savas/KozTestleri.cs": {
+  "once": null,
+  "sonra": "2300e825a1842201e9f79e0ef0cac006273f75d59305a1d5834e92605c65dccc"
+ },
+ "Assets/Tests/Savas/KozTestleri.cs.meta": {
+  "once": null,
+  "sonra": "46621d5c2614e2de4dc990c794d58fcf42948f240b8554a6be8cb7fff826b37b"
+ },
  "Assets/Tests/Savas/OrsTestleri.cs": {
   "once": null,
   "sonra": "752869a22f281b5cde544d7fe06d8007423de1eea8b6d4e80891ea781be1a422"
@@ -325,7 +393,7 @@
  },
  "Assets/_Korant/Arayuz/Resources/KorantArayuz/rehber.json": {
   "once": "6597c3ab95c3710151fa503c4f72d7f39366d8c38dc212590792139344fd8f59",
-  "sonra": "efe57ea1bdfd49105ef664e0d03fa26dfece33add49626869706ef512dc512c3"
+  "sonra": "eddba9b657f145edcc97eb815b9f10f1e6a5e90b5c31ee02530e5a347816d053"
  },
  "Assets/_Korant/Savas/Arayuz/SavasHudAyarlari.asset": {
   "once": "0119f38ee979a709a1acc04100ef23aef077b2c1939e005885d2360902da30a8",

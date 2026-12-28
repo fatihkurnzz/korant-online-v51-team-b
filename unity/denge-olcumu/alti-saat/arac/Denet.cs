@@ -1,0 +1,21 @@
+using System;using System.IO;using System.Text;using System.Collections.Generic;using System.Linq;
+namespace Korant.Motor{
+ internal sealed partial class Kurallar{
+  static string Oz(V bt)=>JsonYaz(Oku(bt,"units"))+"\n"+JsonYaz(Oku(bt,"events"));
+  static void Hazir(V u,string k){ foreach(V s in Gez(Oku(u,"skills"))) if(M_(s,"id")==k) return; DiziEkle(Oku(u,"skills"),Kayit("id",k,"cd",0d)); }
+  void Denet(string[] a){ if(a[0]=="cykip"){ Kip(a); return; } if(a[0]=="cydkit"){ DKit(a); return; }
+   // 1) aynı yetenek, aynı zar: düello ile düello olmayan savaşta aynı sonucu vermeli
+   if(a[0]=="cyduel"){ int say=0,fark=0,oldu=0; var kim=new SortedDictionary<string,int>();
+    foreach(int lv in new[]{12,16,20,23,30,40,50,58,65}) foreach(string bs in new[]{"iyi","essiz"}) foreach(string y in YOL) foreach(string z in YOL){
+     V pa=Giydir(y,lv,Basamak(bs,y,lv),(uint)(lv*7+3),"pvpSolo","sancak"),pb=Giydir(z,lv,Basamak(bs,z,lv),(uint)(lv*7+6),"pvpSolo","ocak"); V A=Cagir(_hero_heroUnit,pa,"h0"),B=Cagir(_hero_heroUnit,pb,"h0");
+     var ks=Gez(Cagir(_hero_unlockedSkills,pa,"h0")).Select(q=>q.AsString()).Where(q=>M_(Oku(_skills_SKILLS,q),"type")=="active").ToList(); ks.Add(Oku(_skills_BASIC,SNF[y]).AsString()); if(z!="sur"&&z!="boran") ks=ks.Where(k=>Gez(Oku(Oku(_skills_SKILLS,k),"fx")).Any(f=>M_(f,"k")=="dmg")).ToList();
+     foreach(string k in ks) foreach(uint th in new uint[]{11,977}){ V[] S=new V[2]; string[] R=new string[2]; for(int m=0;m<2;m++){ V h=Kayit("party",Dizi(A),"waves",Dizi(Dizi(B)),"seed",(double)th,"v",94d,"turnCap",45d); if(m==0) Yaz(h,"drawOnCap",Dogru); V bt=Yeni(_battle_Battle,h); V ua=Oku(Oku(bt,"units"),0d),ub=Oku(Oku(bt,"units"),1d); Yaz(ua,"hp",Math.Round(Oku(ua,"maxHp").Sayi*.35)); Yaz(ua,"mp",9999d); Yaz(ub,"hp",Math.Round(Oku(ub,"maxHp").Sayi*.8)); Yaz(ub,"maxHp",Oku(ub,"maxHp").Sayi*30); Yaz(ub,"hp",Oku(ub,"hp").Sayi*30);
+        V sk=Oku(_skills_SKILLS,k); Hazir(ua,k); V hedef=M_(sk,"target") is "enemy" or "enemies"?ub:ua; Yontem(bt,"perform",ua,k,Oku(hedef,"id")); R[m]=System.Text.RegularExpressions.Regex.Replace(Oz(bt),"\"(calm|ft|acts|lsAct|lsOverkill)\":[^,}]*,?",""); }
+       say++; if(R[0]!=R[1]){ fark++; string an=k+" "+y+">"+z+" "+lv; kim[k]=kim.TryGetValue(k,out int q2)?q2+1:1; if(fark<=int.Parse(a[1])){ int i=0; while(i<Math.Min(R[0].Length,R[1].Length)&&R[0][i]==R[1][i]) i++; string P(string s)=>s.Substring(Math.Max(0,i-60),Math.Min(150,s.Length-Math.Max(0,i-60))); Console.WriteLine(an+"\n  D "+P(R[0])+"\n  N "+P(R[1])); } } } }
+    Console.WriteLine($"CYDUEL {say} vuruş, fark {fark} oldu {oldu} yetenek {kim.Count}: "+string.Join(" ",kim.Take(60).Select(k=>k.Key+"x"+k.Value))); }
+   // 2) PvE: savaşa giren karakter kartındaki karakterle aynı mı; yaratık bölgede tanımlanan yaratıkla aynı mı
+   if(a[0]=="cypve"){ foreach(int lv in new[]{30,50,65}) foreach(string y in YOL) foreach(string id in new[]{"1-10","2-20","3-20","4-10"}){ V p=Giydir(y,lv,Basamak("iyi",y,lv),(uint)(lv*7+3),"default",null); V u=Cagir(_hero_heroUnit,p,"h0"); V b; try{ b=SeferSavasi(p,id,0,5u); }catch(Exception e){ Console.WriteLine(id+" "+e.Message); continue; } V v=Oku(Oku(b,"party"),0d); string O(string f)=>N(Oku(v,f).Sayi/Oku(u,f).Sayi); double mh=0,ma=0; int ad=0; foreach(V w in Gez(Oku(b,"waves"))) foreach(V m in Gez(w)){ mh+=Oku(m,"maxHp").Sayi; ma+=Oku(m,"atk").Sayi; ad++; } Console.WriteLine($"{lv} {y} {id} can {O("maxHp")} sal {O("atk")} buyu {(Oku(u,"mag").Sayi>0?O("mag"):"-")} sav {O("def")} | yaratik {ad} can {N(mh)} sal {N(ma)}"); } }
+   // 3) takım: dört kişiye giden zırh mührünün kişi başı değeri
+   if(a[0]=="cytakim"){ V[] T(string hl)=>new[]{"otaci","sur","agu","alaz"}.Select((y,k)=>TBirim(y,65,"iyi",(uint)(5+k),hl,"anit")).ToArray(); V[] A4=T("sancak"),B4=T("ocak"); V bt=SancakKur(A4,B4,7u); foreach(string k in new[]{"kutsama19","kutsama13"}){ V ua=Oku(Oku(bt,"units"),0d); Yaz(ua,"mp",9999d); Hazir(ua,k); double c0=Oku(Oku(Oku(bt,"units"),1d),"hp").Sayi; Yontem(bt,"perform",ua,k,Oku(ua,"id")); V ub=Oku(Oku(bt,"units"),1d); Console.WriteLine(k+" "+JsonYaz(Oku(ub,"st"))+" can "+N(c0)+" > "+N(Oku(ub,"hp").Sayi)+" / "+N(Oku(ub,"maxHp").Sayi)); } V uu=Oku(Oku(bt,"units"),1d); Yaz(uu,"ft",45d); Console.WriteLine("yorgunluk 45. tur "+N(Yontem(bt,"dampOf",uu).Sayi)); }
+  }
+ }}
