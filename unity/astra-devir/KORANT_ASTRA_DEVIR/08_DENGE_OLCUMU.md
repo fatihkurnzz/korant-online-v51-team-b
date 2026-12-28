@@ -2,7 +2,7 @@
 
 **Astra için not:** Bu bölüm bugünkü dengenin durumunu anlatır. Buradaki hiçbir öneriyi kendiliğinden uygulama; sayılar kullanıcı karar verene kadar `veri/` klasöründeki gibi kalır. Rapor kullanıcıya yazıldı, metindeki "sen" kullanıcıdır.
 
-**Düzeltme (28 Aralık gecesi):** Bu belgedeki "Büyücü Yaman'da ve Kule'de geride" sonucu büyük ölçüde ölçümden geliyordu. Yapay oyuncunun hazır kurulumu büyücüye hiç Can puanı vermiyor. Puanların üçte biri Can'a verilince, oyunda hiçbir şey değişmeden, Alazcı Yaman'da %44'ten %90'a, Boran %52'den %92'ye çıktı. Gerçek kalan eksik: sıradan eşyayla Kule'nin 80. katı. Ayrıntı 11. bölümde.
+**Düzeltme (28 Aralık gecesi):** Bu belgedeki "Büyücü Yaman'da ve Kule'de geride" sonucu büyük ölçüde ölçümden geliyordu. Yapay oyuncunun hazır kurulumu büyücüye hiç Can puanı vermiyor. Puanların üçte biri Can'a verilince, oyunda hiçbir şey değişmeden, Alazcı Yaman'da %44'ten %90'a, Boran %52'den %92'ye çıktı. Kule 60'ta da %8–10'dan %65–71'e çıktılar. Kule'nin 80. katını sıradan eşyayla yine geçemiyorlar, ama Sur Bekçisi ve Otacı da geçemiyor. Ayrıntı 11. bölümde.
 
 26 Aralık 2026'da, son yetenek kayıtları ve isabet dahil bütün kararlarla baştan sona yeniden ölçüldü. Yaklaşık 332.000 savaş, hepsi yeni rastgele tohumlarla. Kural değişikliklerinin etkisini ayırmak için yaklaşık 14.000 kontrol savaşı daha koşuldu. Oyunun kendi savaş motoru kullanıldı, iki tarafı da oyunun yapay oyuncusu oynadı (4'e 4 takım savaşında ölçüm için yazılan daha akıllı bir oyuncu). Ölçüm sırasında hiçbir ayar değiştirilmedi.
 

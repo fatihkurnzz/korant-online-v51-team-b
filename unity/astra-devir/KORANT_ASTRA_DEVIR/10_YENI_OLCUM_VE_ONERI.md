@@ -4,7 +4,7 @@
 
 **Kullanıcı kararı (27 Aralık):** Şifacı'nın yalnız yaratığa işleyen altı saldırısı (`kutsama14`, `kutsama15`, `kutsama16`, `lanet14`, `lanet15`, `lanet16`) bilerek böyledir. Hata sayma, oyuncuya açma.
 
-**Düzeltme (28 Aralık gecesi):** Bu belgedeki "Büyücü Yaman'da ve Kule'de geride" sonucu büyük ölçüde ölçümden geliyordu. Yapay oyuncunun hazır kurulumu büyücüye hiç Can puanı vermiyor. Puanların üçte biri Can'a verilince, oyunda hiçbir şey değişmeden, Alazcı Yaman'da %44'ten %90'a, Boran %52'den %92'ye çıktı. Büyücüye yaratık karşısında ek can veren öneri bu yüzden geçersizdir, uygulama. Gerçek kalan eksik: sıradan eşyayla Kule'nin 80. katı. Ayrıntı 11. bölümde.
+**Düzeltme (28 Aralık gecesi):** Bu belgedeki "Büyücü Yaman'da ve Kule'de geride" sonucu büyük ölçüde ölçümden geliyordu. Yapay oyuncunun hazır kurulumu büyücüye hiç Can puanı vermiyor. Puanların üçte biri Can'a verilince, oyunda hiçbir şey değişmeden, Alazcı Yaman'da %44'ten %90'a, Boran %52'den %92'ye çıktı. Büyücüye yaratık karşısında ek can veren öneri bu yüzden, bu düzeltmeyle yeniden ölçülmeden uygulanmamalı. Kule 60'ta da %8–10'dan %65–71'e çıktılar. Kule'nin 80. katını sıradan eşyayla yine geçemiyorlar, ama Sur Bekçisi ve Otacı da geçemiyor. Ayrıntı 11. bölümde.
 
 PvE, 1'e 1, 4'e 4 ve sekiz uzmanlık baştan ölçüldü: bugünkü oyunla ve gizli çarpanlar kapalıyken toplam yaklaşık 100.000 savaş. Düzeltme fikirleri ayrıca yaklaşık 180.000 savaşta denendi. **Oyunda hiçbir şey değişmedi;** denemeler ayrı bir ölçüm kopyasında yapıldı.
 

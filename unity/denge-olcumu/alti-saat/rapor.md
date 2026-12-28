@@ -1,15 +1,15 @@
 # Büyük denge testi: eşya, seviye, yetenek, sınıf ve uzmanlık
 
-28 Aralık 2026 gecesi toplam 899.000 savaş koşturdum. **Hiçbir testte evcil hayvan yok ve oyunda hiçbir ayarı değiştirmedim.** Sondaki öneriler senin kararını bekliyor.
+28 Aralık 2026 gecesi toplam 904.000 savaş koşturdum. **Hiçbir testte evcil hayvan yok ve oyunda hiçbir ayarı değiştirmedim.** Sondaki öneriler senin kararını bekliyor.
 
 ## Kısa sonuç
 
 - **1'e 1 dengesiz.** Sıradan eşyayla Zırh Yaran ve Ağu Ustası maçların %73'ünü, Boran Bilgesi yalnız %11'ini kazanıyor.
 - **Sınıflar bazı seviyelerde bir anda güçlenip çöküyor.** Alazcı Sv 62'de %28, Sv 63'te %92 kazanıyor. Nedeni oyundaki gizli çarpanlar; kapatınca bu büyük sıçramalar kayboluyor.
-- **Takımda tablo değişiyor.** 4'e 4'te Sur Bekçisi ve büyücüler öne çıkıyor. 1'e 1'in en güçlülerinden Zırh Yaran ise takımına en az yarayan.
+- **Takımda tablo değişiyor.** 4'e 4'te Sur Bekçisi iki savaşta da güçlü. Boran Bilgesi Anıt'ta, Alazcı Sancak'ta öne çıkıyor. 1'e 1'in en güçlülerinden Zırh Yaran ise takımına en az yarayan.
 - **En çok takılar kazandırıyor.** Bütün takıları bir artı yükseltmek, silahı bir artı yükseltmekten yedi kat fazla fark yaratıyor.
 - **Sıradan silahlarda boşluklar var.** Hançer Sv 18'de bitiyor, asa Sv 18'den 43'e atlıyor.
-- **Bazı eşsiz parçalar sıradanlardan kötü.** Kekuri Yüzüğü, Sert Tırpan, Kahraman Asası ve Kül Dilimi Kılıç başta.
+- **Bazı eşsiz parçalar sıradanlardan iyi değil.** Kekuri Yüzüğü, Kahraman Asası, Sert Tırpan ve Kül Dilimi Kılıç başta.
 - **Bir düzeltme:** Sana büyücülerin Yaman bölümlerde geride kaldığını yazmıştım. Asıl neden testte onlara hiç Can puanı verilmemesiymiş. Can verince Alazcı %44'ten %90'a, Boran %52'den %92'ye çıkıyor.
 
 ## Nasıl ölçtüm
@@ -26,14 +26,14 @@ Eşya ve yetenek testlerinde ise karakterlere rastgele parça ve yetenek verdim,
 |---|---|
 | 1'e 1, eşit eşya, Sv 10–65 | 62.720 |
 | Yaratık, Çetin, Yaman, Kule | 59.328 |
-| 4'e 4 (Anıt ve Sancak) | 16.330 |
+| 4'e 4 (Anıt ve Sancak) | 21.576 |
 | Eşya ve artı | 312.864 |
 | Seviye farkı | 12.000 |
 | Yetenek, ağaç, nitelik puanı | 305.760 |
 | Gizli ayarlar kapalı | 15.360 |
 | Etkinlikler, eşit eşya | 4.160 |
 | 64 oynanmış karakterin savaşları | 110.630 |
-| **Toplam** | **899.152** |
+| **Toplam** | **904.398** |
 
 > Tablolarda % kazanma oranıdır, 1'e 1'de %50 tam denge demektir. "+10" yazan yerler, kazanma oranını 10 puan artırıyor demektir.
 
@@ -95,14 +95,14 @@ Takımda en fazla bir Şifacı vardı. Tablo, o uzmanlıktan rakibinden fazla bu
 
 |  | Anıt, sıradan | Anıt, eşsiz | Sancak, sıradan | Sancak, eşsiz | Sv 65 Anıt | Sv 65 Sancak |
 |---|---|---|---|---|---|---|
-| Sur Bekçisi | %60 | %65 | %69 | %78 | %57 | %70 |
-| Zırh Yaran | %36 | %34 | %32 | %29 | %34 | %33 |
-| Ağu Ustası | %44 | %42 | %41 | %35 | %43 | %51 |
-| Keskin Nişancı | %52 | %53 | %53 | %58 | %50 | %37 |
-| Otacı | %45 | %43 | %45 | %42 | %44 | %39 |
-| Büyübozan | %51 | %51 | %53 | %54 | %50 | %64 |
-| Alazcı | %38 | %43 | %69 | %60 | %45 | %55 |
-| Boran Bilgesi | %75 | %70 | %38 | %43 | %73 | %50 |
+| Sur Bekçisi | %59 | %64 | %69 | %79 | %55 | %71 |
+| Zırh Yaran | %37 | %35 | %32 | %28 | %35 | %32 |
+| Ağu Ustası | %44 | %41 | %42 | %35 | %42 | %54 |
+| Keskin Nişancı | %52 | %53 | %53 | %59 | %52 | %36 |
+| Otacı | %46 | %42 | %44 | %43 | %41 | %37 |
+| Büyübozan | %51 | %52 | %55 | %54 | %54 | %66 |
+| Alazcı | %38 | %41 | %68 | %60 | %45 | %53 |
+| Boran Bilgesi | %75 | %71 | %38 | %42 | %75 | %49 |
 
 - **Sur Bekçisi** iki savaşta da güçlü olan tek uzmanlık.
 - **Zırh Yaran** takımına en az yarayan. Ağu Ustası da ortalamanın altında.
@@ -263,7 +263,8 @@ Aynısını yalnız takılarla yaptım:
 | Boran Bilgesi | +79 | +68 | +77 | +52 | +55 | +62 |
 
 - **Eşsiz silah en çok Sur Bekçisi'ne,** en az Boran Bilgesi'ne yarıyor.
-- **Zırh Yaran ve Ağu Ustası'nın Sv 30'dan önce iyi eşsiz silahı yok.** O seviyelerde sıradan silahları daha iyi.
+- **Zırh Yaran'ın Sv 27'den önce işe yarar çift el eşsizi yok.** O seviyelerde sıradan silahı daha iyi. Tek el Sancak Palası (Sv 10) ise ona da çok yarıyor.
+- **Ağu Ustası'nda eşsiz silah Sv 60'a kadar az fark ettiriyor.** Asıl farkı Çapulcu Dişi yaratıyor.
 - **Eşsiz takı** her sınıfta ve her seviyede güçlü. Bunu böyle istediğini biliyorum.
 
 ### Hangi silah iyi, hangisi kötü
@@ -297,7 +298,7 @@ Etki, o seviye aralığında giyilebilen silahların ortalamasına göredir.
 | Boran Bilgesi | Fırtına Asası (+15), Kızıl Ocak Asası (+11), Öz Asası (+7), Kor Kertenkele (+6) | Meşe Asa (+6), Vaha Asası (+4) | Kahraman Asası (−12), Buzul Taç Asası (−5) |
 
 - **Düşük seviyeli bazı eşsizler oyun sonuna kadar en iyilerde kalıyor:** Boynuz Yay ve Fırtına Asası, ikisi de Sv 15.
-- **Zayıf kalanlar:** Sert Tırpan, Kahraman Asası, Kül Dilimi Kılıç, Çamuryaran Balta, Kahraman Bıçağı ve Çelik Arbalet. Benzer seviyedeki sıradan silahlardan kötüler.
+- **Kendi seviyesindeki sıradan silahlardan iyi olmayanlar:** Kül Dilimi Kılıç, Çamuryaran Balta, Kahraman Asası, Buzul Taç Asası, Sert Tırpan ve Çelik Arbalet.
 - **Kıymık Hançer** en zayıf eşsiz. Olduğu gibi kalmasını istemiştin, bunu yalnız bilgi olarak yazıyorum.
 
 ### Kalkan
@@ -331,8 +332,8 @@ Etki, o seviye aralığında giyilebilen silahların ortalamasına göredir.
 | Yüzük | Kekuri Yüzüğü (−10), Imir Yüzüğü (+3), Alev Yüzüğü (+3) | Kekuri Yüzüğü (−13) | Kekuri Yüzüğü (−11), Imir Yüzüğü (−1), Büyü Yüzüğü (+3) |
 
 - **Felankor Yüzüğü** herkes için en iyi yüzük, **Cam Kemer** en iyi kemer.
-- **Kekuri Yüzüğü** sıradan yüzüklerden bile kötü.
-- **Lupus ve Lycaon Kolyesi, Elf Kemeri ve Opal Küpe** eşsiz olmalarına rağmen sıradan takı düzeyinde.
+- **Kekuri Yüzüğü** en zayıf sıradan yüzük olan Gümüş Yüzük kadar kötü.
+- **Lupus Kolyesi, Lycaon Kolyesi ve Elf Kemeri** iyi bir sıradan takıdan farksız.
 
 **Zayıf takılar**
 
@@ -363,21 +364,8 @@ Etki, o seviye aralığında giyilebilen silahların ortalamasına göredir.
 | Büyücü, Sv 16–36 | −26 | −5 | +4 | +28 | – | – | – | – |
 | Büyücü, Sv 46–65 | – | – | – | −26 | −17 | 0 | +25 | +47 |
 
-Eşsiz +5 zırhın, sıradan +7 zırha göre kazandırdığı:
-
-|  | Sv 10–16 | 20–26 | 30–36 | 40–46 | 50–56 | 60–65 |
-|---|---|---|---|---|---|---|
-| Sur Bekçisi | 0 | 0 | 0 | 0 | +13 | +36 |
-| Zırh Yaran | 0 | 0 | 0 | 0 | +3 | +33 |
-| Ağu Ustası | 0 | 0 | 0 | 0 | +3 | +33 |
-| Keskin Nişancı | 0 | 0 | 0 | 0 | +5 | +24 |
-| Otacı | 0 | 0 | 0 | 0 | +7 | +32 |
-| Büyübozan | 0 | 0 | 0 | 0 | +8 | +20 |
-| Alazcı | 0 | 0 | 0 | 0 | +7 | +30 |
-| Boran Bilgesi | 0 | 0 | 0 | 0 | +2 | +29 |
-
 - **Her yeni takım öncekinden güçlü.** Tek istisna savaşçının 6. takımı; 5.'den daha iyi çıkmadı.
-- **Eşsiz zırh asıl farkı oyun sonunda yaratıyor.** Eşsiz +5 zırh, sıradan +7'ye karşı Sv 56'da 17, Sv 60'tan sonra yaklaşık 30 puan kazandırıyor.
+- **Eşsiz zırh Sv 55'te başlıyor.** Sıradan +7 zırhın yerine eşsiz +5 giymek Sv 56'da ortalama 18, Sv 60–65'te 30 puan kazandırıyor.
 
 ### Eksik basamaklar
 
@@ -388,8 +376,9 @@ Bir sınıfın uzun süre yeni sıradan silah bulamadığı yerler:
 |---|---|---|
 | Hançer | 1, 10, 18 | 18'den sonra hiç yok |
 | Asa (büyücü) | 1, 4, 8, 11, 18, 43 | 18–43 arası |
-| Şifacı silahları | 1, 3, 8, 12, 24, 29, 45 | 29–45 arası, 45'ten sonra yok |
+| Şifacı silahları | 1, 3, 8, 12, 24, 29, 45 | 29–45 arası |
 | Yay ve arbalet | 1, 5, 8, 18, 21, 29, 44 | 29–44 arası |
+| Tek el kılıç | 1, 43 | 1–43 arası (aradaki seviyelerde tek el balta, mızrak ve topuz var) |
 
 Ayrıca Sv 1'lik Meşe Asa, oyun sonunda Sv 43'lük Vaha Asası kadar iyi.
 
@@ -438,7 +427,7 @@ Karakterlere rastgele yetenekler verip hangisinin kazandırdığına baktım.
 | Boran Bilgesi | %52 | %92 | %10 | %71 | %0 | %0 |
 
 - **Büyücüye Can şart.** Hazır kurulum büyücünün bütün puanını Büyü ve Zekâ'ya veriyor. Üçte birini Can'a verince Yaman'da kazanma iki katına yakın artıyor.
-- **Kule'nin 80. katı yine zor.** Can verince de büyücüler ve Otacı sıradan eşyayla orayı geçemiyor. Bu zayıflık gerçek.
+- **Kule'nin 80. katı yine kapalı.** Can verince de büyücüler ve Otacı orayı sıradan eşyayla geçemiyor. Sur Bekçisi de geçemiyor, yani bu yalnız onların sorunu değil.
 - **Puanı oyuncu kendi dağıtıyor,** yani oyuncular bundan doğrudan etkilenmiyor. Ama oyundaki yapay büyücü rakipler ve takım arkadaşları bu yüzden gereğinden dayanıksız.
 - 1'e 1 sonuçları değişmiyor, çünkü orada oyun büyücülere zaten bol Can veriyor.
 
@@ -462,7 +451,7 @@ Hiçbirini uygulamadım.
 6. **Kabuk Siper'e bak.** Sv 3 kalkanı oyun sonuna kadar en iyisi kalıyor. İstemiyorsan seviyesini yükselt.
 7. **Kristal Nöbeti'nde yapay partilerin payını oyuncuya kayıp yazma.**
 8. **Yapay büyücülere Can puanı ver.** Yaman'daki zayıflıkları büyük ölçüde bununla kapanıyor.
-9. **Kule'nin üst katlarında büyücü ve Otacı'ya yardım et.** 80. katı sıradan eşyayla geçemiyorlar, Keskin Nişancı ise neredeyse hep geçiyor.
+9. **Kule'nin 80. katından sonrasına karar ver.** Sıradan eşyayla yalnız Keskin Nişancı ve Ağu Ustası rahat geçiyor, eşsiz eşyayla herkes geçiyor. Böyle olsun istiyor musun?
 
 ## Bilmen gerekenler
 

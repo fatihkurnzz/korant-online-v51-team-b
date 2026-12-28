@@ -467,3 +467,23 @@
 07:36:11 0 124sn IK=gen28 bash olc.sh dort/anit_serbest - 10 14 tana 240  KIP=anit DIZ=serbest DB=iyi,essiz KIT1=aday/secim_anit.txt SV=26,36,46,56,65 TO=300000
 07:36:47 0 276sn IK=gen28 bash olc.sh dort/banner_serbest - 9 14 tana 240  KIP=banner DIZ=serbest DB=iyi,essiz KIT1=aday/secim_banner.txt SV=26,36,46,56,65 TO=300000
 07:37:23 0 147sn IK=gen28 bash olc.sh dort/anit_sinif - 10 14 tana 240  KIP=anit DIZ=sinif DB=iyi,essiz KIT1=aday/secim_anit.txt SV=26,36,46,56,65 TO=300000
+07:38:17 0 309sn IK=gen28 bash olc.sh dort/banner_sinif - 9 14 tana 240  KIP=banner DIZ=sinif DB=iyi,essiz KIT1=aday/secim_banner.txt SV=26,36,46,56,65 TO=300000
+07:39:07 0 104sn IK=gen28 bash olc.sh dort/anit_serbest - 11 14 tana 240  KIP=anit DIZ=serbest DB=iyi,essiz KIT1=aday/secim_anit.txt SV=26,36,46,56,65 TO=300000
+07:39:51 0 220sn IK=gen28 bash olc.sh dort/banner_serbest - 10 14 tana 240  KIP=banner DIZ=serbest DB=iyi,essiz KIT1=aday/secim_banner.txt SV=26,36,46,56,65 TO=300000
+07:40:10 0 113sn IK=gen28 bash olc.sh dort/anit_sinif - 11 14 tana 240  KIP=anit DIZ=sinif DB=iyi,essiz KIT1=aday/secim_anit.txt SV=26,36,46,56,65 TO=300000
+07:41:13 0 266sn IK=gen28 bash olc.sh dort/banner_sinif - 10 14 tana 240  KIP=banner DIZ=sinif DB=iyi,essiz KIT1=aday/secim_banner.txt SV=26,36,46,56,65 TO=300000
+07:41:55 0 105sn IK=gen28 bash olc.sh dort/anit_serbest - 12 14 tana 240  KIP=anit DIZ=serbest DB=iyi,essiz KIT1=aday/secim_anit.txt SV=26,36,46,56,65 TO=300000
+07:42:14 0 187sn IK=gen28 bash olc.sh dort/banner_serbest - 11 14 tana 240  KIP=banner DIZ=serbest DB=iyi,essiz KIT1=aday/secim_banner.txt SV=26,36,46,56,65 TO=300000
+07:43:11 0 118sn IK=gen28 bash olc.sh dort/anit_sinif - 12 14 tana 240  KIP=anit DIZ=sinif DB=iyi,essiz KIT1=aday/secim_anit.txt SV=26,36,46,56,65 TO=300000
+07:44:18 0 267sn IK=gen28 bash olc.sh dort/banner_sinif - 11 14 tana 240  KIP=banner DIZ=sinif DB=iyi,essiz KIT1=aday/secim_banner.txt SV=26,36,46,56,65 TO=300000
+07:44:56 0 105sn IK=gen28 bash olc.sh dort/anit_serbest - 13 14 tana 240  KIP=anit DIZ=serbest DB=iyi,essiz KIT1=aday/secim_anit.txt SV=26,36,46,56,65 TO=300000
+07:45:35 0 220sn IK=gen28 bash olc.sh dort/banner_serbest - 12 14 tana 240  KIP=banner DIZ=serbest DB=iyi,essiz KIT1=aday/secim_banner.txt SV=26,36,46,56,65 TO=300000
+07:46:17 0 119sn IK=gen28 bash olc.sh dort/anit_sinif - 13 14 tana 240  KIP=anit DIZ=sinif DB=iyi,essiz KIT1=aday/secim_anit.txt SV=26,36,46,56,65 TO=300000
+07:46:42 0 268sn IK=gen28 bash olc.sh dort/banner_sinif - 12 14 tana 240  KIP=banner DIZ=sinif DB=iyi,essiz KIT1=aday/secim_banner.txt SV=26,36,46,56,65 TO=300000
+07:48:37 0 221sn IK=gen28 bash olc.sh dort/banner_serbest - 13 14 tana 240  KIP=banner DIZ=serbest DB=iyi,essiz KIT1=aday/secim_banner.txt SV=26,36,46,56,65 TO=300000
+07:48:46 0 149sn bash kar2.sh oto otaci 1
+07:48:53 0 131sn bash kar2.sh oto bozan 1
+07:50:03 0 268sn IK=gen28 bash olc.sh dort/banner_sinif - 13 14 tana 240  KIP=banner DIZ=sinif DB=iyi,essiz KIT1=aday/secim_banner.txt SV=26,36,46,56,65 TO=300000
+07:50:34 0 108sn bash kar2.sh oto boran 1
+07:50:46 0 113sn bash kar2.sh oto agu 1
+07:51:04 0 147sn bash kar2.sh oto sur 1

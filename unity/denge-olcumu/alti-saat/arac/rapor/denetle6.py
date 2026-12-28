@@ -20,3 +20,16 @@ for l in(62,63): print('Alazcı Sv',l,round(100*st.mean([x for b in D1 for x in 
 print('çarpansız en büyük sıçrama',max(abs(st.mean(DSC['cps'][(y,b)])-st.mean(DSC['cps'][(y,a)])) for y in Y for a,b in((19,20),(62,63))),'bugün',max(abs(st.mean(DSC['bugun'][(y,b)])-st.mean(DSC['bugun'][(y,a)])) for y in Y for a,b in((19,20),(62,63))))
 print('+10 sıradan en düşük',min((float(c.strip().strip('%')),l) for l in t_pve_iyi10.split('\n')[2:] for c in l.strip('|').split('|')[1:] if '%' in c)); print(t_pve_zayif10)
 print('eşsiz kule100 en düşük (Otacı dışı)',[h('t_zor_essiz',TA[y],5) for y in Y]); print(t_arti); print(t_egri)
+
+import re as _r
+S_={l.split('|')[1]:l.split('|') for l in open('/dev/shm/k/b6/an2/stat.txt') if l.startswith('ST|')}; EJ=json.load(open('/tmp/claude-0/s/333146627877/scratchpad/denge/don_esya.json'))
+def bas(T): return sorted({int(r[2]) for i,r in S_.items() if r[4] in T and not EJ.get(i,{}).get('e')})
+for ad,T,v in (('hançer',('dagger',),[1,10,18]),('asa',('staff',),[1,4,8,11,18,43]),('şifacı',('mace','pstaff','pclub'),[1,3,8,12,24,29,45]),('yay',('bow','xbow'),[1,5,8,18,21,29,44]),('tek el kılıç',('sword',),[1,43])): print('OK ' if bas(T)==v else 'FARK','basamak',ad,bas(T))
+SV={EJ[i]['ad']:int(r[2]) for i,r in S_.items() if i in EJ}
+for a,v in (('Kabuk Siper',3),('Sancak Muhafızı',41),('Boynuz Yay',15),('Fırtına Asası',15),('Meşe Asa',1),('Vaha Asası',43),('Sancak Palası',10),('Yalman Balta',27),('Çapulcu Dişi',55)): print('OK ' if SV[a]==v else 'FARK','seviye',a,SV[a])
+q=[int(l.strip('|').split('|')[6].strip().replace('−','-').replace('+','')) for l in t_zirh.split('\n')[2:]]; print('OK ' if (min(q),max(q))==(20,36) else 'FARK','eşsiz zırh 60-65',min(q),max(q))
+q=[abs(int(l.strip('|').split('|')[k].strip().replace('−','-').replace('+',''))) for l in t_zirh.split('\n')[2:] for k in(1,2,3,4)]; print('eşsiz zırh Sv 50 altı en büyük',max(q))
+print('kule80 sıradan',[(y,h('t_zor_iyi',TA[y],4)) for y in Y])
+
+z=lambda lo,hi:round(100*(st.mean(x for (q,v,k),L in DF.items() if k=='ezirh' and lo<=v<=hi for x in L)-st.mean(x for (q,v,k),L in DF.items() if k=='iyi' and lo<=v<=hi for x in L)))
+print('OK ' if (z(56,56),z(60,65))==(18,30) else 'FARK','eşsiz zırh ortalama',z(56,56),z(60,65))

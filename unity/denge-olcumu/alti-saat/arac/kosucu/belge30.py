@@ -1,18 +1,20 @@
 S='/tmp/claude-0/s/333146627877/scratchpad/'; D=S+'devir/'
 def ekle(p,sonra,metin,im):
     s=open(p).read()
-    if im in s: print('zaten var',p); return
+    if im in s: i=s.index('**'+im); j=s.index('\n\n',i)+2; s=s[:i]+s[j:]
     assert s.count(sonra)==1,(p,s.count(sonra)); s=s.replace(sonra,sonra+metin,1); open(p,'w').write(s); print('eklendi',p)
-N='''**Düzeltme (28 Aralık gecesi):** Bu belgedeki "Büyücü Yaman'da ve Kule'de geride" sonucu büyük ölçüde ölçümden geliyordu. Yapay oyuncunun hazır kurulumu büyücüye hiç Can puanı vermiyor. Puanların üçte biri Can'a verilince, oyunda hiçbir şey değişmeden, Alazcı Yaman'da %44'ten %90'a, Boran %52'den %92'ye çıktı. %s Gerçek kalan eksik: sıradan eşyayla Kule'nin 80. katı. Ayrıntı 11. bölümde.
+N='''**Düzeltme (28 Aralık gecesi):** Bu belgedeki "Büyücü Yaman'da ve Kule'de geride" sonucu büyük ölçüde ölçümden geliyordu. Yapay oyuncunun hazır kurulumu büyücüye hiç Can puanı vermiyor. Puanların üçte biri Can'a verilince, oyunda hiçbir şey değişmeden, Alazcı Yaman'da %44'ten %90'a, Boran %52'den %92'ye çıktı. %s Kule 60'ta da %8–10'dan %65–71'e çıktılar. Kule'nin 80. katını sıradan eşyayla yine geçemiyorlar, ama Sur Bekçisi ve Otacı da geçemiyor. Ayrıntı 11. bölümde.
 
 '''
 B=D+'belge/'
-ekle(B+'10_ONERI.md','oyuncuya açma.\n\n',N.replace('%s',"Büyücüye yaratık karşısında ek can veren öneri bu yüzden geçersizdir, uygulama."),'Düzeltme (28 Aralık gecesi)')
+ekle(B+'10_ONERI.md','oyuncuya açma.\n\n',N.replace('%s',"Büyücüye yaratık karşısında ek can veren öneri bu yüzden, bu düzeltmeyle yeniden ölçülmeden uygulanmamalı."),'Düzeltme (28 Aralık gecesi)')
 ekle(B+'08_DENGE.md','metindeki "sen" kullanıcıdır.\n\n',N.replace('%s ',''),'Düzeltme (28 Aralık gecesi)')
 Q=D+'depo/unity/denge-olcumu/oneri/yeniden_28aralik.md'
 ekle(Q,'# Denge ölçümünün tekrarı (28 Aralık 2026)\n\n',N.replace('%s ','').replace('Ayrıntı 11. bölümde.','Ayrıntı `../alti-saat/rapor.md` içinde.').replace('Bu belgedeki','Aşağıdaki'),'Düzeltme (28 Aralık gecesi)')
+p=B+'07_ACIK_SORULAR.md'; s=open(p).read().rstrip('\n').split('\n'); s=[l for l in s if not l.startswith('15. **Gece')]
+s.append("15. **Gece testinin dokuz önerisi (28 Aralık):** 11. bölümün sonundaki liste. Hiçbiri uygulanmadı ve onaylanmadı. Hangileri yapılsın? En etkilisi, Sv 19–20 ve 62–63'teki gizli çarpan sıçramalarının yumuşatılması. Yapay büyücülere Can puanı verilmesi de bu listede."); open(p,'w').write('\n'.join(s)+'\n')
 # DEVAM madde 30 (iki kopya aynı)
-M='''30. **Büyük denge testi yapıldı (28 Aralık gecesi, kullanıcı istedi).** Kullanıcı uyurken yaklaşık @TOP@ savaş: her seviye (10–65), her eşya, her yetenek, artılar, nitelik puanı, 4'e 4 ve gizli çarpanlar. Hiçbir testte evcil hayvan yok. Özet: 1'e 1'de Boran Bilgesi %11, Zırh Yaran ve Ağu Ustası %73. Sv 19–20 ve 62–63'teki büyük sıçramalar gizli çarpanlardan geliyor. 4'e 4'te Sur Bekçisi ve büyücüler önde, Zırh Yaran en sonda. **Önceki raporlardaki "büyücü Yaman'da geride" sonucu düzeltildi:** yapay oyuncunun hazır kurulumu büyücüye hiç Can puanı vermiyordu; Can verilince Yaman'da %90'ı geçiyorlar. Bu yüzden büyücüye yaratık karşısında ek can öneren eski madde geçersiz. Rapor ve ham veri: `../denge-olcumu/alti-saat/`. **Oyunda hiçbir ayar değişmedi; dokuz önerinin hepsi kullanıcının kararını bekliyor.**
+M='''30. **Büyük denge testi yapıldı (28 Aralık gecesi, kullanıcı istedi).** Kullanıcı uyurken yaklaşık @TOP@ savaş: her seviye (10–65), her eşya, her yetenek, artılar, nitelik puanı, 4'e 4 ve gizli çarpanlar. Hiçbir testte evcil hayvan yok. Özet: 1'e 1'de Boran Bilgesi %11, Zırh Yaran ve Ağu Ustası %73. Sv 19–20 ve 62–63'teki büyük sıçramalar gizli çarpanlardan geliyor. 4'e 4'te Sur Bekçisi iki savaşta da güçlü, Boran Bilgesi Anıt'ta, Alazcı Sancak'ta önde, Zırh Yaran en sonda. **Önceki raporlardaki "büyücü Yaman'da geride" sonucu düzeltildi:** yapay oyuncunun hazır kurulumu büyücüye hiç Can puanı vermiyordu; Can verilince Yaman'da %90'ı geçiyorlar. Bu yüzden büyücüye yaratık karşısında ek can öneren eski madde yeniden ölçülmeden uygulanmamalı. Rapor ve ham veri: `../denge-olcumu/alti-saat/`. **Oyunda hiçbir ayar değişmedi; dokuz önerinin hepsi kullanıcının kararını bekliyor.**
 '''
 import subprocess,re
 top=re.search(r'toplam ([\d.]+) savaş',open(S+'denge6/rapor6.md').read())[1]; M=M.replace('@TOP@',top)
