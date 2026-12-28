@@ -650,20 +650,21 @@ void Kur_items_1()
         {
             return it;
         }
-        g = gradeOf(it.b, it.g);
+        g = gi(it);
         m = minPlus(it.b);
         return ((it.g !== g || (it.p || 0) < m) ? {...it, g: g, p: Math.max((it.p || 0), m)} : it);
     };
     // items · 381
     gi = fn
     { it=arg0;
-        return gradeOf(it.b, it.g);
+        return GorevEsyasi(it) ? G_UNIQUE : gradeOf(it.b, it.g);
     };
     // items · 388
     MAX_PLUS = (double)EsyaKatalogu.ArtiSiniri;
     // items · 390
     maxPlusOf = fn
     { it=arg0;
+        if (GorevEsyasi(it)) return it.p; // görev seti yükseltilmez
         return (SPECIAL[it?varsa => varsa.b]?varsa => varsa.maxP ?? MAX_PLUS);
     };
     // items · 395
@@ -694,7 +695,8 @@ void Kur_items_2()
 {
     // items · 411
     stoneGrade = fn
-    { it=arg0;
+    {
+        it = GorevDegeri(Girdi(girdi, 0));
         return gi(it);
     };
     // items · 421
@@ -715,7 +717,8 @@ void Kur_items_2()
     };
     // items · 426
     dustYield = fn
-    { it=arg0;
+    {
+        it = GorevDegeri(Girdi(girdi, 0));
         return Math.round((((2 + itemBase(it.b).tier) * G_VALUE[gi(it)]) * (1 + (effP(it) * 0.5))));
     };
     // items · 432
@@ -743,7 +746,8 @@ void Kur_items_2()
     };
     // items · 438
     sellPrice = fn
-    { it=arg0;
+    {
+        it = GorevDegeri(Girdi(girdi, 0));
         return Math.round((((10 * (itemBase(it.b).tier + 1)) * G_VALUE[gi(it)]) * (1 + effP(it))));
     };
     // items · 441
@@ -1241,7 +1245,7 @@ void Kur_items_6()
     // items · 833
     isTradable = fn
     { it=arg0;
-        return (!(!(it)) && !(it.nt));
+        return (!(!(it)) && !(it.nt) && !GorevEsyasi(it));
     };
     // items · 835
     allBases = fn
@@ -1630,7 +1634,7 @@ V Kural_items_hamAnaDeger(V kendi, V[] girdi)
         return o;
     }
     B = itemBase(it.b);
-    G = GRADES[gi(it)];
+    G = GorevEsyasi(it) ? {mult: GorevZirhCarpani, coef: GRADES[1].coef} : GRADES[gi(it)];
     m = ((G.mult * PLUS_MULT[it.p]) * (it.r ? REFORGE.mult : 1));
     out = {};
     if (BOW_TYPES.has(B.type))
@@ -1908,7 +1912,7 @@ V Kural_items_gearShare(V kendi, V[] girdi)
 }
 V Veri_items_TIERS_1() => JsonOku("[{\"req\":1,\"mat\":\"Paslı\",\"gem\":\"Bakır\"},{\"req\":10,\"mat\":\"Demir\",\"gem\":\"Pirinç\"},{\"req\":20,\"mat\":\"Çelik\",\"gem\":\"Gümüş\"},{\"req\":30,\"mat\":\"Dövme\",\"gem\":\"Akik\"},{\"req\":40,\"mat\":\"Kızıl\",\"gem\":\"Altın\"},{\"req\":50,\"mat\":\"Tunç\",\"gem\":\"Zümrüt\"},{\"req\":60,\"mat\":\"Kara\",\"gem\":\"Safir\"},{\"req\":63,\"mat\":\"Efsunlu\",\"gem\":\"Elmas\"}]");
 V Veri_items_WEAPON_FX_2() => JsonOku("{\"poison\":{\"name\":\"Zehir\",\"icon\":\"☠\",\"color\":14040319},\"flame\":{\"name\":\"Alev\",\"icon\":\"🔥\",\"color\":16738846},\"lightning\":{\"name\":\"Şimşek\",\"icon\":\"⚡\",\"color\":7002367},\"glacier\":{\"name\":\"Buzul\",\"icon\":\"❄\",\"color\":10414335},\"element\":{\"name\":\"Element\",\"icon\":\"✦\",\"color\":15784080}}");
-V Veri_items_WEAPON_NAMES_3() => JsonOku("{\"sword\":[\"Short Sword\",null,\"Scimitar\",null,null,\"Crescent\",null,null],\"sword2\":[\"Bastard Sword\",null,\"Battle Sword\",null,\"Claymore\",null,\"Double Blade\",null],\"axe1\":[\"Stone Axe\",\"Hand Axe\",null,\"Bipennis\",null,\"Cleaver Axe\",null,\"Deepwound Axe\"],\"axe2\":[\"Battle Axe\",\"Timber Axe\",\"Twin Axe\",\"Great Axe\",\"Broad Axe\",\"Bone Axe\",\"Bone Cleaver\",\"Keen Axe\"],\"spear\":[\"Spear\",null,\"Long Spear\",null,null,\"Trident\",null,null],\"lance\":[\"Ironfang Lance\",null,null,null,\"Dark Scythe\",null,null,null],\"mace2\":[\"Great Maul\",\"Battle Mace\",\"War Club\",\"Great Mace\",\"Weight Hammer\",\"Large Breaker\",\"Large Hacker\",\"Anvil Strike\"],\"mace\":[\"Maul\",null,\"Morning Star\",null,null,null,null,null],\"dagger\":[\"Dagger\",\"Hunting Knife\",\"Stiletto\",\"Shadow Dagger\",null,\"Curved Dagger\",\"Phantom Dagger\",\"Splinter Dagger\"],\"bow\":[\"Training Bow\",\"Bow\",\"Short Bow\",\"Bamboo Bow\",\"Hunter's Bow\",\"Composite Bow\",\"Horn Bow\",\"Steel Bow\"],\"xbow\":[null,\"Light Crossbow\",null,\"Crossbow\",null,\"Horn Crossbow\",null,\"Steel Crossbow\"],\"staff\":[\"Oak Staff\",\"Wizard Staff\",\"Bone Staff\",\"Mage Staff\",\"Alchemy Staff\",\"Essence Staff\",\"Ember Newt Staff\",\"Elixir Rune Staff\"],\"shield\":[\"Wooden Shield\",\"Small Shield\",\"Round Shield\",\"Large Shield\",\"Kite Shield\",\"Octagon Shield\",\"Large Kite Shield\",\"Plate Shield\"],\"spear1\":[\"Short Spear\",null,\"Hunting Spear\",null,\"Winged Spear\",null,\"Partisan\",null],\"club1\":[\"Club\",null,\"Studded Club\",null,\"Flanged Club\",null,\"Skull Club\",\"Warlord's Club\"],\"pclub\":[null,\"Spiked Club\",null,\"Iron Star\",null,\"Bone Crusher\",null,\"Quake Mace\"],\"pstaff\":[\"Acolyte Staff\",null,\"Pilgrim Staff\",null,\"Temple Staff\",null,\"Sun Staff\",null]}");
+V Veri_items_WEAPON_NAMES_3() => JsonOku("{\"sword\":[\"Short Sword\",null,\"Scimitar\",null,null,\"Crescent\",null,null],\"sword2\":[\"Bastard Sword\",null,\"Battle Sword\",null,\"Claymore\",null,\"Double Blade\",null],\"axe1\":[\"Stone Axe\",\"Hand Axe\",null,\"Bipennis\",null,\"Cleaver Axe\",null,\"Deepwound Axe\"],\"axe2\":[\"Battle Axe\",\"Timber Axe\",\"Twin Axe\",\"Great Axe\",\"Broad Axe\",\"Bone Axe\",\"Bone Cleaver\",\"Keen Axe\"],\"spear\":[\"Spear\",null,\"Long Spear\",null,null,\"Trident\",null,null],\"lance\":[\"Ironfang Lance\",null,null,null,\"Dark Scythe\",null,null,null],\"mace2\":[\"Great Maul\",\"Battle Mace\",\"War Club\",\"Great Mace\",\"Weight Hammer\",\"Large Breaker\",\"Large Hacker\",\"Anvil Strike\"],\"mace\":[\"Maul\",\"Wayfarer's Mace\",\"Morning Star\",\"Temple Maul\",null,null,null,null],\"dagger\":[\"Dagger\",\"Hunting Knife\",\"Stiletto\",\"Shadow Dagger\",null,\"Curved Dagger\",\"Phantom Dagger\",\"Splinter Dagger\"],\"bow\":[\"Training Bow\",\"Bow\",\"Short Bow\",\"Bamboo Bow\",\"Hunter's Bow\",\"Composite Bow\",\"Horn Bow\",\"Steel Bow\"],\"xbow\":[null,\"Light Crossbow\",null,\"Crossbow\",null,\"Horn Crossbow\",null,\"Steel Crossbow\"],\"staff\":[\"Oak Staff\",\"Wizard Staff\",\"Bone Staff\",\"Mage Staff\",\"Alchemy Staff\",\"Essence Staff\",\"Ember Newt Staff\",\"Elixir Rune Staff\"],\"shield\":[\"Wooden Shield\",\"Small Shield\",\"Round Shield\",\"Large Shield\",\"Kite Shield\",\"Octagon Shield\",\"Large Kite Shield\",\"Plate Shield\"],\"spear1\":[\"Short Spear\",null,\"Hunting Spear\",null,\"Winged Spear\",null,\"Partisan\",null],\"club1\":[\"Club\",null,\"Studded Club\",null,\"Flanged Club\",null,\"Skull Club\",\"Warlord's Club\"],\"pclub\":[null,\"Spiked Club\",null,\"Iron Star\",null,\"Bone Crusher\",null,\"Quake Mace\"],\"pstaff\":[\"Acolyte Staff\",null,\"Pilgrim Staff\",null,\"Temple Staff\",null,\"Sun Staff\",null]}");
 V Veri_items_STARTER_WEAPONS_4() => JsonOku("{\"asa\":{\"name\":\"Hero Staff\",\"type\":\"staff\",\"img\":\"asa\"},\"hancer\":{\"name\":\"Hero Knife\",\"type\":\"dagger\",\"img\":\"hancer\"},\"kalkan\":{\"name\":\"Captain's Guard Shield\",\"type\":\"shield\",\"img\":\"kalkan\"},\"tirpan\":{\"name\":\"Harsh Scythe\",\"type\":\"mace\",\"img\":\"tirpan\"}}");
 V Veri_items_ARMOR_NAMES_5() => JsonOku("{\"warrior\":[[\"Linen\",[\"Linen Helmet\",\"Linen Chest\",\"Linen Pauldron\",\"Linen Gauntlets\",\"Linen Boots\"]],[\"Leather\",[\"Leather Helmet\",\"Leather Chest\",\"Leather Pauldron\",\"Leather Gauntlets\",\"Leather Boots\"]],[\"Chain\",[\"Chain Helmet\",\"Chain Chest\",\"Chain Pauldron\",\"Chain Gauntlets\",\"Chain Boots\"]],[\"Half Plate\",[\"Half Plate Helmet\",\"Half Plate Chest\",\"Half Plate Pauldron\",\"Half Plate Gauntlets\",\"Half Plate Boots\"]],[\"Plate\",[\"Plate Helmet\",\"Plate Chest\",\"Plate Pauldron\",\"Plate Gauntlets\",\"Plate Boots\"]],[\"Heavy Plate\",[\"Heavy Plate Helmet\",\"Heavy Plate Chest\",\"Heavy Plate Pauldron\",\"Heavy Plate Gauntlets\",\"Heavy Plate Boots\"]]],\"rogue\":[[\"Cloth\",[\"Rogue Cloth Helmet\",\"Rogue Cloth Chest\",\"Rogue Cloth Pauldron\",\"Rogue Cloth Gloves\",\"Rogue Cloth Boots\"]],[\"Leather\",[\"Rogue Leather Helmet\",\"Rogue Leather Chest\",\"Rogue Leather Pauldron\",\"Rogue Leather Gloves\",\"Rogue Leather Boots\"]],[\"Studded\",[\"Rogue Studded Helmet\",\"Rogue Studded Chest\",\"Rogue Studded Pauldron\",\"Rogue Studded Gloves\",\"Rogue Studded Boots\"]],[\"Ring Mail\",[\"Rogue Ring Mail Helmet\",\"Rogue Ring Mail Chest\",\"Rogue Ring Mail Pauldron\",\"Rogue Ring Mail Gloves\",\"Rogue Ring Mail Boots\"]],[\"Scale\",[\"Rogue Scale Helmet\",\"Rogue Scale Chest\",\"Rogue Scale Pauldron\",\"Rogue Scale Gloves\",\"Rogue Scale Boots\"]],[\"Shadow Plate\",[\"Rogue Shadow Plate Helmet\",\"Rogue Shadow Plate Chest\",\"Rogue Shadow Plate Pauldron\",\"Rogue Shadow Plate Gloves\",\"Rogue Shadow Plate Boots\"]]],\"priest\":[[\"Fabric\",[\"Priest Fabric Helmet\",\"Priest Fabric Chest\",\"Priest Fabric Pauldron\",\"Priest Fabric Gauntlets\",\"Priest Fabric Boots\"]],[\"Padded\",[\"Priest Padded Helmet\",\"Priest Padded Chest\",\"Priest Padded Pauldron\",\"Priest Padded Gauntlets\",\"Priest Padded Boots\"]],[\"Scale\",[\"Priest Scale Helmet\",\"Priest Scale Chest\",\"Priest Scale Pauldron\",\"Priest Scale Gauntlets\",\"Priest Scale Boots\"]],[\"Lamellar\",[\"Priest Lamellar Helmet\",\"Priest Lamellar Chest\",\"Priest Lamellar Pauldron\",\"Priest Lamellar Gauntlets\",\"Priest Lamellar Boots\"]],[\"Priest Plate\",[\"Priest Plate Helmet\",\"Priest Plate Chest\",\"Priest Plate Pauldron\",\"Priest Plate Gauntlets\",\"Priest Plate Boots\"]],[\"Heavy Plate\",[\"Priest Heavy Plate Helmet\",\"Priest Heavy Plate Chest\",\"Priest Heavy Plate Pauldron\",\"Priest Heavy Plate Gauntlets\",\"Priest Heavy Plate Boots\"]]],\"mage\":[[\"Cotton\",[\"Mage Cotton Hood\",\"Mage Cotton Robe\",\"Mage Cotton Pauldron\",\"Mage Cotton Gloves\",\"Mage Cotton Boots\"]],[\"Silk\",[\"Mage Silk Hood\",\"Mage Silk Robe\",\"Mage Silk Pauldron\",\"Mage Silk Gloves\",\"Mage Silk Boots\"]],[\"Velvet\",[\"Mage Velvet Hood\",\"Mage Velvet Robe\",\"Mage Velvet Pauldron\",\"Mage Velvet Gloves\",\"Mage Velvet Boots\"]],[\"Rune Robe\",[\"Mage Rune Hood\",\"Mage Rune Robe\",\"Mage Rune Pauldron\",\"Mage Rune Gloves\",\"Mage Rune Boots\"]],[\"Silver Robe\",[\"Mage Silver Hood\",\"Mage Silver Robe\",\"Mage Silver Pauldron\",\"Mage Silver Gloves\",\"Mage Silver Boots\"]],[\"Crystal\",[\"Mage Crystal Hood\",\"Mage Crystal Robe\",\"Mage Crystal Pauldron\",\"Mage Crystal Gloves\",\"Mage Crystal Boots\"]]]}");
 V Veri_items_ARMOR_TYPES_6() => JsonOku("{\"plate\":{\"name\":\"Levha\",\"k\":1,\"pieces\":{\"helm\":\"Miğferi\",\"chest\":\"Göğüslüğü\",\"legs\":\"Dizliği\",\"gloves\":\"Eldiveni\",\"boots\":\"Çizmesi\"}},\"chain\":{\"name\":\"Zincir\",\"k\":0.85,\"pieces\":{\"helm\":\"Başlığı\",\"chest\":\"Zırhı\",\"legs\":\"Dizliği\",\"gloves\":\"Eldiveni\",\"boots\":\"Çizmesi\"}},\"leather\":{\"name\":\"Deri\",\"k\":0.75,\"pieces\":{\"helm\":\"Başlığı\",\"chest\":\"Yeleği\",\"legs\":\"Pantolonu\",\"gloves\":\"Eldiveni\",\"boots\":\"Çizmesi\"}},\"robe\":{\"name\":\"Kumaş\",\"k\":0.6,\"pieces\":{\"helm\":\"Külahı\",\"chest\":\"Cübbesi\",\"legs\":\"Eteği\",\"gloves\":\"Eldiveni\",\"boots\":\"Pabucu\"}}}");
@@ -1918,7 +1922,8 @@ V Veri_items_KO_ARMOR_16() => JsonOku("{\"set7_m\":[\"mage\",\"Chitin\",\"Mage C
 V Veri_items_PAPER_17() => JsonOku("{}");
     }
 }
-
-// ---- Yukarıda geçen, başka dosyada duran yardımcılar (EsyaKatalogu.cs, Kurallar_katalog.cs)
+// ---- Yukarıda geçen, başka dosyada duran yardımcılar (EsyaKatalogu.cs, Kurallar_katalog.cs, Kurallar_GorevSeti.cs)
 // ArtiSiniri = 9 (silah, kalkan, zırh); TakiArtiSiniri = 3
 // ArtisiSinirli(it): artısı 9'u aşan silah, kalkan ya da zırhı +9 sayar (eski kayıtlar için)
+// GorevEsyasi(it): görev seti parçası mı (kayıtta gs = 15, 25 ya da 45). GorevZirhCarpani = 1.6
+// GorevDegeri(it): satış ve parçalamada görev parçasını işlenmemiş Standart eşya gibi sayar

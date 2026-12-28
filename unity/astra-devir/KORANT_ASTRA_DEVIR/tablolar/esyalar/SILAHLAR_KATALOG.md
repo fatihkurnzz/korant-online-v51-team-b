@@ -84,6 +84,38 @@ Tek el kılıç, 1 el, sınıfı Kılıç. Sınıf: Savaşçı. Kuşanma seviyes
 | +8 | 95 | 12 | 5 | 100 | Zehir |
 | +9 | 101 | 13 | 5 | 110 | Zehir |
 
+## Süvari Kılıcı (`w:sword:2:1`)
+
+Tek el kılıç, 1 el, sınıfı Kılıç. Sınıf: Savaşçı. Kuşanma seviyesi 21, kademe 2.
+
+**Standart**
+
+| Artı | Saldırı |
+|---|---|
+| +1 | 52 |
+| +2 | 54 |
+| +3 | 57 |
+| +4 | 59 |
+| +5 | 62 |
+| +6 | 64 |
+| +7 | 68 |
+| +8 | 73 |
+| +9 | 78 |
+
+**Nadir**
+
+| Artı | Saldırı |
+|---|---|
+| +1 | 52 |
+| +2 | 54 |
+| +3 | 57 |
+| +4 | 59 |
+| +5 | 62 |
+| +6 | 64 |
+| +7 | 68 |
+| +8 | 73 |
+| +9 | 78 |
+
 ## Kül Dilimi Kılıç (`u:kuldilimi`)
 
 Tek el kılıç, 1 el, sınıfı Kılıç. Sınıf: Savaşçı. Kuşanma seviyesi 24, kademe 2. Eşsiz.
@@ -1654,6 +1686,38 @@ Hançer, 1 el, sınıfı Hançer. Sınıf: Suikastçı. Kuşanma seviyesi 24, ka
 | +8 | 71 |
 | +9 | 77 |
 
+## Kemik Saplı Hançer (`w:dagger:2:1`)
+
+Hançer, 1 el, sınıfı Hançer. Sınıf: Suikastçı. Kuşanma seviyesi 26, kademe 2.
+
+**Standart**
+
+| Artı | Saldırı |
+|---|---|
+| +1 | 42 |
+| +2 | 44 |
+| +3 | 47 |
+| +4 | 49 |
+| +5 | 53 |
+| +6 | 56 |
+| +7 | 60 |
+| +8 | 65 |
+| +9 | 70 |
+
+**Nadir**
+
+| Artı | Saldırı |
+|---|---|
+| +1 | 42 |
+| +2 | 44 |
+| +3 | 47 |
+| +4 | 49 |
+| +5 | 53 |
+| +6 | 56 |
+| +7 | 60 |
+| +8 | 65 |
+| +9 | 70 |
+
 ## Av Bıçağı (`w:dagger:1`)
 
 Hançer, 1 el, sınıfı Hançer. Sınıf: Suikastçı. Kuşanma seviyesi 29, kademe 2. Eşsiz sayılır (3.11).
@@ -1735,6 +1799,38 @@ Hançer, 1 el, sınıfı Hançer. Sınıf: Suikastçı. Kuşanma seviyesi 34, ka
 | +7 | 88 | -160 | -160 | 11 | 90 | Şimşek | Çeviklik 164 |
 | +8 | 97 | -170 | -170 | 13 | 100 | Şimşek | Çeviklik 168 |
 | +9 | 106 | -180 | -180 | 15 | 110 | Şimşek | Çeviklik 172 |
+
+## Sürgün Hançeri (`w:dagger:5:1`)
+
+Hançer, 1 el, sınıfı Hançer. Sınıf: Suikastçı. Kuşanma seviyesi 35, kademe 3.
+
+**Standart**
+
+| Artı | Saldırı |
+|---|---|
+| +1 | 44 |
+| +2 | 46 |
+| +3 | 50 |
+| +4 | 52 |
+| +5 | 55 |
+| +6 | 59 |
+| +7 | 63 |
+| +8 | 69 |
+| +9 | 75 |
+
+**Nadir**
+
+| Artı | Saldırı |
+|---|---|
+| +1 | 44 |
+| +2 | 46 |
+| +3 | 50 |
+| +4 | 52 |
+| +5 | 55 |
+| +6 | 59 |
+| +7 | 63 |
+| +8 | 69 |
+| +9 | 75 |
 
 ## Serap Hançeri (`w:dagger:6`)
 
@@ -2142,6 +2238,38 @@ Arbalet, 2 el, sınıfı Ok. Sınıf: Suikastçı. Kuşanma seviyesi 8, kademe 0
 | +8 | 71 |
 | +9 | 77 |
 
+## Nişancı Arbaleti (`w:xbow:1:1`)
+
+Arbalet, 2 el, sınıfı Ok. Sınıf: Suikastçı. Kuşanma seviyesi 14, kademe 1.
+
+**Standart**
+
+| Artı | Saldırı |
+|---|---|
+| +1 | 48 |
+| +2 | 52 |
+| +3 | 56 |
+| +4 | 60 |
+| +5 | 63 |
+| +6 | 67 |
+| +7 | 72 |
+| +8 | 79 |
+| +9 | 86 |
+
+**Nadir**
+
+| Artı | Saldırı |
+|---|---|
+| +1 | 48 |
+| +2 | 52 |
+| +3 | 56 |
+| +4 | 60 |
+| +5 | 63 |
+| +6 | 67 |
+| +7 | 72 |
+| +8 | 79 |
+| +9 | 86 |
+
 ## Boynuz Arbalet (`w:xbow:5`)
 
 Arbalet, 2 el, sınıfı Ok. Sınıf: Suikastçı. Kuşanma seviyesi 15, kademe 1. Eşsiz sayılır (3.11).
@@ -2337,6 +2465,70 @@ Topuz, 1 el, sınıfı Topuz. Sınıf: Şifacı / Şaman. Kuşanma seviyesi 12, 
 | +7 | 51 |
 | +8 | 56 |
 | +9 | 61 |
+
+## Yolcu Topuzu (`w:mace:1`)
+
+Topuz, 1 el, sınıfı Topuz. Sınıf: Şifacı / Şaman. Kuşanma seviyesi 18, kademe 1.
+
+**Standart**
+
+| Artı | Saldırı |
+|---|---|
+| +1 | 33 |
+| +2 | 36 |
+| +3 | 40 |
+| +4 | 44 |
+| +5 | 46 |
+| +6 | 49 |
+| +7 | 54 |
+| +8 | 60 |
+| +9 | 66 |
+
+**Nadir**
+
+| Artı | Saldırı |
+|---|---|
+| +1 | 33 |
+| +2 | 36 |
+| +3 | 40 |
+| +4 | 44 |
+| +5 | 46 |
+| +6 | 49 |
+| +7 | 54 |
+| +8 | 60 |
+| +9 | 66 |
+
+## Tapınak Tokmağı (`w:mace:3`)
+
+Topuz, 1 el, sınıfı Topuz. Sınıf: Şifacı / Şaman. Kuşanma seviyesi 34, kademe 3.
+
+**Standart**
+
+| Artı | Saldırı |
+|---|---|
+| +1 | 37 |
+| +2 | 40 |
+| +3 | 44 |
+| +4 | 48 |
+| +5 | 52 |
+| +6 | 55 |
+| +7 | 60 |
+| +8 | 66 |
+| +9 | 72 |
+
+**Nadir**
+
+| Artı | Saldırı |
+|---|---|
+| +1 | 37 |
+| +2 | 40 |
+| +3 | 44 |
+| +4 | 48 |
+| +5 | 52 |
+| +6 | 55 |
+| +7 | 60 |
+| +8 | 66 |
+| +9 | 72 |
 
 ## Kam Tokmağı (`u:kamtokmagi`)
 
@@ -2912,6 +3104,38 @@ Asa, 2 el, sınıfı Asa. Sınıf: Büyücü. Kuşanma seviyesi 25, kademe 2. E�
 | +8 | 71 |
 | +9 | 76 |
 
+## Ardıç Asa (`w:staff:4:1`)
+
+Asa, 2 el, sınıfı Asa. Sınıf: Büyücü. Kuşanma seviyesi 26, kademe 2.
+
+**Standart**
+
+| Artı | Büyü Gücü (büyü saldırısı) |
+|---|---|
+| +1 | 47 |
+| +2 | 51 |
+| +3 | 53 |
+| +4 | 56 |
+| +5 | 59 |
+| +6 | 61 |
+| +7 | 64 |
+| +8 | 69 |
+| +9 | 74 |
+
+**Nadir**
+
+| Artı | Büyü Gücü (büyü saldırısı) |
+|---|---|
+| +1 | 47 |
+| +2 | 51 |
+| +3 | 53 |
+| +4 | 56 |
+| +5 | 59 |
+| +6 | 61 |
+| +7 | 64 |
+| +8 | 69 |
+| +9 | 74 |
+
 ## Kızıl Ocak Asası (`u:kanasa`)
 
 Asa, 2 el, sınıfı Asa. Sınıf: Büyücü. Kuşanma seviyesi 29, kademe 2. Eşsiz.
@@ -2947,6 +3171,38 @@ Asa, 2 el, sınıfı Asa. Sınıf: Büyücü. Kuşanma seviyesi 32, kademe 3. E�
 | +7 | 74 |
 | +8 | 80 |
 | +9 | 86 |
+
+## Rün Asası (`w:staff:4:2`)
+
+Asa, 2 el, sınıfı Asa. Sınıf: Büyücü. Kuşanma seviyesi 35, kademe 3.
+
+**Standart**
+
+| Artı | Büyü Gücü (büyü saldırısı) |
+|---|---|
+| +1 | 50 |
+| +2 | 54 |
+| +3 | 56 |
+| +4 | 59 |
+| +5 | 63 |
+| +6 | 65 |
+| +7 | 68 |
+| +8 | 73 |
+| +9 | 78 |
+
+**Nadir**
+
+| Artı | Büyü Gücü (büyü saldırısı) |
+|---|---|
+| +1 | 50 |
+| +2 | 54 |
+| +3 | 56 |
+| +4 | 59 |
+| +5 | 63 |
+| +6 | 65 |
+| +7 | 68 |
+| +8 | 73 |
+| +9 | 78 |
 
 ## Kor Kertenkele (`w:staff:6`)
 

@@ -597,7 +597,7 @@ Etki, o seviye aralığında giyilebilen silahların ortalamasına göredir.
 
 #### Eksik basamaklar
 
-Bir sınıfın uzun süre yeni sıradan silah bulamadığı yerler:
+Bir sınıfın uzun süre yeni sıradan silah bulamadığı yerler: (Bu ölçümden sonra düşük ve orta seviyeye sekiz silah eklendi: `03_ESYALAR.md` 3.15. Tablo ekleme öncesini gösterir.)
 
 | Silah | Sıradan basamaklar (Sv) | Boşluk |
 |---|---|---|
