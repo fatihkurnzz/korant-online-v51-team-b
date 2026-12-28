@@ -39,3 +39,8 @@ print('OK ' if all(pvd(R,b,'+0',s)=='%100' for R in(PVD,PVB) for b in('iyi','zay
 RD=rd('dusuk','dnpvp_iyi'); SU={s:st.mean(r['t'] for r in RD if IT_D[r['a']]!=IT_D[r['z']] and ((r['w']=='A' and IT_D[r['a']]==s) or (r['w']=='B' and IT_D[r['z']]==s))) for s in SN_D}; print('OK ' if all(SU[s]/SU['Büyücü']>1.8 for s in SN_D if s!='Büyücü') else 'FARK','düşük süre',SU)
 
 c10=ikili(rd('cps','dnpvp_cps')); q=[P(c10[('alaz',10)]),P(c10[('boran',10)]),P(D1['iyi'][('alaz',10)]),P(D1['iyi'][('boran',10)])]; print('OK ' if q==['%80','%77','%49','%21'] else 'FARK','Sv 10 büyücü',q)
+
+z=[pvd(PVD,'iyi','+10',s) for s in SN_D]; print('OK ' if z[2]=='%44' and all(int(x[1:])>80 for i,x in enumerate(z) if i!=2) and int(pvd(PVB,'iyi','+10','Şifacı')[1:])<=44 else 'FARK','düşük +10',z,pvd(PVB,'iyi','+10','Şifacı'))
+print('düşük +3 eşya 1e1',[(s,[P(DD['zayif'][(s,)+q]) for q in LB+[(2,9)]]) for s in SN_D])
+print('OK ' if P(DD['zayif'][('Büyücü',2,9)])=='%96' else 'FARK','+3 büyücü')
+ag=[(v,round(100*(st.mean(DF[('agu',v,'esilah')])-st.mean(DF[('agu',v,'iyi')])))) for v in sorted({k[1] for k in DF if k[0]=='agu'})]; print('OK ' if all(x<0 for v,x in ag if v<=23) and max(x for v,x in ag if 26<=v<=56)==16 and (min(x for v,x in ag if v>=60),max(x for v,x in ag if v>=60))==(23,38) else 'FARK','ağu eşsiz silah',ag)

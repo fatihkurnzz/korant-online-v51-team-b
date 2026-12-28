@@ -1,6 +1,6 @@
 # Büyük denge testi: eşya, seviye, yetenek, sınıf ve uzmanlık
 
-28 Aralık 2026 gecesi toplam 1.010.000 savaş koşturdum. **Hiçbir testte evcil hayvan yok ve oyunda hiçbir ayarı değiştirmedim.** Sondaki öneriler senin kararını bekliyor.
+28 Aralık 2026 gecesi toplam 1.016.000 savaş koşturdum. **Hiçbir testte evcil hayvan yok ve oyunda hiçbir ayarı değiştirmedim.** Sondaki öneriler senin kararını bekliyor.
 
 ## Kısa sonuç
 
@@ -26,7 +26,7 @@ Eşya ve yetenek testlerinde ise karakterlere rastgele parça ve yetenek verdim,
 | Ölçüm | Savaş |
 |---|---|
 | 1'e 1, eşit eşya, Sv 10–65 | 62.720 |
-| Sv 2–9: 1'e 1 ve yaratık | 34.560 |
+| Sv 2–9: 1'e 1 ve yaratık | 39.936 |
 | Yaratık, Çetin, Yaman, Kule | 59.328 |
 | 4'e 4 (Anıt ve Sancak) | 21.576 |
 | Eşya ve artı | 384.864 |
@@ -35,7 +35,7 @@ Eşya ve yetenek testlerinde ise karakterlere rastgele parça ve yetenek verdim,
 | Gizli ayarlar kapalı | 15.360 |
 | Etkinlikler, eşit eşya | 4.160 |
 | 64 oynanmış karakterin savaşları | 110.630 |
-| **Toplam** | **1.010.958** |
+| **Toplam** | **1.016.334** |
 
 > Tablolarda % kazanma oranıdır, 1'e 1'de %50 tam denge demektir. "+10" yazan yerler, kazanma oranını 10 puan artırıyor demektir.
 
@@ -166,11 +166,11 @@ Yaratığa karşı kazanma oranı:
 |---|---|---|---|---|---|
 | Savaşçı | %100 | %100 | %95 | %97 | %23 |
 | Suikastçı | %100 | %100 | %88 | %91 | %11 |
-| Şifacı | %100 | %98 | %40 | %56 | %0 |
-| Büyücü | %100 | %100 | %100 | %98 | %51 |
+| Şifacı | %100 | %98 | %44 | %60 | %0 |
+| Büyücü | %100 | %100 | %99 | %97 | %38 |
 
-- **Büyücü bu seviyelerde herkesi eziyor.** Savaşları öbür sınıfların yaklaşık yarısı kadar sürede bitiriyor. Gizli çarpanlarla ilgisi yok; onlar kapalıyken de sonuç aynı.
-- **Şifacı en zayıfı.** 1'e 1'de çok az kazanıyor. Yaratıkta da +7 eşyayla kendinden 10 seviye yükseğe yenilen tek sınıf.
+- **Büyücü bu seviyelerde herkesi eziyor.** Eşyalar +7 yerine +3 olunca da %96 kazanıyor. Savaşları öbür sınıfların yaklaşık yarısı kadar sürede bitiriyor. Gizli çarpanlarla ilgisi yok; onlar kapalıyken de sonuç aynı.
+- **Şifacı en zayıfı.** 1'e 1'de çok az kazanıyor. Yaratıkta da +7 eşyayla kendinden 10 seviye yükseğe çoğunlukla yenilen tek sınıf. Can puanı vermek de bunu düzeltmiyor.
 - **Kendi seviyesindeki yaratıkları** herkes yeniyor.
 - **Silahlar düzgün ilerliyor:** yeni açılan sıradan silah çoğunlukla öncekinden iyi. Eşsizlerden Kahraman Bıçağı işe yarıyor; Kahraman Asası ve Sert Tırpan sıradanlardan iyi değil.
 - **Meydan Sv 12'de açılıyor,** yani 1'e 1 farkı oyunda şu an görünmüyor. Sv 10'da uzmanlıkla birlikte gizli çarpanlar devreye giriyor ve büyücüyü bastırıyor: çarpansız %77–80 kazanırken bugün %21–49 kazanıyor.
@@ -293,7 +293,7 @@ Aynısını yalnız takılarla yaptım:
 
 - **Eşsiz silah en çok Sur Bekçisi'ne,** en az Boran Bilgesi'ne yarıyor.
 - **Zırh Yaran'ın Sv 27'den önce işe yarar çift el eşsizi yok.** O seviyelerde sıradan silahı daha iyi. Tek el Sancak Palası (Sv 10) ise ona da çok yarıyor.
-- **Ağu Ustası'nda eşsiz silah Sv 60'a kadar az fark ettiriyor.** Asıl farkı Çapulcu Dişi yaratıyor.
+- **Ağu Ustası'nda eşsiz silah Sv 60'a kadar az işe yarıyor.** Sv 10–23'te sıradan silahı daha iyi. Sv 26–56'da eşsizin kazancı en çok 16 puan, Sv 60'tan sonra 23–38.
 - **Eşsiz takı** her sınıfta ve her seviyede güçlü. Bunu böyle istediğini biliyorum.
 
 ### Hangi silah iyi, hangisi kötü

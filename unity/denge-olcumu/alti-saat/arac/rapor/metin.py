@@ -29,8 +29,8 @@ M['S14']='''- **Çetin bölümler** herkes için kolay.
 - **Eşsiz eşyayla hepsi kolaylaşıyor.** Kule 100 dahil her yer %98–100. Tek istisna Otacı, Kule 100'de %31.
 - **Alazcı ve Boran'ın Yaman'daki düşük sonucu** eksik Can puanından. 4. bölümde düzeltilmiş hâli var.
 - **Sv 10–60 arasında zorluk yok.** Sıradan +7 eşyayla 10 seviye yüksek yaratıklar bile neredeyse hep yenildi. Eşyalar +3'e düşünce iş zorlaşıyor: Otacı bu savaşların yaklaşık üçte birini kaybediyor. Zırh Yaran ise Sv 20'den sonra hemen hepsini kazanıyor.'''
-M['S17']='''- **Büyücü bu seviyelerde herkesi eziyor.** Savaşları öbür sınıfların yaklaşık yarısı kadar sürede bitiriyor. Gizli çarpanlarla ilgisi yok; onlar kapalıyken de sonuç aynı.
-- **Şifacı en zayıfı.** 1'e 1'de çok az kazanıyor. Yaratıkta da +7 eşyayla kendinden 10 seviye yükseğe yenilen tek sınıf.
+M['S17']='''- **Büyücü bu seviyelerde herkesi eziyor.** Eşyalar +7 yerine +3 olunca da %96 kazanıyor. Savaşları öbür sınıfların yaklaşık yarısı kadar sürede bitiriyor. Gizli çarpanlarla ilgisi yok; onlar kapalıyken de sonuç aynı.
+- **Şifacı en zayıfı.** 1'e 1'de çok az kazanıyor. Yaratıkta da +7 eşyayla kendinden 10 seviye yükseğe çoğunlukla yenilen tek sınıf. Can puanı vermek de bunu düzeltmiyor.
 - **Kendi seviyesindeki yaratıkları** herkes yeniyor.
 - **Silahlar düzgün ilerliyor:** yeni açılan sıradan silah çoğunlukla öncekinden iyi. Eşsizlerden Kahraman Bıçağı işe yarıyor; Kahraman Asası ve Sert Tırpan sıradanlardan iyi değil.
 - **Meydan Sv 12'de açılıyor,** yani 1'e 1 farkı oyunda şu an görünmüyor. Sv 10'da uzmanlıkla birlikte gizli çarpanlar devreye giriyor ve büyücüyü bastırıyor: çarpansız %77–80 kazanırken bugün %21–49 kazanıyor.
@@ -59,7 +59,7 @@ M['S31']='''- **Takılar en değerlisi,** ama en fazla +3 oluyorlar ve altı par
 - **Zırhta +3, +6 ve +9 basamakları önemli.** Aradaki artılar az fark ettiriyor.'''
 M['S32']='''- **Eşsiz silah en çok Sur Bekçisi'ne,** en az Boran Bilgesi'ne yarıyor.
 - **Zırh Yaran'ın Sv 27'den önce işe yarar çift el eşsizi yok.** O seviyelerde sıradan silahı daha iyi. Tek el Sancak Palası (Sv 10) ise ona da çok yarıyor.
-- **Ağu Ustası'nda eşsiz silah Sv 60'a kadar az fark ettiriyor.** Asıl farkı Çapulcu Dişi yaratıyor.
+- **Ağu Ustası'nda eşsiz silah Sv 60'a kadar az işe yarıyor.** Sv 10–23'te sıradan silahı daha iyi. Sv 26–56'da eşsizin kazancı en çok 16 puan, Sv 60'tan sonra 23–38.
 - **Eşsiz takı** her sınıfta ve her seviyede güçlü. Bunu böyle istediğini biliyorum.'''
 M['S33']='''- **Düşük seviyeli bazı eşsizler oyun sonuna kadar en iyilerde kalıyor:** Boynuz Yay ve Fırtına Asası, ikisi de Sv 15.
 - **Kendi seviyesindeki sıradan silahlardan iyi olmayanlar:** Kül Dilimi Kılıç, Çamuryaran Balta, Kahraman Asası, Buzul Taç Asası, Sert Tırpan ve Çelik Arbalet.

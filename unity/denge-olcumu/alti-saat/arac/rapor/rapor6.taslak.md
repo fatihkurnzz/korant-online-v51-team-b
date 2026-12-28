@@ -93,8 +93,8 @@ Yaratığa karşı kazanma oranı:
 
 {t_dus_pve}
 
-- **Büyücü bu seviyelerde herkesi eziyor.** Savaşları öbür sınıfların yaklaşık yarısı kadar sürede bitiriyor. Gizli çarpanlarla ilgisi yok; onlar kapalıyken de sonuç aynı.
-- **Şifacı en zayıfı.** 1'e 1'de çok az kazanıyor. Yaratıkta da +7 eşyayla kendinden 10 seviye yükseğe yenilen tek sınıf.
+- **Büyücü bu seviyelerde herkesi eziyor.** Eşyalar +7 yerine +3 olunca da %96 kazanıyor. Savaşları öbür sınıfların yaklaşık yarısı kadar sürede bitiriyor. Gizli çarpanlarla ilgisi yok; onlar kapalıyken de sonuç aynı.
+- **Şifacı en zayıfı.** 1'e 1'de çok az kazanıyor. Yaratıkta da +7 eşyayla kendinden 10 seviye yükseğe çoğunlukla yenilen tek sınıf. Can puanı vermek de bunu düzeltmiyor.
 - **Kendi seviyesindeki yaratıkları** herkes yeniyor.
 - **Silahlar düzgün ilerliyor:** yeni açılan sıradan silah çoğunlukla öncekinden iyi. Eşsizlerden Kahraman Bıçağı işe yarıyor; Kahraman Asası ve Sert Tırpan sıradanlardan iyi değil.
 - **Meydan Sv 12'de açılıyor,** yani 1'e 1 farkı oyunda şu an görünmüyor. Sv 10'da uzmanlıkla birlikte gizli çarpanlar devreye giriyor ve büyücüyü bastırıyor: çarpansız %77–80 kazanırken bugün %21–49 kazanıyor.
@@ -161,7 +161,7 @@ Aynısını yalnız takılarla yaptım:
 
 - **Eşsiz silah en çok Sur Bekçisi'ne,** en az Boran Bilgesi'ne yarıyor.
 - **Zırh Yaran'ın Sv 27'den önce işe yarar çift el eşsizi yok.** O seviyelerde sıradan silahı daha iyi. Tek el Sancak Palası (Sv 10) ise ona da çok yarıyor.
-- **Ağu Ustası'nda eşsiz silah Sv 60'a kadar az fark ettiriyor.** Asıl farkı Çapulcu Dişi yaratıyor.
+- **Ağu Ustası'nda eşsiz silah Sv 60'a kadar az işe yarıyor.** Sv 10–23'te sıradan silahı daha iyi. Sv 26–56'da eşsizin kazancı en çok 16 puan, Sv 60'tan sonra 23–38.
 - **Eşsiz takı** her sınıfta ve her seviyede güçlü. Bunu böyle istediğini biliyorum.
 
 ### Hangi silah iyi, hangisi kötü
