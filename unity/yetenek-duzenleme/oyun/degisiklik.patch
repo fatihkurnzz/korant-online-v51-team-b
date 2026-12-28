@@ -518,7 +518,7 @@ index 2e67ad1..6567efe 100644
      }
 diff --git a/Assets/Scripts/Motor/Kurallar_GorevSeti.cs b/Assets/Scripts/Motor/Kurallar_GorevSeti.cs
 new file mode 100644
-index 0000000..e6dd4f2
+index 0000000..cec527a
 --- /dev/null
 +++ b/Assets/Scripts/Motor/Kurallar_GorevSeti.cs
 @@ -0,0 +1,125 @@
@@ -539,7 +539,7 @@ index 0000000..e6dd4f2
 +        /// <summary>Hangi görev hangi takımın hangi parçasını verir. Zırh parçaları yuva adıyla, "silah" elin tamamıdır.</summary>
 +        internal static readonly (string gorev,int set,string parca)[] GorevSetiDagilimi={
 +            ("m02",15,"yuzuk"),("m03",15,"kupe"),("m04",15,"kemer"),("m05",15,"yuzuk"),("m06",15,"kupe"),("m07",15,"kolye"),
-+            ("m08",15,"gloves"),("m09",15,"chest"),("m09",15,"boots"),("m10",15,"helm"),("m21",15,"silah"),("m13",15,"legs"),
++            ("m09",15,"chest"),("m09",15,"gloves"),("m09",15,"boots"),("m10",15,"helm"),("m10",15,"legs"),("m21",15,"silah"),
 +
 +            ("m12",25,"chest"),("m12",25,"kolye"),("m20",25,"boots"),("m17",25,"yuzuk"),("m25",25,"helm"),("m26",25,"legs"),
 +            ("m28",25,"gloves"),("m19",25,"kemer"),("m29",25,"silah"),("m30",25,"kupe"),("m30",25,"kupe"),("m31",25,"yuzuk"),

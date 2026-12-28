@@ -7,6 +7,7 @@
 | `tablolar/esyalar/silahlar.csv`, `kalkanlar.csv`, `zirhlar.csv`, `takilar.csv` | Aynı bilgi tablo olarak |
 | `tablolar/esyalar/*_KATALOG.md` | Okunur katalog (su verilmemiş hâl) |
 | `tablolar/esyalar/esya_kaynaklari.csv` | Her eşyanın nereden düştüğü ve şansı |
+| `veri/gorev_setleri.json`, `tablolar/esyalar/gorev_setleri.csv` | Görev setlerinin her parçası ve değerleri (3.16) |
 | `veri/yan_statlar.json`, `veri/takim_bonuslari.json`, `veri/yukseltme.json` | Yan stat aralıkları, takım bonusları, yükseltme sabitleri |
 
 Sayım: 115 silah, 14 kalkan, 160 zırh parçası, 194 takı (68 asıl, 126 zayıf benzer; 3.14). **Değerleri formülden yeniden üretmeye çalışma; tablodaki sayıyı kullan.** Formüller yalnız açıklama içindir.
@@ -316,11 +317,9 @@ Ana görevler her karaktere 15, 25 ve 45. seviye için birer tam takım verir. K
 | `m05` Örs’ün Sesi | Örs’te bir geliştirme denemesi yap; başarı gerekmez. | 15 | Yüzük |
 | `m06` Hurda Ayıkla | Çanta’da ya da Parçala ekranında 5 eşya parçala ya da sat; akçe ve bazen Bileği Taşı kazan. | 15 | Küpe |
 | `m07` Cevher Topla | Maden’de biriken cevheri topla. | 15 | Kolye |
-| `m08` Derin Damar | Maden’i 2. seviyeye çıkar; kazanç artar. | 15 | Eldiven |
-| `m09` Yol Görmüş | Seviyeni 10’a çıkar. | 15 | Gövdelik, Çizme |
-| `m10` Sözünü Tut | Günlük görevlerden birinin ödülünü al. | 15 | Miğfer |
+| `m09` Yol Görmüş | Seviyeni 10’a çıkar. | 15 | Gövdelik, Eldiven, Çizme |
+| `m10` Sözünü Tut | Günlük görevlerden birinin ödülünü al. | 15 | Miğfer, Omuzluk |
 | `m21` Uzmanlık Yolu | Uzmanlık yolunu seç (10. seviyede açılır). | 15 | **Silah** |
-| `m13` Meydana Çık | Meydan’da bir dövüş yap (12. seviyede açılır). | 15 | Omuzluk |
 | `m12` Vahran Fatihi | Vahran Ovası’nı bitir: 25. aşamanın Boss’unu yen. | 25 | Gövdelik, Kolye |
 | `m20` Kader Çeviren | Kader Çarkı’nı bir kez çevir. | 25 | Çizme |
 | `m17` Meydan Eri | Meydan’da toplam 3 dövüş tamamla; zafer şart değil. | 25 | Yüzük |
@@ -342,4 +341,6 @@ Ana görevler her karaktere 15, 25 ve 45. seviye için birer tam takım verir. K
 | `m37` Çatlak Dikilitaş | Kızıl Ay gecesi yarılan Taş Yemini’nin sırrı seni bekliyor: seviyeni 40’a çıkar. | 45 | Gövdelik, **Silah** |
 | `m43` Kızıl Bahar’ın Ardından | Destan VI — Kızıl Bahar bölümünü tamamla. | 45 | 2 Küpe |
 
-**Ölçüm:** sekiz uzmanlıktan birer yapay oyuncu, ödülleri biter bitmez alarak oynadı. 15 takımının on parçası Sv 10’a kadar geldi; eldiven Maden’i 2. seviyeye çıkarınca, omuzluk Meydan’da ilk dövüşten sonra (Sv 12) gelir. 25 takımının son parçası Sv 25–28’de, 45 takımının son parçası Sv 40’ta geldi. Oyuncunun o an giydiğine göre güç: Sv 15’te %36–99, Sv 25’te %36–75 fazla; Sv 45’te %16 az ile %11 fazla arası.
+Her parçanın gerçek değerleri: `veri/gorev_setleri.json` ve `tablolar/esyalar/gorev_setleri.csv`. Eşsiz derece silahın saldırısını ve takının ana değerlerini büyütmez, yalnız 3 yan stat ekler; yalnız zırhın savunması büyür.
+
+**Ölçüm:** sekiz uzmanlıktan birer yapay oyuncunun görev bitirme günlüğünden. Takımın son parçası 15’te Sv 10–11, 25’te Sv 26–28, 45’te Sv 40–41’de geldi. Oyuncunun o an giydiğine göre güç: Sv 15’te %36–99, Sv 25’te %36–75 fazla; Sv 45’te %16 az ile %11 fazla arası.

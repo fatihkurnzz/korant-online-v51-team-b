@@ -1,0 +1,152 @@
+﻿set;sınıf;görev;parça;kimlik;ad;kuşanma seviyesi;Saldırı;Büyü Gücü (büyü saldırısı);Savunma;Can;Mana;Güç;Dayanıklılık;Çeviklik;Zekâ;Büyü Gücü niteliği;Alev Hasarı (büyünün ateş gücü);Hız (askıda);Kritik şansı (%);Kılıç savunması (%);Balta savunması (%);Mızrak savunması (%);Hançer savunması (%);Ok savunması (%);Topuz savunması (%);Ateş direnci (puan);Yıldırım direnci (puan);Zehir direnci (puan);Büyü direnci (puan);Kilit direnci (%);İsabet (hedefin kaçınmasını düşürür) (%);satış (akçe)
+15;Savaşçı;m02;Yüzük;j:roc:0;Kırık Cesaret Yüzüğü +3;1;;;14;38;;5;5;;;;;;;;;;;;;9;;;;12;;10
+15;Savaşçı;m03;Küpe;j:warear:0;Kırık Savaşçı Küpesi +3;1;;;6;48;;4;;;;;;;;;;;;;;6;6;12;;;;10
+15;Savaşçı;m04;Kemer;j:sos:0;Kırık Kurukafa Dizisi +3;1;;;5;;;5;5;;;;;;;;;3;3;;3;;12;;;;15;10
+15;Savaşçı;m05;Yüzük;j:roc:0;Kırık Cesaret Yüzüğü +3;1;;;14;38;;5;5;;;;;;;;;;;;;9;;;;12;;10
+15;Savaşçı;m06;Küpe;j:warear:0;Kırık Savaşçı Küpesi +3;1;;;6;48;;4;;;;;;;;;;;;;;6;6;12;;;;10
+15;Savaşçı;m07;Kolye;j:warpend:0;Kırık Savaşçı Kolyesi +3;1;;;11;75;113;4;4;4;;;;;;;;;;;;12;6;;;;;10
+15;Savaşçı;m09;Gövdelik;a:warrior:1:chest;Deri Savaşçı Gövdelik +5;10;;;31;;;;;;;;;;;;;;;;;;;;;;;20
+15;Savaşçı;m09;Eldiven;a:warrior:1:gloves;Deri Savaşçı Eldiven +5;10;;;15;;;;;;;;;;;;;;;;;;;;;;;20
+15;Savaşçı;m09;Çizme;a:warrior:1:boots;Deri Savaşçı Çizme +5;10;;;15;;;;;;;;;3;;;;;;;;;;;;;;20
+15;Savaşçı;m10;Miğfer;a:warrior:1:helm;Deri Savaşçı Miğfer +5;10;;;19;;;;;;;;;;;;;;;;;;;;;;;20
+15;Savaşçı;m10;Omuzluk;a:warrior:1:legs;Deri Savaşçı Omuzluk +5;10;;;25;;;;;;;;;;;;;;;;;;;;;;;20
+15;Savaşçı;m21;Silah;w:axe2:2;İkiz Balta +5;15;85;;;;;;;;;;;;;;;;;;;;;;;;;20
+25;Savaşçı;m12;Gövdelik;a:warrior:2:chest;Zincir Savaşçı Gövdelik +5;20;;;45;;;;;;;;;;;;;;;;;;;;;;;30
+25;Savaşçı;m12;Kolye;j:warpend:1;Eski Savaşçı Kolyesi +3;1;;;14;100;150;5;5;5;;;;;;;;;;;;16;8;;;;;30
+25;Savaşçı;m20;Çizme;a:warrior:2:boots;Zincir Savaşçı Çizme +5;20;;;22;;;;;;;;;4;;;;;;;;;;;;;;30
+25;Savaşçı;m17;Yüzük;j:roc:1;Eski Cesaret Yüzüğü +3;1;;;18;50;;7;7;;;;;;;;;;;;;12;;;;16;;30
+25;Savaşçı;m25;Miğfer;a:warrior:2:helm;Zincir Savaşçı Miğfer +5;20;;;27;;;;;;;;;;;;;;;;;;;;;;;30
+25;Savaşçı;m26;Omuzluk;a:warrior:2:legs;Zincir Savaşçı Omuzluk +5;20;;;36;;;;;;;;;;;;;;;;;;;;;;;30
+25;Savaşçı;m28;Eldiven;a:warrior:2:gloves;Zincir Savaşçı Eldiven +5;20;;;22;;;;;;;;;;;;;;;;;;;;;;;30
+25;Savaşçı;m19;Kemer;j:sos:1;Eski Kurukafa Dizisi +3;1;;;6;;;7;7;;;;;;;;;4;4;;4;;16;;;;20;30
+25;Savaşçı;m29;Silah;w:sword:2:1;Süvari Kılıcı +5;21;62;;;;;;;;;;;;;;;;;;;;;;;;;30
+25;Savaşçı;m29;Silah;w:sword:2:1;Süvari Kılıcı +5;21;62;;;;;;;;;;;;;;;;;;;;;;;;;30
+25;Savaşçı;m30;Küpe;j:warear:1;Eski Savaşçı Küpesi +3;1;;;8;64;;5;;;;;;;;;;;;;;8;8;16;;;;30
+25;Savaşçı;m30;Küpe;j:warear:1;Eski Savaşçı Küpesi +3;1;;;8;64;;5;;;;;;;;;;;;;;8;8;16;;;;30
+25;Savaşçı;m31;Yüzük;j:roc:1;Eski Cesaret Yüzüğü +3;1;;;18;50;;7;7;;;;;;;;;;;;;12;;;;16;;30
+45;Savaşçı;m36;Yüzük;j:roc:2;Onarılmış Cesaret Yüzüğü +3;1;;;27;75;;10;10;;;;;;;;;;;;;18;;;;24;;40
+45;Savaşçı;m39;Yüzük;j:roc:2;Onarılmış Cesaret Yüzüğü +3;1;;;27;75;;10;10;;;;;;;;;;;;;18;;;;24;;40
+45;Savaşçı;m40;Kemer;j:sos:2;Onarılmış Kurukafa Dizisi +3;1;;;10;;;10;10;;;;;;;;;6;6;;6;;23;;;;30;40
+45;Savaşçı;m34;Kolye;j:warpend:2;Onarılmış Savaşçı Kolyesi +3;1;;;21;150;225;7;7;7;;;;;;;;;;;;24;12;;;;;40
+45;Savaşçı;m41;Miğfer;a:warrior:4:helm;Tam Levha Miğfer +5;40;;;43;;;;;;;;;;;;;;;;2,5;;;;;;;50
+45;Savaşçı;m45;Eldiven;a:warrior:4:gloves;Tam Levha Eldiven +5;40;;;36;;;;;;;;;;;;;;2,5;;;;;;;;;50
+45;Savaşçı;m46;Çizme;a:warrior:4:boots;Tam Levha Çizme +5;40;;;36;;;;;;;;;6;;;;;;2,5;;;;;;;;50
+45;Savaşçı;m48;Omuzluk;a:warrior:4:legs;Tam Levha Omuzluk +5;40;;;58;;;;;;;;;;;;2,5;;;;;;;;;;;50
+45;Savaşçı;m37;Gövdelik;a:warrior:4:chest;Tam Levha Gövdelik +5;40;;;72;;;;;;;;;;;2,5;;;;;;;;;;;;50
+45;Savaşçı;m37;Silah;w:axe2:6;Kemik Satırı +5;42;114;;;;;;;;;;;;;;;;;;;;;;;;;50
+45;Savaşçı;m43;Küpe;j:warear:2;Onarılmış Savaşçı Küpesi +3;1;;;13;96;;7;;;;;;;;;;;;;;12;12;23;;;;40
+45;Savaşçı;m43;Küpe;j:warear:2;Onarılmış Savaşçı Küpesi +3;1;;;13;96;;7;;;;;;;;;;;;;;12;12;23;;;;40
+15;Suikastçı;m02;Yüzük;j:rol:0;Kırık Yaşam Yüzüğü +3;1;;;19;38;38;;5;5;;;;;;;;;;;;;8;;;11;;10
+15;Suikastçı;m03;Küpe;j:coc:0;Kırık Kokatris Küpesi +3;1;;;6;42;;;;5;;;;;;;;;;;;6;6;;;;;10
+15;Suikastçı;m04;Kemer;j:elfbelt:0;Kırık Elf Kemeri +3;1;;;11;;;;;8;;;;;;;;;;;;;;;;;8;10
+15;Suikastçı;m05;Yüzük;j:rol:0;Kırık Yaşam Yüzüğü +3;1;;;19;38;38;;5;5;;;;;;;;;;;;;8;;;11;;10
+15;Suikastçı;m06;Küpe;j:coc:0;Kırık Kokatris Küpesi +3;1;;;6;42;;;;5;;;;;;;;;;;;6;6;;;;;10
+15;Suikastçı;m07;Kolye;j:aod:0;Kırık Çeviklik Tılsımı +3;1;;;2;;38;;;9;;;;;;;;;;;;;;;;;;10
+15;Suikastçı;m09;Gövdelik;a:rogue:1:chest;Deri Gölge Gövdelik +5;10;;;23;;;;;;;;;;;;;;;;;;;;;;;20
+15;Suikastçı;m09;Eldiven;a:rogue:1:gloves;Deri Gölge Eldiven +5;10;;;12;;;;;;;;;;1,2;;;;;;;;;;;;;20
+15;Suikastçı;m09;Çizme;a:rogue:1:boots;Deri Gölge Çizme +5;10;;;12;;;;;;;;;3;;;;;;;;;;;;;;20
+15;Suikastçı;m10;Miğfer;a:rogue:1:helm;Deri Gölge Miğfer +5;10;;;14;;;;;;;;;;;;;;;;;;;;;;;20
+15;Suikastçı;m10;Omuzluk;a:rogue:1:legs;Deri Gölge Omuzluk +5;10;;;19;;;;;;;;;;;;;;;;;;;;;;;20
+15;Suikastçı;m21;Silah;w:xbow:1:1;Nişancı Arbaleti +5;14;63;;;;;;;;;;;;;;;;;;;;;;;;;20
+15;Suikastçı;m21;Silah;w:dagger:2;İnce Hançer +5;10;39;;;;;;;;;;;;;;;;;;;;;;;;;20
+25;Suikastçı;m12;Gövdelik;a:rogue:2:chest;Zımbalı Gölge Gövdelik +5;20;;;33;;;;;;;;;;;;;;;;;;;;;;;30
+25;Suikastçı;m12;Kolye;j:aod:1;Eski Çeviklik Tılsımı +3;1;;;2;;50;;;12;;;;;;;;;;;;;;;;;;30
+25;Suikastçı;m20;Çizme;a:rogue:2:boots;Zımbalı Gölge Çizme +5;20;;;17;;;;;;;;;4;;;;;;;;;;;;;;30
+25;Suikastçı;m17;Yüzük;j:rol:1;Eski Yaşam Yüzüğü +3;1;;;25;50;50;;6;6;;;;;;;;;;;;;10;;;14;;30
+25;Suikastçı;m25;Miğfer;a:rogue:2:helm;Zımbalı Gölge Miğfer +5;20;;;20;;;;;;;;;;;;;;;;;;;;;;;30
+25;Suikastçı;m26;Omuzluk;a:rogue:2:legs;Zımbalı Gölge Omuzluk +5;20;;;27;;;;;;;;;;;;;;;;;;;;;;;30
+25;Suikastçı;m28;Eldiven;a:rogue:2:gloves;Zımbalı Gölge Eldiven +5;20;;;17;;;;;;;;;;1,4;;;;;;;;;;;;;30
+25;Suikastçı;m19;Kemer;j:elfbelt:1;Eski Elf Kemeri +3;1;;;14;;;;;10;;;;;;;;;;;;;;;;;10;30
+25;Suikastçı;m29;Silah;w:xbow:3;Arbalet +5;21;73;;;;;;;;;;;;;;;;;;;;;;;;;30
+25;Suikastçı;m29;Silah;w:dagger:3;Gölge Hançeri +5;18;50;;;;;;;;;;;;;;;;;;;;;;;;;20
+25;Suikastçı;m30;Küpe;j:coc:1;Eski Kokatris Küpesi +3;1;;;8;56;;;;6;;;;;;;;;;;;8;8;;;;;30
+25;Suikastçı;m30;Küpe;j:coc:1;Eski Kokatris Küpesi +3;1;;;8;56;;;;6;;;;;;;;;;;;8;8;;;;;30
+25;Suikastçı;m31;Yüzük;j:rol:1;Eski Yaşam Yüzüğü +3;1;;;25;50;50;;6;6;;;;;;;;;;;;;10;;;14;;30
+45;Suikastçı;m36;Yüzük;j:rol:2;Onarılmış Yaşam Yüzüğü +3;1;;;37;75;75;;10;10;;;;;;;;;;;;;16;;;22;;40
+45;Suikastçı;m39;Yüzük;j:rol:2;Onarılmış Yaşam Yüzüğü +3;1;;;37;75;75;;10;10;;;;;;;;;;;;;16;;;22;;40
+45;Suikastçı;m40;Kemer;j:elfbelt:2;Onarılmış Elf Kemeri +3;1;;;22;;;;;15;;;;;;;;;;;;;;;;;16;40
+45;Suikastçı;m34;Kolye;j:aod:2;Onarılmış Çeviklik Tılsımı +3;1;;;4;;75;;;18;;;;;;;;;;;;;;;;;;40
+45;Suikastçı;m41;Miğfer;a:rogue:4:helm;Pul Gölge Miğfer +5;40;;;32;;;;;;;;;;;;;;;;2,5;;;;;;;50
+45;Suikastçı;m45;Eldiven;a:rogue:4:gloves;Pul Gölge Eldiven +5;40;;;27;;;;;;;;;;1,8;;;;2,5;;;;;;;;;50
+45;Suikastçı;m46;Çizme;a:rogue:4:boots;Pul Gölge Çizme +5;40;;;27;;;;;;;;;6;;;;;;2,5;;;;;;;;50
+45;Suikastçı;m48;Omuzluk;a:rogue:4:legs;Pul Gölge Omuzluk +5;40;;;43;;;;;;;;;;;;2,5;;;;;;;;;;;50
+45;Suikastçı;m37;Gövdelik;a:rogue:4:chest;Pul Gölge Gövdelik +5;40;;;54;;;;;;;;;;;2,5;;;;;;;;;;;;50
+45;Suikastçı;m37;Silah;w:bow:4;Avcı Yayı +5;44;77;;;;;;;;;;;;;;;;;;;;;;;;;50
+45;Suikastçı;m37;Silah;w:dagger:5:1;Sürgün Hançeri +5;35;55;;;;;;;;;;;;;;;;;;;;;;;;;40
+45;Suikastçı;m43;Küpe;j:coc:2;Onarılmış Kokatris Küpesi +3;1;;;13;84;;;;9;;;;;;;;;;;;12;12;;;;;40
+45;Suikastçı;m43;Küpe;j:coc:2;Onarılmış Kokatris Küpesi +3;1;;;13;84;;;;9;;;;;;;;;;;;12;12;;;;;40
+15;Şifacı / Şaman;m02;Yüzük;j:felankor:0;Kırık Felankor Yüzüğü +3;1;;;20;38;38;6;6;6;6;6;12;;;;;;;;;12;;;;;;10
+15;Şifacı / Şaman;m03;Küpe;j:clericear:0;Kırık Rahip Küpesi +3;1;;;6;38;30;;;;4;;;;;;;;;;;6;6;6;6;;;10
+15;Şifacı / Şaman;m04;Kemer;j:glassbelt:0;Kırık Cam Kemer +3;1;;;11;38;;;;;8;;;;;4;4;4;4;4;4;;;;;;;10
+15;Şifacı / Şaman;m05;Yüzük;j:felankor:0;Kırık Felankor Yüzüğü +3;1;;;20;38;38;6;6;6;6;6;12;;;;;;;;;12;;;;;;10
+15;Şifacı / Şaman;m06;Küpe;j:clericear:0;Kırık Rahip Küpesi +3;1;;;6;38;30;;;;4;;;;;;;;;;;6;6;6;6;;;10
+15;Şifacı / Şaman;m07;Kolye;j:priestpend:0;Kırık Rahip Kolyesi +3;1;;;11;;75;4;;8;8;;;;;;;;;;;;;8;8;8;;10
+15;Şifacı / Şaman;m09;Gövdelik;a:priest:1:chest;Kapitone Otacı Gövdelik +5;10;;;26;;;;;;;;;;;;;;;;;;;;;;;20
+15;Şifacı / Şaman;m09;Eldiven;a:priest:1:gloves;Kapitone Otacı Eldiven +5;10;;;13;;;;;;;;;;;;;;;;;;;;;;;20
+15;Şifacı / Şaman;m09;Çizme;a:priest:1:boots;Kapitone Otacı Çizme +5;10;;;13;;;;;;;;;3;;;;;;;;;;;;;;20
+15;Şifacı / Şaman;m10;Miğfer;a:priest:1:helm;Kapitone Otacı Miğfer +5;10;;;16;;;;;;;;;;;;;;;;;;;;;;;20
+15;Şifacı / Şaman;m10;Omuzluk;a:priest:1:legs;Kapitone Otacı Omuzluk +5;10;;;21;;;;;;;;;;;;;;;;;;;;;;;20
+15;Şifacı / Şaman;m21;Silah;w:mace:2;Dikenli Gürz +5;12;44;;;;;;;;;;;;;;;;;;;;;;;;;20
+15;Şifacı / Şaman;m21;Silah;w:shield:2;Yuvarlak Kalkan +5;10;;;73;;;;;;;;;;;;;;;;;;;;;;;20
+25;Şifacı / Şaman;m12;Gövdelik;a:priest:2:chest;Pul Otacı Gövdelik +5;20;;;38;;;;;;;;;;;;;;;;;;;;;;;30
+25;Şifacı / Şaman;m12;Kolye;j:priestpend:1;Eski Rahip Kolyesi +3;1;;;14;;100;5;;10;10;;;;;;;;;;;;;10;10;10;;30
+25;Şifacı / Şaman;m20;Çizme;a:priest:2:boots;Pul Otacı Çizme +5;20;;;19;;;;;;;;;4;;;;;;;;;;;;;;30
+25;Şifacı / Şaman;m17;Yüzük;j:felankor:1;Eski Felankor Yüzüğü +3;1;;;26;50;50;8;8;8;8;8;16;;;;;;;;;16;;;;;;30
+25;Şifacı / Şaman;m25;Miğfer;a:priest:2:helm;Pul Otacı Miğfer +5;20;;;23;;;;;;;;;;;;;;;;;;;;;;;30
+25;Şifacı / Şaman;m26;Omuzluk;a:priest:2:legs;Pul Otacı Omuzluk +5;20;;;30;;;;;;;;;;;;;;;;;;;;;;;30
+25;Şifacı / Şaman;m28;Eldiven;a:priest:2:gloves;Pul Otacı Eldiven +5;20;;;19;;;;;;;;;;;;;;;;;;;;;;;30
+25;Şifacı / Şaman;m19;Kemer;j:glassbelt:1;Eski Cam Kemer +3;1;;;14;50;;;;;10;;;;;5;5;5;5;5;5;;;;;;;30
+25;Şifacı / Şaman;m29;Silah;w:pstaff:2;Hacı Asası +5;24;49;;;;;;;;;;;;;;;;;;;;;;;;;30
+25;Şifacı / Şaman;m29;Silah;w:shield:4;Badem Kalkan +5;25;;;161;;;;;;;;;;;;;;;;;;;;;;;30
+25;Şifacı / Şaman;m30;Küpe;j:clericear:1;Eski Rahip Küpesi +3;1;;;8;50;40;;;;5;;;;;;;;;;;8;8;8;8;;;30
+25;Şifacı / Şaman;m30;Küpe;j:clericear:1;Eski Rahip Küpesi +3;1;;;8;50;40;;;;5;;;;;;;;;;;8;8;8;8;;;30
+25;Şifacı / Şaman;m31;Yüzük;j:felankor:1;Eski Felankor Yüzüğü +3;1;;;26;50;50;8;8;8;8;8;16;;;;;;;;;16;;;;;;30
+45;Şifacı / Şaman;m36;Yüzük;j:felankor:2;Onarılmış Felankor Yüzüğü +3;1;;;39;75;75;12;12;12;12;12;24;;;;;;;;;23;;;;;;40
+45;Şifacı / Şaman;m39;Yüzük;j:felankor:2;Onarılmış Felankor Yüzüğü +3;1;;;39;75;75;12;12;12;12;12;24;;;;;;;;;23;;;;;;40
+45;Şifacı / Şaman;m40;Kemer;j:glassbelt:2;Onarılmış Cam Kemer +3;1;;;22;75;;;;;15;;;;;8;8;8;8;8;8;;;;;;;40
+45;Şifacı / Şaman;m34;Kolye;j:priestpend:2;Onarılmış Rahip Kolyesi +3;1;;;21;;150;7;;15;15;;;;;;;;;;;;;15;15;15;;40
+45;Şifacı / Şaman;m41;Miğfer;a:priest:4:helm;Levha Otacı Miğfer +5;40;;;37;;;;;;;;;;;;;;;;2,5;;;;;;;50
+45;Şifacı / Şaman;m45;Eldiven;a:priest:4:gloves;Levha Otacı Eldiven +5;40;;;31;;;;;;;;;;;;;;2,5;;;;;;;;;50
+45;Şifacı / Şaman;m46;Çizme;a:priest:4:boots;Levha Otacı Çizme +5;40;;;31;;;;;;;;;6;;;;;;2,5;;;;;;;;50
+45;Şifacı / Şaman;m48;Omuzluk;a:priest:4:legs;Levha Otacı Omuzluk +5;40;;;49;;;;;;;;;;;;2,5;;;;;;;;;;;50
+45;Şifacı / Şaman;m37;Gövdelik;a:priest:4:chest;Levha Otacı Gövdelik +5;40;;;61;;;;;;;;;;;2,5;;;;;;;;;;;;50
+45;Şifacı / Şaman;m37;Silah;w:pclub:5;Kemik Ezen Topuz +5;45;63;;;;;;;;;;;;;;;;;;;;;;;;;50
+45;Şifacı / Şaman;m37;Silah;w:shield:6;Büyük Badem Kalkan +5;35;;;173;;;;;;;;;;;;;;;;;;;;;;;40
+45;Şifacı / Şaman;m43;Küpe;j:clericear:2;Onarılmış Rahip Küpesi +3;1;;;13;75;60;;;;7;;;;;;;;;;;12;12;12;12;;;40
+45;Şifacı / Şaman;m43;Küpe;j:clericear:2;Onarılmış Rahip Küpesi +3;1;;;13;75;60;;;;7;;;;;;;;;;;12;12;12;12;;;40
+15;Büyücü;m02;Yüzük;j:rom:0;Kırık Büyü Yüzüğü +3;1;;;16;;38;;5;;;5;;;;;;;;;;;8;;;11;;10
+15;Büyücü;m03;Küpe;j:lkp:0;Kırık Ölü Kral Küpesi +3;1;;;5;42;30;;3;;;3;;;;;;;;;;6;6;6;6;;;10
+15;Büyücü;m04;Kemer;j:lbol:0;Kırık Işıklı Yaşam Kemeri +3;1;;;2;38;38;;7;;;;;;;;;;;;;11;14;;;;;10
+15;Büyücü;m05;Yüzük;j:rom:0;Kırık Büyü Yüzüğü +3;1;;;16;;38;;5;;;5;;;;;;;;;;;8;;;11;;10
+15;Büyücü;m06;Küpe;j:lkp:0;Kırık Ölü Kral Küpesi +3;1;;;5;42;30;;3;;;3;;;;;;;;;;6;6;6;6;;;10
+15;Büyücü;m07;Kolye;j:elepend:0;Kırık Element Kolyesi +3;1;;;11;113;75;;8;;4;4;;;;;;;;;;;;9;;9;;10
+15;Büyücü;m09;Gövdelik;a:mage:1:chest;İpek Kâhin Cübbe +5;10;;8;19;;;;;;;;;;;;;;;;;;;;;;;20
+15;Büyücü;m09;Eldiven;a:mage:1:gloves;İpek Kâhin Eldiven +5;10;;;9;;;;;;;;;;;;;;;;;;;;;;;20
+15;Büyücü;m09;Çizme;a:mage:1:boots;İpek Kâhin Çizme +5;10;;;9;;;;;;;;;3;;;;;;;;;;;;;;20
+15;Büyücü;m10;Miğfer;a:mage:1:helm;İpek Kâhin Başlık +5;10;;;11;;;;;;;;;;;;;;;;;;;;;;;20
+15;Büyücü;m10;Omuzluk;a:mage:1:legs;İpek Kâhin Omuzluk +5;10;;;15;;;;;;;;;;;;;;;;;;;;;;;20
+15;Büyücü;m21;Silah;w:staff:3;Büyücü Asası +5;11;;54;;;;;;;;;;;;;;;;;;;;;;;;20
+25;Büyücü;m12;Gövdelik;a:mage:2:chest;Kadife Kâhin Cübbe +5;20;;12;27;;;;;;;;;;;;;;;;;;;;;;;30
+25;Büyücü;m12;Kolye;j:elepend:1;Eski Element Kolyesi +3;1;;;14;150;100;;10;;5;5;;;;;;;;;;;;12;;12;;30
+25;Büyücü;m20;Çizme;a:mage:2:boots;Kadife Kâhin Çizme +5;20;;;13;;;;;;;;;4;;;;;;;;;;;;;;30
+25;Büyücü;m17;Yüzük;j:rom:1;Eski Büyü Yüzüğü +3;1;;;21;;50;;6;;;6;;;;;;;;;;;10;;;14;;30
+25;Büyücü;m25;Miğfer;a:mage:2:helm;Kadife Kâhin Başlık +5;20;;;16;;;;;;;;;;;;;;;;;;;;;;;30
+25;Büyücü;m26;Omuzluk;a:mage:2:legs;Kadife Kâhin Omuzluk +5;20;;;21;;;;;;;;;;;;;;;;;;;;;;;30
+25;Büyücü;m28;Eldiven;a:mage:2:gloves;Kadife Kâhin Eldiven +5;20;;;13;;;;;;;;;;;;;;;;;;;;;;;30
+25;Büyücü;m19;Kemer;j:lbol:1;Eski Işıklı Yaşam Kemeri +3;1;;;2;50;50;;9;;;;;;;;;;;;;14;18;;;;;30
+25;Büyücü;m29;Silah;w:staff:4;Simya Asası +5;18;;57;;;;;;;;;;;;;;;;;;;;;;;;20
+25;Büyücü;m30;Küpe;j:lkp:1;Eski Ölü Kral Küpesi +3;1;;;6;56;40;;4;;;4;;;;;;;;;;8;8;8;8;;;30
+25;Büyücü;m30;Küpe;j:lkp:1;Eski Ölü Kral Küpesi +3;1;;;6;56;40;;4;;;4;;;;;;;;;;8;8;8;8;;;30
+25;Büyücü;m31;Yüzük;j:rom:1;Eski Büyü Yüzüğü +3;1;;;21;;50;;6;;;6;;;;;;;;;;;10;;;14;;30
+45;Büyücü;m36;Yüzük;j:rom:2;Onarılmış Büyü Yüzüğü +3;1;;;31;;75;;10;;;10;;;;;;;;;;;16;;;22;;40
+45;Büyücü;m39;Yüzük;j:rom:2;Onarılmış Büyü Yüzüğü +3;1;;;31;;75;;10;;;10;;;;;;;;;;;16;;;22;;40
+45;Büyücü;m40;Kemer;j:lbol:2;Onarılmış Işıklı Yaşam Kemeri +3;1;;;4;75;75;;13;;;;;;;;;;;;;21;27;;;;;40
+45;Büyücü;m34;Kolye;j:elepend:2;Onarılmış Element Kolyesi +3;1;;;21;225;150;;15;;7;7;;;;;;;;;;;;18;;18;;40
+45;Büyücü;m41;Miğfer;a:mage:4:helm;Gümüş Kâhin Başlık +5;40;;;26;;;;;;;;;;;;;;;;2,5;;;;;;;50
+45;Büyücü;m45;Eldiven;a:mage:4:gloves;Gümüş Kâhin Eldiven +5;40;;;22;;;;;;;;;;;;;;2,5;;;;;;;;;50
+45;Büyücü;m46;Çizme;a:mage:4:boots;Gümüş Kâhin Çizme +5;40;;;22;;;;;;;;;6;;;;;;2,5;;;;;;;;50
+45;Büyücü;m48;Omuzluk;a:mage:4:legs;Gümüş Kâhin Omuzluk +5;40;;;35;;;;;;;;;;;;2,5;;;;;;;;;;;50
+45;Büyücü;m37;Gövdelik;a:mage:4:chest;Gümüş Kâhin Cübbe +5;40;;20;43;;;;;;;;;;;2,5;;;;;;;;;;;;50
+45;Büyücü;m37;Silah;w:staff:7:1;Vaha Asası +5;43;;77;;;;;;;;;;;;;;;;;;;;;;;;50
+45;Büyücü;m43;Küpe;j:lkp:2;Onarılmış Ölü Kral Küpesi +3;1;;;10;84;60;;7;;;7;;;;;;;;;;12;12;12;12;;;40
+45;Büyücü;m43;Küpe;j:lkp:2;Onarılmış Ölü Kral Küpesi +3;1;;;10;84;60;;7;;;7;;;;;;;;;;12;12;12;12;;;40
