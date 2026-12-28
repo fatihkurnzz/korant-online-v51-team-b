@@ -487,3 +487,33 @@
 07:50:34 0 108sn bash kar2.sh oto boran 1
 07:50:46 0 113sn bash kar2.sh oto agu 1
 07:51:04 0 147sn bash kar2.sh oto sur 1
+07:52:37 0 154sn bash kar2.sh oto nisanci 1
+07:54:16 0 34sn IK=gen28 bash olc.sh dusuk - 1 4 dnpvp 24 _iyi SEC=/dev/shm/k/b6/sec_low BANT=2,4,6,8,9 DB=iyi DL=2,3,4,5,6,7,8,9 TO=700000
+07:54:18 0 36sn IK=gen28 bash olc.sh dusuk - 0 4 dnpvp 24 _iyi SEC=/dev/shm/k/b6/sec_low BANT=2,4,6,8,9 DB=iyi DL=2,3,4,5,6,7,8,9 TO=700000
+07:54:28 0 46sn IK=gen28 bash olc.sh dusuk - 0 4 dnpve 24 _pve SEC=/dev/shm/k/b6/sec_low BANT=2,4,6,8,9 DB=iyi,zayif DSV=2,3,4,5,6,7,8,9 TO=700000
+07:54:32 0 50sn IK=gen28 bash olc.sh dusuk - 0 4 dnpvp 24 _essiz SEC=/dev/shm/k/b6/sec_low BANT=2,4,6,8,9 DB=essiz DL=2,3,4,5,6,7,8,9 TO=700000
+07:55:04 0 36sn IK=gen28 bash olc.sh dusuk - 2 4 dnpvp 24 _iyi SEC=/dev/shm/k/b6/sec_low BANT=2,4,6,8,9 DB=iyi DL=2,3,4,5,6,7,8,9 TO=700000
+07:55:04 0 48sn IK=gen28 bash olc.sh dusuk - 1 4 dnpvp 24 _essiz SEC=/dev/shm/k/b6/sec_low BANT=2,4,6,8,9 DB=essiz DL=2,3,4,5,6,7,8,9 TO=700000
+07:55:04 0 46sn IK=gen28 bash olc.sh dusuk - 1 4 dnpve 24 _pve SEC=/dev/shm/k/b6/sec_low BANT=2,4,6,8,9 DB=iyi,zayif DSV=2,3,4,5,6,7,8,9 TO=700000
+07:55:18 0 46sn IK=gen28 bash olc.sh dusuk - 2 4 dnpvp 24 _essiz SEC=/dev/shm/k/b6/sec_low BANT=2,4,6,8,9 DB=essiz DL=2,3,4,5,6,7,8,9 TO=700000
+07:55:40 0 36sn IK=gen28 bash olc.sh dusuk - 3 4 dnpvp 24 _iyi SEC=/dev/shm/k/b6/sec_low BANT=2,4,6,8,9 DB=iyi DL=2,3,4,5,6,7,8,9 TO=700000
+07:55:48 0 44sn IK=gen28 bash olc.sh dusuk - 2 4 dnpve 24 _pve SEC=/dev/shm/k/b6/sec_low BANT=2,4,6,8,9 DB=iyi,zayif DSV=2,3,4,5,6,7,8,9 TO=700000
+07:55:49 0 45sn IK=gen28 bash olc.sh dusuk - 3 4 dnpvp 24 _essiz SEC=/dev/shm/k/b6/sec_low BANT=2,4,6,8,9 DB=essiz DL=2,3,4,5,6,7,8,9 TO=700000
+07:56:03 0 45sn IK=gen28 bash olc.sh dusuk - 3 4 dnpve 24 _pve SEC=/dev/shm/k/b6/sec_low BANT=2,4,6,8,9 DB=iyi,zayif DSV=2,3,4,5,6,7,8,9 TO=700000
+07:58:29 0 161sn IK=gen28c bash olc.sh dusuk - 0 8 gnesya 12000 _orta HED=pvp SV=10,13 SEC=/dev/shm/k/b6/sec_all BANT=10,13,16 TO=700000
+07:59:13 0 190sn IK=gen28c bash olc.sh dusuk - 1 8 gnesya 12000 _orta HED=pvp SV=10,13 SEC=/dev/shm/k/b6/sec_all BANT=10,13,16 TO=700000
+07:59:37 0 228sn IK=gen28c bash olc.sh dusuk - 1 8 gnesya 12000 _alt HED=pvp SV=2,4,6,8 SEC=/dev/shm/k/b6/sec_low BANT=2,4,6,8,9 TO=700000
+07:59:52 0 252sn IK=gen28c bash olc.sh dusuk - 0 8 gnesya 12000 _alt HED=pvp SV=2,4,6,8 SEC=/dev/shm/k/b6/sec_low BANT=2,4,6,8,9 TO=700000
+08:01:38 0 189sn IK=gen28c bash olc.sh dusuk - 2 8 gnesya 12000 _alt HED=pvp SV=2,4,6,8 SEC=/dev/shm/k/b6/sec_low BANT=2,4,6,8,9 TO=700000
+08:02:03 0 170sn IK=gen28c bash olc.sh dusuk - 2 8 gnesya 12000 _orta HED=pvp SV=10,13 SEC=/dev/shm/k/b6/sec_all BANT=10,13,16 TO=700000
+08:02:26 0 154sn IK=gen28c bash olc.sh dusuk - 3 8 gnesya 12000 _orta HED=pvp SV=10,13 SEC=/dev/shm/k/b6/sec_all BANT=10,13,16 TO=700000
+08:02:36 0 179sn IK=gen28c bash olc.sh dusuk - 3 8 gnesya 12000 _alt HED=pvp SV=2,4,6,8 SEC=/dev/shm/k/b6/sec_low BANT=2,4,6,8,9 TO=700000
+08:04:24 0 141sn IK=gen28c bash olc.sh dusuk - 4 8 gnesya 12000 _orta HED=pvp SV=10,13 SEC=/dev/shm/k/b6/sec_all BANT=10,13,16 TO=700000
+08:04:48 0 190sn IK=gen28c bash olc.sh dusuk - 4 8 gnesya 12000 _alt HED=pvp SV=2,4,6,8 SEC=/dev/shm/k/b6/sec_low BANT=2,4,6,8,9 TO=700000
+08:05:00 0 144sn IK=gen28c bash olc.sh dusuk - 5 8 gnesya 12000 _orta HED=pvp SV=10,13 SEC=/dev/shm/k/b6/sec_all BANT=10,13,16 TO=700000
+08:05:34 0 188sn IK=gen28c bash olc.sh dusuk - 5 8 gnesya 12000 _alt HED=pvp SV=2,4,6,8 SEC=/dev/shm/k/b6/sec_low BANT=2,4,6,8,9 TO=700000
+08:06:38 0 134sn IK=gen28c bash olc.sh dusuk - 6 8 gnesya 12000 _alt HED=pvp SV=2,4,6,8 SEC=/dev/shm/k/b6/sec_low BANT=2,4,6,8,9 TO=700000
+08:06:54 0 126sn IK=gen28c bash olc.sh dusuk - 6 8 gnesya 12000 _orta HED=pvp SV=10,13 SEC=/dev/shm/k/b6/sec_all BANT=10,13,16 TO=700000
+08:07:24 0 144sn IK=gen28c bash olc.sh dusuk - 7 8 gnesya 12000 _alt HED=pvp SV=2,4,6,8 SEC=/dev/shm/k/b6/sec_low BANT=2,4,6,8,9 TO=700000
+08:07:42 0 128sn IK=gen28c bash olc.sh dusuk - 7 8 gnesya 12000 _orta HED=pvp SV=10,13 SEC=/dev/shm/k/b6/sec_all BANT=10,13,16 TO=700000
+BITTI

@@ -33,3 +33,9 @@ print('kule80 sıradan',[(y,h('t_zor_iyi',TA[y],4)) for y in Y])
 
 z=lambda lo,hi:round(100*(st.mean(x for (q,v,k),L in DF.items() if k=='ezirh' and lo<=v<=hi for x in L)-st.mean(x for (q,v,k),L in DF.items() if k=='iyi' and lo<=v<=hi for x in L)))
 print('OK ' if (z(56,56),z(60,65))==(18,30) else 'FARK','eşsiz zırh ortalama',z(56,56),z(60,65))
+
+SBU=st.mean(DD['iyi'][('Büyücü',2,9)]); print('OK ' if SBU>.95 and DD['iyi']==DD['iyicps'] else 'FARK','düşük büyücü',SBU,DD['iyi']==DD['iyicps'])
+print('OK ' if all(pvd(R,b,'+0',s)=='%100' for R in(PVD,PVB) for b in('iyi','zayif') for s in SN_D) else 'FARK','düşük +0 hepsi 100'); print(t_dus_iyi); print(t_dus_pve)
+RD=rd('dusuk','dnpvp_iyi'); SU={s:st.mean(r['t'] for r in RD if IT_D[r['a']]!=IT_D[r['z']] and ((r['w']=='A' and IT_D[r['a']]==s) or (r['w']=='B' and IT_D[r['z']]==s))) for s in SN_D}; print('OK ' if all(SU[s]/SU['Büyücü']>1.8 for s in SN_D if s!='Büyücü') else 'FARK','düşük süre',SU)
+
+c10=ikili(rd('cps','dnpvp_cps')); q=[P(c10[('alaz',10)]),P(c10[('boran',10)]),P(D1['iyi'][('alaz',10)]),P(D1['iyi'][('boran',10)])]; print('OK ' if q==['%80','%77','%49','%21'] else 'FARK','Sv 10 büyücü',q)

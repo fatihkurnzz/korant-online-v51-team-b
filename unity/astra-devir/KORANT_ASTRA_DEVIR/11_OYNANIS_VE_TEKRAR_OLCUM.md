@@ -200,7 +200,7 @@ Bütün etkinlikler gerçek oyun kurallarıyla açıldı ve sonuna kadar oynand�
 
 ## Büyük denge testi: eşya, seviye, yetenek, sınıf ve uzmanlık
 
-28 Aralık 2026 gecesi toplam 904.000 savaş koşturdum. **Hiçbir testte evcil hayvan yok ve oyunda hiçbir ayarı değiştirmedim.** Sondaki öneriler senin kararını bekliyor.
+28 Aralık 2026 gecesi toplam 1.010.000 savaş koşturdum. **Hiçbir testte evcil hayvan yok ve oyunda hiçbir ayarı değiştirmedim.** Sondaki öneriler senin kararını bekliyor.
 
 ### Kısa sonuç
 
@@ -210,6 +210,7 @@ Bütün etkinlikler gerçek oyun kurallarıyla açıldı ve sonuna kadar oynand�
 - **En çok takılar kazandırıyor.** Bütün takıları bir artı yükseltmek, silahı bir artı yükseltmekten yedi kat fazla fark yaratıyor.
 - **Sıradan silahlarda boşluklar var.** Hançer Sv 18'de bitiyor, asa Sv 18'den 43'e atlıyor.
 - **Bazı eşsiz parçalar sıradanlardan iyi değil.** Kekuri Yüzüğü, Kahraman Asası, Sert Tırpan ve Kül Dilimi Kılıç başta.
+- **Sv 10'dan önce büyücü çok güçlü.** Öbür sınıflara karşı 1'e 1'in %98'ini kazanıyor. Meydan Sv 12'de açıldığı için bu oyunda şimdilik görünmüyor.
 - **Bir düzeltme:** Sana büyücülerin Yaman bölümlerde geride kaldığını yazmıştım. Asıl neden testte onlara hiç Can puanı verilmemesiymiş. Can verince Alazcı %44'ten %90'a, Boran %52'den %92'ye çıkıyor.
 
 ### Nasıl ölçtüm
@@ -224,15 +225,16 @@ Eşya ve yetenek testlerinde ise karakterlere rastgele parça ve yetenek verdim,
 | Ölçüm | Savaş |
 |---|---|
 | 1'e 1, eşit eşya, Sv 10–65 | 62.720 |
+| Sv 2–9: 1'e 1 ve yaratık | 34.560 |
 | Yaratık, Çetin, Yaman, Kule | 59.328 |
 | 4'e 4 (Anıt ve Sancak) | 21.576 |
-| Eşya ve artı | 312.864 |
+| Eşya ve artı | 384.864 |
 | Seviye farkı | 12.000 |
 | Yetenek, ağaç, nitelik puanı | 305.760 |
 | Gizli ayarlar kapalı | 15.360 |
 | Etkinlikler, eşit eşya | 4.160 |
 | 64 oynanmış karakterin savaşları | 110.630 |
-| **Toplam** | **904.398** |
+| **Toplam** | **1.010.958** |
 
 > Tablolarda % kazanma oranıdır, 1'e 1'de %50 tam denge demektir. "+10" yazan yerler, kazanma oranını 10 puan artırıyor demektir.
 
@@ -345,6 +347,33 @@ Sv 65 karakter, sıradan +7 eşyayla:
 - **Eşsiz eşyayla hepsi kolaylaşıyor.** Kule 100 dahil her yer %98–100. Tek istisna Otacı, Kule 100'de %31.
 - **Alazcı ve Boran'ın Yaman'daki düşük sonucu** eksik Can puanından. 4. bölümde düzeltilmiş hâli var.
 - **Sv 10–60 arasında zorluk yok.** Sıradan +7 eşyayla 10 seviye yüksek yaratıklar bile neredeyse hep yenildi. Eşyalar +3'e düşünce iş zorlaşıyor: Otacı bu savaşların yaklaşık üçte birini kaybediyor. Zırh Yaran ise Sv 20'den sonra hemen hepsini kazanıyor.
+
+#### Uzmanlıktan önce: Sv 2–9
+
+Uzmanlık Sv 10'da açılıyor, bu yüzden burada yalnız dört sınıf var. 1'e 1, sıradan eşya:
+
+|  | Sv 2–3 | 4–5 | 6–7 | 8–9 | Hepsi |
+|---|---|---|---|---|---|
+| Savaşçı | %11 | %31 | %45 | %62 | %37 |
+| Suikastçı | %61 | %53 | %50 | %35 | %50 |
+| Şifacı | %27 | %17 | %6 | %8 | %15 |
+| Büyücü | %100 | %100 | %99 | %95 | %98 |
+
+Yaratığa karşı kazanma oranı:
+
+|  | Kendi seviyesi | 5 seviye yüksek | 10 seviye yüksek | 5 seviye yüksek, +3 eşya | 10 seviye yüksek, +3 eşya |
+|---|---|---|---|---|---|
+| Savaşçı | %100 | %100 | %95 | %97 | %23 |
+| Suikastçı | %100 | %100 | %88 | %91 | %11 |
+| Şifacı | %100 | %98 | %40 | %56 | %0 |
+| Büyücü | %100 | %100 | %100 | %98 | %51 |
+
+- **Büyücü bu seviyelerde herkesi eziyor.** Savaşları öbür sınıfların yaklaşık yarısı kadar sürede bitiriyor. Gizli çarpanlarla ilgisi yok; onlar kapalıyken de sonuç aynı.
+- **Şifacı en zayıfı.** 1'e 1'de çok az kazanıyor. Yaratıkta da +7 eşyayla kendinden 10 seviye yükseğe yenilen tek sınıf.
+- **Kendi seviyesindeki yaratıkları** herkes yeniyor.
+- **Silahlar düzgün ilerliyor:** yeni açılan sıradan silah çoğunlukla öncekinden iyi. Eşsizlerden Kahraman Bıçağı işe yarıyor; Kahraman Asası ve Sert Tırpan sıradanlardan iyi değil.
+- **Meydan Sv 12'de açılıyor,** yani 1'e 1 farkı oyunda şu an görünmüyor. Sv 10'da uzmanlıkla birlikte gizli çarpanlar devreye giriyor ve büyücüyü bastırıyor: çarpansız %77–80 kazanırken bugün %21–49 kazanıyor.
+- **Sv 1'i ölçmedim;** test düzeneği Sv 2'den başlıyor.
 
 #### Herkes en iyi kurulumunu kullanırsa
 

@@ -7,6 +7,7 @@ M['KISA']='''- **1'e 1 dengesiz.** Sıradan eşyayla Zırh Yaran ve Ağu Ustası
 - **En çok takılar kazandırıyor.** Bütün takıları bir artı yükseltmek, silahı bir artı yükseltmekten yedi kat fazla fark yaratıyor.
 - **Sıradan silahlarda boşluklar var.** Hançer Sv 18'de bitiyor, asa Sv 18'den 43'e atlıyor.
 - **Bazı eşsiz parçalar sıradanlardan iyi değil.** Kekuri Yüzüğü, Kahraman Asası, Sert Tırpan ve Kül Dilimi Kılıç başta.
+- **Sv 10'dan önce büyücü çok güçlü.** Öbür sınıflara karşı 1'e 1'in %98'ini kazanıyor. Meydan Sv 12'de açıldığı için bu oyunda şimdilik görünmüyor.
 - **Bir düzeltme:** Sana büyücülerin Yaman bölümlerde geride kaldığını yazmıştım. Asıl neden testte onlara hiç Can puanı verilmemesiymiş. Can verince Alazcı %44'ten %90'a, Boran %52'den %92'ye çıkıyor.'''
 M['S11']='''- **Boran Bilgesi** Sv 41–59 arasında neredeyse hiç kazanamıyor: %2.
 - **Keskin Nişancı** Sv 20'ye kadar çok zayıf, sonra en güçlülerden biri.
@@ -28,6 +29,12 @@ M['S14']='''- **Çetin bölümler** herkes için kolay.
 - **Eşsiz eşyayla hepsi kolaylaşıyor.** Kule 100 dahil her yer %98–100. Tek istisna Otacı, Kule 100'de %31.
 - **Alazcı ve Boran'ın Yaman'daki düşük sonucu** eksik Can puanından. 4. bölümde düzeltilmiş hâli var.
 - **Sv 10–60 arasında zorluk yok.** Sıradan +7 eşyayla 10 seviye yüksek yaratıklar bile neredeyse hep yenildi. Eşyalar +3'e düşünce iş zorlaşıyor: Otacı bu savaşların yaklaşık üçte birini kaybediyor. Zırh Yaran ise Sv 20'den sonra hemen hepsini kazanıyor.'''
+M['S17']='''- **Büyücü bu seviyelerde herkesi eziyor.** Savaşları öbür sınıfların yaklaşık yarısı kadar sürede bitiriyor. Gizli çarpanlarla ilgisi yok; onlar kapalıyken de sonuç aynı.
+- **Şifacı en zayıfı.** 1'e 1'de çok az kazanıyor. Yaratıkta da +7 eşyayla kendinden 10 seviye yükseğe yenilen tek sınıf.
+- **Kendi seviyesindeki yaratıkları** herkes yeniyor.
+- **Silahlar düzgün ilerliyor:** yeni açılan sıradan silah çoğunlukla öncekinden iyi. Eşsizlerden Kahraman Bıçağı işe yarıyor; Kahraman Asası ve Sert Tırpan sıradanlardan iyi değil.
+- **Meydan Sv 12'de açılıyor,** yani 1'e 1 farkı oyunda şu an görünmüyor. Sv 10'da uzmanlıkla birlikte gizli çarpanlar devreye giriyor ve büyücüyü bastırıyor: çarpansız %77–80 kazanırken bugün %21–49 kazanıyor.
+- **Sv 1'i ölçmedim;** test düzeneği Sv 2'den başlıyor.'''
 M['S15']='''"Oyunun kurulumu kötü seçilmiş olabilir" diye her uzmanlığa daha iyi yetenek, ağaç ve puan aradım. Bulduklarımı ayrı savaşlarda sınadım:'''
 M['S15b']='''- **Uçlar yerinde kaldı.** Zırh Yaran ve Ağu Ustası yine en üstte, Boran Bilgesi yine en altta. Yani bu fark yetenek seçiminden gelmiyor.
 - **En çok Otacı ve Zırh Yaran kazandı.** Daha iyi kurulumla 19 ve 13 puan.
