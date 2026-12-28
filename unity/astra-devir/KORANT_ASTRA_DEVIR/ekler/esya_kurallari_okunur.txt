@@ -1791,7 +1791,7 @@ V Kural_items_setMods(V kendi, V[] girdi)
 V Kural_items_equipSlots(V kendi, V[] girdi)
 { it=arg0; cls=arg1; lvl=arg2;
     B = itemBase(it.b);
-    if ((!(B) || lvl < B.req))
+    if ((!(B) || lvl < KusanmaSeviyesi(it, B)))
     {
         return [];
     }
@@ -1926,4 +1926,5 @@ V Veri_items_PAPER_17() => JsonOku("{}");
 // ArtiSiniri = 9 (silah, kalkan, zırh); TakiArtiSiniri = 3
 // ArtisiSinirli(it): artısı 9'u aşan silah, kalkan ya da zırhı +9 sayar (eski kayıtlar için)
 // GorevEsyasi(it): görev seti parçası mı (kayıtta gs = 15, 25 ya da 45). GorevZirhCarpani = 1.6
+// KusanmaSeviyesi(it, taban): görev seti parçasında 0 (alındığı an takılır), öbür eşyada taban.req
 // GorevDegeri(it): satış ve parçalamada görev parçasını işlenmemiş Standart eşya gibi sayar

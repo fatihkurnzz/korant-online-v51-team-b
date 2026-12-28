@@ -53,7 +53,7 @@
  },
  "Assets/Scripts/Motor/Kurallar_GorevSeti.cs": {
   "once": null,
-  "sonra": "f673725930bcf5edf2d960c025b3dda08294f6088c3fed6809eb84a934df9228"
+  "sonra": "44df838ca71420b16fee2f4a6aa5245cfb194d7559f8760f91fb223d30f2d9d9"
  },
  "Assets/Scripts/Motor/Kurallar_GorevSeti.cs.meta": {
   "once": null,
@@ -65,7 +65,7 @@
  },
  "Assets/Scripts/Motor/Kurallar_OyunDunyasi.cs": {
   "once": "2c4de3b4c4e44029e4a15266042f828411b01b662b222786c93ee01c0e85abe7",
-  "sonra": "3e654dc1f24a4eeba05f1803120dc7b44f5b5c7f3662f45445f2a2469870e41d"
+  "sonra": "5981165951c7e7250db7d17b9f3fd1fd14f87da782b1b668cce47164b8735f41"
  },
  "Assets/Scripts/Motor/Kurallar_V2Savas.cs": {
   "once": "8e7ae0e13498befaa86da90b98021efcde2b159acbc3f894d1dcd910573873c3",
@@ -125,7 +125,7 @@
  },
  "Assets/Scripts/Motor/Kurallar_items.cs": {
   "once": "e4b356a84ea834c075321f4759be238dd156d0f9b86159b6fa71536f9b076878",
-  "sonra": "073f3873ca9f8f60665ec95120a5fb70b57a973a2e916a0b9fb44d5616125cf7"
+  "sonra": "50cf6555759121a1577fc4c57b2457f5c17592ca184f19c999a295eace2e0143"
  },
  "Assets/Scripts/Motor/Kurallar_items_var.cs": {
   "once": "21484b5c7f5fda998bea4916db5457628febd672618c3080f92694769ee50cdc",
@@ -381,7 +381,7 @@
  },
  "Assets/Tests/Savas/GorevSetiTestleri.cs": {
   "once": null,
-  "sonra": "da5c55f7e6d9fd6765ff2d67e3c1aa4c22444dec1d0a015a9c821e315d8e503e"
+  "sonra": "7551f2d54538d8f2b98eec9f54286314710d4bf9895761a4858095101924f360"
  },
  "Assets/Tests/Savas/GorevSetiTestleri.cs.meta": {
   "once": null,
@@ -425,7 +425,7 @@
  },
  "Assets/_Korant/Arayuz/Resources/KorantArayuz/rehber.json": {
   "once": "6597c3ab95c3710151fa503c4f72d7f39366d8c38dc212590792139344fd8f59",
-  "sonra": "44b74b80be6e7c311fe01e37d105fa74b9d843eadfaa3bae6a6e45cd587467d6"
+  "sonra": "0a3590ff9e20b71836e1ba5a2b1c1cc9cd3c486615933829011929e7456ecd58"
  },
  "Assets/_Korant/Savas/Arayuz/SavasHudAyarlari.asset": {
   "once": "0119f38ee979a709a1acc04100ef23aef077b2c1939e005885d2360902da30a8",

@@ -1,6 +1,10 @@
 # 1'den 65'e oynanış koşuları
 
-**Güncel rapor: `1den65e_ve_savaslar.md`** (aynı metin `.html`, 28 Aralık 2026). 64 karakter (8 uzmanlık × 8), evcil hayvansız, köz yalnız gerçek parayla kuralıyla. Karakterler sonra PvE, 1'e 1, grup savaşı ve etkinliklere sokuldu. Oyunda hiçbir ayar değişmedi.
+**En yeni ilerleme raporu: `1den65e_gorev_setleri.md`** (aynı metin `.html`, 28 Aralık 2026). 32 setli ve 32 setsiz karakter, sekiz ara silah ve görev setleri oyundayken, evcil hayvansız, düşük riskli Örs. Savaş ve etkinlik denemesi içermez.
+
+- Ham veri: `ham_gorev_setleri.tar.xz` (`setli/`, `setsiz/`). Araçlar: `arac/gorev-setleri/` (yapay oyuncu `Politika.cs`, `Oyn.cs`, `Cekirdek.cs`; tablolar `coz.py`, `sinif.py`, `tablo_gs.py`; rapor `rapor_gs.py`, `html_gs.py`). Yollar o oturumun geçici klasörüne bakar.
+
+**Savaş ve etkinlik raporu: `1den65e_ve_savaslar.md`** (aynı metin `.html`, 28 Aralık 2026). Görev setlerinden önceki oyunu ölçer. 64 karakter (8 uzmanlık × 8), evcil hayvansız, köz yalnız gerçek parayla kuralıyla. Karakterler sonra PvE, 1'e 1, grup savaşı ve etkinliklere sokuldu. Oyunda hiçbir ayar değişmedi.
 
 - `arac/Politika.cs`, `arac/Oyn.cs`, `arac/Cekirdek.cs`: oyunun kendi kurallarıyla oynayan yapay oyuncu. 69 yetenek kaydı uygulanmış sayılır. `arac/Etk.cs`: oynanmış karakterlerle savaş ve etkinlikler.
 - `arac/ayrinti8.py`, `tablo8.py`, `an_tab8.py`, `an_ek8.py`, `koz_oz8.py`, `rapor8.py`, `rapor8.taslak.md`: güncel raporun tabloları ve metni. Yollar o oturumun geçici klasörüne bakar.

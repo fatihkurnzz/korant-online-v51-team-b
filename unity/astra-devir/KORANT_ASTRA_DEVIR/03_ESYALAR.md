@@ -290,6 +290,7 @@ Kendi çizimleri yoktur; aynı türdeki bir silahın çizimini kullanırlar (`Be
 Ana görevler her karaktere 15, 25 ve 45. seviye için birer tam takım verir. Kod: `Kurallar_GorevSeti.cs`.
 
 - **Değer:** Eşsiz derece (3 yan stat), +5; takılar +3 (takının sınırı). Zırhın olağan Eşsiz hâli olmadığından görev zırhının savunması Standart +5’in 1,6 katıdır (`GorevZirhCarpani`).
+- **Seviye şartı yoktur.** Parça, ödülü alındığı an takılır (kullanıcı kararı; `KusanmaSeviyesi`). Aynı eşya başka yoldan gelirse kendi seviyesini ister.
 - **Yükseltilemez, takas edilemez, pazara konamaz.** Kayıtta `gs` alanı takımın seviyesidir. Satınca ya da parçalayınca işlenmemiş Standart eşya kadar eder; koleksiyona ve "+N yap", "eşsize sahip ol" görevlerine sayılmaz.
 - Çantada yer yoksa ödül alınamaz ve görev açık kalır. Bu görevleri önceden bitirmiş karakterlere parçalar kendiliğinden gelir; yer yoksa bekler.
 - Yay iki elle tutulur: Suikastçı’nın hançeri yayla birlikte değil, onun yerine takılır.
@@ -343,4 +344,4 @@ Ana görevler her karaktere 15, 25 ve 45. seviye için birer tam takım verir. K
 
 Her parçanın gerçek değerleri: `veri/gorev_setleri.json` ve `tablolar/esyalar/gorev_setleri.csv`. Eşsiz derece silahın saldırısını ve takının ana değerlerini büyütmez, yalnız 3 yan stat ekler; yalnız zırhın savunması büyür.
 
-**Ölçüm:** sekiz uzmanlıktan birer yapay oyuncunun görev bitirme günlüğünden. Takımın son parçası 15’te Sv 10–11, 25’te Sv 26–28, 45’te Sv 40–41’de geldi. Oyuncunun o an giydiğine göre güç: Sv 15’te %36–99, Sv 25’te %36–75 fazla; Sv 45’te %16 az ile %11 fazla arası.
+**Ölçüm (28 Aralık, 32 setli ve 32 setsiz karakter, evcil hayvansız):** takımın son parçası ortanca olarak 15’te Sv 10, 25’te Sv 25, 45’te Sv 42’de geldi. Setli karakter setsizden Sv 15’te %119, Sv 30’da %76, Sv 45’te %30, Sv 50’de %16 güçlüydü; Sv 60’tan sonra fark kalmadı. 45 silahını deneyen 28 karakterin 6’sı taktı; takmayan 22’sinin elinde 3.11’deki eşsiz sayılan 17 silahtan biri vardı. Ayrıntı: `11_OYNANIS_VE_TEKRAR_OLCUM.md`.
