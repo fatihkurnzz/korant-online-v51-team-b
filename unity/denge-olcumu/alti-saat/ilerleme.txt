@@ -128,3 +128,290 @@
 04:43:07 0 12sn bash soks.sh taki 2 3 4
 04:43:14 0 12sn bash soks.sh silah 2 3 4
 04:43:45 0 181sn IK=gen28 bash olc.sh gen - 0 3 gnsev 1000 _pvp HED=pvp SV=10,15,20,25,30,35,40,45,50,55,60,65 TO=100000
+04:44:11 0 67sn bash kvs.sh 0 meydan 65 0 7 2
+04:44:14 0 67sn bash kvs.sh 0 meydan 65 1 7 2
+04:44:21 0 67sn bash kvs.sh 0 meydan 65 2 7 2
+04:44:49 0 64sn bash kvs.sh 0 meydan 65 3 7 2
+04:45:13 0 62sn bash kvs.sh 0 meydan 65 4 7 2
+04:45:15 0 61sn bash kvs.sh 0 meydan 65 5 7 2
+04:45:16 0 27sn bash kvs.sh 0 takim 65 0 3 1000
+04:45:19 0 58sn bash kvs.sh 0 meydan 65 6 7 2
+04:45:40 0 27sn bash kvs.sh 0 takim 65 1 3 1000
+04:45:42 0 27sn bash kvs.sh 0 takim 65 2 3 1000
+04:45:45 0 29sn bash kvs.sh 0 pve 65 0 3 12
+04:45:46 0 27sn bash kvs.sh 0 pve 65 1 3 12
+04:46:05 0 25sn bash kvs.sh 0 pve 65 2 3 12
+04:47:12 0 86sn bash kvs.sh 0 olay 65 2 7 2
+04:47:14 0 92sn bash kvs.sh 0 olay 65 0 7 2
+04:47:18 0 93sn bash kvs.sh 0 olay 65 1 7 2
+04:47:31 0 86sn bash kvs.sh 0 olay 65 3 7 2
+04:48:28 0 57sn bash kvs.sh 1 meydan 65 0 7 2
+04:48:35 0 83sn bash kvs.sh 0 olay 65 4 7 2
+04:48:39 0 85sn bash kvs.sh 0 olay 65 5 7 2
+04:48:42 0 84sn bash kvs.sh 0 olay 65 6 7 2
+04:49:30 0 62sn bash kvs.sh 1 meydan 65 1 7 2
+04:49:32 0 57sn bash kvs.sh 1 meydan 65 2 7 2
+04:49:41 0 61sn bash kvs.sh 1 meydan 65 3 7 2
+04:49:43 0 61sn bash kvs.sh 1 meydan 65 4 7 2
+04:49:55 0 12sn bash kvs.sh 0 nobet 65 1 2 2
+04:49:57 0 16sn bash kvs.sh 0 nobet 65 0 2 2
+04:50:28 0 58sn bash kvs.sh 1 meydan 65 5 7 2
+04:50:29 0 57sn bash kvs.sh 1 meydan 65 6 7 2
+04:50:44 0 47sn bash kvs.sh 0 meydan 40 1 7 2
+04:50:44 0 49sn bash kvs.sh 0 meydan 40 0 7 2
+04:51:12 0 43sn bash kvs.sh 0 meydan 40 3 7 2
+04:51:13 0 45sn bash kvs.sh 0 meydan 40 2 7 2
+04:51:29 0 45sn bash kvs.sh 0 meydan 40 4 7 2
+04:51:32 0 48sn bash kvs.sh 0 meydan 40 5 7 2
+04:51:36 0 23sn bash kvs.sh 0 takim 40 0 3 1000
+04:51:47 0 11sn bash kvs.sh 0 pve 40 0 3 12
+04:51:52 0 23sn bash kvs.sh 0 takim 40 1 3 1000
+04:51:54 0 22sn bash kvs.sh 0 takim 40 2 3 1000
+04:51:57 0 45sn bash kvs.sh 0 meydan 40 6 7 2
+04:51:58 0 11sn bash kvs.sh 0 pve 40 1 3 12
+04:52:03 0 11sn bash kvs.sh 0 pve 40 2 3 12
+04:52:55 0 61sn bash kvs.sh 0 olay 40 0 7 2
+04:52:56 0 58sn bash kvs.sh 0 olay 40 2 7 2
+04:52:59 0 62sn bash kvs.sh 0 olay 40 1 7 2
+04:53:05 0 62sn bash kvs.sh 0 olay 40 3 7 2
+04:53:54 0 59sn bash kvs.sh 0 olay 40 4 7 2
+04:53:54 0 58sn bash kvs.sh 0 olay 40 5 7 2
+04:53:57 0 58sn bash kvs.sh 0 olay 40 6 7 2
+04:53:58 0 53sn bash kvs.sh 1 meydan 40 0 7 2
+04:54:48 0 54sn bash kvs.sh 1 meydan 40 2 7 2
+04:54:49 0 52sn bash kvs.sh 1 meydan 40 3 7 2
+04:54:50 0 52sn bash kvs.sh 1 meydan 40 4 7 2
+04:54:52 0 58sn bash kvs.sh 1 meydan 40 1 7 2
+04:55:39 0 50sn bash kvs.sh 1 meydan 40 6 7 2
+04:55:40 0 48sn bash kvs.sh 0 meydan 20 1 7 2
+04:55:43 0 55sn bash kvs.sh 1 meydan 40 5 7 2
+04:55:43 0 53sn bash kvs.sh 0 meydan 20 0 7 2
+04:56:22 0 43sn bash kvs.sh 0 meydan 20 2 7 2
+04:56:22 0 39sn bash kvs.sh 0 meydan 20 5 7 2
+04:56:24 0 44sn bash kvs.sh 0 meydan 20 3 7 2
+04:56:25 0 42sn bash kvs.sh 0 meydan 20 4 7 2
+04:56:42 0 20sn bash kvs.sh 0 takim 20 0 3 1000
+04:56:43 0 19sn bash kvs.sh 0 takim 20 1 3 1000
+04:56:44 0 19sn bash kvs.sh 0 takim 20 2 3 1000
+04:56:55 0 13sn bash kvs.sh 0 pve 20 0 3 12
+04:56:56 0 13sn bash kvs.sh 0 pve 20 1 3 12
+04:56:58 0 14sn bash kvs.sh 0 pve 20 2 3 12
+04:57:07 0 45sn bash kvs.sh 0 meydan 20 6 7 2
+04:57:23 0 28sn bash kvs.sh 0 olay 20 0 7 2
+04:57:24 0 26sn bash kvs.sh 0 olay 20 2 7 2
+04:57:24 0 27sn bash kvs.sh 0 olay 20 1 7 2
+04:57:31 0 24sn bash kvs.sh 0 olay 20 3 7 2
+04:57:49 0 25sn bash kvs.sh 0 olay 20 6 7 2
+04:57:49 0 26sn bash kvs.sh 0 olay 20 4 7 2
+04:57:52 0 28sn bash kvs.sh 0 olay 20 5 7 2
+04:58:15 0 44sn bash kvs.sh 1 meydan 20 0 7 2
+04:58:30 0 38sn bash kvs.sh 1 meydan 20 3 7 2
+04:58:30 0 41sn bash kvs.sh 1 meydan 20 2 7 2
+04:58:35 0 46sn bash kvs.sh 1 meydan 20 1 7 2
+04:58:51 0 36sn bash kvs.sh 1 meydan 20 4 7 2
+04:59:10 0 40sn bash kvs.sh 1 meydan 20 5 7 2
+04:59:11 0 41sn bash kvs.sh 1 meydan 20 6 7 2
+04:59:30 0 55sn bash kvs.sh 0 meydan 60 0 7 2
+04:59:47 0 56sn bash kvs.sh 0 meydan 60 1 7 2
+05:00:04 0 54sn bash kvs.sh 0 meydan 60 2 7 2
+05:00:08 0 57sn bash kvs.sh 0 meydan 60 3 7 2
+05:00:24 0 54sn bash kvs.sh 0 meydan 60 4 7 2
+05:00:34 0 26sn bash kvs.sh 0 takim 60 0 3 1000
+05:00:44 0 57sn bash kvs.sh 0 meydan 60 5 7 2
+05:00:51 0 27sn bash kvs.sh 0 takim 60 1 3 1000
+05:00:54 0 10sn bash kvs.sh 0 pve 60 0 3 12
+05:00:55 0 51sn bash kvs.sh 0 meydan 60 6 7 2
+05:01:00 0 26sn bash kvs.sh 0 takim 60 2 3 1000
+05:01:02 0 11sn bash kvs.sh 0 pve 60 1 3 12
+05:01:04 0 10sn bash kvs.sh 0 pve 60 2 3 12
+05:02:21 0 86sn bash kvs.sh 0 olay 60 0 7 2
+05:02:24 0 82sn bash kvs.sh 0 olay 60 2 7 2
+05:02:25 0 85sn bash kvs.sh 0 olay 60 1 7 2
+05:02:26 0 82sn bash kvs.sh 0 olay 60 3 7 2
+05:03:29 0 63sn bash kvs.sh 1 meydan 60 0 7 2
+05:03:50 0 86sn bash kvs.sh 0 olay 60 5 7 2
+05:03:51 0 90sn bash kvs.sh 0 olay 60 4 7 2
+05:03:55 0 90sn bash kvs.sh 0 olay 60 6 7 2
+05:04:37 0 68sn bash kvs.sh 1 meydan 60 1 7 2
+05:04:57 0 66sn bash kvs.sh 1 meydan 60 3 7 2
+05:04:58 0 68sn bash kvs.sh 1 meydan 60 2 7 2
+05:05:02 0 67sn bash kvs.sh 1 meydan 60 4 7 2
+05:05:12 0 14sn bash kvs.sh 0 nobet 60 0 2 2
+05:05:16 0 14sn bash kvs.sh 0 nobet 60 1 2 2
+05:05:40 0 63sn bash kvs.sh 1 meydan 60 5 7 2
+05:06:03 0 66sn bash kvs.sh 1 meydan 60 6 7 2
+05:06:13 0 57sn bash kvs.sh 0 meydan 50 1 7 2
+05:06:13 0 61sn bash kvs.sh 0 meydan 50 0 7 2
+05:06:36 0 56sn bash kvs.sh 0 meydan 50 2 7 2
+05:06:58 0 55sn bash kvs.sh 0 meydan 50 3 7 2
+05:07:10 0 57sn bash kvs.sh 0 meydan 50 4 7 2
+05:07:14 0 61sn bash kvs.sh 0 meydan 50 5 7 2
+05:07:23 0 25sn bash kvs.sh 0 takim 50 0 3 1000
+05:07:32 0 9sn bash kvs.sh 0 pve 50 0 3 12
+05:07:34 0 58sn bash kvs.sh 0 meydan 50 6 7 2
+05:07:37 0 26sn bash kvs.sh 0 takim 50 1 3 1000
+05:07:40 0 26sn bash kvs.sh 0 takim 50 2 3 1000
+05:07:42 0 10sn bash kvs.sh 0 pve 50 1 3 12
+05:07:44 0 10sn bash kvs.sh 0 pve 50 2 3 12
+05:09:03 0 80sn bash kvs.sh 0 olay 50 2 7 2
+05:09:03 0 79sn bash kvs.sh 0 olay 50 3 7 2
+05:09:04 0 87sn bash kvs.sh 0 olay 50 0 7 2
+05:09:04 0 84sn bash kvs.sh 0 olay 50 1 7 2
+05:10:06 0 62sn bash kvs.sh 1 meydan 50 0 7 2
+05:10:24 0 81sn bash kvs.sh 0 olay 50 4 7 2
+05:10:24 0 81sn bash kvs.sh 0 olay 50 5 7 2
+05:10:27 0 83sn bash kvs.sh 0 olay 50 6 7 2
+05:11:18 0 72sn bash kvs.sh 1 meydan 50 1 7 2
+05:11:27 0 63sn bash kvs.sh 1 meydan 50 3 7 2
+05:11:28 0 64sn bash kvs.sh 1 meydan 50 2 7 2
+05:11:35 0 68sn bash kvs.sh 1 meydan 50 4 7 2
+05:11:41 0 13sn bash kvs.sh 0 nobet 50 0 2 2
+05:11:49 0 14sn bash kvs.sh 0 nobet 50 1 2 2
+05:12:29 0 71sn bash kvs.sh 1 meydan 50 5 7 2
+05:12:32 0 65sn bash kvs.sh 1 meydan 50 6 7 2
+05:12:36 0 55sn bash kvs.sh 0 meydan 30 0 7 2
+05:12:39 0 50sn bash kvs.sh 0 meydan 30 1 7 2
+05:13:17 0 45sn bash kvs.sh 0 meydan 30 3 7 2
+05:13:18 0 49sn bash kvs.sh 0 meydan 30 2 7 2
+05:13:21 0 45sn bash kvs.sh 0 meydan 30 4 7 2
+05:13:27 0 48sn bash kvs.sh 0 meydan 30 5 7 2
+05:13:39 0 21sn bash kvs.sh 0 takim 30 0 3 1000
+05:13:42 0 21sn bash kvs.sh 0 takim 30 1 3 1000
+05:13:46 0 19sn bash kvs.sh 0 takim 30 2 3 1000
+05:13:51 0 12sn bash kvs.sh 0 pve 30 0 3 12
+05:13:53 0 11sn bash kvs.sh 0 pve 30 1 3 12
+05:13:58 0 12sn bash kvs.sh 0 pve 30 2 3 12
+05:14:05 0 48sn bash kvs.sh 0 meydan 30 6 7 2
+05:14:31 0 38sn bash kvs.sh 0 olay 30 1 7 2
+05:14:33 0 35sn bash kvs.sh 0 olay 30 2 7 2
+05:14:33 0 42sn bash kvs.sh 0 olay 30 0 7 2
+05:14:42 0 37sn bash kvs.sh 0 olay 30 3 7 2
+05:15:08 0 37sn bash kvs.sh 0 olay 30 4 7 2
+05:15:09 0 36sn bash kvs.sh 0 olay 30 6 7 2
+05:15:11 0 38sn bash kvs.sh 0 olay 30 5 7 2
+05:15:39 0 57sn bash kvs.sh 1 meydan 30 0 7 2
+05:15:56 0 47sn bash kvs.sh 1 meydan 30 2 7 2
+05:16:01 0 50sn bash kvs.sh 1 meydan 30 3 7 2
+05:16:02 0 54sn bash kvs.sh 1 meydan 30 1 7 2
+05:16:30 0 51sn bash kvs.sh 1 meydan 30 4 7 2
+05:16:52 0 56sn bash kvs.sh 1 meydan 30 5 7 2
+05:16:54 0 53sn bash kvs.sh 1 meydan 30 6 7 2
+05:20:51 0 237sn IK=gen28c bash olc.sh gen - 0 1 gndog 1600 _pve_can2 HED=pve SV=16,26,36,46,56,65 TO=190000 YAPI=/dev/shm/k/b6/yapi_can2.txt
+05:21:49 0 347sn IK=gen28c bash olc.sh gen - 0 3 gndog 3360 _pvp_can2 HED=pvp SV=16,26,36,46,56,65 TO=190000 YAPI=/dev/shm/k/b6/yapi_can2.txt
+05:22:27 0 357sn IK=gen28c bash olc.sh gen - 1 3 gndog 3360 _pvp_can2 HED=pvp SV=16,26,36,46,56,65 TO=190000 YAPI=/dev/shm/k/b6/yapi_can2.txt
+05:22:30 0 338sn IK=gen28c bash olc.sh gen - 2 3 gndog 3360 _pvp_can2 HED=pvp SV=16,26,36,46,56,65 TO=190000 YAPI=/dev/shm/k/b6/yapi_can2.txt
+05:26:06 0 315sn IK=gen28c bash olc.sh gen - 0 3 gndog 3360 _pvp_ana2 HED=pvp SV=16,26,36,46,56,65 TO=190000 YAPI=/dev/shm/k/b6/yapi_ana2.txt
+05:26:24 0 234sn IK=gen28c bash olc.sh gen - 0 1 gndog 1600 _pve_ana2 HED=pve SV=16,26,36,46,56,65 TO=190000 YAPI=/dev/shm/k/b6/yapi_ana2.txt
+05:26:47 0 298sn IK=gen28c bash olc.sh gen - 1 3 gndog 3360 _pvp_ana2 HED=pvp SV=16,26,36,46,56,65 TO=190000 YAPI=/dev/shm/k/b6/yapi_ana2.txt
+05:27:46 0 319sn IK=gen28c bash olc.sh gen - 2 3 gndog 3360 _pvp_ana2 HED=pvp SV=16,26,36,46,56,65 TO=190000 YAPI=/dev/shm/k/b6/yapi_ana2.txt
+05:31:57 0 251sn IK=gen28c bash olc.sh gen - 0 1 gndog 1600 _pve_can3 HED=pve SV=16,26,36,46,56,65 TO=190000 YAPI=/dev/shm/k/b6/yapi_can3.txt
+05:32:48 0 402sn IK=gen28c bash olc.sh gen - 0 3 gndog 3360 _pvp_can3 HED=pvp SV=16,26,36,46,56,65 TO=190000 YAPI=/dev/shm/k/b6/yapi_can3.txt
+05:33:25 0 421sn IK=gen28c bash olc.sh gen - 1 3 gndog 3360 _pvp_can3 HED=pvp SV=16,26,36,46,56,65 TO=190000 YAPI=/dev/shm/k/b6/yapi_can3.txt
+05:33:38 0 411sn IK=gen28c bash olc.sh gen - 2 3 gndog 3360 _pvp_can3 HED=pvp SV=16,26,36,46,56,65 TO=190000 YAPI=/dev/shm/k/b6/yapi_can3.txt
+05:34:00 0 22sn IK=gen28 bash olc.sh cps sinif 0 3 dnpve 24 _cps ZOR=1 DB=iyi,essiz TO=100000
+05:34:49 0 121sn IK=gen28 bash olc.sh cps hepsi 0 3 dnpvp 12 _cps DB=iyi,essiz DL=10,15,20,25,30,35,40,45,50,55,60,65 TO=100000
+05:35:33 0 128sn IK=gen28 bash olc.sh gen - 11 13 gnyap 10000 _pve HED=pve SV=16,26,36,46,56,65 TO=100000
+05:36:05 0 248sn IK=gen28 bash olc.sh gen - 11 25 gnyap 20000 _pvp HED=pvp SV=16,26,36,46,56,65 TO=100000
+05:37:36 0 123sn IK=gen28 bash olc.sh gen - 12 13 gnyap 10000 _pve HED=pve SV=16,26,36,46,56,65 TO=100000
+05:37:59 0 239sn IK=gen28 bash olc.sh gen - 12 25 gnyap 20000 _pvp HED=pvp SV=16,26,36,46,56,65 TO=100000
+05:39:04 0 255sn IK=gen28c bash olc.sh gen - 2 25 gnesya 20000 _pvp HED=pvp SV=16,26,36,46,56,65 TO=100000
+05:40:03 0 238sn IK=gen28 bash olc.sh sev - 1 5 dnpvp 16 _iyi SEC=/dev/shm/k/b6/sec_all BANT=10,13,16,20,23,26,30,33,36,40,43,46,50,53,56,60,62,65 'KOTU=yaran|16,yaran|20,yaran|23,yaran|26,agu|10,agu|13,agu|16,agu|20,agu|23,alaz|13,boran|36' DB=iyi DL=10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65 TO=100000
+05:41:19 0 76sn IK=gen28 bash olc.sh sev - 1 5 dnpve 12 _iyi SEC=/dev/shm/k/b6/sec_all BANT=10,13,16,20,23,26,30,33,36,40,43,46,50,53,56,60,62,65 'KOTU=yaran|16,yaran|20,yaran|23,yaran|26,agu|10,agu|13,agu|16,agu|20,agu|23,alaz|13,boran|36' DB=iyi DSV=10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65 TO=100000
+05:41:38 0 242sn IK=gen28 bash olc.sh gen - 13 25 gnyap 20000 _pvp HED=pvp SV=16,26,36,46,56,65 TO=100000
+05:43:06 0 242sn IK=gen28 bash olc.sh gen - 14 25 gnyap 20000 _pvp HED=pvp SV=16,26,36,46,56,65 TO=100000
+05:43:12 0 313sn IK=gen28 bash olc.sh sev - 1 5 dnpvp 16 _essiz SEC=/dev/shm/k/b6/sec_all BANT=10,13,16,20,23,26,30,33,36,40,43,46,50,53,56,60,62,65 'KOTU=yaran|16,yaran|20,yaran|23,yaran|26,agu|10,agu|13,agu|16,agu|20,agu|23,alaz|13,boran|36' DB=essiz DL=10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65 TO=100000
+05:43:58 0 140sn IK=gen28c bash olc.sh gen - 2 13 gnesya 10000 _pve HED=pve SV=16,26,36,46,56,65 TO=100000
+05:44:29 0 77sn IK=gen28 bash olc.sh sev - 1 5 dnpve 12 _essiz SEC=/dev/shm/k/b6/sec_all BANT=10,13,16,20,23,26,30,33,36,40,43,46,50,53,56,60,62,65 'KOTU=yaran|16,yaran|20,yaran|23,yaran|26,agu|10,agu|13,agu|16,agu|20,agu|23,alaz|13,boran|36' DB=essiz DSV=10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65 TO=100000
+05:45:28 0 249sn IK=gen28 bash olc.sh gen - 15 25 gnyap 20000 _pvp HED=pvp SV=16,26,36,46,56,65 TO=100000
+05:46:41 0 132sn IK=gen28 bash olc.sh sev - 1 3 dnpve 12 _zayif SEC=/dev/shm/k/b6/sec_all BANT=10,13,16,20,23,26,30,33,36,40,43,46,50,53,56,60,62,65 'KOTU=yaran|16,yaran|20,yaran|23,yaran|26,agu|10,agu|13,agu|16,agu|20,agu|23,alaz|13,boran|36' DB=zayif DSV=10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65 TO=100000
+05:47:09 0 243sn IK=gen28 bash olc.sh gen - 16 25 gnyap 20000 _pvp HED=pvp SV=16,26,36,46,56,65 TO=100000
+05:47:58 0 240sn IK=gen28 bash olc.sh gen - 17 25 gnyap 20000 _pvp HED=pvp SV=16,26,36,46,56,65 TO=100000
+05:49:39 0 251sn IK=gen28 bash olc.sh gen - 18 25 gnyap 20000 _pvp HED=pvp SV=16,26,36,46,56,65 TO=100000
+05:50:39 0 238sn IK=gen28 bash olc.sh gen - 2 13 gnarti 10000 _pvp HED=pvp SV=16,26,36,46,56,65 TO=100000
+05:51:15 0 246sn IK=gen28 bash olc.sh gen - 19 25 gnyap 20000 _pvp HED=pvp SV=16,26,36,46,56,65 TO=100000
+05:51:38 0 220sn IK=gen28 bash olc.sh sev - 1 3 dnpvp 8 _zayif SEC=/dev/shm/k/b6/sec_all BANT=10,13,16,20,23,26,30,33,36,40,43,46,50,53,56,60,62,65 'KOTU=yaran|16,yaran|20,yaran|23,yaran|26,agu|10,agu|13,agu|16,agu|20,agu|23,alaz|13,boran|36' DB=zayif DL=10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65 TO=100000
+05:52:17 0 39sn IK=gen28 bash olc.sh sev - 1 5 dnpve 48 _zor ZOR=1 DB=orta,iyi,essiz,ust TO=100000
+05:52:52 0 133sn IK=gen28 bash olc.sh gen - 2 7 gnarti 6000 _pve HED=pve SV=16,26,36,46,56,65 TO=100000
+05:53:42 0 243sn IK=gen28 bash olc.sh gen - 20 25 gnyap 20000 _pvp HED=pvp SV=16,26,36,46,56,65 TO=100000
+05:54:34 0 102sn IK=gen28 bash olc.sh dort/anit_serbest - 1 7 tana 120  KIP=anit DIZ=serbest DB=iyi,essiz KIT1=aday/secim_anit.txt SV=26,36,46,56,65 TO=100000
+05:55:18 0 243sn IK=gen28 bash olc.sh gen - 21 25 gnyap 20000 _pvp HED=pvp SV=16,26,36,46,56,65 TO=100000
+05:56:10 0 233sn IK=gen28 bash olc.sh gen - 22 25 gnyap 20000 _pvp HED=pvp SV=16,26,36,46,56,65 TO=100000
+05:57:45 0 243sn IK=gen28 bash olc.sh gen - 23 25 gnyap 20000 _pvp HED=pvp SV=16,26,36,46,56,65 TO=100000
+05:58:14 0 220sn IK=gen28 bash olc.sh dort/banner_serbest - 1 7 tana 120  KIP=banner DIZ=serbest DB=iyi,essiz KIT1=aday/secim_banner.txt SV=26,36,46,56,65 TO=100000
+05:59:33 0 255sn IK=gen28 bash olc.sh gen - 24 25 gnyap 20000 _pvp HED=pvp SV=16,26,36,46,56,65 TO=100000
+05:59:57 0 132sn IK=gen28 bash olc.sh dort/anit_sinif - 1 7 tana 120  KIP=anit DIZ=sinif DB=iyi,essiz KIT1=aday/secim_anit.txt SV=26,36,46,56,65 TO=100000
+06:00:08 0 35sn IK=gen28 bash olc.sh gen - 1 3 cykip 10  DB=iyi,essiz TO=100000
+06:00:43 0 273sn IK=gen28c bash olc.sh gen - 3 25 gnesya 20000 _pvp HED=pvp SV=16,26,36,46,56,65 TO=100000
+06:03:15 0 301sn IK=gen28 bash olc.sh dort/banner_sinif - 1 7 tana 120  KIP=banner DIZ=sinif DB=iyi,essiz KIT1=aday/secim_banner.txt SV=26,36,46,56,65 TO=100000
+06:04:42 0 274sn IK=gen28c bash olc.sh gen - 1 7 gndog 6720 _pvp HED=pvp SV=16,26,36,46,56,65 TO=150000 YAPI=/dev/shm/k/b6/yapi_son.txt
+06:04:51 0 248sn IK=gen28c bash olc.sh gen - 2 7 gndog 6720 _pvp HED=pvp SV=16,26,36,46,56,65 TO=150000 YAPI=/dev/shm/k/b6/yapi_son.txt
+06:05:01 0 304sn IK=gen28c bash olc.sh gen - 0 7 gndog 6720 _pvp HED=pvp SV=16,26,36,46,56,65 TO=150000 YAPI=/dev/shm/k/b6/yapi_son.txt
+06:09:04 0 349sn IK=gen28c bash olc.sh gen - 3 7 gndog 6720 _pvp HED=pvp SV=16,26,36,46,56,65 TO=150000 YAPI=/dev/shm/k/b6/yapi_son.txt
+06:09:25 0 274sn IK=gen28c bash olc.sh gen - 5 7 gndog 6720 _pvp HED=pvp SV=16,26,36,46,56,65 TO=150000 YAPI=/dev/shm/k/b6/yapi_son.txt
+06:09:44 0 302sn IK=gen28c bash olc.sh gen - 4 7 gndog 6720 _pvp HED=pvp SV=16,26,36,46,56,65 TO=150000 YAPI=/dev/shm/k/b6/yapi_son.txt
+06:09:56 0 295sn IK=gen28c bash olc.sh gen - 6 7 gndog 6720 _pvp HED=pvp SV=16,26,36,46,56,65 TO=150000 YAPI=/dev/shm/k/b6/yapi_son.txt
+06:12:00 0 124sn IK=gen28c bash olc.sh gen - 3 13 gnesya 10000 _pve HED=pve SV=16,26,36,46,56,65 TO=100000
+06:12:01 0 177sn IK=gen28c bash olc.sh gen - 0 3 gndog 3200 _pve HED=pve SV=16,26,36,46,56,65 TO=150000 YAPI=/dev/shm/k/b6/yapi_son.txt
+06:12:14 0 169sn IK=gen28c bash olc.sh gen - 1 3 gndog 3200 _pve HED=pve SV=16,26,36,46,56,65 TO=150000 YAPI=/dev/shm/k/b6/yapi_son.txt
+06:12:32 0 168sn IK=gen28c bash olc.sh gen - 2 3 gndog 3200 _pve HED=pve SV=16,26,36,46,56,65 TO=150000 YAPI=/dev/shm/k/b6/yapi_son.txt
+06:14:22 0 128sn IK=gen28 bash olc.sh gen - 3 7 gnarti 6000 _pve HED=pve SV=16,26,36,46,56,65 TO=100000
+06:15:00 0 180sn IK=gen28 bash olc.sh gen - 1 5 dnfark 8 _etaki SEC=/dev/shm/k/b6/sec_all BANT=10,13,16,20,23,26,30,33,36,40,43,46,50,53,56,60,62,65 'KOTU=yaran|16,yaran|20,yaran|23,yaran|26,agu|10,agu|13,agu|16,agu|20,agu|23,alaz|13,boran|36' DB=etaki,ezirh DR=iyi DSV=10,13,16,20,23,26,30,33,36,40,43,46,50,53,56,60,62,65 TO=100000
+06:15:40 0 188sn IK=gen28 bash olc.sh gen - 1 3 gnsev 1000 _pvp HED=pvp SV=10,15,20,25,30,35,40,45,50,55,60,65 TO=100000
+06:15:46 0 225sn IK=gen28 bash olc.sh gen - 3 13 gnarti 10000 _pvp HED=pvp SV=16,26,36,46,56,65 TO=100000
+06:16:05 0 19sn IK=gen28 bash olc.sh cps sinif 1 3 dnpve 24 _cps ZOR=1 DB=iyi,essiz TO=100000
+06:17:04 0 123sn IK=gen28 bash olc.sh cps hepsi 1 3 dnpvp 12 _cps DB=iyi,essiz DL=10,15,20,25,30,35,40,45,50,55,60,65 TO=100000
+06:17:42 0 122sn IK=gen28c bash olc.sh gen - 4 13 gnesya 10000 _pve HED=pve SV=16,26,36,46,56,65 TO=100000
+06:18:33 0 251sn IK=gen28c bash olc.sh gen - 4 25 gnesya 20000 _pvp HED=pvp SV=16,26,36,46,56,65 TO=100000
+06:19:21 0 137sn IK=gen28 bash olc.sh gen - 4 7 gnarti 6000 _pve HED=pve SV=16,26,36,46,56,65 TO=100000
+06:19:59 0 234sn IK=gen28 bash olc.sh gen - 4 13 gnarti 10000 _pvp HED=pvp SV=16,26,36,46,56,65 TO=100000
+06:21:33 0 231sn IK=gen28 bash olc.sh sev - 2 5 dnpvp 16 _iyi SEC=/dev/shm/k/b6/sec_all BANT=10,13,16,20,23,26,30,33,36,40,43,46,50,53,56,60,62,65 'KOTU=yaran|16,yaran|20,yaran|23,yaran|26,agu|10,agu|13,agu|16,agu|20,agu|23,alaz|13,boran|36' DB=iyi DL=10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65 TO=100000
+06:22:01 0 122sn IK=gen28c bash olc.sh gen - 5 13 gnesya 10000 _pve HED=pve SV=16,26,36,46,56,65 TO=100000
+06:22:46 0 253sn IK=gen28c bash olc.sh gen - 5 25 gnesya 20000 _pvp HED=pvp SV=16,26,36,46,56,65 TO=100000
+06:22:46 0 73sn IK=gen28 bash olc.sh sev - 2 5 dnpve 12 _iyi SEC=/dev/shm/k/b6/sec_all BANT=10,13,16,20,23,26,30,33,36,40,43,46,50,53,56,60,62,65 'KOTU=yaran|16,yaran|20,yaran|23,yaran|26,agu|10,agu|13,agu|16,agu|20,agu|23,alaz|13,boran|36' DB=iyi DSV=10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65 TO=100000
+06:23:59 0 73sn IK=gen28 bash olc.sh sev - 2 5 dnpve 12 _essiz SEC=/dev/shm/k/b6/sec_all BANT=10,13,16,20,23,26,30,33,36,40,43,46,50,53,56,60,62,65 'KOTU=yaran|16,yaran|20,yaran|23,yaran|26,agu|10,agu|13,agu|16,agu|20,agu|23,alaz|13,boran|36' DB=essiz DSV=10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65 TO=100000
+06:24:16 0 295sn IK=gen28 bash olc.sh sev - 2 5 dnpvp 16 _essiz SEC=/dev/shm/k/b6/sec_all BANT=10,13,16,20,23,26,30,33,36,40,43,46,50,53,56,60,62,65 'KOTU=yaran|16,yaran|20,yaran|23,yaran|26,agu|10,agu|13,agu|16,agu|20,agu|23,alaz|13,boran|36' DB=essiz DL=10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65 TO=100000
+06:25:00 0 134sn IK=gen28 bash olc.sh gen - 5 7 gnarti 6000 _pve HED=pve SV=16,26,36,46,56,65 TO=100000
+06:25:47 0 226sn IK=gen28 bash olc.sh gen - 5 13 gnarti 10000 _pvp HED=pvp SV=16,26,36,46,56,65 TO=100000
+06:26:21 0 125sn IK=gen28 bash olc.sh sev - 2 3 dnpve 12 _zayif SEC=/dev/shm/k/b6/sec_all BANT=10,13,16,20,23,26,30,33,36,40,43,46,50,53,56,60,62,65 'KOTU=yaran|16,yaran|20,yaran|23,yaran|26,agu|10,agu|13,agu|16,agu|20,agu|23,alaz|13,boran|36' DB=zayif DSV=10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65 TO=100000
+06:26:59 0 119sn IK=gen28c bash olc.sh gen - 6 13 gnesya 10000 _pve HED=pve SV=16,26,36,46,56,65 TO=100000
+06:28:08 0 249sn IK=gen28c bash olc.sh gen - 6 25 gnesya 20000 _pvp HED=pvp SV=16,26,36,46,56,65 TO=100000
+06:28:46 0 38sn IK=gen28 bash olc.sh sev - 2 5 dnpve 48 _zor ZOR=1 DB=orta,iyi,essiz,ust TO=100000
+06:28:57 0 190sn IK=gen28 bash olc.sh sev - 2 3 dnpvp 8 _zayif SEC=/dev/shm/k/b6/sec_all BANT=10,13,16,20,23,26,30,33,36,40,43,46,50,53,56,60,62,65 'KOTU=yaran|16,yaran|20,yaran|23,yaran|26,agu|10,agu|13,agu|16,agu|20,agu|23,alaz|13,boran|36' DB=zayif DL=10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65 TO=100000
+06:29:07 0 128sn IK=gen28 bash olc.sh gen - 6 7 gnarti 6000 _pve HED=pve SV=16,26,36,46,56,65 TO=100000
+06:29:57 0 216sn IK=gen28 bash olc.sh gen - 6 13 gnarti 10000 _pvp HED=pvp SV=16,26,36,46,56,65 TO=100000
+06:30:34 0 97sn IK=gen28 bash olc.sh dort/anit_serbest - 2 7 tana 120  KIP=anit DIZ=serbest DB=iyi,essiz KIT1=aday/secim_anit.txt SV=26,36,46,56,65 TO=100000
+06:31:09 0 122sn IK=gen28c bash olc.sh gen - 7 13 gnesya 10000 _pve HED=pve SV=16,26,36,46,56,65 TO=100000
+06:32:52 0 246sn IK=gen28c bash olc.sh gen - 7 25 gnesya 20000 _pvp HED=pvp SV=16,26,36,46,56,65 TO=100000
+06:33:01 0 112sn IK=gen28 bash olc.sh dort/anit_sinif - 2 7 tana 120  KIP=anit DIZ=sinif DB=iyi,essiz KIT1=aday/secim_anit.txt SV=26,36,46,56,65 TO=100000
+06:33:23 0 206sn IK=gen28 bash olc.sh dort/banner_serbest - 2 7 tana 120  KIP=banner DIZ=serbest DB=iyi,essiz KIT1=aday/secim_banner.txt SV=26,36,46,56,65 TO=100000
+06:34:21 0 227sn IK=gen28 bash olc.sh gen - 7 13 gnarti 10000 _pvp HED=pvp SV=16,26,36,46,56,65 TO=100000
+06:35:22 0 119sn IK=gen28c bash olc.sh gen - 8 13 gnesya 10000 _pve HED=pve SV=16,26,36,46,56,65 TO=100000
+06:35:51 0 29sn IK=gen28 bash olc.sh gen - 2 3 cykip 10  DB=iyi,essiz TO=100000
+06:36:49 0 237sn IK=gen28c bash olc.sh gen - 8 25 gnesya 20000 _pvp HED=pvp SV=16,26,36,46,56,65 TO=100000
+06:37:22 0 261sn IK=gen28 bash olc.sh dort/banner_sinif - 2 7 tana 120  KIP=banner DIZ=sinif DB=iyi,essiz KIT1=aday/secim_banner.txt SV=26,36,46,56,65 TO=100000
+06:38:00 0 219sn IK=gen28 bash olc.sh gen - 8 13 gnarti 10000 _pvp HED=pvp SV=16,26,36,46,56,65 TO=100000
+06:39:24 0 122sn IK=gen28c bash olc.sh gen - 9 13 gnesya 10000 _pve HED=pve SV=16,26,36,46,56,65 TO=100000
+06:39:37 0 168sn IK=gen28 bash olc.sh gen - 2 5 dnfark 8 _etaki SEC=/dev/shm/k/b6/sec_all BANT=10,13,16,20,23,26,30,33,36,40,43,46,50,53,56,60,62,65 'KOTU=yaran|16,yaran|20,yaran|23,yaran|26,agu|10,agu|13,agu|16,agu|20,agu|23,alaz|13,boran|36' DB=etaki,ezirh DR=iyi DSV=10,13,16,20,23,26,30,33,36,40,43,46,50,53,56,60,62,65 TO=100000
+06:40:02 0 251sn IK=gen28c bash olc.sh gen - 9 25 gnesya 20000 _pvp HED=pvp SV=16,26,36,46,56,65 TO=100000
+06:41:10 0 190sn IK=gen28 bash olc.sh gen - 2 3 gnsev 1000 _pvp HED=pvp SV=10,15,20,25,30,35,40,45,50,55,60,65 TO=100000
+06:41:31 0 21sn IK=gen28 bash olc.sh cps sinif 2 3 dnpve 24 _cps ZOR=1 DB=iyi,essiz TO=100000
+06:41:35 0 118sn IK=gen28 bash olc.sh cps hepsi 2 3 dnpvp 12 _cps DB=iyi,essiz DL=10,15,20,25,30,35,40,45,50,55,60,65 TO=100000
+06:43:01 0 217sn IK=gen28 bash olc.sh gen - 9 13 gnarti 10000 _pvp HED=pvp SV=16,26,36,46,56,65 TO=100000
+06:43:26 0 115sn IK=gen28c bash olc.sh gen - 10 13 gnesya 10000 _pve HED=pve SV=16,26,36,46,56,65 TO=100000
+06:44:05 0 243sn IK=gen28c bash olc.sh gen - 10 25 gnesya 20000 _pvp HED=pvp SV=16,26,36,46,56,65 TO=100000
+06:45:15 0 220sn IK=gen28 bash olc.sh gen - 10 13 gnarti 10000 _pvp HED=pvp SV=16,26,36,46,56,65 TO=100000
+06:46:53 0 232sn IK=gen28 bash olc.sh sev - 3 5 dnpvp 16 _iyi SEC=/dev/shm/k/b6/sec_all BANT=10,13,16,20,23,26,30,33,36,40,43,46,50,53,56,60,62,65 'KOTU=yaran|16,yaran|20,yaran|23,yaran|26,agu|10,agu|13,agu|16,agu|20,agu|23,alaz|13,boran|36' DB=iyi DL=10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65 TO=100000
+06:47:13 0 118sn IK=gen28c bash olc.sh gen - 11 13 gnesya 10000 _pve HED=pve SV=16,26,36,46,56,65 TO=100000
+06:47:25 0 239sn IK=gen28c bash olc.sh gen - 11 25 gnesya 20000 _pvp HED=pvp SV=16,26,36,46,56,65 TO=100000
+06:48:06 0 73sn IK=gen28 bash olc.sh sev - 3 5 dnpve 12 _iyi SEC=/dev/shm/k/b6/sec_all BANT=10,13,16,20,23,26,30,33,36,40,43,46,50,53,56,60,62,65 'KOTU=yaran|16,yaran|20,yaran|23,yaran|26,agu|10,agu|13,agu|16,agu|20,agu|23,alaz|13,boran|36' DB=iyi DSV=10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65 TO=100000
+06:48:50 0 85sn IK=gen28 bash olc.sh sev - 3 5 dnpve 12 _essiz SEC=/dev/shm/k/b6/sec_all BANT=10,13,16,20,23,26,30,33,36,40,43,46,50,53,56,60,62,65 'KOTU=yaran|16,yaran|20,yaran|23,yaran|26,agu|10,agu|13,agu|16,agu|20,agu|23,alaz|13,boran|36' DB=essiz DSV=10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65 TO=100000
+06:49:21 0 316sn IK=gen28 bash olc.sh sev - 3 5 dnpvp 16 _essiz SEC=/dev/shm/k/b6/sec_all BANT=10,13,16,20,23,26,30,33,36,40,43,46,50,53,56,60,62,65 'KOTU=yaran|16,yaran|20,yaran|23,yaran|26,agu|10,agu|13,agu|16,agu|20,agu|23,alaz|13,boran|36' DB=essiz DL=10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65 TO=100000
+06:49:33 0 43sn IK=gen28 bash olc.sh sev - 3 5 dnpve 48 _zor ZOR=1 DB=orta,iyi,essiz,ust TO=100000
+06:51:18 0 245sn IK=gen28 bash olc.sh gen - 11 13 gnarti 10000 _pvp HED=pvp SV=16,26,36,46,56,65 TO=100000
+06:51:47 0 146sn IK=gen28c bash olc.sh gen - 12 13 gnesya 10000 _pve HED=pve SV=16,26,36,46,56,65 TO=100000
+06:53:02 0 296sn IK=gen28c bash olc.sh gen - 12 25 gnesya 20000 _pvp HED=pvp SV=16,26,36,46,56,65 TO=100000
+06:53:31 0 133sn IK=gen28 bash olc.sh dort/anit_serbest - 3 7 tana 120  KIP=anit DIZ=serbest DB=iyi,essiz KIT1=aday/secim_anit.txt SV=26,36,46,56,65 TO=100000
+06:54:13 0 280sn IK=gen28 bash olc.sh gen - 12 13 gnarti 10000 _pvp HED=pvp SV=16,26,36,46,56,65 TO=100000
+06:56:18 0 125sn IK=gen28 bash olc.sh dort/anit_sinif - 3 7 tana 120  KIP=anit DIZ=sinif DB=iyi,essiz KIT1=aday/secim_anit.txt SV=26,36,46,56,65 TO=100000
+06:56:24 0 277sn IK=gen28c bash olc.sh gen - 13 25 gnesya 20000 _pvp HED=pvp SV=16,26,36,46,56,65 TO=100000
+06:56:30 0 208sn IK=gen28 bash olc.sh dort/banner_serbest - 3 7 tana 120  KIP=banner DIZ=serbest DB=iyi,essiz KIT1=aday/secim_banner.txt SV=26,36,46,56,65 TO=100000

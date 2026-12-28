@@ -1,0 +1,4 @@
+273a274
+>             if(System.Environment.GetEnvironmentVariable("PETSIZ")!=null && Olur(z35_c)){ System.Console.WriteLine("PET_VAR "+Oku(z34_p,"name")); System.Environment.Exit(9); }
+284a286
+>             if(System.Environment.GetEnvironmentVariable("PETSIZ")!=null && Olur(z39_c)){ System.Console.WriteLine("PET_VAR "+Oku(z38_p,"name")); System.Environment.Exit(9); }

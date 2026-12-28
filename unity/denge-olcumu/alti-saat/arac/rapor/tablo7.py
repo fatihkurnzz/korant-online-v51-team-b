@@ -10,12 +10,19 @@ SLA=[('neck','Kolye'),('belt','Kemer'),('ear','Küpe'),('ring','Yüzük')]
 def eniyiler(k,n,hp,ters=False,su=lambda q:True): L=[q for q in eg(k,hp) if su(q)]; return ', '.join(bz(q) for q in (L[::-1][:n] if ters else L[:n]))
 yz=lambda q:'★' in q[1]; sr=lambda q:'★' not in q[1] and 'zayıf' not in q[1]; zy=lambda q:'zayıf' in q[1]
 GR=[('fiz','Savaşçı ve Suikastçı'),('buyu','Büyücü'),('sif','Şifacı')]
-t_taki_ust=tab(['',]+[a for _,a in GR],[[ad]+[eniyiler(f'pvp|tum|sinif|{g}|{sl}',4,9,su=yz) for g,_ in GR] for sl,ad in SLA])
+t_taki_ust=tab(['',]+[a for _,a in GR],[[ad]+[eniyiler(f'pvp|tum|sinif|{g}|{sl}',4,9,su=yz) for g,_ in GR] for sl,ad in SLA if any(eniyiler(f'pvp|tum|sinif|{g}|{sl}',4,9,su=yz) for g,_ in GR)])
 t_taki_sirad=tab(['',]+[a for _,a in GR],[[ad]+[eniyiler(f'pvp|tum|sinif|{g}|{sl}',2,9,su=sr) for g,_ in GR] for sl,ad in SLA])
-t_taki_alt=tab(['',]+[a for _,a in GR],[[ad]+[eniyiler(f'pvp|tum|sinif|{g}|{sl}',3,9,True,su=lambda q:yz(q) and q[2]<4) or '–' for g,_ in GR] for sl,ad in SLA])
-def silahs(b,mod='pvp'): return tab(['','En iyi eşsizler','En iyi sıradanlar','En zayıf eşsizler'],[[TA[y],eniyiler(f'{mod}|{b}|sinif|{y}|wr',3,22,su=yz),eniyiler(f'{mod}|{b}|sinif|{y}|wr',2,22,su=sr),eniyiler(f'{mod}|{b}|sinif|{y}|wr',2,22,True,su=yz)] for y in Y])
+t_taki_alt=tab(['',]+[a for _,a in GR],[[ad]+[eniyiler(f'pvp|tum|sinif|{g}|{sl}',3,9,True,su=lambda q:yz(q) and q[2]<4) or '–' for g,_ in GR] for sl,ad in SLA if any(eniyiler(f'pvp|tum|sinif|{g}|{sl}',3,9,True,su=lambda q:yz(q) and q[2]<4) for g,_ in GR)])
+TUR={l.split('|')[1]:l.split('|')[4] for l in open('/dev/shm/k/b6/an2/stat.txt') if l.startswith('ST|')}
+UYG=dict(sur=('sword','axe1','spear1','club1'),yaran=('sword2','axe2','spear','lance','mace2'),agu=('dagger',),nisanci=('bow','xbow'),otaci=('mace','pstaff','pclub'),bozan=('mace','pstaff','pclub'),alaz=('staff',),boran=('staff',))
+def silahs(b,mod='pvp'):
+    o=[]
+    for y in Y:
+        L=[q for q in eg(f'{mod}|{b}|sinif|{y}|wr',18) if TUR.get(q[0]) in UYG[y] or q[0] not in TUR]; U=[q for q in L if yz(q)]; S_=[q for q in L if sr(q)]; ust=[q for q in U[:4] if q[2]>0]; alt=[q for q in U[::-1] if q not in ust and q[2]<5][:2]
+        o.append([TA[y],', '.join(map(bz,ust)) or '–',', '.join(map(bz,S_[:2])) or '–',', '.join(map(bz,alt)) or '–'])
+    return tab(['','En iyi eşsizler','En iyi sıradanlar','Zayıf kalan eşsizler'],o)
 t_silah_alt,t_silah_ust=silahs('alt'),silahs('ust')
-t_kalkan=tab(['','En iyiler','En zayıflar'],[[TA[y],eniyiler(f'pvp|tum|sinif|{y}|wl',4,14),eniyiler(f'pvp|tum|sinif|{y}|wl',3,14,True)] for y in('sur','otaci','bozan')])
+t_kalkan=tab(['','En iyiler','En zayıflar'],[[TA[y],eniyiler(f'pvp|tum|sinif|{y}|wl',3,14,su=lambda q:q[2]>0),eniyiler(f'pvp|tum|sinif|{y}|wl',3,14,True,su=lambda q:q[2]<0)] for y in('sur','otaci','bozan')])
 SI=dict(warrior='Savaşçı',rogue='Suikastçı',priest='Şifacı',mage='Büyücü'); ZA=lambda k:(f"{int(k.split(':')[2])+1}. zırh takımı" if k[0]=='a' else k)
 def zr(s,b): return {q[0]:q for q in ET.get(f'pvp|{b}|sinif|{s}|zirh',[])}
 t_zirhset=tab(['Kazanmaya etkisi']+['1. (Sv 1+)','2.','3.','4.','5.','6. (en üst)','Eşsiz 7. set','Eşsiz 8. set'],[[SI[s]+', '+ba]+[(lambda q:'–' if q is None or q[3]>20 else isa(q[2]))(zr(s,b).get(k)) for k in[f'a:{s}:{i}' for i in range(6)]+[f'u:set7_{s[0]}',f'u:set8_{s[0]}']] for s in SI for b,ba in(('alt','Sv 16–36'),('ust','Sv 46–65'))])

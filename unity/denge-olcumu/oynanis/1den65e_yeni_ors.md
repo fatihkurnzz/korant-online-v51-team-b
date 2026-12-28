@@ -1,5 +1,7 @@
 # 1'den 65'e oynanış, yeni Örs kurallarıyla
 
+> **Eski koşu (27 Aralık).** Bu rapor bedava köz varken ve evcil hayvanla yapıldı. Güncel sonuç: `1den65e_ve_savaslar.md`.
+
 Sekiz uzmanlığın hepsini Sv 1'den Sv 65'e kadar oynattım. Her uzmanlıktan üç karakter vardı, toplam 24. Hepsi 65'e ulaştı. Bu deneme için oyunda hiçbir ayarı değiştirmedim.
 
 ## Kısa sonuç
