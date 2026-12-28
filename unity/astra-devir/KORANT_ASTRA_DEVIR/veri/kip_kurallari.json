@@ -45,8 +45,7 @@
   "turnCap": 130,
   "perKill": 10,
   "win": 200,
-  "stoneAt": 300,
-  "emberAt": 500
+  "stoneAt": 300
  },
  "siege": {
   "waves": 4,

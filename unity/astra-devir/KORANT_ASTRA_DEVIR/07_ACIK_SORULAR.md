@@ -13,7 +13,8 @@ Bunlar veride **olduğu gibi** bırakıldı. Kendiliğinden düzeltme; kullanıc
 - **Silah, kalkan ve zırh en fazla +9 olur** (eşsizler dahil). Takı +3 kalır. Eski kayıttaki +10 eşya +9'a iner. Son ana görevin (`m64`, "Taşa Kazınan Ad") hedefi de +10'dan +9'a indi, yoksa bitirilemezdi; ödülü aynı.
 - **Takımların hız bonusu kalktı** (27 Aralık): Ağır Levha, Zımbalı Gölge, Kabuk Otacı ve Gümüş Kâhin'in 4 parça bonusu yok. 2 ve 5 parça bonusları aynı.
 - **Şifacı'nın altı saldırısının yalnız yaratığa işlemesi bilerek böyledir** (27 Aralık): `kutsama14`-`16` ve `lanet14`-`16`. Oyuncuya açma.
-- **Örs kuralı değişti** (27 Aralık): yeni şanslar 3.9'daki tabloda, başarısız olan deneme eşyayı **yok eder**. Kırılma Muskası oyundan kalktı, muska veren ödüller Tav Közü verir. Tav Közü dükkânlarda satılmaz. Bu kuralı yumuşatma, koruma ekleme.
+- **Örs kuralı değişti** (27 Aralık): yeni şanslar 3.9'daki tabloda, başarısız olan deneme eşyayı **yok eder**. Kırılma Muskası oyundan kalktı. Bu kuralı yumuşatma, koruma ekleme.
+- **Tav Közü yalnız gerçek parayla oyuna girer** (28 Aralık): Mağaza'da ₺ ile satılır, oyuncular Pazar'da akçeyle birbirine satabilir. Hiçbir ödül köz vermez (3.9). Paket fiyatları öneridir; kesin fiyatı kullanıcı verir.
 - **Kitin takımı tüccarda satılmaz** (27 Aralık). Yalnız Megantereon (3-5) ve Trol Kralı'ndan (3-10) düşer; düşme şansı değişmedi.
 
 ## Sorulacaklar
@@ -30,3 +31,5 @@ Bunlar veride **olduğu gibi** bırakıldı. Kendiliğinden düzeltme; kullanıc
 10. **Eşsiz sayılan 17 silah ve 8 aday (3.11):** gerçekten eşsiz dereceye mi geçecek (3 yan stat, Usta taşı, daha az düşme yeri), yoksa yalnız adı mı değişecek? 8 aday da katılsın mı?
 11. **Denge:** `yaratik_kurallari.json` içindeki tek oyunculu çarpanlar ve `06_DUELLO_EKI.md`, yetenek değişikliklerinden önce ayarlandı. Ölçüm sonuçları `08_DENGE_OLCUMU.md`, en yeni öneriler `10_YENI_OLCUM_VE_ONERI.md` içinde. Hangi öneriler uygulansın? En acil görünen: uzmanlık çifti çarpanı iki yerde tek seviyede sıçrıyor. İyi normal donanımda Sv 19'dan 20'ye geçen Nişancı düelloda %33'ten %81'e, Sv 62'den 63'e geçen Alazcı %21'den %93'e çıkıyor. Sebep yeni açılan yetenek değil, çarpan (sınandı, `08_DENGE_OLCUMU.md`). Bu tablo kaldırılsın mı, yumuşatılsın mı? Sv 20 altında hançer ve yayı yarıya indiren ayrı kural kullanıcı kararıyla kaldırıldı; geri koyma.
 12. **Boss takılarının zayıf benzerleri (3.14) nereden düşsün?** 126 takı hazır ama hiçbir yerden düşmüyor. Hangi seviyelerde, hangi yaratıklardan ve ne şansla gelecekleri belirlenmeli.
+13. **Kristal Nöbeti'nde tek başına oynayan:** bütün savaşlarını kazansa da yapay partilerden biri payını bitiremezse Nöbet kaybedilir. 384 denemenin 244'ünde böyle oldu (`11_OYNANIS_VE_TEKRAR_OLCUM.md`). Böyle mi kalsın?
+14. **Güç kaynaklarının üst üste binmesi:** oynanmış karakterler Sv 40'tan sonra yaratık savaşlarını hiç kaybetmiyor. Sv 65'te Kule'nin 100. katını Zafer ve koleksiyon bonusları, takılar ve silahlar birlikte kolaylaştırıyor; en çok etkileyen takılar. Ölçümler evcil hayvansız yapıldı. İstenen zorluk bu mu?

@@ -74,4 +74,4 @@ Aşağıdaki sıralar yeteneklerin gerçek değerlerinden çıkarıldı. Kural d
 ## Hazırlığın stratejisi
 - Karşılaşmadan önce düşmanın zayıflığına göre element seçilir: zayıflığa vuran hasar %25 fazladır.
 - Direnç takıları düşmanın elementine göre değiştirilir. Tek bir vuruşta silah savunması, element direnci ve büyü direnci birlikte toplanır ve tavan %40'tır; her şeyi tek dirence yığmak boşa gidebilir.
-- Örste başarısız olan deneme **eşyayı yok eder**; taş, akçe ve Tav Közü de gider. +3'e kadar risk yoktur; Tav Közü +4 ve +5'i de kesin yapar. +6'dan sonra oyuncu eldeki eşyayı ancak yedeği varken basmalıdır: +8 ve +9 bir "son eşya" değil, çok yedekle denenen nadir bir hedeftir.
+- Örste başarısız olan deneme **eşyayı yok eder**; taş, akçe ve Tav Közü de gider. +3'e kadar risk yoktur; Tav Közü +4 ve +5'i de kesin yapar, ama köz yalnız gerçek parayla ya da Pazar'da pahalıya alınır: denge **közsüz** oyuncuya göre kurulur. +6'dan sonra oyuncu eldeki eşyayı ancak yedeği varken basmalıdır: +8 ve +9 bir "son eşya" değil, çok yedekle denenen nadir bir hedeftir.

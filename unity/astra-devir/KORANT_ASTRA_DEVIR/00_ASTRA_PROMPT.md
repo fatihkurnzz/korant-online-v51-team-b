@@ -26,6 +26,7 @@ Mobil, **sıra tabanlı** rol yapma oyunu. Her birimin sıra sayacı vardır; s�
 8. `08_DENGE_OLCUMU.md`: bugünkü dengenin ölçümü. Yalnız bilgidir, **kendiliğinden uygulama**
 9. `09_CARPANSIZ_OLCUM.md`: gizli çarpanlar kapalıyken aynı testler. Bu da yalnız bilgidir, **çarpanları kendiliğinden kaldırma**
 10. `10_YENI_OLCUM_VE_ONERI.md`: 27 Aralık'taki yeniden ölçüm ve öneriler. Onaylanmadı, **kendiliğinden uygulama**
+11. `11_OYNANIS_VE_TEKRAR_OLCUM.md`: 1'den 65'e oynanan 64 karakterin sonuçları ve büyük denge ölçümü (seviye, eşya, yetenek, sınıf, uzmanlık), hepsi evcil hayvansız. Yalnız bilgidir, **kendiliğinden uygulama**
 
 Sonra `veri/` klasöründeki JSON dosyalarını oyununun veri kaynağı yap. Değerleri elle yeniden yazma, dosyadan yükle.
 

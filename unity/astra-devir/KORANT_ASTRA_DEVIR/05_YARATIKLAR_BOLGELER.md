@@ -19,7 +19,7 @@ savunma        = yuvarla((10 + 1,8 x Sv) x yaratık savunma katsayısı x güçl
 
 ## 5.3 Tek oyunculu ayar
 Oyuncu yaratığa karşı şu an tek karakterle savaşır. Bunun için iki ayar vardır, tabloları `veri/yaratik_kurallari.json` → `tekKisilikOlcek`:
-1. Dalgada en çok 3 düşman kalır (bey > yüzbaşı > azılı > olağan önceliğiyle). Çıkarılanların deneyimi, akçesi ve **eşya düşme şansı** kalanlara dağıtılır (çarpan = dalgadaki yaratık sayısı / kalan sayısı, iki ondalığa yuvarlanır: 4/3 → 1,33); taş, köz, mühür ve öbür zarlar çoğaltılmaz. Kalanların canı ve saldırısı `mob`, `cap`, `boss` eğrileriyle çarpılır.
+1. Dalgada en çok 3 düşman kalır (bey > yüzbaşı > azılı > olağan önceliğiyle). Çıkarılanların deneyimi, akçesi ve **eşya düşme şansı** kalanlara dağıtılır (çarpan = dalgadaki yaratık sayısı / kalan sayısı, iki ondalığa yuvarlanır: 4/3 → 1,33); taş, mühür ve öbür zarlar çoğaltılmaz. Kalanların canı ve saldırısı `mob`, `cap`, `boss` eğrileriyle çarpılır.
 2. Oyuncunun canı, saldırısı, büyüsü ve savunması sınıfa (`cls`) ve uzmanlığa (`path`) göre çarpılır. Eğriler [seviye, çarpan] noktalarıdır, arası doğrusal, uçların dışı sabittir.
 
 Tablodaki alanlar ve ne zaman işledikleri (hepsi [seviye, çarpan] noktalarıdır; tek sayı ise her seviyede aynıdır). Oyuncu çarpanlarının sırası, her adımda yuvarlanarak: `lowGear` → Avcı Seferi'nde toplanan özellikler → `cls` → `path` → `endPath` → `kulePath` → `baskinPath` → `wellPath` / `akinPath` / `eventPath` → Yaman bey çarpanı → klan Talim'i → Han içeceği.

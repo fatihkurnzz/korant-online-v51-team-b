@@ -1,0 +1,424 @@
+<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Büyük denge testi</title><style>
+:root{--bg:#fbfaf7;--kart:#fff;--yz:#1f1d1a;--sl:#6b655c;--cz:#dcd6cb;--vr:#8a4b1f;--kr:196,72,52;--mv:46,104,168}
+@media(prefers-color-scheme:dark){:root{--bg:#171614;--kart:#211f1c;--yz:#ece7de;--sl:#a49c90;--cz:#3a3630;--vr:#e0a06c;--kr:214,96,76;--mv:92,150,214}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--yz);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:900px;margin:0 auto;padding:28px 18px 80px}h1{font-size:1.7rem;line-height:1.25;margin:0 0 6px}h2{font-size:1.3rem;margin:44px 0 10px;padding-top:18px;border-top:1px solid var(--cz)}h3{font-size:1.05rem;margin:26px 0 8px}
+p{margin:0 0 12px}ul,ol{padding-left:22px;margin:0 0 14px}li{margin:0 0 8px}.nt,.alt{color:var(--sl);font-size:.88rem}
+.tk{overflow-x:auto;margin:10px 0 8px;border:1px solid var(--cz);border-radius:8px;background:var(--kart)}table{border-collapse:collapse;width:100%;font-size:.88rem;font-variant-numeric:tabular-nums}
+th,td{padding:7px 9px;text-align:right;white-space:nowrap;border-bottom:1px solid var(--cz)}thead th{color:var(--sl);font-weight:600}th:first-child{text-align:left}tbody th{font-weight:500}tbody tr:last-child>*{border-bottom:0}
+td.kr{background:rgba(var(--kr),calc(var(--r)*.62))}td.mv{background:rgba(var(--mv),calc(var(--b)*.55))}
+table.mt td,table.mt th{white-space:normal;text-align:left;vertical-align:top}
+.oz{background:var(--kart);border:1px solid var(--cz);border-radius:10px;padding:16px 18px 6px;margin:18px 0}nav{font-size:.92rem;margin:14px 0}nav a{color:var(--vr);margin-right:14px;display:inline-block}
+b{font-weight:650}
+code{font-size:.9em}h2:first-of-type{margin-top:26px}</style></head><body><main><h1>Büyük denge testi: eşya, seviye, yetenek, sınıf ve uzmanlık</h1>
+<nav><a href="#b0">Kısa sonuç</a><a href="#b1">Nasıl ölçtüm</a><a href="#b2">1. Sınıf ve uzmanlık</a><a href="#b3">2. Seviye</a><a href="#b4">3. Eşya</a><a href="#b5">4. Yetenek ve nitelik puanı</a><a href="#b6">5. Etkinlikler ve oynanmış karakterler</a><a href="#b7">6. Önerilerim</a><a href="#b8">Bilmen gerekenler</a></nav>
+<p>28 Aralık 2026 gecesi toplam 899.000 savaş koşturdum. <b>Hiçbir testte evcil hayvan yok ve oyunda hiçbir ayarı değiştirmedim.</b> Sondaki öneriler senin kararını bekliyor.</p>
+<h2 id="b0">Kısa sonuç</h2>
+<ul>
+<li><b>1'e 1 dengesiz.</b> Sıradan eşyayla Zırh Yaran ve Ağu Ustası maçların %73'ünü, Boran Bilgesi yalnız %11'ini kazanıyor.</li>
+<li><b>Sınıflar bazı seviyelerde bir anda güçlenip çöküyor.</b> Alazcı Sv 62'de %28, Sv 63'te %92 kazanıyor. Nedeni oyundaki gizli çarpanlar; kapatınca bu büyük sıçramalar kayboluyor.</li>
+<li><b>Takımda tablo değişiyor.</b> 4'e 4'te Sur Bekçisi ve büyücüler öne çıkıyor. 1'e 1'in en güçlülerinden Zırh Yaran ise takımına en az yarayan.</li>
+<li><b>En çok takılar kazandırıyor.</b> Bütün takıları bir artı yükseltmek, silahı bir artı yükseltmekten yedi kat fazla fark yaratıyor.</li>
+<li><b>Sıradan silahlarda boşluklar var.</b> Hançer Sv 18'de bitiyor, asa Sv 18'den 43'e atlıyor.</li>
+<li><b>Bazı eşsiz parçalar sıradanlardan kötü.</b> Kekuri Yüzüğü, Sert Tırpan, Kahraman Asası ve Kül Dilimi Kılıç başta.</li>
+<li><b>Bir düzeltme:</b> Sana büyücülerin Yaman bölümlerde geride kaldığını yazmıştım. Asıl neden testte onlara hiç Can puanı verilmemesiymiş. Can verince Alazcı %44'ten %90'a, Boran %52'den %92'ye çıkıyor.</li>
+</ul>
+<h2 id="b1">Nasıl ölçtüm</h2>
+<p>Yapay karakterleri oyunun kendi savaş kurallarıyla dövüştürdüm. Sınıf karşılaştırmalarında iki tarafın eşya düzeyi eşitti:</p>
+<ul>
+<li><b>Sıradan eşya:</b> o seviyede giyilebilen en iyi normal silah ve zırh +7, takılar +2.</li>
+<li><b>Eşsiz eşya:</b> seviyesi düşük ama güçlü saydığın silahlar ve zırhlar +5, takılar +2.</li>
+</ul>
+<p>Eşya ve yetenek testlerinde ise karakterlere rastgele parça ve yetenek verdim, sonra hangisinin kazandırdığını hesapladım. 475 silah, zırh ve takının hepsi, ayrıca 142 yetenek denendi.</p>
+<div class="tk"><table><thead><tr><th>Ölçüm</th><th>Savaş</th></tr></thead><tbody>
+<tr><th scope="row">1'e 1, eşit eşya, Sv 10–65</th><td>62.720</td></tr>
+<tr><th scope="row">Yaratık, Çetin, Yaman, Kule</th><td>59.328</td></tr>
+<tr><th scope="row">4'e 4 (Anıt ve Sancak)</th><td>16.330</td></tr>
+<tr><th scope="row">Eşya ve artı</th><td>312.864</td></tr>
+<tr><th scope="row">Seviye farkı</th><td>12.000</td></tr>
+<tr><th scope="row">Yetenek, ağaç, nitelik puanı</th><td>305.760</td></tr>
+<tr><th scope="row">Gizli ayarlar kapalı</th><td>15.360</td></tr>
+<tr><th scope="row">Etkinlikler, eşit eşya</th><td>4.160</td></tr>
+<tr><th scope="row">64 oynanmış karakterin savaşları</th><td>110.630</td></tr>
+<tr><th scope="row"><b>Toplam</b></th><td><b>899.152</b></td></tr>
+</tbody></table></div>
+<p class="nt">Tablolarda % kazanma oranıdır, 1'e 1'de %50 tam denge demektir. "+10" yazan yerler, kazanma oranını 10 puan artırıyor demektir.</p>
+<h2 id="b2">1. Sınıf ve uzmanlık</h2>
+<h3>1'e 1, sıradan eşya</h3>
+<p>Sv 10'dan 65'e kadar her seviyede, herkes herkesle dövüştü.</p>
+<div class="tk"><table><thead><tr><th></th><th>Sv 10</th><th>11–20</th><th>21–30</th><th>31–40</th><th>41–50</th><th>51–59</th><th>60–65</th><th>Hepsi</th></tr></thead><tbody>
+<tr><th scope="row">Sur Bekçisi</th><td class="mv" style="--b:0.32">%66</td><td class="mv" style="--b:0.00">%50</td><td class="kr" style="--r:0.58">%21</td><td class="kr" style="--r:0.22">%39</td><td class="kr" style="--r:0.24">%38</td><td class="kr" style="--r:0.50">%25</td><td class="kr" style="--r:0.16">%42</td><td class="kr" style="--r:0.28">%36</td></tr>
+<tr><th scope="row">Zırh Yaran</th><td class="mv" style="--b:0.78">%89</td><td class="mv" style="--b:0.66">%83</td><td class="mv" style="--b:0.26">%63</td><td class="mv" style="--b:0.36">%68</td><td class="mv" style="--b:0.54">%77</td><td class="mv" style="--b:0.62">%81</td><td class="mv" style="--b:0.14">%57</td><td class="mv" style="--b:0.46">%73</td></tr>
+<tr><th scope="row">Ağu Ustası</th><td class="kr" style="--r:0.40">%30</td><td class="mv" style="--b:0.40">%70</td><td class="mv" style="--b:0.80">%90</td><td class="mv" style="--b:0.48">%74</td><td class="mv" style="--b:0.46">%73</td><td class="mv" style="--b:0.66">%83</td><td class="kr" style="--r:0.14">%43</td><td class="mv" style="--b:0.46">%73</td></tr>
+<tr><th scope="row">Keskin Nişancı</th><td class="kr" style="--r:0.80">%10</td><td class="kr" style="--r:0.54">%23</td><td class="mv" style="--b:0.52">%76</td><td class="mv" style="--b:0.62">%81</td><td class="mv" style="--b:0.54">%77</td><td class="mv" style="--b:0.62">%81</td><td class="mv" style="--b:0.26">%63</td><td class="mv" style="--b:0.32">%66</td></tr>
+<tr><th scope="row">Otacı</th><td class="mv" style="--b:0.74">%87</td><td class="mv" style="--b:0.50">%75</td><td class="mv" style="--b:0.22">%61</td><td class="kr" style="--r:0.14">%43</td><td class="mv" style="--b:0.14">%57</td><td class="mv" style="--b:0.00">%50</td><td class="kr" style="--r:0.20">%40</td><td class="mv" style="--b:0.12">%56</td></tr>
+<tr><th scope="row">Büyübozan</th><td class="kr" style="--r:0.06">%47</td><td class="kr" style="--r:0.36">%32</td><td class="kr" style="--r:0.50">%25</td><td class="kr" style="--r:0.30">%35</td><td class="kr" style="--r:0.50">%25</td><td class="kr" style="--r:0.22">%39</td><td class="mv" style="--b:0.48">%74</td><td class="kr" style="--r:0.28">%36</td></tr>
+<tr><th scope="row">Alazcı</th><td class="kr" style="--r:0.02">%49</td><td class="kr" style="--r:0.02">%49</td><td class="kr" style="--r:0.10">%45</td><td class="mv" style="--b:0.06">%53</td><td class="mv" style="--b:0.02">%51</td><td class="kr" style="--r:0.24">%38</td><td class="mv" style="--b:0.24">%62</td><td class="kr" style="--r:0.02">%49</td></tr>
+<tr><th scope="row">Boran Bilgesi</th><td class="kr" style="--r:0.58">%21</td><td class="kr" style="--r:0.64">%18</td><td class="kr" style="--r:0.60">%20</td><td class="kr" style="--r:0.86">%7</td><td class="kr" style="--r:0.96">%2</td><td class="kr" style="--r:0.96">%2</td><td class="kr" style="--r:0.64">%18</td><td class="kr" style="--r:0.78">%11</td></tr>
+</tbody></table></div>
+<ul>
+<li><b>Boran Bilgesi</b> Sv 41–59 arasında neredeyse hiç kazanamıyor: %2.</li>
+<li><b>Keskin Nişancı</b> Sv 20'ye kadar çok zayıf, sonra en güçlülerden biri.</li>
+<li><b>Büyübozan</b> Sv 60'a kadar zayıf, sonra birden en güçlü sınıf oluyor.</li>
+<li><b>Ağu Ustası</b> Sv 60'tan sonra ortalamanın altına düşüyor.</li>
+</ul>
+<h3>1'e 1, eşsiz eşya</h3>
+<div class="tk"><table><thead><tr><th></th><th>Sv 10</th><th>11–20</th><th>21–30</th><th>31–40</th><th>41–50</th><th>51–59</th><th>60–65</th><th>Hepsi</th></tr></thead><tbody>
+<tr><th scope="row">Sur Bekçisi</th><td class="mv" style="--b:0.82">%91</td><td class="mv" style="--b:0.68">%84</td><td class="mv" style="--b:0.34">%67</td><td class="mv" style="--b:0.04">%52</td><td class="mv" style="--b:0.08">%54</td><td class="mv" style="--b:0.16">%58</td><td class="mv" style="--b:0.24">%62</td><td class="mv" style="--b:0.26">%63</td></tr>
+<tr><th scope="row">Zırh Yaran</th><td class="kr" style="--r:0.10">%45</td><td class="kr" style="--r:0.10">%45</td><td class="kr" style="--r:0.20">%40</td><td class="mv" style="--b:0.68">%84</td><td class="mv" style="--b:0.68">%84</td><td class="mv" style="--b:0.74">%87</td><td class="mv" style="--b:0.60">%80</td><td class="mv" style="--b:0.36">%68</td></tr>
+<tr><th scope="row">Ağu Ustası</th><td class="kr" style="--r:0.66">%17</td><td class="mv" style="--b:0.10">%55</td><td class="mv" style="--b:0.34">%67</td><td class="mv" style="--b:0.22">%61</td><td class="mv" style="--b:0.12">%56</td><td class="mv" style="--b:0.34">%67</td><td class="kr" style="--r:0.12">%44</td><td class="mv" style="--b:0.16">%58</td></tr>
+<tr><th scope="row">Keskin Nişancı</th><td class="kr" style="--r:0.34">%33</td><td class="kr" style="--r:0.30">%35</td><td class="mv" style="--b:0.72">%86</td><td class="mv" style="--b:0.76">%88</td><td class="mv" style="--b:0.74">%87</td><td class="mv" style="--b:0.62">%81</td><td class="mv" style="--b:0.10">%55</td><td class="mv" style="--b:0.44">%72</td></tr>
+<tr><th scope="row">Otacı</th><td class="mv" style="--b:0.90">%95</td><td class="mv" style="--b:0.76">%88</td><td class="mv" style="--b:0.50">%75</td><td class="mv" style="--b:0.04">%52</td><td class="mv" style="--b:0.16">%58</td><td class="mv" style="--b:0.00">%50</td><td class="kr" style="--r:0.32">%34</td><td class="mv" style="--b:0.24">%62</td></tr>
+<tr><th scope="row">Büyübozan</th><td class="mv" style="--b:0.38">%69</td><td class="mv" style="--b:0.10">%55</td><td class="kr" style="--r:0.18">%41</td><td class="kr" style="--r:0.42">%29</td><td class="kr" style="--r:0.52">%24</td><td class="kr" style="--r:0.24">%38</td><td class="mv" style="--b:0.42">%71</td><td class="kr" style="--r:0.16">%42</td></tr>
+<tr><th scope="row">Alazcı</th><td class="kr" style="--r:0.36">%32</td><td class="kr" style="--r:0.54">%23</td><td class="kr" style="--r:0.68">%16</td><td class="kr" style="--r:0.36">%32</td><td class="kr" style="--r:0.26">%37</td><td class="kr" style="--r:0.70">%15</td><td class="kr" style="--r:0.14">%43</td><td class="kr" style="--r:0.46">%27</td></tr>
+<tr><th scope="row">Boran Bilgesi</th><td class="kr" style="--r:0.62">%19</td><td class="kr" style="--r:0.72">%14</td><td class="kr" style="--r:0.82">%9</td><td class="kr" style="--r:0.96">%2</td><td class="kr" style="--r:1.00">%0</td><td class="kr" style="--r:0.92">%4</td><td class="kr" style="--r:0.80">%10</td><td class="kr" style="--r:0.86">%7</td></tr>
+</tbody></table></div>
+<ul>
+<li><b>Eşsiz eşya en çok Sur Bekçisi'ne yarıyor:</b> %36'dan %63'e çıkıyor.</li>
+<li><b>En çok Alazcı kaybediyor:</b> %49'dan %27'ye düşüyor. Diğer sınıfların eşsizleri onunkilerden daha çok güç veriyor.</li>
+<li><b>Boran Bilgesi</b> burada da en sonda: %7.</li>
+</ul>
+<p><b>Sv 60–65'te kim kimi yeniyor (sıradan eşya)</b></p>
+<div class="tk"><table><thead><tr><th>Satırdaki kazanıyor</th><th>Sur</th><th>Yaran</th><th>Ağu</th><th>Nişancı</th><th>Otacı</th><th>Bozan</th><th>Alazcı</th><th>Boran</th></tr></thead><tbody>
+<tr><th scope="row">Sur</th><td>–</td><td class="kr" style="--r:0.40">%30</td><td class="mv" style="--b:0.06">%53</td><td class="kr" style="--r:0.44">%28</td><td class="kr" style="--r:0.10">%45</td><td class="kr" style="--r:0.56">%22</td><td class="kr" style="--r:0.34">%33</td><td class="mv" style="--b:0.70">%85</td></tr>
+<tr><th scope="row">Yaran</th><td class="mv" style="--b:0.40">%70</td><td>–</td><td class="mv" style="--b:0.18">%59</td><td class="kr" style="--r:0.10">%45</td><td class="mv" style="--b:0.44">%72</td><td class="kr" style="--r:0.40">%30</td><td class="mv" style="--b:0.00">%50</td><td class="mv" style="--b:0.40">%70</td></tr>
+<tr><th scope="row">Ağu</th><td class="kr" style="--r:0.06">%47</td><td class="kr" style="--r:0.18">%41</td><td>–</td><td class="kr" style="--r:0.12">%44</td><td class="kr" style="--r:0.10">%45</td><td class="kr" style="--r:0.64">%18</td><td class="kr" style="--r:0.34">%33</td><td class="mv" style="--b:0.48">%74</td></tr>
+<tr><th scope="row">Nişancı</th><td class="mv" style="--b:0.44">%72</td><td class="mv" style="--b:0.10">%55</td><td class="mv" style="--b:0.12">%56</td><td>–</td><td class="mv" style="--b:0.60">%80</td><td class="kr" style="--r:0.10">%45</td><td class="kr" style="--r:0.10">%45</td><td class="mv" style="--b:0.78">%89</td></tr>
+<tr><th scope="row">Otacı</th><td class="mv" style="--b:0.10">%55</td><td class="kr" style="--r:0.44">%28</td><td class="mv" style="--b:0.10">%55</td><td class="kr" style="--r:0.60">%20</td><td>–</td><td class="kr" style="--r:0.66">%17</td><td class="kr" style="--r:0.40">%30</td><td class="mv" style="--b:0.52">%76</td></tr>
+<tr><th scope="row">Bozan</th><td class="mv" style="--b:0.56">%78</td><td class="mv" style="--b:0.40">%70</td><td class="mv" style="--b:0.64">%82</td><td class="mv" style="--b:0.10">%55</td><td class="mv" style="--b:0.66">%83</td><td>–</td><td class="mv" style="--b:0.04">%52</td><td class="mv" style="--b:1.00">%100</td></tr>
+<tr><th scope="row">Alazcı</th><td class="mv" style="--b:0.34">%67</td><td class="mv" style="--b:0.00">%50</td><td class="mv" style="--b:0.34">%67</td><td class="mv" style="--b:0.10">%55</td><td class="mv" style="--b:0.40">%70</td><td class="kr" style="--r:0.04">%48</td><td>–</td><td class="mv" style="--b:0.62">%81</td></tr>
+<tr><th scope="row">Boran</th><td class="kr" style="--r:0.70">%15</td><td class="kr" style="--r:0.40">%30</td><td class="kr" style="--r:0.48">%26</td><td class="kr" style="--r:0.78">%11</td><td class="kr" style="--r:0.52">%24</td><td class="kr" style="--r:1.00">%0</td><td class="kr" style="--r:0.62">%19</td><td>–</td></tr>
+</tbody></table></div>
+<h3>4'e 4</h3>
+<p>Takımda en fazla bir Şifacı vardı. Tablo, o uzmanlıktan rakibinden fazla bulunduran takımın ne sıklıkla kazandığını gösteriyor.</p>
+<div class="tk"><table><thead><tr><th></th><th>Anıt, sıradan</th><th>Anıt, eşsiz</th><th>Sancak, sıradan</th><th>Sancak, eşsiz</th><th>Sv 65 Anıt</th><th>Sv 65 Sancak</th></tr></thead><tbody>
+<tr><th scope="row">Sur Bekçisi</th><td class="mv" style="--b:0.20">%60</td><td class="mv" style="--b:0.30">%65</td><td class="mv" style="--b:0.38">%69</td><td class="mv" style="--b:0.56">%78</td><td class="mv" style="--b:0.14">%57</td><td class="mv" style="--b:0.40">%70</td></tr>
+<tr><th scope="row">Zırh Yaran</th><td class="kr" style="--r:0.28">%36</td><td class="kr" style="--r:0.32">%34</td><td class="kr" style="--r:0.36">%32</td><td class="kr" style="--r:0.42">%29</td><td class="kr" style="--r:0.32">%34</td><td class="kr" style="--r:0.34">%33</td></tr>
+<tr><th scope="row">Ağu Ustası</th><td class="kr" style="--r:0.12">%44</td><td class="kr" style="--r:0.16">%42</td><td class="kr" style="--r:0.18">%41</td><td class="kr" style="--r:0.30">%35</td><td class="kr" style="--r:0.14">%43</td><td class="mv" style="--b:0.02">%51</td></tr>
+<tr><th scope="row">Keskin Nişancı</th><td class="mv" style="--b:0.04">%52</td><td class="mv" style="--b:0.06">%53</td><td class="mv" style="--b:0.06">%53</td><td class="mv" style="--b:0.16">%58</td><td class="mv" style="--b:0.00">%50</td><td class="kr" style="--r:0.26">%37</td></tr>
+<tr><th scope="row">Otacı</th><td class="kr" style="--r:0.10">%45</td><td class="kr" style="--r:0.14">%43</td><td class="kr" style="--r:0.10">%45</td><td class="kr" style="--r:0.16">%42</td><td class="kr" style="--r:0.12">%44</td><td class="kr" style="--r:0.22">%39</td></tr>
+<tr><th scope="row">Büyübozan</th><td class="mv" style="--b:0.02">%51</td><td class="mv" style="--b:0.02">%51</td><td class="mv" style="--b:0.06">%53</td><td class="mv" style="--b:0.08">%54</td><td class="mv" style="--b:0.00">%50</td><td class="mv" style="--b:0.28">%64</td></tr>
+<tr><th scope="row">Alazcı</th><td class="kr" style="--r:0.24">%38</td><td class="kr" style="--r:0.14">%43</td><td class="mv" style="--b:0.38">%69</td><td class="mv" style="--b:0.20">%60</td><td class="kr" style="--r:0.10">%45</td><td class="mv" style="--b:0.10">%55</td></tr>
+<tr><th scope="row">Boran Bilgesi</th><td class="mv" style="--b:0.50">%75</td><td class="mv" style="--b:0.40">%70</td><td class="kr" style="--r:0.24">%38</td><td class="kr" style="--r:0.14">%43</td><td class="mv" style="--b:0.46">%73</td><td class="mv" style="--b:0.00">%50</td></tr>
+</tbody></table></div>
+<ul>
+<li><b>Sur Bekçisi</b> iki savaşta da güçlü olan tek uzmanlık.</li>
+<li><b>Zırh Yaran</b> takımına en az yarayan. Ağu Ustası da ortalamanın altında.</li>
+<li><b>Boran Bilgesi</b> Anıt'ta açık ara birinci, Sancak'ta ortalamanın altında.</li>
+<li><b>Alazcı</b> tam tersi: Sancak'ta çok iyi, Anıt'ta zayıf.</li>
+</ul>
+<p>Sonra rastgele kurulmuş takımların savaşlarını, büyücü ve Şifacılara Can puanı verip tekrarladım (nedeni 4. bölümde):</p>
+<div class="tk"><table><thead><tr><th></th><th>Anıt: hazır puan</th><th>Anıt: düzeltilmiş</th><th>Sancak: hazır puan</th><th>Sancak: düzeltilmiş</th></tr></thead><tbody>
+<tr><th scope="row">Sur Bekçisi</th><td class="mv" style="--b:0.04">%52</td><td class="kr" style="--r:0.02">%49</td><td class="mv" style="--b:0.30">%65</td><td class="mv" style="--b:0.24">%62</td></tr>
+<tr><th scope="row">Zırh Yaran</th><td class="kr" style="--r:0.26">%37</td><td class="kr" style="--r:0.32">%34</td><td class="kr" style="--r:0.28">%36</td><td class="kr" style="--r:0.34">%33</td></tr>
+<tr><th scope="row">Ağu Ustası</th><td class="kr" style="--r:0.12">%44</td><td class="kr" style="--r:0.22">%39</td><td class="kr" style="--r:0.22">%39</td><td class="kr" style="--r:0.30">%35</td></tr>
+<tr><th scope="row">Keskin Nişancı</th><td class="kr" style="--r:0.02">%49</td><td class="kr" style="--r:0.02">%49</td><td class="mv" style="--b:0.00">%50</td><td class="kr" style="--r:0.10">%45</td></tr>
+<tr><th scope="row">Otacı</th><td class="kr" style="--r:0.10">%45</td><td class="kr" style="--r:0.08">%46</td><td class="kr" style="--r:0.06">%47</td><td class="kr" style="--r:0.12">%44</td></tr>
+<tr><th scope="row">Büyübozan</th><td class="kr" style="--r:0.06">%47</td><td class="kr" style="--r:0.04">%48</td><td class="kr" style="--r:0.02">%49</td><td class="kr" style="--r:0.04">%48</td></tr>
+<tr><th scope="row">Alazcı</th><td class="kr" style="--r:0.02">%49</td><td class="mv" style="--b:0.16">%58</td><td class="mv" style="--b:0.40">%70</td><td class="mv" style="--b:0.58">%79</td></tr>
+<tr><th scope="row">Boran Bilgesi</th><td class="mv" style="--b:0.54">%77</td><td class="mv" style="--b:0.54">%77</td><td class="kr" style="--r:0.10">%45</td><td class="mv" style="--b:0.12">%56</td></tr>
+</tbody></table></div>
+<ul>
+<li><b>Can verilince büyücüler takımda daha da öne çıkıyor.</b> Alazcı Sancak'ta %70'ten %79'a, Boran Bilgesi %45'ten %56'ya yükseliyor.</li>
+<li><b>Şifacılarda belirgin fark yok.</b></li>
+<li><b>Zırh Yaran</b> yine en sonda.</li>
+</ul>
+<h3>Yaratığa karşı</h3>
+<p>Sv 65 karakter, sıradan +7 eşyayla:</p>
+<div class="tk"><table><thead><tr><th></th><th>Çetin</th><th>Yaman</th><th>Kule 60</th><th>Kule 80</th><th>Kule 100</th></tr></thead><tbody>
+<tr><th scope="row">Sur Bekçisi</th><td class="mv" style="--b:1.00">%100</td><td class="mv" style="--b:0.84">%92</td><td class="mv" style="--b:0.24">%62</td><td class="kr" style="--r:0.88">%6</td><td class="kr" style="--r:1.00">%0</td></tr>
+<tr><th scope="row">Zırh Yaran</th><td class="mv" style="--b:1.00">%100</td><td class="mv" style="--b:1.00">%100</td><td class="mv" style="--b:1.00">%100</td><td class="kr" style="--r:0.12">%44</td><td class="kr" style="--r:0.96">%2</td></tr>
+<tr><th scope="row">Ağu Ustası</th><td class="mv" style="--b:1.00">%100</td><td class="mv" style="--b:1.00">%100</td><td class="mv" style="--b:1.00">%100</td><td class="mv" style="--b:0.66">%83</td><td class="kr" style="--r:0.16">%42</td></tr>
+<tr><th scope="row">Keskin Nişancı</th><td class="mv" style="--b:1.00">%100</td><td class="mv" style="--b:1.00">%100</td><td class="mv" style="--b:1.00">%100</td><td class="mv" style="--b:0.96">%98</td><td class="mv" style="--b:0.66">%83</td></tr>
+<tr><th scope="row">Otacı</th><td class="mv" style="--b:1.00">%100</td><td class="mv" style="--b:0.84">%92</td><td class="kr" style="--r:0.58">%21</td><td class="kr" style="--r:1.00">%0</td><td class="kr" style="--r:1.00">%0</td></tr>
+<tr><th scope="row">Büyübozan</th><td class="mv" style="--b:0.96">%98</td><td class="mv" style="--b:0.62">%81</td><td class="mv" style="--b:0.70">%85</td><td class="kr" style="--r:0.84">%8</td><td class="kr" style="--r:1.00">%0</td></tr>
+<tr><th scope="row">Alazcı</th><td class="mv" style="--b:0.62">%81</td><td class="kr" style="--r:0.12">%44</td><td class="kr" style="--r:0.84">%8</td><td class="kr" style="--r:1.00">%0</td><td class="kr" style="--r:1.00">%0</td></tr>
+<tr><th scope="row">Boran Bilgesi</th><td class="mv" style="--b:0.88">%94</td><td class="mv" style="--b:0.04">%52</td><td class="kr" style="--r:0.80">%10</td><td class="kr" style="--r:1.00">%0</td><td class="kr" style="--r:1.00">%0</td></tr>
+</tbody></table></div>
+<ul>
+<li><b>Çetin bölümler</b> herkes için kolay.</li>
+<li><b>Kule'nin 100. katını</b> sıradan eşyayla yalnız Keskin Nişancı ve bazen Ağu Ustası geçiyor.</li>
+<li><b>Eşsiz eşyayla hepsi kolaylaşıyor.</b> Kule 100 dahil her yer %98–100. Tek istisna Otacı, Kule 100'de %31.</li>
+<li><b>Alazcı ve Boran'ın Yaman'daki düşük sonucu</b> eksik Can puanından. 4. bölümde düzeltilmiş hâli var.</li>
+<li><b>Sv 10–60 arasında zorluk yok.</b> Sıradan +7 eşyayla 10 seviye yüksek yaratıklar bile neredeyse hep yenildi. Eşyalar +3'e düşünce iş zorlaşıyor: Otacı bu savaşların yaklaşık üçte birini kaybediyor. Zırh Yaran ise Sv 20'den sonra hemen hepsini kazanıyor.</li>
+</ul>
+<h3>Herkes en iyi kurulumunu kullanırsa</h3>
+<p>"Oyunun kurulumu kötü seçilmiş olabilir" diye her uzmanlığa daha iyi yetenek, ağaç ve puan aradım. Bulduklarımı ayrı savaşlarda sınadım:</p>
+<div class="tk"><table><thead><tr><th></th><th>İkisi de oyunun kurulumu</th><th>Yalnız kendisi en iyi yapı</th><th>İkisi de en iyi yapı</th><th>Yaratık: oyunun kurulumu</th><th>Yaratık: en iyi yapı</th></tr></thead><tbody>
+<tr><th scope="row">Sur Bekçisi</th><td class="kr" style="--r:0.24">%38</td><td class="mv" style="--b:0.00">%50</td><td class="kr" style="--r:0.30">%35</td><td class="mv" style="--b:0.80">%90</td><td class="mv" style="--b:0.90">%95</td></tr>
+<tr><th scope="row">Zırh Yaran</th><td class="mv" style="--b:0.38">%69</td><td class="mv" style="--b:0.64">%82</td><td class="mv" style="--b:0.48">%74</td><td class="mv" style="--b:0.92">%96</td><td class="mv" style="--b:0.96">%98</td></tr>
+<tr><th scope="row">Ağu Ustası</th><td class="mv" style="--b:0.44">%72</td><td class="mv" style="--b:0.54">%77</td><td class="mv" style="--b:0.42">%71</td><td class="mv" style="--b:0.98">%99</td><td class="mv" style="--b:1.00">%100</td></tr>
+<tr><th scope="row">Keskin Nişancı</th><td class="mv" style="--b:0.24">%62</td><td class="mv" style="--b:0.10">%55</td><td class="kr" style="--r:0.14">%43</td><td class="mv" style="--b:0.98">%99</td><td class="mv" style="--b:0.98">%99</td></tr>
+<tr><th scope="row">Otacı</th><td class="mv" style="--b:0.04">%52</td><td class="mv" style="--b:0.42">%71</td><td class="mv" style="--b:0.26">%63</td><td class="mv" style="--b:0.76">%88</td><td class="mv" style="--b:0.76">%88</td></tr>
+<tr><th scope="row">Büyübozan</th><td class="kr" style="--r:0.10">%45</td><td class="mv" style="--b:0.06">%53</td><td class="kr" style="--r:0.04">%48</td><td class="mv" style="--b:0.82">%91</td><td class="mv" style="--b:0.90">%95</td></tr>
+<tr><th scope="row">Alazcı</th><td class="mv" style="--b:0.02">%51</td><td class="mv" style="--b:0.10">%55</td><td class="kr" style="--r:0.02">%49</td><td class="mv" style="--b:0.74">%87</td><td class="mv" style="--b:0.80">%90</td></tr>
+<tr><th scope="row">Boran Bilgesi</th><td class="kr" style="--r:0.76">%12</td><td class="kr" style="--r:0.58">%21</td><td class="kr" style="--r:0.68">%16</td><td class="mv" style="--b:0.72">%86</td><td class="mv" style="--b:0.84">%92</td></tr>
+</tbody></table></div>
+<ul>
+<li><b>Uçlar yerinde kaldı.</b> Zırh Yaran ve Ağu Ustası yine en üstte, Boran Bilgesi yine en altta. Yani bu fark yetenek seçiminden gelmiyor.</li>
+<li><b>En çok Otacı ve Zırh Yaran kazandı.</b> Daha iyi kurulumla 19 ve 13 puan.</li>
+<li><b>Keskin Nişancı'da daha iyisini bulamadım.</b> Oyunun kendi kurulumu benimkinden iyi çıktı, bu yüzden üçüncü sütunda olduğundan zayıf görünüyor.</li>
+</ul>
+<h3>Gizli ayarlar kapalıyken</h3>
+<p>Oyunda sınıflara göre hasarı değiştiren gizli çarpanlar var. Onlar olmadan 1'e 1:</p>
+<div class="tk"><table><thead><tr><th></th><th>Bugün, sıradan</th><th>Çarpansız, sıradan</th><th>Bugün, eşsiz</th><th>Çarpansız, eşsiz</th></tr></thead><tbody>
+<tr><th scope="row">Sur Bekçisi</th><td class="kr" style="--r:0.34">%33</td><td class="kr" style="--r:0.34">%33</td><td class="mv" style="--b:0.22">%61</td><td class="mv" style="--b:0.02">%51</td></tr>
+<tr><th scope="row">Zırh Yaran</th><td class="mv" style="--b:0.46">%73</td><td class="mv" style="--b:0.56">%78</td><td class="mv" style="--b:0.38">%69</td><td class="mv" style="--b:0.34">%67</td></tr>
+<tr><th scope="row">Ağu Ustası</th><td class="mv" style="--b:0.46">%73</td><td class="mv" style="--b:0.00">%50</td><td class="mv" style="--b:0.16">%58</td><td class="kr" style="--r:0.12">%44</td></tr>
+<tr><th scope="row">Keskin Nişancı</th><td class="mv" style="--b:0.32">%66</td><td class="mv" style="--b:0.22">%61</td><td class="mv" style="--b:0.40">%70</td><td class="mv" style="--b:0.48">%74</td></tr>
+<tr><th scope="row">Otacı</th><td class="mv" style="--b:0.06">%53</td><td class="kr" style="--r:0.64">%18</td><td class="mv" style="--b:0.20">%60</td><td class="kr" style="--r:0.60">%20</td></tr>
+<tr><th scope="row">Büyübozan</th><td class="kr" style="--r:0.24">%38</td><td class="kr" style="--r:0.70">%15</td><td class="kr" style="--r:0.10">%45</td><td class="kr" style="--r:0.64">%18</td></tr>
+<tr><th scope="row">Alazcı</th><td class="mv" style="--b:0.02">%51</td><td class="mv" style="--b:0.80">%90</td><td class="kr" style="--r:0.42">%29</td><td class="mv" style="--b:0.58">%79</td></tr>
+<tr><th scope="row">Boran Bilgesi</th><td class="kr" style="--r:0.74">%13</td><td class="mv" style="--b:0.10">%55</td><td class="kr" style="--r:0.86">%7</td><td class="kr" style="--r:0.08">%46</td></tr>
+</tbody></table></div>
+<ul>
+<li><b>Çarpanlar Şifacıları ayakta tutuyor.</b> Onlar olmadan Otacı %18'e, Büyübozan %15'e düşüyor.</li>
+<li><b>Büyücüleri ise bastırıyor.</b> Çarpansız Alazcı %90, Boran %55 kazanıyor.</li>
+<li>Yani çarpanları tek başına kaldırmak çözüm değil; dengesizliğin yerini değiştiriyor.</li>
+</ul>
+<h2 id="b3">2. Seviye</h2>
+<div class="tk"><table><thead><tr><th>Kaç seviye üstte</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th></tr></thead><tbody>
+<tr><th scope="row">Kazanma</th><td class="mv" style="--b:0.14">%57</td><td class="mv" style="--b:0.22">%61</td><td class="mv" style="--b:0.34">%67</td><td class="mv" style="--b:0.42">%71</td><td class="mv" style="--b:0.48">%74</td><td class="mv" style="--b:0.60">%80</td><td class="mv" style="--b:0.66">%83</td><td class="mv" style="--b:0.68">%84</td></tr>
+</tbody></table></div>
+<ul>
+<li><b>Bir seviye üstünlük</b> kazanmayı %57'ye, beş seviye %74'e, sekiz seviye %84'e çıkarıyor.</li>
+<li>Düşük seviyelerde bir seviyenin değeri yüksek seviyelerin iki katı.</li>
+</ul>
+<h3>Ani sıçramalar</h3>
+<p>Her seviyeyi tek tek denediğimde bazı sınıfların bir seviyede birden değiştiğini gördüm. Aynı seviyeleri gizli çarpanlar kapalıyken de koştum:</p>
+<div class="tk"><table><thead><tr><th></th><th>Bugün: Sv 19</th><th>Sv 20</th><th>Sv 62</th><th>Sv 63</th><th>Çarpansız: Sv 19</th><th>Sv 20</th><th>Sv 62</th><th>Sv 63</th></tr></thead><tbody>
+<tr><th scope="row">Sur Bekçisi</th><td class="kr" style="--r:0.02">%49</td><td class="kr" style="--r:0.40">%30</td><td class="mv" style="--b:0.00">%50</td><td class="kr" style="--r:0.10">%45</td><td class="kr" style="--r:0.32">%34</td><td class="kr" style="--r:0.34">%33</td><td class="mv" style="--b:0.04">%52</td><td class="kr" style="--r:0.16">%42</td></tr>
+<tr><th scope="row">Zırh Yaran</th><td class="mv" style="--b:0.66">%83</td><td class="mv" style="--b:0.48">%74</td><td class="mv" style="--b:0.44">%72</td><td class="kr" style="--r:0.06">%47</td><td class="mv" style="--b:0.26">%63</td><td class="mv" style="--b:0.62">%81</td><td class="mv" style="--b:0.94">%97</td><td class="mv" style="--b:0.90">%95</td></tr>
+<tr><th scope="row">Ağu Ustası</th><td class="mv" style="--b:0.82">%91</td><td class="mv" style="--b:0.90">%95</td><td class="mv" style="--b:0.04">%52</td><td class="kr" style="--r:0.34">%33</td><td class="mv" style="--b:0.40">%70</td><td class="mv" style="--b:0.08">%54</td><td class="kr" style="--r:0.20">%40</td><td class="kr" style="--r:0.20">%40</td></tr>
+<tr><th scope="row">Keskin Nişancı</th><td class="kr" style="--r:0.40">%30</td><td class="mv" style="--b:0.52">%76</td><td class="mv" style="--b:0.76">%88</td><td class="kr" style="--r:0.28">%36</td><td class="mv" style="--b:0.38">%69</td><td class="mv" style="--b:0.24">%62</td><td class="mv" style="--b:0.36">%68</td><td class="mv" style="--b:0.36">%68</td></tr>
+<tr><th scope="row">Otacı</th><td class="mv" style="--b:0.54">%77</td><td class="kr" style="--r:0.22">%39</td><td class="kr" style="--r:0.26">%37</td><td class="kr" style="--r:0.02">%49</td><td class="kr" style="--r:0.90">%5</td><td class="kr" style="--r:0.86">%7</td><td class="kr" style="--r:0.76">%12</td><td class="kr" style="--r:0.50">%25</td></tr>
+<tr><th scope="row">Büyübozan</th><td class="kr" style="--r:0.42">%29</td><td class="kr" style="--r:0.90">%5</td><td class="mv" style="--b:0.30">%65</td><td class="mv" style="--b:0.62">%81</td><td class="kr" style="--r:0.80">%10</td><td class="kr" style="--r:0.82">%9</td><td class="kr" style="--r:0.86">%7</td><td class="kr" style="--r:0.86">%7</td></tr>
+<tr><th scope="row">Alazcı</th><td class="kr" style="--r:0.28">%36</td><td class="mv" style="--b:0.06">%53</td><td class="kr" style="--r:0.44">%28</td><td class="mv" style="--b:0.84">%92</td><td class="mv" style="--b:0.84">%92</td><td class="mv" style="--b:0.80">%90</td><td class="mv" style="--b:0.68">%84</td><td class="mv" style="--b:0.70">%85</td></tr>
+<tr><th scope="row">Boran Bilgesi</th><td class="kr" style="--r:0.90">%5</td><td class="kr" style="--r:0.46">%27</td><td class="kr" style="--r:0.84">%8</td><td class="kr" style="--r:0.66">%17</td><td class="mv" style="--b:0.14">%57</td><td class="mv" style="--b:0.26">%63</td><td class="kr" style="--r:0.22">%39</td><td class="kr" style="--r:0.24">%38</td></tr>
+</tbody></table></div>
+<ul>
+<li><b>Sv 20'de</b> Keskin Nişancı %30'dan %76'ya fırlıyor, Otacı %77'den %39'a düşüyor.</li>
+<li><b>Sv 63'te</b> Alazcı %28'den %92'ye çıkıyor, Keskin Nişancı %88'den %36'ya iniyor.</li>
+<li><b>Çarpanlar kapalıyken bu büyük sıçramalar yok.</b> Kalan en büyük fark 18 puan; bugün 64 puanı buluyor.</li>
+</ul>
+<h2 id="b4">3. Eşya</h2>
+<h3>Artılar ne kazandırıyor</h3>
+<div class="tk"><table><thead><tr><th>Bir artı kazandırıyor</th><th>Sv 16–36</th><th>Sv 46–65</th><th>Hepsi</th></tr></thead><tbody>
+<tr><th scope="row">Silah</th><td>+4,0 (±0,3)</td><td>+3,2 (±0,3)</td><td>+3,4 (±0,2)</td></tr>
+<tr><th scope="row">Zırhın beş parçası birden</th><td>+4,3 (±0,3)</td><td>+6,6 (±0,3)</td><td>+5,3 (±0,2)</td></tr>
+<tr><th scope="row">Takıların hepsi birden</th><td>+27,8 (±1,0)</td><td>+20,4 (±0,8)</td><td>+23,3 (±0,6)</td></tr>
+<tr><th scope="row">Kalkan</th><td>+1,5 (±0,4)</td><td>+1,5 (±0,4)</td><td>+1,4 (±0,3)</td></tr>
+<tr><th scope="row">Bir seviye</th><td>+12,5 (±0,4)</td><td>+6,3 (±0,4)</td><td>+9,4 (±0,3)</td></tr>
+</tbody></table></div>
+<ul>
+<li><b>Takılar en değerlisi,</b> ama en fazla +3 oluyorlar ve altı parça birden yükseliyor.</li>
+<li><b>+8 ve +9 silah gösterişli ama az kazandırıyor.</b> +7'den +9'a çıkmak yaklaşık bir seviye kadar güç veriyor. Közsüz denemede ikisinin üst üste tutma ihtimali binde bir.</li>
+<li><b>Zırhta +3, +6 ve +9 basamakları önemli.</b> Aradaki artılar az fark ettiriyor.</li>
+</ul>
+<div class="tk"><table><thead><tr><th>+1'e göre</th><th>+1</th><th>+2</th><th>+3</th><th>+4</th><th>+5</th><th>+6</th><th>+7</th><th>+8</th><th>+9</th></tr></thead><tbody>
+<tr><th scope="row">Silah</th><td>0</td><td>+2</td><td>+8</td><td>+11</td><td>+15</td><td>+16</td><td>+21</td><td>+25</td><td>+29</td></tr>
+<tr><th scope="row">Zırh takımı</th><td>0</td><td>+1</td><td>+14</td><td>+16</td><td>+16</td><td>+29</td><td>+30</td><td>+32</td><td>+46</td></tr>
+</tbody></table></div>
+<h3>Eşsiz parça ne kazandırıyor</h3>
+<p>Karakterin yalnız silahını eşsiz +5 yaptım, rakip sıradan +7'de kaldı. Kazanma oranı bu kadar değişti:</p>
+<div class="tk"><table><thead><tr><th></th><th>Sv 10–16</th><th>20–26</th><th>30–36</th><th>40–46</th><th>50–56</th><th>60–65</th></tr></thead><tbody>
+<tr><th scope="row">Sur Bekçisi</th><td>+38</td><td>+75</td><td>+54</td><td>+40</td><td>+52</td><td>+44</td></tr>
+<tr><th scope="row">Zırh Yaran</th><td>−6</td><td>−22</td><td>+29</td><td>+14</td><td>+12</td><td>+28</td></tr>
+<tr><th scope="row">Ağu Ustası</th><td>−15</td><td>−6</td><td>+12</td><td>+1</td><td>−1</td><td>+29</td></tr>
+<tr><th scope="row">Keskin Nişancı</th><td>+44</td><td>+18</td><td>+23</td><td>+10</td><td>+10</td><td>+17</td></tr>
+<tr><th scope="row">Otacı</th><td>+24</td><td>+38</td><td>+40</td><td>+34</td><td>+20</td><td>+27</td></tr>
+<tr><th scope="row">Büyübozan</th><td>+54</td><td>+51</td><td>+33</td><td>+29</td><td>+28</td><td>+17</td></tr>
+<tr><th scope="row">Alazcı</th><td>+5</td><td>+18</td><td>+13</td><td>+9</td><td>+12</td><td>+11</td></tr>
+<tr><th scope="row">Boran Bilgesi</th><td>+9</td><td>+17</td><td>−1</td><td>+1</td><td>+3</td><td>+4</td></tr>
+</tbody></table></div>
+<p>Aynısını yalnız takılarla yaptım:</p>
+<div class="tk"><table><thead><tr><th></th><th>Sv 10–16</th><th>20–26</th><th>30–36</th><th>40–46</th><th>50–56</th><th>60–65</th></tr></thead><tbody>
+<tr><th scope="row">Sur Bekçisi</th><td>+38</td><td>+73</td><td>+58</td><td>+54</td><td>+66</td><td>+55</td></tr>
+<tr><th scope="row">Zırh Yaran</th><td>+14</td><td>+35</td><td>+33</td><td>+31</td><td>+22</td><td>+41</td></tr>
+<tr><th scope="row">Ağu Ustası</th><td>+48</td><td>+10</td><td>+31</td><td>+31</td><td>+19</td><td>+47</td></tr>
+<tr><th scope="row">Keskin Nişancı</th><td>+83</td><td>+28</td><td>+30</td><td>+23</td><td>+23</td><td>+32</td></tr>
+<tr><th scope="row">Otacı</th><td>+25</td><td>+44</td><td>+52</td><td>+40</td><td>+43</td><td>+53</td></tr>
+<tr><th scope="row">Büyübozan</th><td>+61</td><td>+68</td><td>+62</td><td>+49</td><td>+53</td><td>+32</td></tr>
+<tr><th scope="row">Alazcı</th><td>+53</td><td>+54</td><td>+53</td><td>+49</td><td>+58</td><td>+47</td></tr>
+<tr><th scope="row">Boran Bilgesi</th><td>+79</td><td>+68</td><td>+77</td><td>+52</td><td>+55</td><td>+62</td></tr>
+</tbody></table></div>
+<ul>
+<li><b>Eşsiz silah en çok Sur Bekçisi'ne,</b> en az Boran Bilgesi'ne yarıyor.</li>
+<li><b>Zırh Yaran ve Ağu Ustası'nın Sv 30'dan önce iyi eşsiz silahı yok.</b> O seviyelerde sıradan silahları daha iyi.</li>
+<li><b>Eşsiz takı</b> her sınıfta ve her seviyede güçlü. Bunu böyle istediğini biliyorum.</li>
+</ul>
+<h3>Hangi silah iyi, hangisi kötü</h3>
+<p>Etki, o seviye aralığında giyilebilen silahların ortalamasına göredir.</p>
+<p><b>Sv 16–36</b></p>
+<div class="tk"><table class="mt"><thead><tr><th></th><th>En iyi eşsizler</th><th>En iyi sıradanlar</th><th>Zayıf kalan eşsizler</th></tr></thead><tbody>
+<tr><th scope="row">Sur Bekçisi</th><td>Satır Balta (+76), Eğri Pala (+75), Sancak Palası (+63), Başbuğ Topuzu (+61)</td><td>Kanatlı Mızrak (+15), Çift Yüz Balta (+13)</td><td>Kül Dilimi Kılıç (−20)</td></tr>
+<tr><th scope="row">Zırh Yaran</th><td>Yalman Balta (+86), Ocak Yaran Gürz (+86), Örs Darbesi (+77), Serap Tığı (+75)</td><td>Ağır Çekiç (+24), Üç Dişli Mızrak (+23)</td><td>Çamuryaran Balta (−6)</td></tr>
+<tr><th scope="row">Ağu Ustası</th><td>Ayaz Siperi (+32), Av Bıçağı (+31), Karakanat Hançer (+17)</td><td>İnce Hançer (+13), Gölge Hançeri (+10)</td><td>Kıymık Hançer (−37), Kahraman Bıçağı (−8)</td></tr>
+<tr><th scope="row">Keskin Nişancı</th><td>Bileşik Yay (+56), Kabuk Yayı (+35), Boynuz Yay (+33), Boynuz Arbalet (+1)</td><td>Arbalet (0), Hafif Arbalet (−11)</td><td>Çelik Arbalet (−15), Tolun Yayı (−3)</td></tr>
+<tr><th scope="row">Otacı</th><td>Kam Tokmağı (+46), Ak Yemin Asası (+45), Gök Kurt Çekici (+43), Güneş Asası (+13)</td><td>Hacı Asası (−1), Dikenli Gürz (−5)</td><td>Sert Tırpan (−23)</td></tr>
+<tr><th scope="row">Büyübozan</th><td>Gök Kurt Çekici (+47), Kam Tokmağı (+32), Ak Yemin Asası (+31), Mabet Asası (+24)</td><td>Demir Yıldız (−2), Hacı Asası (−5)</td><td>Sert Tırpan (−20)</td></tr>
+<tr><th scope="row">Alazcı</th><td>Fırtına Asası (+34), Kor Kertenkele (+28), Öz Asası (+14), Kızıl Ocak Asası (+8)</td><td>Meşe Asa (+8), Simya Asası (−9)</td><td>Kahraman Asası (−18), Buzul Taç Asası (−12)</td></tr>
+<tr><th scope="row">Boran Bilgesi</th><td>Fırtına Asası (+28), Öz Asası (+17), Kor Kertenkele (+6), Yalvaç Kurt Asası (+3)</td><td>Meşe Asa (+2), Simya Asası (−8)</td><td>Kahraman Asası (−16), Buzul Taç Asası (−6)</td></tr>
+</tbody></table></div>
+<p><b>Sv 46–65</b></p>
+<div class="tk"><table class="mt"><thead><tr><th></th><th>En iyi eşsizler</th><th>En iyi sıradanlar</th><th>Zayıf kalan eşsizler</th></tr></thead><tbody>
+<tr><th scope="row">Sur Bekçisi</th><td>Gökyaran Kılıç (+62), Partizan Mızrak (+49), Vahran Mızrağı (+45), Başbuğ Topuzu (+42)</td><td>Kanatlı Mızrak (−2), Dilimli Topuz (−3)</td><td>Kül Dilimi Kılıç (−27)</td></tr>
+<tr><th scope="row">Zırh Yaran</th><td>Çığ Baltası (+49), Yalman Balta (+44), Karanlık Tırpan (+39), Ocak Yaran Gürz (+34)</td><td>Kemik Balta (+10), Üç Dişli Mızrak (+7)</td><td>Çamuryaran Balta (−24), Dev Örs Çekici (−6)</td></tr>
+<tr><th scope="row">Ağu Ustası</th><td>Serap Hançeri (+22), Çapulcu Dişi (+20), Av Bıçağı (+18), Eğri Hançer (+17)</td><td>Gölge Hançeri (+5), İnce Hançer (−2)</td><td>Kıymık Hançer (−51), Kahraman Bıçağı (−8)</td></tr>
+<tr><th scope="row">Keskin Nişancı</th><td>Kabuk Yayı (+34), Boynuz Yay (+29), Kartal Arbaleti (+19), Çelik Yay (+18)</td><td>Arbalet (−8), Kamış Yay (−9)</td><td>–</td></tr>
+<tr><th scope="row">Otacı</th><td>Gök Kurt Çekici (+26), Kam Tokmağı (+23), Bozkurt Çekici (+20), Ak Yemin Asası (+9)</td><td>Kemik Ezen Topuz (−5), Demir Yıldız (−6)</td><td>Sert Tırpan (−14), Güneş Asası (0)</td></tr>
+<tr><th scope="row">Büyübozan</th><td>Gök Kurt Çekici (+23), Bozkurt Çekici (+21), Kam Tokmağı (+17), Ak Yemin Asası (+13)</td><td>Kemik Ezen Topuz (−5), Dikenli Gürz (−9)</td><td>Sert Tırpan (−11), Sarsan Topuz (−1)</td></tr>
+<tr><th scope="row">Alazcı</th><td>İksir Rün Asası (+17), Kor Kertenkele (+16), Kor Asası (+14), Fırtına Asası (+13)</td><td>Meşe Asa (+3), Vaha Asası (0)</td><td>Kahraman Asası (−14), Yalvaç Kurt Asası (−12)</td></tr>
+<tr><th scope="row">Boran Bilgesi</th><td>Fırtına Asası (+15), Kızıl Ocak Asası (+11), Öz Asası (+7), Kor Kertenkele (+6)</td><td>Meşe Asa (+6), Vaha Asası (+4)</td><td>Kahraman Asası (−12), Buzul Taç Asası (−5)</td></tr>
+</tbody></table></div>
+<ul>
+<li><b>Düşük seviyeli bazı eşsizler oyun sonuna kadar en iyilerde kalıyor:</b> Boynuz Yay ve Fırtına Asası, ikisi de Sv 15.</li>
+<li><b>Zayıf kalanlar:</b> Sert Tırpan, Kahraman Asası, Kül Dilimi Kılıç, Çamuryaran Balta, Kahraman Bıçağı ve Çelik Arbalet. Benzer seviyedeki sıradan silahlardan kötüler.</li>
+<li><b>Kıymık Hançer</b> en zayıf eşsiz. Olduğu gibi kalmasını istemiştin, bunu yalnız bilgi olarak yazıyorum.</li>
+</ul>
+<h3>Kalkan</h3>
+<div class="tk"><table class="mt"><thead><tr><th></th><th>En iyiler</th><th>En zayıflar</th></tr></thead><tbody>
+<tr><th scope="row">Sur Bekçisi</th><td>Kabuk Siper (+25), Sancak Muhafızı (+14), Beyler Siperi (+13)</td><td>Ahşap Kalkan (−34), Yüzbaşı Muhafız Kalkanı (−31), Yuvarlak Kalkan (−22)</td></tr>
+<tr><th scope="row">Otacı</th><td>Kabuk Siper (+37), Sancak Muhafızı (+36), Beyler Siperi (+32)</td><td>Ahşap Kalkan (−25), Yüzbaşı Muhafız Kalkanı (−19), Küçük Kalkan (−18)</td></tr>
+<tr><th scope="row">Büyübozan</th><td>Kabuk Siper (+42), Sancak Muhafızı (+32), Beyler Siperi (+26)</td><td>Ahşap Kalkan (−23), Yüzbaşı Muhafız Kalkanı (−21), Küçük Kalkan (−14)</td></tr>
+</tbody></table></div>
+<p><b>Kabuk Siper Sv 3'te takılabiliyor ve Sv 65'e kadar en iyi kalkan.</b> Sv 41'lik Sancak Muhafızı'nı bile geçiyor. Yüzbaşı Muhafız Kalkanı ise en zayıf sıradanlar kadar kötü.</p>
+<h3>Takılar</h3>
+<p><b>En iyi eşsiz takılar</b></p>
+<div class="tk"><table class="mt"><thead><tr><th></th><th>Savaşçı ve Suikastçı</th><th>Büyücü</th><th>Şifacı</th></tr></thead><tbody>
+<tr><th scope="row">Kolye</th><td>Element Kolyesi (+30), Savaşçı Kolyesi (+26), Demir Kolye (+26), Taurus Kolyesi (+25)</td><td>Element Kolyesi (+26), Draki Kolyesi (Büyü) (+25), Draki Kolyesi (Çeviklik) (+18), Taurus Kolyesi (+18)</td><td>Element Kolyesi (+23), Draki Kolyesi (Güç) (+22), Demir Kolye (+22), Draki Kolyesi (Büyü) (+21)</td></tr>
+<tr><th scope="row">Kemer</th><td>Cam Kemer (+22), Işıklı Yaşam Kemeri (+16), Adalet Kemeri (+16), Demir Kemer (+14)</td><td>Cam Kemer (+24), Demir Kemer (+20), Pontus Kemeri (+17), İskelet Kemer (+10)</td><td>Cam Kemer (+31), Demir Kemer (+15), Kurukafa Dizisi (+15), Pontus Kemeri (+12)</td></tr>
+<tr><th scope="row">Küpe</th><td>Lillime Küpesi (+21), Ölü Kral Küpesi (+19), Rahip Küpesi (+15), Kokatris Küpesi (+12)</td><td>Ölü Kral Küpesi (+20), Lillime Küpesi (+17), Akik Küpe (+15), Gizli Gümüş Küpe (+12)</td><td>Lillime Küpesi (+21), Rahip Küpesi (+16), Ölü Kral Küpesi (+13), Minotor Küpesi (+12)</td></tr>
+<tr><th scope="row">Yüzük</th><td>Felankor Yüzüğü (+37), Yaşam Yüzüğü (+25), Cesaret Yüzüğü (+12), Büyü Yüzüğü (+9)</td><td>Felankor Yüzüğü (+34), Alev Yüzüğü (+18), Büyü Yüzüğü (+16), Imir Yüzüğü (+14)</td><td>Felankor Yüzüğü (+33), Cesaret Yüzüğü (+18), Yaşam Yüzüğü (+8), Alev Yüzüğü (+8)</td></tr>
+</tbody></table></div>
+<p><b>Beklenenden zayıf kalan eşsiz takılar</b></p>
+<div class="tk"><table class="mt"><thead><tr><th></th><th>Savaşçı ve Suikastçı</th><th>Büyücü</th><th>Şifacı</th></tr></thead><tbody>
+<tr><th scope="row">Kolye</th><td>Lupus Kolyesi (−5), Lycaon Kolyesi (−3), Güç Tılsımı (0)</td><td>Çeviklik Tılsımı (−14), Rahip Kolyesi (−5), Güç Tılsımı (−4)</td><td>Çeviklik Tılsımı (−11), Lobo Kolyesi (−2), Lycaon Kolyesi (−2)</td></tr>
+<tr><th scope="row">Kemer</th><td>–</td><td>Elf Kemeri (−1), Adalet Kemeri (+2)</td><td>Elf Kemeri (−4), Adalet Kemeri (0)</td></tr>
+<tr><th scope="row">Küpe</th><td>Opal Küpe (+2)</td><td>Opal Küpe (−3)</td><td>Suikastçı Küpesi (+1), Elf Metali Küpe (+2)</td></tr>
+<tr><th scope="row">Yüzük</th><td>Kekuri Yüzüğü (−10), Imir Yüzüğü (+3), Alev Yüzüğü (+3)</td><td>Kekuri Yüzüğü (−13)</td><td>Kekuri Yüzüğü (−11), Imir Yüzüğü (−1), Büyü Yüzüğü (+3)</td></tr>
+</tbody></table></div>
+<ul>
+<li><b>Felankor Yüzüğü</b> herkes için en iyi yüzük, <b>Cam Kemer</b> en iyi kemer.</li>
+<li><b>Kekuri Yüzüğü</b> sıradan yüzüklerden bile kötü.</li>
+<li><b>Lupus ve Lycaon Kolyesi, Elf Kemeri ve Opal Küpe</b> eşsiz olmalarına rağmen sıradan takı düzeyinde.</li>
+</ul>
+<p><b>Zayıf takılar</b></p>
+<p>İstediğin %30, %40 ve %60 gücündeki takıların ortalaması:</p>
+<div class="tk"><table><thead><tr><th></th><th>Sıradan</th><th>%30’luk</th><th>%40’lık</th><th>%60’lık</th><th>Eşsiz</th></tr></thead><tbody>
+<tr><th scope="row">Kolye</th><td>−5</td><td>−11</td><td>−5</td><td>−2</td><td>+10</td></tr>
+<tr><th scope="row">Kemer</th><td>−6</td><td>−8</td><td>−6</td><td>−1</td><td>+12</td></tr>
+<tr><th scope="row">Küpe</th><td>−6</td><td>−5</td><td>−2</td><td>+1</td><td>+11</td></tr>
+<tr><th scope="row">Yüzük</th><td>−5</td><td>−11</td><td>−8</td><td>−2</td><td>+11</td></tr>
+</tbody></table></div>
+<ul>
+<li><b>%60'lıklar</b> sıradan takılardan biraz iyi.</li>
+<li><b>%40'lıklar</b> sıradanlarla yaklaşık aynı.</li>
+<li><b>%30'luklar</b> kolye ve yüzükte sıradanlardan belirgin zayıf.</li>
+<li>Bunları Sv 16'dan başlayarak denedim. Asıl kullanılacakları daha düşük seviyelere bakmadım.</li>
+</ul>
+<h3>Zırh takımları</h3>
+<div class="tk"><table><thead><tr><th>Kazanmaya etkisi</th><th>1. (Sv 1+)</th><th>2.</th><th>3.</th><th>4.</th><th>5.</th><th>6. (en üst)</th><th>Eşsiz 7. set</th><th>Eşsiz 8. set</th></tr></thead><tbody>
+<tr><th scope="row">Savaşçı, Sv 16–36</th><td>−20</td><td>−8</td><td>+8</td><td>+20</td><td>–</td><td>–</td><td>–</td><td>–</td></tr>
+<tr><th scope="row">Savaşçı, Sv 46–65</th><td>–</td><td>–</td><td>–</td><td>−29</td><td>−3</td><td>−5</td><td>+17</td><td>+30</td></tr>
+<tr><th scope="row">Suikastçı, Sv 16–36</th><td>−30</td><td>−6</td><td>+8</td><td>+26</td><td>–</td><td>–</td><td>–</td><td>–</td></tr>
+<tr><th scope="row">Suikastçı, Sv 46–65</th><td>–</td><td>–</td><td>–</td><td>−25</td><td>−15</td><td>+3</td><td>+22</td><td>+37</td></tr>
+<tr><th scope="row">Şifacı, Sv 16–36</th><td>−24</td><td>−9</td><td>+11</td><td>+21</td><td>–</td><td>–</td><td>–</td><td>–</td></tr>
+<tr><th scope="row">Şifacı, Sv 46–65</th><td>–</td><td>–</td><td>–</td><td>−27</td><td>−9</td><td>−1</td><td>+14</td><td>+46</td></tr>
+<tr><th scope="row">Büyücü, Sv 16–36</th><td>−26</td><td>−5</td><td>+4</td><td>+28</td><td>–</td><td>–</td><td>–</td><td>–</td></tr>
+<tr><th scope="row">Büyücü, Sv 46–65</th><td>–</td><td>–</td><td>–</td><td>−26</td><td>−17</td><td>0</td><td>+25</td><td>+47</td></tr>
+</tbody></table></div>
+<p>Eşsiz +5 zırhın, sıradan +7 zırha göre kazandırdığı:</p>
+<div class="tk"><table><thead><tr><th></th><th>Sv 10–16</th><th>20–26</th><th>30–36</th><th>40–46</th><th>50–56</th><th>60–65</th></tr></thead><tbody>
+<tr><th scope="row">Sur Bekçisi</th><td>0</td><td>0</td><td>0</td><td>0</td><td>+13</td><td>+36</td></tr>
+<tr><th scope="row">Zırh Yaran</th><td>0</td><td>0</td><td>0</td><td>0</td><td>+3</td><td>+33</td></tr>
+<tr><th scope="row">Ağu Ustası</th><td>0</td><td>0</td><td>0</td><td>0</td><td>+3</td><td>+33</td></tr>
+<tr><th scope="row">Keskin Nişancı</th><td>0</td><td>0</td><td>0</td><td>0</td><td>+5</td><td>+24</td></tr>
+<tr><th scope="row">Otacı</th><td>0</td><td>0</td><td>0</td><td>0</td><td>+7</td><td>+32</td></tr>
+<tr><th scope="row">Büyübozan</th><td>0</td><td>0</td><td>0</td><td>0</td><td>+8</td><td>+20</td></tr>
+<tr><th scope="row">Alazcı</th><td>0</td><td>0</td><td>0</td><td>0</td><td>+7</td><td>+30</td></tr>
+<tr><th scope="row">Boran Bilgesi</th><td>0</td><td>0</td><td>0</td><td>0</td><td>+2</td><td>+29</td></tr>
+</tbody></table></div>
+<ul>
+<li><b>Her yeni takım öncekinden güçlü.</b> Tek istisna savaşçının 6. takımı; 5.'den daha iyi çıkmadı.</li>
+<li><b>Eşsiz zırh asıl farkı oyun sonunda yaratıyor.</b> Eşsiz +5 zırh, sıradan +7'ye karşı Sv 56'da 17, Sv 60'tan sonra yaklaşık 30 puan kazandırıyor.</li>
+</ul>
+<h3>Eksik basamaklar</h3>
+<p>Bir sınıfın uzun süre yeni sıradan silah bulamadığı yerler:</p>
+<div class="tk"><table><thead><tr><th>Silah</th><th>Sıradan basamaklar (Sv)</th><th>Boşluk</th></tr></thead><tbody>
+<tr><th scope="row">Hançer</th><td>1, 10, 18</td><td>18'den sonra hiç yok</td></tr>
+<tr><th scope="row">Asa (büyücü)</th><td>1, 4, 8, 11, 18, 43</td><td>18–43 arası</td></tr>
+<tr><th scope="row">Şifacı silahları</th><td>1, 3, 8, 12, 24, 29, 45</td><td>29–45 arası, 45'ten sonra yok</td></tr>
+<tr><th scope="row">Yay ve arbalet</th><td>1, 5, 8, 18, 21, 29, 44</td><td>29–44 arası</td></tr>
+</tbody></table></div>
+<p>Ayrıca Sv 1'lik Meşe Asa, oyun sonunda Sv 43'lük Vaha Asası kadar iyi.</p>
+<h2 id="b5">4. Yetenek ve nitelik puanı</h2>
+<h3>Yetenekler, 1'e 1</h3>
+<p>Karakterlere rastgele yetenekler verip hangisinin kazandırdığına baktım.</p>
+<div class="tk"><table class="mt"><thead><tr><th></th><th>En çok kazandıranlar</th><th>En çok kaybettirenler</th></tr></thead><tbody>
+<tr><th scope="row">Sur Bekçisi</th><td>Taşkın Öfke (+15), Shock (+15), Wink (+3)</td><td>Provoke (−11), Taş Duruş (−7), Güç Toplama (−5), Binding (−4)</td></tr>
+<tr><th scope="row">Zırh Yaran</th><td>Kırpma (+11), Taşkın Öfke (+10), Yarma (+9), Shock (+8)</td><td>Güç Toplama (−9), Güçlenme (−9), Vuruş (−8), Pain Killer (−7)</td></tr>
+<tr><th scope="row">Ağu Ustası</th><td>Ölümcül Saplama (+36), Delip Geçme (+18), Thrust (+16), Cut (+16)</td><td>Kurt Gözü (−24), Arınma (−14), Korunma 2 (−13), Saklanma (−13)</td></tr>
+<tr><th scope="row">Keskin Nişancı</th><td>Engerek Oku (+39), Fire Arrow (+24), Shadow Shot (+16), Zehirli Ok (+15)</td><td>Kurt Gözü (−32), Arınma (−15), Korunma 2 (−13), Kurt Gücü (−11)</td></tr>
+<tr><th scope="row">Otacı</th><td>Ölümsüz Mühür (+6), Complete Heal (+6), Collision (+5)</td><td>Restore (−6), Greater Heal (−3), Demir Kalkan (−3)</td></tr>
+<tr><th scope="row">Büyübozan</th><td>Helis (+23), Complete Heal (+19), Collision (+9), Group Complete Heal (+8)</td><td>Restore (−9), Sleep (−9), Atak Kır (−9), Zihin Bulandırma (−8)</td></tr>
+<tr><th scope="row">Alazcı</th><td>Ateş Duvarı (+38), Fire Impact (+20), Göktaşı Düşüşü (+18), Ice Comet (+13)</td><td>Solid (−14), Hell Fire (−10), Ateş Direnci II (−9), Glacier Nova (−9)</td></tr>
+<tr><th scope="row">Boran Bilgesi</th><td>Ice Comet (+19), Yıldırım Çarpması (+15), Ice Arrow (+12), Lightning Bolt (+12)</td><td>Solid (−12), Shock (−7), Lightning (−7), Chill (−7)</td></tr>
+</tbody></table></div>
+<h3>Yetenekler, yaratığa karşı</h3>
+<div class="tk"><table class="mt"><thead><tr><th></th><th>En çok kazandıranlar</th><th>En çok kaybettirenler</th></tr></thead><tbody>
+<tr><th scope="row">Sur Bekçisi</th><td>Sacrifice (+20)</td><td>Binding (−4)</td></tr>
+<tr><th scope="row">Zırh Yaran</th><td>Taşkın Öfke (+6)</td><td>Güç Toplama (−4), Güçlenme (−3)</td></tr>
+<tr><th scope="row">Ağu Ustası</th><td>Vampiric Touch (+11), Minor Healing (+11), Ölümcül Saplama (+7), Blood Drain (+7)</td><td>Kurt Gözü (−8), Gölge Pusu (−5), Arınma (−5)</td></tr>
+<tr><th scope="row">Keskin Nişancı</th><td>Engerek Oku (+12), Minor Healing (+11), Patlayıcı Ok (+10)</td><td>Kurt Gözü (−8), Arınma (−7), Korunma 2 (−4)</td></tr>
+<tr><th scope="row">Otacı</th><td>Ölümsüz Mühür (+19), Complete Heal (+15), Group Complete Heal (+14), Group Heal (+5)</td><td>Superioris (−8), Resist (−6), Steel Skin (−6)</td></tr>
+<tr><th scope="row">Büyübozan</th><td>Group Complete Heal (+20), Complete Heal (+19), Group Heal (+4)</td><td>Can Sömürüsü (−7), Toplu Zırh Kır (−7), Sleep (−7)</td></tr>
+<tr><th scope="row">Alazcı</th><td>Göktaşı Düşüşü (+7), Glacier Nova (+5)</td><td>belirgin yok</td></tr>
+<tr><th scope="row">Boran Bilgesi</th><td>Zincir Yıldırım (+9), Yıldırım Halkası (+6), Glacier Nova (+5)</td><td>belirgin yok</td></tr>
+</tbody></table></div>
+<ul>
+<li><b>Kurt Gözü</b> iki sınıfta da en çok kaybettiren yetenek. Yalnız görünmez düşmana karşı işe yarıyor, geri kalan savaşlarda bir yuva harcıyor.</li>
+<li><b>Tek yetenek çok şey belirliyor:</b> Engerek Oku, Ateş Duvarı ve Ölümcül Saplama tek başına 35 puandan fazla kazandırıyor. Bunları almayan karakter çok geride kalıyor.</li>
+<li><b>Arınma, Saklanma, Restore ve Solid</b> gibi koruma ve yardım yetenekleri 1'e 1'de zarar ettiriyor. Takımda işe yarayabilirler.</li>
+<li><b>Yaratığa karşı</b> yetenek seçimi az fark ettiriyor. En değerliler can yenileyenler.</li>
+</ul>
+<h3>Nitelik puanları</h3>
+<div class="tk"><table><thead><tr><th></th><th>Yaman: hazır puan</th><th>Can verilince</th><th>Kule 60: hazır puan</th><th>Can verilince</th><th>Kule 80: hazır puan</th><th>Can verilince</th></tr></thead><tbody>
+<tr><th scope="row">Otacı</th><td class="mv" style="--b:0.84">%92</td><td class="mv" style="--b:1.00">%100</td><td class="kr" style="--r:0.58">%21</td><td class="mv" style="--b:0.38">%69</td><td class="kr" style="--r:1.00">%0</td><td class="kr" style="--r:0.88">%6</td></tr>
+<tr><th scope="row">Büyübozan</th><td class="mv" style="--b:0.62">%81</td><td class="mv" style="--b:0.84">%92</td><td class="mv" style="--b:0.70">%85</td><td class="mv" style="--b:0.96">%98</td><td class="kr" style="--r:0.84">%8</td><td class="kr" style="--r:0.34">%33</td></tr>
+<tr><th scope="row">Alazcı</th><td class="kr" style="--r:0.12">%44</td><td class="mv" style="--b:0.80">%90</td><td class="kr" style="--r:0.84">%8</td><td class="mv" style="--b:0.30">%65</td><td class="kr" style="--r:1.00">%0</td><td class="kr" style="--r:0.96">%2</td></tr>
+<tr><th scope="row">Boran Bilgesi</th><td class="mv" style="--b:0.04">%52</td><td class="mv" style="--b:0.84">%92</td><td class="kr" style="--r:0.80">%10</td><td class="mv" style="--b:0.42">%71</td><td class="kr" style="--r:1.00">%0</td><td class="kr" style="--r:1.00">%0</td></tr>
+</tbody></table></div>
+<ul>
+<li><b>Büyücüye Can şart.</b> Hazır kurulum büyücünün bütün puanını Büyü ve Zekâ'ya veriyor. Üçte birini Can'a verince Yaman'da kazanma iki katına yakın artıyor.</li>
+<li><b>Kule'nin 80. katı yine zor.</b> Can verince de büyücüler ve Otacı sıradan eşyayla orayı geçemiyor. Bu zayıflık gerçek.</li>
+<li><b>Puanı oyuncu kendi dağıtıyor,</b> yani oyuncular bundan doğrudan etkilenmiyor. Ama oyundaki yapay büyücü rakipler ve takım arkadaşları bu yüzden gereğinden dayanıksız.</li>
+<li>1'e 1 sonuçları değişmiyor, çünkü orada oyun büyücülere zaten bol Can veriyor.</li>
+</ul>
+<h2 id="b6">5. Etkinlikler ve oynanmış karakterler</h2>
+<ul>
+<li><b>Eşit eşyayla etkinlikler fazla kolay.</b> Akın, Yarık, Mühür, Avcı Seferi ve Kristal Nöbeti savaşlarında kazanma neredeyse her sınıfta %100.</li>
+<li><b>64 karakteri Sv 1'den 65'e oynattım.</b> Hepsi 19–21. günde 65 oldu ve hiçbiri oyundan bedava köz bulmadı. Silahları çoğunlukla +6'da kaldı.</li>
+<li><b>Kristal Nöbeti'nde haksız kayıp var.</b> Tek başına giren oyuncu bütün savaşlarını kazandığı hâlde 384 Nöbet'in 244'ünü kaybetti. Yapay partilerden biri payını bitiremiyor.</li>
+</ul>
+<p>Hepsinin ayrıntısı ayrı raporda: "64 karakter, 1'den 65'e".</p>
+<h2 id="b7">6. Önerilerim</h2>
+<p>Hiçbirini uygulamadım.</p>
+<ol>
+<li><b>Gizli çarpanların sıçramalarını yumuşat.</b> Sv 19–20 ve 62–63'te değerler bir anda değil, birkaç seviyeye yayılarak değişsin. En büyük kazanç burada.</li>
+<li><b>Boran Bilgesi'ni 1'e 1'de güçlendir.</b> Anıt'taki üstünlüğü biraz azaltılabilir.</li>
+<li><b>Zırh Yaran'ı 1'e 1'de biraz kıs, takımda biraz güçlendir.</b> Ağu Ustası'nın 1'e 1'deki gücü de biraz azalabilir.</li>
+<li><b>Sıradan silah boşluklarını doldur.</b> Önce hançer (Sv 30 ve 45) ve büyücü asası (Sv 28 ve 36).</li>
+<li><b>Zayıf eşsizleri elden geçir:</b> Kekuri Yüzüğü, Sert Tırpan, Kahraman Asası, Kül Dilimi Kılıç, Çamuryaran Balta, Yüzbaşı Muhafız Kalkanı.</li>
+<li><b>Kabuk Siper'e bak.</b> Sv 3 kalkanı oyun sonuna kadar en iyisi kalıyor. İstemiyorsan seviyesini yükselt.</li>
+<li><b>Kristal Nöbeti'nde yapay partilerin payını oyuncuya kayıp yazma.</b></li>
+<li><b>Yapay büyücülere Can puanı ver.</b> Yaman'daki zayıflıkları büyük ölçüde bununla kapanıyor.</li>
+<li><b>Kule'nin üst katlarında büyücü ve Otacı'ya yardım et.</b> 80. katı sıradan eşyayla geçemiyorlar, Keskin Nişancı ise neredeyse hep geçiyor.</li>
+</ol>
+<h2 id="b8">Bilmen gerekenler</h2>
+<ul>
+<li><b>Şans payı:</b> 1'e 1 tablolarında genel ortalamalar yaklaşık ±2, seviye dilimleri ±5 puan. 4'e 4'te ±4, kim kimi yeniyor tablosunda ±10, Yaman ve Kule'de ±14.</li>
+<li>Skill sayfandaki 69 düzenlemeyi oyuna işlenmiş saydım.</li>
+<li>Yetenek ve eşya etkileri, rastgele kurulmuş karakterlerin savaşlarından hesaplandı.</li>
+<li>Savaşlar oyunun kural motorunda yapıldı. Ekranda ve telefonda denenmedi, yeni APK çıkarmadım.</li>
+</ul></main></body></html>

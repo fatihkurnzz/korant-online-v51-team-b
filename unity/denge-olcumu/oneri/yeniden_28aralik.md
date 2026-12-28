@@ -1,5 +1,7 @@
 # Denge ölçümünün tekrarı (28 Aralık 2026)
 
+**Düzeltme (28 Aralık gecesi):** Aşağıdaki "Büyücü Yaman'da ve Kule'de geride" sonucu büyük ölçüde ölçümden geliyordu. Yapay oyuncunun hazır kurulumu büyücüye hiç Can puanı vermiyor. Puanların üçte biri Can'a verilince, oyunda hiçbir şey değişmeden, Alazcı Yaman'da %44'ten %90'a, Boran %52'den %92'ye çıktı. Gerçek kalan eksik: sıradan eşyayla Kule'nin 80. katı. Ayrıntı `../alti-saat/rapor.md` içinde.
+
 Devirden önce PvE, 1'e 1 ve 4'e 4 ölçümlerini bugünkü kodla ve yeni rastgele sayılarla baştan koştum: 100.400 savaş. Burada karşılaşan karakterlerin eşya düzeyi eşit. Kendi emeğiyle büyüyen karakterlerin sonuçları ayrı raporda.
 
 ## Sonuç

@@ -18,7 +18,6 @@ V _drops_DUST;
 V _drops_RARE;
 V _drops_BOSS_RATES;
 V _drops_SEAL;
-V _drops_EMBER;
 V _drops_NO_TIER;
 V _drops_tierDrop;
 V _drops_cap1;
@@ -159,13 +158,11 @@ void Kur_drops()
         }
     }
     // drops · 52
-    _drops_BOSS_RATES = {unique: 0.01, ember: 0.08, seal: 0.1};
+    _drops_BOSS_RATES = {unique: 0.01, seal: 0.1};
     // drops · 53
     _drops_SEAL = {n: 0.004, e: 0.03, c: 0.1, b: 0};
-    // drops · 54
-    _drops_EMBER = {n: 0, e: 0.002, c: 0.03, b: 0.05};
     // drops · 57
-    _drops_NO_TIER = {gear: 1, rare: Bos, stone1: 1, stone2: 1, ember: 1, unique: 1, marks: 1};
+    _drops_NO_TIER = {gear: 1, rare: Bos, stone1: 1, stone2: 1, unique: 1, marks: 1};
     // drops · 58
     _drops_tierDrop = fn
     { tier=arg0;
@@ -268,7 +265,7 @@ void Kur_drops()
         return (pool.includes(b) ? (wheelShare("unique") / pool.length) : 0);
     };
     // drops · 198
-    _drops_ONIZLEME = [["gear", "esya"], ["stone2", "tas", 2], ["stone1", "tas", 1], ["stone0", "tas", 0], ["ember", "koz", 0], ["seal", "muhur", 0], ["mark", "nisan", 0]];
+    _drops_ONIZLEME = [["gear", "esya"], ["stone2", "tas", 2], ["stone1", "tas", 1], ["stone0", "tas", 0], ["seal", "muhur", 0], ["mark", "nisan", 0]];
     // drops · 228
     _drops_SABIT = {stone: fn
     { g=arg0;
@@ -282,9 +279,6 @@ void Kur_drops()
     }, shard: fn
     {
         return {id: "shard", tip: "parca", derece: 0};
-    }, ember: fn
-    {
-        return {id: "ember", tip: "koz", derece: 0};
     }};
     // drops · 231
     _drops_sabitler = fn
@@ -330,16 +324,6 @@ V Kural_drops_dropRows(V kendi, V[] girdi)
         rows.push(["seal", _drops_SEAL[rank]]);
     }
     M = MOBS[mob];
-    // Boss'ta iki ayrı Köz şansı vardır (kademe + eski Muska payı); önizleme en az birinin düşme şansını yazar.
-    V koz = (_drops_EMBER[rank] ? cap1((_drops_EMBER[rank] * T.ember)) : 0);
-    if (M.boss)
-    {
-        koz = (1 - ((1 - koz) * (1 - _drops_BOSS_RATES.ember)));
-    }
-    if (koz > 0)
-    {
-        rows.push(["ember", koz]);
-    }
     if (M.boss)
     {
         rows.push(["mark", 1]);
@@ -406,9 +390,10 @@ V Kural_drops_rollKill(V kendi, V[] girdi)
     {
         out.push({t: "seal", n: 1, key: "seal"});
     }
-    if ((_drops_EMBER[rank] && rand() < (_drops_EMBER[rank] * T.ember)))
+    // Tav Közü yaratıktan ve Boss'tan düşmez (28.12: yalnız Mağaza ve Pazar). Eski iki çekilişin zarı yine atılır; öbür ganimetlerin sırası bozulmaz.
+    if (rank !== "n")
     {
-        out.push({t: "ember", n: 1, key: "ember"});
+        rand();
     }
     M = MOBS[mob];
     if (M.boss)
@@ -417,10 +402,7 @@ V Kural_drops_rollKill(V kendi, V[] girdi)
         {
             out.push({t: "mark", boss: mob, n: T.marks, key: "mark"});
         }
-        if (rand() < _drops_BOSS_RATES.ember)
-        {
-            out.push({t: "ember", n: 1, key: "ember"});
-        }
+        rand();
         if (rand() < ((_drops_BOSS_RATES.unique * T.unique) * (opt.uniqueMult || 1)))
         {
             b = pickFrom(rand, M.uniques);
@@ -628,7 +610,7 @@ V Kural_drops_expectedDrops(V kendi, V[] girdi)
 { units=arg0;
     tier = Ilk(Girdi(girdi, 1), ()=>0);
     T = tierDrop(tier);
-    out = {gear: 0, rare: 0, stone0: 0, stone1: 0, stone2: 0, dust: 0, seal: 0, ember: 0, unique: 0};
+    out = {gear: 0, rare: 0, stone0: 0, stone1: 0, stone2: 0, dust: 0, seal: 0, unique: 0};
     foreach (V oge in Gez(units))
     {
         V u = oge;
@@ -806,7 +788,7 @@ V Kural_drops_dungeonLootPreview(V kendi, V[] girdi)
             }
         }
         (kill = killPreview(units, 0, ["mark"]));
-        pr = ["gear", "ember"];
+        pr = ["gear"];
         kill.tur.sort(fn
         { a=arg0; b=arg1;
             return (((pr.indexOf(a.id) + 1) || 9) - ((pr.indexOf(b.id) + 1) || 9));

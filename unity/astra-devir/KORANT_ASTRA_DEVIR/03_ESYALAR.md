@@ -141,8 +141,11 @@ En çok artı: silah, kalkan ve zırhta **+9**, takıda **+3**. Silah, kalkan ve
 | +9 | %2 | %5 | 8 | eşya yok olur |
 
 - **Kullanıcı kararı (27 Aralık 2026):** oranlar tablodaki gibidir ve başarısız olan deneme eşyayı **yok eder**. Artı düşmesi ve "aynı kalma" yoktur. Kuşanılmış eşya yok olursa yuvası boşalır.
-- Tav Közü'nün oranı ayrı bir sütundur, çarpanla hesaplanmaz. Şans zaten %100 ise köz kullanılamaz. Köz eşyayı yok olmaktan korumaz, yalnız şansı yükseltir. Hiçbir dükkânda satılmaz; ganimetten, sandıktan, çarktan ve görev ödüllerinden gelir.
-- **Kırılma Muskası oyundan kaldırıldı; kurma.** Eşyayı koruyan hiçbir malzeme yoktur. Eskiden muska veren ödüller aynı sayıda Tav Közü verir, oyuncunun elindeki eski muskalar da kayıt açılınca bire bir Tav Közü olur.
+- Tav Közü'nün oranı ayrı bir sütundur, çarpanla hesaplanmaz. Şans zaten %100 ise köz kullanılamaz. Köz eşyayı yok olmaktan korumaz, yalnız şansı yükseltir. Bir denemede **1 köz** harcanır.
+- **Kullanıcı kararı (28 Aralık 2026): Tav Közü oyuna yalnız gerçek parayla girer.** Oyuncu közü iki yoldan alır: Mağaza'dan gerçek parayla ya da Pazar'da başka oyuncudan akçeyle. Ganimet, sandık, çark, görev, giriş ödülü, etkinlik ve yapıt köz **vermez**; akçe ya da yakutla çalışan dükkânlarda da satılmaz. Yeni bir ödül yazarken köz koyma.
+  - Mağaza paketleri (fiyat önerisi, kullanıcı değiştirebilir): 5 köz ₺49 · 20 köz ₺149 · 50 köz ₺299 · 120 köz ₺599. Gerçek ödeme yerel oyunda kapalıdır; köz ancak sunucu ödemeyi doğrulayınca verilir.
+  - Pazar: köz deste olarak ilana konur, fiyatı satıcı yazar. Yapay satıcıların birkaç ilanı vardır, tanesi yaklaşık 250.000 akçedir. Yapay oyuncular köz satın almaz.
+- **Kırılma Muskası oyundan kaldırıldı; kurma.** Eşyayı koruyan hiçbir malzeme yoktur. Oyuncunun elindeki eski muskalar kayıt açılınca bire bir Tav Közü olur; bu, eski kaydı korumak içindir, yeni bir köz kaynağı değildir.
 - Taş, akçe ve köz **her denemede** harcanır; başarısız olunca geri gelmez.
 - Tek eşyayı arka arkaya basarak sağ çıkarma ihtimali (+1'den, közsüz / her adımda közlü): +5 %56 / %100, +6 %34 / %70, +7 %10 / %28, +8 %0,5 / %4,2, +9 %0,01 / %0,21.
 - Ekranda basmadan önce şans ve "tutmazsa eşya yok olur" uyarısı açıkça yazmalıdır.
@@ -166,13 +169,12 @@ En çok artı: silah, kalkan ve zırhta **+9**, takıda **+3**. Silah, kalkan ve
 | İnce taş | %0,3 | %3 | %20 | %30 |
 | Usta taş | - | %0,2 | %2 | %5 |
 | Ek Kaba taş (ayrı zar) | yaklaşık %1,2 | yaklaşık %12 | kesin 1 | kesin 1 |
-| Tav Közü | - | %0,2 | %3 | %5 |
 | Mühür | %0,4 | %3 | %10 | - |
 
 - Ek Kaba taş üstteki "Kaba taş" satırından ayrı atılır, ikisi birden gelebilir. Yüzbaşı ve beyde yaklaşık %10 şansla bir taş daha gelir.
-- Beyden ayrıca eşsiz %1 (beyin birden çok eşsizi varsa pay aralarında bölünür), tablodaki şanstan ayrı bir zarla %8 Tav Közü ve bir bey nişanı. Belirli eşsizler belirli yaratıklardan ayrıca düşer; azılısında şans 5 kattır. Tam liste `esya_kaynaklari.csv`.
+- Beyden ayrıca eşsiz %1 (beyin birden çok eşsizi varsa pay aralarında bölünür) ve bir bey nişanı. Belirli eşsizler belirli yaratıklardan ayrıca düşer; azılısında şans 5 kattır. Tam liste `esya_kaynaklari.csv`.
 - **Hangi eşya:** önce yaratığın seviyesinden kademe bulunur (3.13). Sonra eşit şansla bir grup seçilir: 7 silah ve kalkan ailesi, her sınıfın her zırh parçası (4 x 5) ve her takı türü ayrı birer gruptur. Grubun içinden de eşit şansla bir eşya seçilir. Hazır şanslar `esya_kaynaklari.csv` içindedir.
-- **Çetin** turda eşya x1,5, ince taş x2, usta taş x3, köz x2, eşsiz x2, bey nişanı 2. **Yaman** turda x2, x3, x6, x4, x4, bey nişanı 3. Kaba taş, mühür ve beyin ayrı %8 köz şansı değişmez.
+- **Çetin** turda eşya x1,5, ince taş x2, usta taş x3, eşsiz x2, bey nişanı 2. **Yaman** turda x2, x3, x6, x4, bey nişanı 3. Kaba taş ve mühür şansı değişmez.
 - Düşen eşyanın Nadir olma şansı da artar: Çetin'de olağan %45, azılı %65, yüzbaşı ve bey %100; Yaman'da olağan %65, öbürleri %100.
 - 60 bey nişanı biriktiren, o beyin eşsizlerinden birini **seçerek** alır; nişanlar harcanır.
 - 42 silah ve 4 kalkan **listededir** (`listede: true`); öbür silah ve kalkanlar dolgudur. Listedekiler tüccarda satılmaz (1. seviye olanı hariç), yalnız düşer ve takas edilir. Listedeki silah kendi kademesinden iki kademe üstüne kadar düşer; 50. seviye ve üstü yaratıklardan her kademesi düşer. Dolgu silahın yalnız o kademedeki en yükseği düşer ve en çok iki kademe geride kalır.
