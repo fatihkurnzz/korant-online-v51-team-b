@@ -1,0 +1,1836 @@
+{
+ "ates12": {
+  "s": {
+   "ad": "Ateş Duvarı",
+   "anim": "meteor",
+   "cd": 5,
+   "cls": "mage",
+   "fx": [
+    {
+     "c": 1,
+     "k": "st",
+     "s": "burn",
+     "t": 3,
+     "to": "t"
+    },
+    {
+     "el": "fire",
+     "k": "dmg",
+     "m": 3,
+     "sc": "mag"
+    }
+   ],
+   "id": "ates12",
+   "ik": 15,
+   "n": 146,
+   "req": 55,
+   "sc": "mag",
+   "target": "enemy",
+   "tree": "ates",
+   "type": "active"
+  }
+ },
+ "ates13": {
+  "s": {
+   "ad": "Göktaşı Düşüşü",
+   "anim": "meteor",
+   "cd": 4,
+   "cls": "mage",
+   "fx": [
+    {
+     "el": "fire",
+     "k": "dmg",
+     "m": 2.5
+    }
+   ],
+   "id": "ates13",
+   "ik": 16,
+   "mp": 27,
+   "n": 147,
+   "req": 60,
+   "sc": "mag",
+   "target": "enemies",
+   "tree": "ates",
+   "type": "active"
+  }
+ },
+ "ates3": {
+  "s": {
+   "ad": "Yakma",
+   "anim": "bolt",
+   "cd": 1,
+   "cls": "mage",
+   "fx": [
+    {
+     "el": "fire",
+     "k": "dmg",
+     "m": 0.6
+    },
+    {
+     "c": 1,
+     "k": "st",
+     "s": "burn",
+     "t": 3,
+     "to": "t"
+    }
+   ],
+   "id": "ates3",
+   "ik": 6,
+   "n": 137,
+   "req": 10,
+   "sc": "mag",
+   "target": "enemy",
+   "tree": "ates",
+   "type": "active"
+  }
+ },
+ "hancer1": {
+  "s": {
+   "ad": "Hızlı Saplama",
+   "anim": "melee",
+   "cd": 1,
+   "cls": "rogue",
+   "fx": [
+    {
+     "k": "dmg",
+     "m": 1.5
+    }
+   ],
+   "id": "hancer1",
+   "ik": 4,
+   "n": 47,
+   "req": 0,
+   "sc": "atk",
+   "target": "enemy",
+   "tree": "hancer",
+   "type": "active"
+  }
+ },
+ "hancer11": {
+  "s": {
+   "ad": "Kör Etme",
+   "anim": "melee",
+   "cd": 3,
+   "cls": "rogue",
+   "fx": [
+    {
+     "k": "dmg",
+     "m": 0.8
+    },
+    {
+     "c": 0.8,
+     "k": "st",
+     "s": "atkDown",
+     "t": 2,
+     "to": "t"
+    },
+    {
+     "c": 0.8,
+     "k": "st",
+     "s": "blind",
+     "t": 1,
+     "to": "t"
+    }
+   ],
+   "id": "hancer11",
+   "ik": 14,
+   "n": 57,
+   "req": 60,
+   "sc": "atk",
+   "target": "enemy",
+   "tree": "hancer",
+   "type": "active"
+  }
+ },
+ "hancer12": {
+  "s": {
+   "ad": "Gölge Pusu",
+   "anim": "buff",
+   "cd": 5,
+   "cls": "rogue",
+   "fx": [
+    {
+     "c": 1,
+     "k": "st",
+     "s": "critUp",
+     "t": 2,
+     "to": "self"
+    }
+   ],
+   "id": "hancer12",
+   "ik": 15,
+   "n": 58,
+   "req": 50,
+   "sc": "atk",
+   "target": "self",
+   "tree": "hancer",
+   "type": "active"
+  }
+ },
+ "hancer13": {
+  "s": {
+   "ad": "Ölümcül Saplama",
+   "anim": "melee",
+   "cd": 4,
+   "cls": "rogue",
+   "fx": [
+    {
+     "crit": 0.3,
+     "k": "dmg",
+     "m": 3
+    }
+   ],
+   "id": "hancer13",
+   "ik": 16,
+   "mp": 21,
+   "n": 59,
+   "req": 55,
+   "sc": "atk",
+   "target": "enemy",
+   "tree": "hancer",
+   "type": "active"
+  }
+ },
+ "hancer2": {
+  "s": {
+   "ad": "Çift Saplama",
+   "anim": "melee",
+   "cd": 2,
+   "cls": "rogue",
+   "fx": [
+    {
+     "k": "dmg",
+     "m": 1.5,
+     "pierce": 0.25
+    }
+   ],
+   "id": "hancer2",
+   "ik": 5,
+   "n": 48,
+   "req": 5,
+   "sc": "atk",
+   "target": "enemy",
+   "tree": "hancer",
+   "type": "active"
+  }
+ },
+ "hancer5": {
+  "s": {
+   "ad": "Delip Geçme",
+   "anim": "melee",
+   "cd": 2,
+   "cls": "rogue",
+   "fx": [
+    {
+     "k": "dmg",
+     "m": 1.5,
+     "pierce": 0.3
+    }
+   ],
+   "id": "hancer5",
+   "ik": 8,
+   "n": 51,
+   "req": 20,
+   "sc": "atk",
+   "target": "enemy",
+   "tree": "hancer",
+   "type": "active"
+  }
+ },
+ "hucum1": {
+  "s": {
+   "ad": "Yarma",
+   "anim": "melee",
+   "cd": 1,
+   "cls": "warrior",
+   "fx": [
+    {
+     "k": "dmg",
+     "m": 1,
+     "pierce": 0.15
+    },
+    {
+     "k": "dmg",
+     "m": 0.1,
+     "pierce": 1
+    }
+   ],
+   "id": "hucum1",
+   "ik": 7,
+   "n": 10,
+   "req": 0,
+   "sc": "atk",
+   "target": "enemy",
+   "tree": "hucum",
+   "type": "active"
+  }
+ },
+ "hucum10": {
+  "s": {
+   "ad": "Geniş Yarma",
+   "anim": "whirl",
+   "cd": 4,
+   "cls": "warrior",
+   "fx": [
+    {
+     "k": "dmg",
+     "m": 2
+    }
+   ],
+   "id": "hucum10",
+   "ik": 16,
+   "mp": 21,
+   "n": 19,
+   "req": 45,
+   "sc": "atk",
+   "target": "enemy",
+   "tree": "hucum",
+   "type": "active"
+  }
+ },
+ "hucum12": {
+  "s": {
+   "ad": "İleri Saplama",
+   "anim": "melee",
+   "cd": 4,
+   "cls": "warrior",
+   "fx": [
+    {
+     "k": "dmg",
+     "m": 2.5,
+     "pierce": 0.3
+    }
+   ],
+   "id": "hucum12",
+   "ik": 18,
+   "n": 21,
+   "req": 55,
+   "sc": "atk",
+   "target": "enemy",
+   "tree": "hucum",
+   "type": "active"
+  }
+ },
+ "hucum14": {
+  "s": {
+   "ad": "Kılıç Dansı",
+   "anim": "whirl",
+   "cd": 4,
+   "cls": "warrior",
+   "fx": [
+    {
+     "crit": 0.2,
+     "k": "dmg",
+     "m": 2.52,
+     "pierce": 0.3
+    }
+   ],
+   "id": "hucum14",
+   "ik": 20,
+   "mp": 21,
+   "n": 23,
+   "req": 60,
+   "sc": "atk",
+   "target": "enemy",
+   "tree": "hucum",
+   "type": "active"
+  }
+ },
+ "hucum3": {
+  "s": {
+   "ad": "Kırpma",
+   "anim": "melee",
+   "cd": 2,
+   "cls": "warrior",
+   "fx": [
+    {
+     "k": "dmg",
+     "m": 1.5,
+     "pierce": 0.15
+    }
+   ],
+   "id": "hucum3",
+   "ik": 9,
+   "n": 12,
+   "req": 10,
+   "sc": "atk",
+   "target": "enemy",
+   "tree": "hucum",
+   "type": "active"
+  }
+ },
+ "hucum4": {
+  "s": {
+   "ad": "Zırh Del",
+   "anim": "melee",
+   "cd": 2,
+   "cls": "warrior",
+   "fx": [
+    {
+     "k": "dmg",
+     "m": 1,
+     "pierce": 0.5
+    }
+   ],
+   "id": "hucum4",
+   "ik": 10,
+   "n": 13,
+   "req": 15,
+   "sc": "atk",
+   "target": "enemy",
+   "tree": "hucum",
+   "type": "active"
+  }
+ },
+ "hucum5": {
+  "s": {
+   "ad": "Bacak Biçme",
+   "anim": "melee",
+   "cd": 3,
+   "cls": "warrior",
+   "fx": [
+    {
+     "k": "dmg",
+     "m": 1
+    },
+    {
+     "c": 0.5,
+     "k": "st",
+     "s": "stun",
+     "t": 2,
+     "to": "t"
+    }
+   ],
+   "id": "hucum5",
+   "ik": 11,
+   "n": 14,
+   "req": 20,
+   "sc": "atk",
+   "target": "enemy",
+   "tree": "hucum",
+   "type": "active"
+  }
+ },
+ "iz1": {
+  "s": {
+   "ad": "Saklanma",
+   "anim": "buff",
+   "cd": 4,
+   "cls": "rogue",
+   "fx": [
+    {
+     "c": 1,
+     "k": "st",
+     "s": "ward",
+     "t": 1,
+     "to": "self"
+    },
+    {
+     "c": 1,
+     "k": "st",
+     "s": "invis",
+     "t": 1,
+     "to": "self"
+    }
+   ],
+   "id": "iz1",
+   "ik": 30,
+   "n": 73,
+   "req": 5,
+   "sc": "atk",
+   "target": "self",
+   "tree": "iz",
+   "type": "active"
+  }
+ },
+ "iz2": {
+  "s": {
+   "ad": "korunma 1",
+   "anim": "buff",
+   "cd": 5,
+   "cls": "rogue",
+   "fx": [
+    {
+     "c": 1,
+     "k": "st",
+     "p": 200,
+     "s": "armorUp",
+     "t": 2,
+     "to": "self"
+    }
+   ],
+   "id": "iz2",
+   "ik": 31,
+   "n": 74,
+   "req": 10,
+   "sc": "atk",
+   "target": "self",
+   "tree": "iz",
+   "type": "active"
+  }
+ },
+ "iz3": {
+  "s": {
+   "ad": "Sıyrılma",
+   "cd": 0,
+   "cls": "rogue",
+   "id": "iz3",
+   "ik": 32,
+   "mods": {
+    "dodge": 0.05
+   },
+   "n": 75,
+   "req": 15,
+   "sc": "atk",
+   "tree": "iz",
+   "type": "passive"
+  }
+ },
+ "iz4": {
+  "s": {
+   "ad": "Korunma 2 ",
+   "anim": "buff",
+   "cd": 6,
+   "cls": "rogue",
+   "fx": [
+    {
+     "c": 1,
+     "k": "st",
+     "p": 400,
+     "s": "armorUp",
+     "t": 1,
+     "to": "self"
+    }
+   ],
+   "id": "iz4",
+   "ik": 33,
+   "n": 76,
+   "req": 20,
+   "sc": "atk",
+   "target": "self",
+   "tree": "iz",
+   "type": "active"
+  }
+ },
+ "iz5": {
+  "s": {
+   "ad": "Arınma",
+   "anim": "buff",
+   "cd": 3,
+   "cls": "rogue",
+   "fx": [
+    {
+     "k": "cleanse",
+     "to": "t"
+    }
+   ],
+   "id": "iz5",
+   "ik": 35,
+   "n": 77,
+   "req": 30,
+   "sc": "atk",
+   "target": "self",
+   "tree": "iz",
+   "type": "active"
+  }
+ },
+ "iz7": {
+  "s": {
+   "ad": "Kurt Gözü",
+   "anim": "buff",
+   "cd": 5,
+   "cls": "rogue",
+   "fx": [
+    {
+     "c": 1,
+     "k": "st",
+     "s": "critUp",
+     "t": 2,
+     "to": "self"
+    },
+    {
+     "c": 1,
+     "k": "st",
+     "s": "see",
+     "t": 2,
+     "to": "allies"
+    }
+   ],
+   "id": "iz7",
+   "ik": 36,
+   "n": 79,
+   "req": 35,
+   "sc": "atk",
+   "target": "self",
+   "tree": "iz",
+   "type": "active"
+  }
+ },
+ "iz8": {
+  "s": {
+   "ad": "Alay Etme",
+   "anim": "buff",
+   "cd": 4,
+   "cls": "rogue",
+   "fx": [
+    {
+     "c": 1,
+     "k": "st",
+     "s": "taunt",
+     "t": 2,
+     "to": "self"
+    }
+   ],
+   "id": "iz8",
+   "ik": 37,
+   "n": 80,
+   "req": 40,
+   "sc": "atk",
+   "target": "self",
+   "tree": "iz",
+   "type": "active"
+  },
+  "sil": true
+ },
+ "iz9": {
+  "s": {
+   "ad": "Görünmezlik",
+   "anim": "buff",
+   "cd": 6,
+   "cls": "rogue",
+   "fx": [
+    {
+     "c": 1,
+     "k": "st",
+     "s": "ward",
+     "t": 1,
+     "to": "self"
+    },
+    {
+     "c": 1,
+     "k": "st",
+     "s": "atkUp",
+     "t": 1,
+     "to": "self"
+    },
+    {
+     "c": 1,
+     "k": "st",
+     "s": "invis",
+     "t": 2,
+     "to": "self"
+    }
+   ],
+   "id": "iz9",
+   "ik": 38,
+   "n": 81,
+   "req": 45,
+   "sc": "atk",
+   "target": "self",
+   "tree": "iz",
+   "type": "active"
+  },
+  "sil": true
+ },
+ "kutsama11": {
+  "s": {
+   "ad": "Ulu Can Mührü",
+   "anim": "buff",
+   "cd": 6,
+   "cls": "priest",
+   "fx": [
+    {
+     "c": 1,
+     "k": "st",
+     "p": 1000,
+     "s": "hpUp",
+     "t": 3,
+     "to": "t"
+    }
+   ],
+   "id": "kutsama11",
+   "ik": 19,
+   "n": 97,
+   "req": 41,
+   "sc": "mag",
+   "target": "allies",
+   "tree": "kutsama",
+   "type": "active"
+  }
+ },
+ "kutsama12": {
+  "s": {
+   "ad": "Ölümsüz Mühür",
+   "anim": "buff",
+   "cd": 7,
+   "cls": "priest",
+   "fx": [
+    {
+     "c": 1,
+     "k": "st",
+     "p": 0.6,
+     "s": "hpUp",
+     "t": 3,
+     "to": "t"
+    }
+   ],
+   "id": "kutsama12",
+   "ik": 20,
+   "n": 98,
+   "req": 54,
+   "sc": "mag",
+   "target": "allies",
+   "tree": "kutsama",
+   "type": "active"
+  }
+ },
+ "kutsama13": {
+  "s": {
+   "ad": "Dev Can Mührü",
+   "anim": "buff",
+   "cd": 7,
+   "cls": "priest",
+   "fx": [
+    {
+     "c": 1,
+     "k": "st",
+     "p": 1500,
+     "s": "hpUp",
+     "t": 3,
+     "to": "t"
+    }
+   ],
+   "id": "kutsama13",
+   "ik": 21,
+   "n": 99,
+   "req": 57,
+   "sc": "mag",
+   "target": "allies",
+   "tree": "kutsama",
+   "type": "active"
+  }
+ },
+ "kutsama17": {
+  "s": {
+   "ad": "Demir Kalkan",
+   "anim": "buff",
+   "cd": 5,
+   "cls": "priest",
+   "fx": [
+    {
+     "c": 1,
+     "k": "st",
+     "p": 100,
+     "s": "armorUp",
+     "t": 3,
+     "to": "t"
+    }
+   ],
+   "id": "kutsama17",
+   "ik": 25,
+   "n": 103,
+   "req": 21,
+   "sc": "mag",
+   "target": "allies",
+   "tree": "kutsama",
+   "type": "active"
+  }
+ },
+ "kutsama19": {
+  "s": {
+   "ad": "Kutlu Siper",
+   "anim": "buff",
+   "cd": 5,
+   "cls": "priest",
+   "fx": [
+    {
+     "c": 1,
+     "k": "st",
+     "p": 300,
+     "s": "armorUp",
+     "t": 3,
+     "to": "t"
+    }
+   ],
+   "id": "kutsama19",
+   "ik": 27,
+   "n": 105,
+   "req": 59,
+   "sc": "mag",
+   "target": "allies",
+   "tree": "kutsama",
+   "type": "active"
+  }
+ },
+ "lanet11": {
+  "s": {
+   "ad": "Toplu Zırh Kır",
+   "anim": "meteor",
+   "cd": 5,
+   "cls": "priest",
+   "fx": [
+    {
+     "c": 0.9,
+     "k": "st",
+     "s": "defDown",
+     "t": 3,
+     "to": "t"
+    }
+   ],
+   "id": "lanet11",
+   "ik": 37,
+   "n": 115,
+   "req": 50,
+   "sc": "mag",
+   "share": 0.5,
+   "target": "enemies",
+   "tree": "lanet",
+   "type": "active"
+  }
+ },
+ "lanet3": {
+  "s": {
+   "ad": "Zırh Kırma",
+   "anim": "bolt",
+   "cd": 3,
+   "cls": "priest",
+   "fx": [
+    {
+     "c": 0.9,
+     "k": "st",
+     "s": "defDown",
+     "t": 3,
+     "to": "t"
+    }
+   ],
+   "id": "lanet3",
+   "ik": 30,
+   "n": 108,
+   "req": 5,
+   "sc": "mag",
+   "target": "enemy",
+   "tree": "lanet",
+   "type": "active"
+  }
+ },
+ "lanet4": {
+  "s": {
+   "ad": "Zihin Bulandırma",
+   "anim": "bolt",
+   "cd": 3,
+   "cls": "priest",
+   "fx": [
+    {
+     "c": 0.8,
+     "k": "st",
+     "p": 30,
+     "s": "mpDown",
+     "t": 2,
+     "to": "t"
+    }
+   ],
+   "id": "lanet4",
+   "ik": 31,
+   "n": 109,
+   "req": 15,
+   "sc": "mag",
+   "target": "enemy",
+   "tree": "lanet",
+   "type": "active"
+  }
+ },
+ "lanet5": {
+  "s": {
+   "ad": "Can Sömürüsü",
+   "anim": "bolt",
+   "cd": 4,
+   "cls": "priest",
+   "fx": [
+    {
+     "k": "purge",
+     "s": [
+      "hpUp"
+     ],
+     "to": "t"
+    },
+    {
+     "c": 1,
+     "k": "st",
+     "p": 0.2,
+     "s": "hpDown",
+     "t": 2,
+     "to": "t"
+    }
+   ],
+   "id": "lanet5",
+   "ik": 32,
+   "n": 110,
+   "req": 45,
+   "sc": "mag",
+   "target": "enemy",
+   "tree": "lanet",
+   "type": "active"
+  }
+ },
+ "lanet6": {
+  "s": {
+   "ad": "Mana Sökme",
+   "anim": "bolt",
+   "cd": 4,
+   "cls": "priest",
+   "fx": [
+    {
+     "k": "mpBurn",
+     "n": 720,
+     "to": "t"
+    }
+   ],
+   "id": "lanet6",
+   "ik": 33,
+   "n": 111,
+   "req": 25,
+   "sc": "mag",
+   "target": "enemy",
+   "tree": "lanet",
+   "type": "active"
+  }
+ },
+ "m_k1": {
+  "s": {
+   "ad": "Asa Vuruşu",
+   "anim": "melee",
+   "cd": 1,
+   "cls": "mage",
+   "fx": [
+    {
+     "el": "ice",
+     "k": "dmg",
+     "m": 0.7
+    },
+    {
+     "k": "dmg",
+     "m": 1.4,
+     "sc": "atk"
+    }
+   ],
+   "id": "m_k1",
+   "ik": 1,
+   "lvl": 3,
+   "n": 133,
+   "sc": "mag",
+   "target": "enemy",
+   "type": "active"
+  }
+ },
+ "m_k2": {
+  "s": {
+   "ad": "Atik Adım",
+   "anim": "buff",
+   "cd": 4,
+   "cls": "mage",
+   "fx": [
+    {
+     "k": "dmg",
+     "m": 1.1
+    }
+   ],
+   "id": "m_k2",
+   "ik": 1,
+   "lvl": 5,
+   "n": 134,
+   "sc": "mag",
+   "target": "enemy",
+   "type": "active"
+  }
+ },
+ "ofke1": {
+  "s": {
+   "ad": "Güç Toplama",
+   "anim": "buff",
+   "cd": 5,
+   "cls": "warrior",
+   "fx": [
+    {
+     "c": 1,
+     "k": "st",
+     "p": 15,
+     "s": "strUp",
+     "t": 3,
+     "to": "self"
+    }
+   ],
+   "id": "ofke1",
+   "ik": 29,
+   "n": 32,
+   "req": 5,
+   "sc": "atk",
+   "target": "self",
+   "tree": "ofke",
+   "type": "active"
+  }
+ },
+ "ofke5": {
+  "s": {
+   "ad": "Taşkın Öfke",
+   "anim": "buff",
+   "cd": 5,
+   "cls": "warrior",
+   "fx": [
+    {
+     "k": "heal",
+     "m": 0,
+     "pct": 0.25,
+     "to": "self"
+    }
+   ],
+   "id": "ofke5",
+   "ik": 33,
+   "mpPct": 0.5,
+   "n": 36,
+   "req": 20,
+   "sc": "atk",
+   "target": "self",
+   "tree": "ofke",
+   "type": "active"
+  }
+ },
+ "p_k1": {
+  "s": {
+   "ad": "Rün Vuruşu",
+   "anim": "meteor",
+   "cd": 1,
+   "cls": "priest",
+   "fx": [
+    {
+     "k": "dmg",
+     "m": 0.7
+    }
+   ],
+   "id": "p_k1",
+   "ik": 1,
+   "lvl": 3,
+   "n": 88,
+   "sc": "mag",
+   "target": "enemy",
+   "type": "active"
+  }
+ },
+ "p_k2": {
+  "s": {
+   "ad": "Minor healing",
+   "anim": "buff",
+   "cd": 4,
+   "cls": "priest",
+   "fx": [
+    {
+     "flat": 100,
+     "k": "heal",
+     "m": 0,
+     "to": "t"
+    }
+   ],
+   "id": "p_k2",
+   "ik": 8,
+   "lvl": 5,
+   "n": 89,
+   "sc": "mag",
+   "target": "self",
+   "type": "active"
+  }
+ },
+ "r_k1": {
+  "s": {
+   "ad": "Ani Saplama",
+   "anim": "melee",
+   "cd": 1,
+   "cls": "rogue",
+   "fx": [
+    {
+     "k": "dmg",
+     "m": 1.1
+    }
+   ],
+   "id": "r_k1",
+   "ik": 1,
+   "lvl": 3,
+   "n": 44,
+   "sc": "atk",
+   "target": "enemy",
+   "type": "active"
+  }
+ },
+ "r_k2": {
+  "s": {
+   "ad": "Kurt Gücü",
+   "anim": "buff",
+   "cd": 4,
+   "cls": "rogue",
+   "fx": [
+    {
+     "c": 1,
+     "k": "st",
+     "p": 0.2,
+     "s": "apUp",
+     "t": 2,
+     "to": "t"
+    }
+   ],
+   "id": "r_k2",
+   "ik": 36,
+   "lvl": 10,
+   "n": 45,
+   "sc": "atk",
+   "target": "allies",
+   "type": "active"
+  }
+ },
+ "sifa1": {
+  "s": {
+   "ad": "Küçük Şifa",
+   "anim": "heal",
+   "cd": 2,
+   "cls": "priest",
+   "fx": [
+    {
+     "flat": 180,
+     "k": "heal",
+     "m": 0,
+     "to": "t"
+    }
+   ],
+   "id": "sifa1",
+   "ik": 5,
+   "n": 120,
+   "req": 0,
+   "sc": "mag",
+   "target": "ally",
+   "tree": "sifa",
+   "type": "active"
+  }
+ },
+ "w_k1": {
+  "s": {
+   "ad": "Vuruş",
+   "anim": "melee",
+   "cd": 2,
+   "cls": "warrior",
+   "fx": [
+    {
+     "k": "dmg",
+     "m": 1.1
+    },
+    {
+     "c": 0.2,
+     "k": "st",
+     "s": "stun",
+     "t": 1,
+     "to": "t"
+    }
+   ],
+   "id": "w_k1",
+   "ik": 1,
+   "lvl": 3,
+   "n": 4,
+   "sc": "atk",
+   "target": "enemy",
+   "type": "active"
+  }
+ },
+ "w_k2": {
+  "s": {
+   "ad": "Atılma",
+   "anim": "buff",
+   "cd": 4,
+   "cls": "warrior",
+   "fx": [
+    {
+     "c": 1,
+     "k": "st",
+     "s": "spdUp",
+     "t": 2,
+     "to": "self"
+    }
+   ],
+   "id": "w_k2",
+   "ik": 2,
+   "lvl": 5,
+   "n": 5,
+   "sc": "atk",
+   "target": "self",
+   "type": "active"
+  },
+  "sil": true
+ },
+ "w_k4": {
+  "s": {
+   "ad": "Güçlenme",
+   "anim": "buff",
+   "cd": 4,
+   "cls": "warrior",
+   "fx": [
+    {
+     "c": 1,
+     "k": "st",
+     "p": 50,
+     "s": "armorUp",
+     "t": 2,
+     "to": "self"
+    }
+   ],
+   "id": "w_k4",
+   "ik": 4,
+   "lvl": 5,
+   "n": 7,
+   "sc": "atk",
+   "target": "self",
+   "type": "active"
+  }
+ },
+ "yay10": {
+  "s": {
+   "ad": "Patlayıcı Ok",
+   "anim": "arrowBig",
+   "cd": 4,
+   "cls": "rogue",
+   "fx": [
+    {
+     "exec": {
+      "below": 0.3,
+      "bonus": 0
+     },
+     "k": "dmg",
+     "m": 1.4
+    },
+    {
+     "el": "fire",
+     "k": "dmg",
+     "m": 0.05
+    },
+    {
+     "c": 1,
+     "k": "st",
+     "s": "burn",
+     "t": 2,
+     "to": "t"
+    }
+   ],
+   "id": "yay10",
+   "ik": 26,
+   "mp": 27,
+   "n": 69,
+   "req": 45,
+   "sc": "atk",
+   "target": "enemies",
+   "tree": "yay",
+   "type": "active"
+  }
+ },
+ "yay11": {
+  "s": {
+   "ad": "Engerek Oku",
+   "anim": "arrowBig",
+   "cd": 4,
+   "cls": "rogue",
+   "fx": [
+    {
+     "hits": 3,
+     "k": "dmg",
+     "m": 1.4
+    },
+    {
+     "c": 0.9,
+     "k": "st",
+     "s": "poison",
+     "t": 2,
+     "to": "t"
+    }
+   ],
+   "id": "yay11",
+   "ik": 27,
+   "n": 70,
+   "req": 50,
+   "sc": "atk",
+   "target": "random",
+   "tree": "yay",
+   "type": "active"
+  }
+ },
+ "yay12": {
+  "s": {
+   "ad": "Karşı Atış",
+   "anim": "arrowBig",
+   "cd": 5,
+   "cls": "rogue",
+   "fx": [
+    {
+     "crit": 0.5,
+     "k": "dmg",
+     "m": 2
+    }
+   ],
+   "id": "yay12",
+   "ik": 28,
+   "n": 71,
+   "req": 55,
+   "sc": "atk",
+   "target": "enemy",
+   "tree": "yay",
+   "type": "active"
+  }
+ },
+ "yay4": {
+  "s": {
+   "ad": "Zehirli Ok",
+   "anim": "arrow",
+   "cd": 3,
+   "cls": "rogue",
+   "fx": [
+    {
+     "k": "dmg",
+     "m": 1.2
+    },
+    {
+     "c": 1,
+     "k": "st",
+     "s": "poison",
+     "t": 2,
+     "to": "t"
+    }
+   ],
+   "id": "yay4",
+   "ik": 20,
+   "n": 63,
+   "req": 15,
+   "sc": "atk",
+   "target": "enemy",
+   "tree": "yay",
+   "type": "active"
+  }
+ },
+ "yay8": {
+  "s": {
+   "ad": "Yıldırım Oku",
+   "anim": "arrow",
+   "cd": 3,
+   "cls": "rogue",
+   "fx": [
+    {
+     "el": "bolt",
+     "k": "dmg",
+     "m": 1.4
+    },
+    {
+     "c": 0.3,
+     "k": "st",
+     "s": "stun",
+     "t": 1,
+     "to": "t"
+    }
+   ],
+   "id": "yay8",
+   "ik": 42,
+   "n": 67,
+   "req": 35,
+   "sc": "atk",
+   "target": "enemy",
+   "tree": "yay",
+   "type": "active"
+  }
+ },
+ "yeni_atesdirenc1": {
+  "s": {
+   "ad": "Ateş Direnci I",
+   "anim": "buff",
+   "cd": 5,
+   "cls": "mage",
+   "fx": [
+    {
+     "c": 1,
+     "k": "st",
+     "p": 20,
+     "s": "fireRes",
+     "t": 3,
+     "to": "t"
+    }
+   ],
+   "id": "yeni_atesdirenc1",
+   "ik": 14,
+   "n": 2001,
+   "req": 6,
+   "sc": "mag",
+   "target": "ally",
+   "tree": "ates",
+   "type": "active"
+  }
+ },
+ "yeni_atesdirenc2": {
+  "s": {
+   "ad": "Ateş Direnci II",
+   "anim": "buff",
+   "cd": 5,
+   "cls": "mage",
+   "fx": [
+    {
+     "c": 1,
+     "k": "st",
+     "p": 50,
+     "s": "fireRes",
+     "t": 3,
+     "to": "t"
+    }
+   ],
+   "id": "yeni_atesdirenc2",
+   "ik": 13,
+   "n": 2002,
+   "req": 24,
+   "sc": "mag",
+   "target": "ally",
+   "tree": "ates",
+   "type": "active"
+  }
+ },
+ "yeni_atesdirenc3": {
+  "s": {
+   "ad": "Ateş Direnci III",
+   "anim": "buff",
+   "cd": 5,
+   "cls": "mage",
+   "fx": [
+    {
+     "c": 1,
+     "k": "st",
+     "p": 80,
+     "s": "fireRes",
+     "t": 3,
+     "to": "t"
+    }
+   ],
+   "id": "yeni_atesdirenc3",
+   "ik": 39,
+   "n": 2003,
+   "req": 48,
+   "sc": "mag",
+   "target": "ally",
+   "tree": "ates",
+   "type": "active"
+  }
+ },
+ "yeni_my3plfjh5h8": {
+  "s": {
+   "ad": "Party Buff",
+   "anim": "buff",
+   "cd": 3,
+   "cls": "priest",
+   "fx": [
+    {
+     "c": 1,
+     "k": "st",
+     "p": 1200,
+     "s": "hpUp",
+     "t": 2,
+     "to": "t"
+    }
+   ],
+   "id": "yeni_my3plfjh5h8",
+   "ik": 16,
+   "n": 1798246598381,
+   "req": 60,
+   "sc": "mag",
+   "target": "allies",
+   "tree": "kutsama",
+   "type": "active"
+  }
+ },
+ "yeni_resurrection": {
+  "s": {
+   "ad": "Resurrection",
+   "anim": "heal",
+   "cd": 8,
+   "cls": "priest",
+   "fx": [
+    {
+     "k": "revive",
+     "mp": 0.6,
+     "pct": 0.6
+    }
+   ],
+   "id": "yeni_resurrection",
+   "ik": 4,
+   "n": 1001,
+   "req": 55,
+   "sc": "mag",
+   "target": "dead",
+   "tree": "lanet",
+   "type": "active"
+  }
+ },
+ "yeni_tasdurus": {
+  "s": {
+   "ad": "Taş Duruş",
+   "anim": "buff",
+   "cd": 5,
+   "cls": "warrior",
+   "fx": [
+    {
+     "c": 1,
+     "k": "st",
+     "p": 100,
+     "s": "armorUp",
+     "t": 3,
+     "to": "self"
+    }
+   ],
+   "id": "yeni_tasdurus",
+   "ik": 5,
+   "n": 1000,
+   "req": 25,
+   "sc": "atk",
+   "target": "self",
+   "tree": "siper",
+   "type": "active"
+  }
+ },
+ "yeni_yildirimdirenc1": {
+  "s": {
+   "ad": "Yıldırım Direnci I",
+   "anim": "buff",
+   "cd": 5,
+   "cls": "mage",
+   "fx": [
+    {
+     "c": 1,
+     "k": "st",
+     "p": 20,
+     "s": "boltRes",
+     "t": 3,
+     "to": "t"
+    }
+   ],
+   "id": "yeni_yildirimdirenc1",
+   "ik": 26,
+   "n": 2011,
+   "req": 6,
+   "sc": "mag",
+   "target": "ally",
+   "tree": "yildirim",
+   "type": "active"
+  }
+ },
+ "yeni_yildirimdirenc2": {
+  "s": {
+   "ad": "Yıldırım Direnci II",
+   "anim": "buff",
+   "cd": 5,
+   "cls": "mage",
+   "fx": [
+    {
+     "c": 1,
+     "k": "st",
+     "p": 50,
+     "s": "boltRes",
+     "t": 3,
+     "to": "t"
+    }
+   ],
+   "id": "yeni_yildirimdirenc2",
+   "ik": 30,
+   "n": 2012,
+   "req": 24,
+   "sc": "mag",
+   "target": "ally",
+   "tree": "yildirim",
+   "type": "active"
+  }
+ },
+ "yeni_yildirimdirenc3": {
+  "s": {
+   "ad": "Yıldırım Direnci III",
+   "anim": "buff",
+   "cd": 5,
+   "cls": "mage",
+   "fx": [
+    {
+     "c": 1,
+     "k": "st",
+     "p": 80,
+     "s": "boltRes",
+     "t": 3,
+     "to": "t"
+    }
+   ],
+   "id": "yeni_yildirimdirenc3",
+   "ik": 41,
+   "n": 2013,
+   "req": 48,
+   "sc": "mag",
+   "target": "ally",
+   "tree": "yildirim",
+   "type": "active"
+  }
+ },
+ "yildirim10": {
+  "s": {
+   "ad": "Yıldırım Halkası",
+   "anim": "meteor",
+   "cd": 4,
+   "cls": "mage",
+   "fx": [
+    {
+     "el": "bolt",
+     "hits": 4,
+     "k": "dmg",
+     "m": 0.425
+    },
+    {
+     "c": 0.05,
+     "k": "st",
+     "s": "stun",
+     "t": 1,
+     "to": "t"
+    }
+   ],
+   "id": "yildirim10",
+   "ik": 34,
+   "mp": 27,
+   "n": 157,
+   "req": 45,
+   "sc": "mag",
+   "target": "enemies",
+   "tree": "yildirim",
+   "type": "active"
+  }
+ },
+ "yildirim11": {
+  "s": {
+   "ad": "Zincir Yıldırım",
+   "anim": "bolt",
+   "cd": 4,
+   "cls": "mage",
+   "fx": [
+    {
+     "el": "bolt",
+     "hits": 4,
+     "k": "dmg",
+     "m": 0.5
+    },
+    {
+     "c": 0.05,
+     "k": "st",
+     "s": "stun",
+     "t": 1,
+     "to": "t"
+    }
+   ],
+   "id": "yildirim11",
+   "ik": 35,
+   "n": 158,
+   "req": 60,
+   "sc": "mag",
+   "target": "enemies",
+   "tree": "yildirim",
+   "type": "active"
+  }
+ },
+ "yildirim12": {
+  "s": {
+   "ad": "Gök Patlaması",
+   "anim": "meteor",
+   "cd": 4,
+   "cls": "mage",
+   "fx": [
+    {
+     "el": "bolt",
+     "k": "dmg",
+     "m": 2
+    },
+    {
+     "c": 0.05,
+     "k": "st",
+     "s": "stun",
+     "t": 1,
+     "to": "t"
+    }
+   ],
+   "id": "yildirim12",
+   "ik": 36,
+   "n": 159,
+   "req": 51,
+   "sc": "mag",
+   "target": "enemy",
+   "tree": "yildirim",
+   "type": "active"
+  }
+ },
+ "yildirim13": {
+  "s": {
+   "ad": "Yıldırım Çarpması",
+   "anim": "bolt",
+   "cd": 5,
+   "cls": "mage",
+   "fx": [
+    {
+     "el": "bolt",
+     "k": "dmg",
+     "m": 2.5
+    },
+    {
+     "c": 0.4,
+     "k": "st",
+     "s": "stun",
+     "t": 1,
+     "to": "t"
+    }
+   ],
+   "id": "yildirim13",
+   "ik": 37,
+   "mp": 24,
+   "n": 160,
+   "req": 57,
+   "sc": "mag",
+   "target": "enemy",
+   "tree": "yildirim",
+   "type": "active"
+  }
+ },
+ "yildirim3": {
+  "s": {
+   "ad": "Yükleme",
+   "anim": "buff",
+   "cd": 5,
+   "cls": "mage",
+   "fx": [
+    {
+     "c": 1,
+     "k": "st",
+     "s": "atkUp",
+     "t": 3,
+     "to": "self"
+    }
+   ],
+   "id": "yildirim3",
+   "ik": 27,
+   "n": 150,
+   "req": 10,
+   "sc": "mag",
+   "target": "self",
+   "tree": "yildirim",
+   "type": "active"
+  },
+  "sil": true
+ },
+ "yildirim6": {
+  "s": {
+   "ad": "Şimşek Kubbesi",
+   "anim": "buff",
+   "cd": 5,
+   "cls": "mage",
+   "fx": [
+    {
+     "k": "shield",
+     "m": 1.5,
+     "t": 2,
+     "to": "self"
+    }
+   ],
+   "id": "yildirim6",
+   "ik": 30,
+   "n": 153,
+   "req": 25,
+   "sc": "mag",
+   "target": "self",
+   "tree": "yildirim",
+   "type": "active"
+  },
+  "sil": true
+ },
+ "yildirim7": {
+  "s": {
+   "ad": "Felç Etme",
+   "anim": "bolt",
+   "cd": 5,
+   "cls": "mage",
+   "fx": [
+    {
+     "c": 0.8,
+     "k": "st",
+     "s": "stun",
+     "t": 1,
+     "to": "t"
+    },
+    {
+     "el": "bolt",
+     "k": "dmg",
+     "m": 1
+    }
+   ],
+   "id": "yildirim7",
+   "ik": 31,
+   "n": 154,
+   "req": 30,
+   "sc": "mag",
+   "target": "enemy",
+   "tree": "yildirim",
+   "type": "active"
+  }
+ },
+ "yildirim8": {
+  "s": {
+   "ad": "Gök Gürültüsü",
+   "anim": "bolt",
+   "cd": 3,
+   "cls": "mage",
+   "fx": [
+    {
+     "el": "bolt",
+     "k": "dmg",
+     "m": 1.6
+    },
+    {
+     "c": 0.05,
+     "k": "st",
+     "s": "stun",
+     "t": 1,
+     "to": "t"
+    }
+   ],
+   "id": "yildirim8",
+   "ik": 32,
+   "n": 155,
+   "req": 35,
+   "sc": "mag",
+   "target": "enemy",
+   "tree": "yildirim",
+   "type": "active"
+  }
+ },
+ "yildirim9": {
+  "s": {
+   "ad": "Şimşek Dikeni",
+   "anim": "bolt",
+   "cd": 4,
+   "cls": "mage",
+   "fx": [
+    {
+     "el": "bolt",
+     "k": "dmg",
+     "m": 1.8
+    },
+    {
+     "c": 0.3,
+     "k": "st",
+     "s": "stun",
+     "t": 1,
+     "to": "t"
+    }
+   ],
+   "id": "yildirim9",
+   "ik": 33,
+   "n": 156,
+   "req": 40,
+   "sc": "mag",
+   "target": "enemy",
+   "tree": "yildirim",
+   "type": "active"
+  }
+ }
+}

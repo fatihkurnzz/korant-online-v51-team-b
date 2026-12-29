@@ -46,8 +46,10 @@ Dört karakter, aynı başlangıçlarla:
 {tam}
 
 - Boss dövüşü {round(boss('iki'))} tur yerine {round(boss('o18'))} tur sürüyor (Sv 1’den yaklaşık Sv 51’e kadar).
-- Oyuncuya vurmadığı sayılarak denetlendi: rakipler arasında gerçek oyuncu varken hedef listesine hiç girmedi. Meydan galibiyeti değişmedi (%69 ve %70).
-- Oyunun otomatik düzeni yeteneği yuvaya koyuyor. Oyuncuya karşı savaşta o yuva boşa gider; öteki canavara özel yeteneklerde de böyledir.
+- **Kazancın hepsi Sv 30–45 arasında.** Sv 20–29’da fark yok (4,8 ve 5,8; şans payı içinde). Sur Bekçisi hâlâ en çok yenilen uzmanlık.
+- **Oyuncuya vurmadığı iki yoldan denetlendi.** Elle seçim denendi: rakip gerçek oyuncuyken oyun yeteneği geri çeviriyor (“hedef yok”), canavarda ve hikâye rakibinde kabul ediyor. Üç günlük oynanışta yeteneğin sınıfı olan 4.430 hedefinin hepsi oyunun yönettiği rakipti, gerçek oyuncu sıfır. Şifacı’nın altı canavara özel saldırısı da elle seçimde aynı sonucu verdi.
+- Meydan galibiyeti değişmedi (%69 ve %70). 1’e 1 ve 4’e 4 denge ölçümü yeniden yapılmadı.
+- Oyunun otomatik düzeni yeteneği yuvaya koyuyor. Sv 46’dan sonra Taş Duruş’un yerini alabiliyor. Oyuncuya karşı savaşta o yuva boşa gider; öteki canavara özel yeteneklerde de böyledir.
 - Dört ya da sekiz karakterlik ölçümdür; bir iki yenilgilik farklar şans olabilir. Öteki yedi uzmanlık yeniden oynatılmadı, bu yetenek onları etkilemez.
 """
 import statistics as st

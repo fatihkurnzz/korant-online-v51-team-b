@@ -1,0 +1,24 @@
+yeni_omuzdarbesi   oyuncu   seçilebilir hedef 0 | elle seçim GERİ ÇEVRİLDİ no-target | can 2893 -> 2893
+yeni_omuzdarbesi   npc      seçilebilir hedef 2 | elle seçim KABUL | can 2893 -> 2096
+yeni_omuzdarbesi   canavar  seçilebilir hedef 2 | elle seçim KABUL | can 7088 -> 4752
+w_k1               oyuncu   seçilebilir hedef 2 | elle seçim KABUL | can 2893 -> 2358
+w_k1               npc      seçilebilir hedef 2 | elle seçim KABUL | can 2893 -> 2358
+w_k1               canavar  seçilebilir hedef 2 | elle seçim KABUL | can 7088 -> 5612
+kutsama14          oyuncu   seçilebilir hedef 0 | elle seçim GERİ ÇEVRİLDİ no-target | can 2893 -> 2893
+kutsama14          npc      seçilebilir hedef 2 | elle seçim KABUL | can 2893 -> 2721
+kutsama14          canavar  seçilebilir hedef 2 | elle seçim KABUL | can 7088 -> 6635
+kutsama15          oyuncu   seçilebilir hedef 0 | elle seçim GERİ ÇEVRİLDİ no-target | can 2893 -> 2893
+kutsama15          npc      seçilebilir hedef 2 | elle seçim KABUL | can 2893 -> 2647
+kutsama15          canavar  seçilebilir hedef 2 | elle seçim KABUL | can 7088 -> 6442
+lanet14            oyuncu   seçilebilir hedef 0 | elle seçim GERİ ÇEVRİLDİ no-target | can 2893 -> 2893
+lanet14            npc      seçilebilir hedef 2 | elle seçim KABUL | can 2893 -> 2754
+lanet14            canavar  seçilebilir hedef 2 | elle seçim KABUL | can 7088 -> 6635
+lanet15            oyuncu   seçilebilir hedef 0 | elle seçim GERİ ÇEVRİLDİ no-target | can 2893 -> 2893
+lanet15            npc      seçilebilir hedef 2 | elle seçim KABUL | can 2893 -> 2694
+lanet15            canavar  seçilebilir hedef 2 | elle seçim KABUL | can 7088 -> 6442
+kutsama16          oyuncu   seçilebilir hedef 0 | elle seçim GERİ ÇEVRİLDİ no-target | can 2893 -> 2893
+kutsama16          npc      seçilebilir hedef 1 | elle seçim KABUL | can 2893 -> 2746
+kutsama16          canavar  seçilebilir hedef 1 | elle seçim KABUL | can 7088 -> 6700
+lanet16            oyuncu   seçilebilir hedef 0 | elle seçim GERİ ÇEVRİLDİ no-target | can 2893 -> 2893
+lanet16            npc      seçilebilir hedef 1 | elle seçim KABUL | can 2893 -> 2774
+lanet16            canavar  seçilebilir hedef 1 | elle seçim KABUL | can 7088 -> 6700

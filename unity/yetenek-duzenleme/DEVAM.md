@@ -54,8 +54,8 @@
     - **Son hâlin ölçümü** (oyunun kendi kodu, 8 uzmanlık x 4 karakter, Sv 1-65, evcil hayvansız; önce → şimdi): 45 silahını takan 6/28 → 20/28; Sv 45'te 17 silahtan birini kullanan 28/32 → 2/32; 15 seti 13. → 26. dakika (Sv 10 → 16); Sv 1-19 yenilgisi 0,1 → 0,0; Sur Bekçisi Sv 20-65 yenilgisi 7,0 → 14,0 (artış Sv 30-45 arasında), öteki yedi uzmanlık 1,5 → 1,7; Sv 65'e varış 580 → 589 dakika. Rapor: `../denge-olcumu/oynanis/1den65e_son_hal.md`, ham veri `ham_son_hal.tar.xz`, araçlar `arac/oneriler/{kur_son.sh,rapor_son.py,yaz_son.py,html_son.py}`.
     - Astra paketi bu iki kararla yenilendi: 03 (3.11, 3.15, 3.16), 07, 11 ve veri dosyaları.
 36. **Sur Bekçisi'ne Sv 30 canavara özel saldırı (29 Aralık, kullanıcı isteği).** Yeni sayfa kaydı `yeni_omuzdarbesi`, Omuz Darbesi: Siper ağacı, 30 puan, tek düşman, saldırı × 1,8, bekleme 3 tur, `pve: true`, hazır simge 35 (yeni görsel yok). Ad geçici, kullanıcı değiştirebilir.
-    - Oyun kodu değişmedi: `pve` kuralı motorda zaten var. Öteki yetenek kayıtlarıyla birlikte, "bitti" denince işlenecek.
-    - Ölçüm (yalnız Sur Bekçisi): Sv 20-65 yenilgi 14,0 → 9,8, Sv 65'e 15,2 → 13,4 saat. × 1,5, 2,0 ve 2,2 de denendi; kullanıcı "çok güçlü olmasın" dediği için 1,8. Rapor `denge-olcumu/oynanis/omuz_darbesi.md`.
+    - Oyun kodu değişmedi: `pve` kuralı motorda zaten var; elle denendi, gerçek oyuncuya karşı "hedef yok" diye geri çevriliyor. Öteki yetenek kayıtlarıyla birlikte, "bitti" denince işlenecek.
+    - Ölçüm (yalnız Sur Bekçisi): Sv 20-65 yenilgi 14,0 → 9,8 (kazanç Sv 30-45 arasında, Sv 20-29'da fark yok), Sv 65'e 15,2 → 13,4 saat. × 1,5, 2,0 ve 2,2 de denendi; kullanıcı "çok güçlü olmasın" dediği için 1,8. Rapor `denge-olcumu/oynanis/omuz_darbesi.md`.
     - Aynı raporda kullanıcının sorusu: günlük enerji değil, günde 100 sefer hakkı sınırlıyor. Değer değişmedi.
     - Astra paketi yenilendi: 01, 02, 04, 07, 11, yetenek verisi ve örnek hamleler.
 
