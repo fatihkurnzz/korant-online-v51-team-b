@@ -19,7 +19,7 @@ Bunlar veride **olduğu gibi** bırakıldı. Kendiliğinden düzeltme; kullanıc
 - **Sekiz ara silah** (28 Aralık, 3.15) yalnız düşük ve orta seviye içindir. Mevcut silahların saldırısını değiştirme, yüksek seviyeye yeni eşya önerme.
 - **Kitin takımı tüccarda satılmaz** (27 Aralık). Yalnız Megantereon (3-5) ve Trol Kralı'ndan (3-10) düşer; düşme şansı değişmedi.
 - **Eşsiz sayılan 17 silah 100 kat nadir** (29 Aralık). Ayrıntı `03_ESYALAR.md` 3.11. Sur Bekçisi için ara mızrak önerildi, kullanıcı istemedi.
-- **Sur Bekçisi’ne canavara özel saldırı eklendi** (29 Aralık): Omuz Darbesi (`yeni_omuzdarbesi`), Siper ağacında 30 puan, saldırı × 1,8, bekleme 3 tur. Yalnız canavara ve hikâyenin yönettiği rakiplere işler; oyuncuya açma. Öteki yetenek düzenlemeleriyle birlikte oyuna işlenecek. Adı geçicidir, kullanıcı değiştirebilir.
+- **Sur Bekçisi’ne canavara özel saldırı eklendi** (29 Aralık): Omuz Darbesi (`yeni_omuzdarbesi`), Siper ağacında 30 puan, saldırı × 1,8, bekleme 3 tur. Yalnız canavara ve hikâyenin yönettiği rakiplere işler; oyuncuya açma. Öteki yetenek düzenlemeleriyle birlikte 29 Aralık’ta oyunun koduna işlendi. Adı geçicidir, kullanıcı değiştirebilir.
 - **15 seti görevlere yayıldı** (29 Aralık). Yaklaşık Sv 16’da tamamlanır; 25 setinin görevleri de kaydı. Tablo `03_ESYALAR.md` 3.16.
 - **İlk bölge bosslarının güçlendirilmesi uygulanmadı** (29 Aralık). Değerleri aynı.
 

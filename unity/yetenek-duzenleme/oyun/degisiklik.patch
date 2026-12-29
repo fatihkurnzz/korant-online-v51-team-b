@@ -5301,10 +5301,10 @@ index 89a3220..fc7f6e0 100644
     "iyi": false,
 diff --git a/Assets/Tests/Savas/BeceriKararlariTestleri.cs b/Assets/Tests/Savas/BeceriKararlariTestleri.cs
 new file mode 100644
-index 0000000..cde8eaf
+index 0000000..c02f729
 --- /dev/null
 +++ b/Assets/Tests/Savas/BeceriKararlariTestleri.cs
-@@ -0,0 +1,218 @@
+@@ -0,0 +1,235 @@
 +using System;
 +using System.Collections.Generic;
 +using System.IO;
@@ -5494,6 +5494,23 @@ index 0000000..cde8eaf
 +            Olsun("{\"type\":\"battle.start\",\"stage\":\"1-1\"}");
 +            var s=dunya.SavasOku(id); Assert.That(s.Kurulum,Does.Not.Contain("\""+eski+"\"").And.Contain("\""+kalan+"\""));
 +            Assert.DoesNotThrow(()=>SavasMotoru.Olustur(tablo,s.Kurulum).Baslat());
++        }
++
++        // Sayfa yetenekleri puan sırasıyla dizer; sona eklenen yeniler ağacın dibine düşmez.
++        [TestCase("warrior")] [TestCase("rogue")] [TestCase("priest")] [TestCase("mage")]
++        public void AgacPuanSirasiylaGelir(string sinif)
++        {
++            Karakter(sinif,65);
++            string menu=dunya.Menu(Durum,"skills",ortam.Simdi); int n=0,bas=menu.IndexOf("\"agaclar\":"),son=menu.IndexOf("\"yollar\":");
++            Assert.That(bas,Is.GreaterThan(0)); Assert.That(son,Is.GreaterThan(bas)); menu=menu.Substring(bas,son-bas);
++            foreach(Match agac in Regex.Matches(menu,"\"beceriler\":\\[(.*?)\\]"))
++            {
++                var kimlik=Regex.Matches(agac.Groups[1].Value,"\"id\":\"([^\"]+)\"").Cast<Match>().Select(m=>m.Groups[1].Value).ToArray();
++                if(kimlik.Length==0 || Alan(kurallar.TestBeceri(kimlik[0]),"tree")==null) continue;
++                var puan=kimlik.Select(b=>double.Parse(Alan(kurallar.TestBeceri(b),"req")??"0")).ToArray(); n++;
++                Assert.That(puan,Is.Ordered,string.Join(" ",kimlik)); Assert.That(kimlik,Is.Unique);
++            }
++            Assert.That(n,Is.EqualTo(3));
 +        }
 +
 +        // Şartı yükselen yetenek de, puan yetmiyorsa yuvada kalmaz.

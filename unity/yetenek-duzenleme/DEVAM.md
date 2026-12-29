@@ -71,7 +71,7 @@
     - Açıklamada etkisi olmayan "+%0 hasar" parçası artık yazılmaz. Oyun içi Rehber'in temel yetenek tablosu ve yetenek ağacı cümlesi yenilendi (`rehber.json`).
     - Tanıtım savaşı: Geniş Yarma 2,5'ten 2'ye inince iki düşman tek vuruşta düşmüyordu; canları 1250 → 1000 ve 1500 → 1200 yapıldı (`GirisVerisi.cs`, `KorantGiris.asset`). Yalnız tanıtımı etkiler.
     - Savaş kuralı sürümü yükseltilmedi (94). Güncelleme anında yarım kalmış eski bir savaş sonuçta doğrulanmayabilir; oyuncu "savaştan çekil" ile çıkar.
-    - Testler: `BeceriKararlariTestleri.cs` (39 test). Kayıtlı savaş özeti (`Sunucu/test-veri/temel_ozet.tsv`) yeni motorla yeniden üretildi; iki üretim birebir aynı. Yetenek değişikliğinden hemen önceki motorla karşılaştırıldı: 110 savaşın 2'sinde derece değişti (Anıt büyücü B → A, Nöbet suikastçı B → A).
+    - Testler: `BeceriKararlariTestleri.cs` (43 test). Kayıtlı savaş özeti (`Sunucu/test-veri/temel_ozet.tsv`) yeni motorla yeniden üretildi; iki üretim birebir aynı. Yetenek değişikliğinden hemen önceki motorla karşılaştırıldı: 110 savaşın 2'sinde derece değişti (Anıt büyücü B → A, Nöbet suikastçı B → A).
     - Gizli çarpanlar (`Veri_battle_A55_SKILL_DAMAGE_1`) ve denge sayıları değişmedi.
 
 ## Henüz oyuna işlenmeyenler
@@ -81,6 +81,6 @@ Yok. 29 Aralık'taki 70 kaydın hepsi oyunda (38. madde). Yukarıdaki eski madde
 1. Telefon paketi: yalnız kullanıcı isteyince, tek seferde. Unity düzenleyicisinin lisansı yeniden açılmalı.
 2. Denge ayarı ve açık sorular (82 kaynaksız eşya, köz fiyatları, gizli çarpanlar) kullanıcının kararı; kendiliğinden değiştirilmez.
 
-Son test (29 Aralık, 38. maddeden sonra): savaş 267 geçti; arayüz 280 geçti, 6 atlandı; sunucu 22 geçti (kayıtlı savaş özeti yenilendikten sonra). Unity derleyicisiyle 14 montajın hepsi hatasız. Paket alınmadı, telefonda denenmedi.
-Telefonda bakılacak: yeni yeteneklerin simgesi, efekti ve açıklaması; eski karakterde yuvaların düzelmesi; uzun takı adları (en uzunu 34 harf, "Onarılmış Draki Kolyesi (Çeviklik)"; önceki en uzun ad 24) çanta, Örs ve pazar kartlarına sığıyor mu; "Görev eşyası, yükseltilemez, pazara konamaz" yazısı ve görev ödül satırları sığıyor mu; benzer takıların resmi görünüyor mu.
+Son test (29 Aralık, 38. maddeden sonra): savaş 271 geçti; arayüz 280 geçti, 6 atlandı; sunucu 22 geçti (kayıtlı savaş özeti yenilendikten sonra). Unity derleyicisiyle 14 montajın hepsi hatasız. Paket alınmadı, telefonda denenmedi.
+Telefonda bakılacak: yeni yeteneklerin simgesi, efekti ve açıklaması; Ateş ve Rün Mührü ağaçlarının 16 yetenekle rahat kayması; eski karakterde yuvaların düzelmesi; uzun takı adları (en uzunu 34 harf, "Onarılmış Draki Kolyesi (Çeviklik)"; önceki en uzun ad 24) çanta, Örs ve pazar kartlarına sığıyor mu; "Görev eşyası, yükseltilemez, pazara konamaz" yazısı ve görev ödül satırları sığıyor mu; benzer takıların resmi görünüyor mu.
 Bilinen yan etki: eşya kitabı ve koleksiyon toplamı 349'dan 483'e çıktı (başlangıç eşyaları ve sekiz ara silah dahil). Zayıf takıların 48'i yalnız görev ödülü olarak gelir ve koleksiyona sayılmaz, 78'i hiçbir yerden gelmez; bu yüzden 126 zayıf takı koleksiyonda toplanamaz. Koleksiyon ödüllerinin sayıları değişmedi.
