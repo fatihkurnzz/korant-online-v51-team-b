@@ -2,6 +2,7 @@
 import sys
 from sinif_on import *
 import rapor_on as R
+R.EN['Full Moon Bow']='u:tolunyayi'
 KOL=next((a for a in sys.argv[1:] if not a.startswith('-')),'son'); R.A=oku2(KOL)
 g,v,yz,tb,AD,SIN,T,A=R.g,R.v,R.yz,R.tb,R.AD,R.SIN,R.T,R.A
 def ts(y): C,Q=g(T,y),{r['t']:r for r in g(A,y)}; return [r for r in C if r['t'] in Q],[Q[r['t']] for r in C if r['t'] in Q]

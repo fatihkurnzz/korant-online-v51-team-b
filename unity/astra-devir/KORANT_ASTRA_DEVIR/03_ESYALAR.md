@@ -190,7 +190,9 @@ Kullanıcının sözüyle kural şudur:
 
 **Düşme (kullanıcı kararı, 29 Aralık):** aşağıdaki 17 silah olağan silahtan **100 kat az** gelir. Havuzdan çekilen eşya bu 17’den biriyse yalnız %1 şansla verilir; tutmazsa yerine aynı gruptan, orada yoksa başka gruptan sıradan bir eşya gelir. Düşen eşyanın toplam sayısı azalmaz. Kural eşya havuzunu kullanan her yerde geçerlidir: yaratık ganimeti, günlük ve kip ödülleri, karaborsa, Pazar’ın yapay satıcıları. Kod: `Kurallar_silah.cs`, `NadirOran`, `NadirSilah`, `GanimetSec`. `esya_kaynaklari.csv` içindeki şanslar bu kurala göredir.
 
-**Yükseltme:** 3. madde için ayrı bir şans yoktur; eşsizin yükseltme şansları normal eşyayla aynıdır (3.9), yalnız taşı pahalıdır. Yeni şansları kullanıcı belirleyecek (`07_ACIK_SORULAR.md` madde 8). O zamana kadar tablodaki sayıları kullan.
+Gerçek eşsizlerin (`essiz: true`) düşme şansı değişmedi; erken takılanlarda olağan turda en çok %1’dir.
+
+**Yükseltme:** 3. madde için ayrı bir şans yoktur; bütün eşsizlerin yükseltme şansları normal eşyayla aynıdır (3.9). Gerçek eşsizler pahalı Usta taşı ister. Bu 17 silah ise kendi derecesinin taşını ister (Standart Kaba, Nadir İnce), yani yükseltmesi sıradan silahtan zor değildir. Yeni şansları kullanıcı belirleyecek (`07_ACIK_SORULAR.md` madde 8). O zamana kadar tablodaki sayıları kullan.
 
 ### Kural 4'e göre eşsiz sayılanlar
 Bu 17 silahın kaydında `essiz: false` yazar; `essizKarari` alanı "eşsiz sayılır" der. Statları, dereceleri ve fiyatları **değişmedi**; yalnız düşme şansları azaldı. Sayılar Nadir +7 değeridir; ikinci sayı vuruş başına ek element hasarı ya da büyünün element gücüdür.
@@ -349,6 +351,6 @@ Ana görevler her karaktere 15, 25 ve 45. seviye için birer tam takım verir. K
 
 Her parçanın gerçek değerleri: `veri/gorev_setleri.json` ve `tablolar/esyalar/gorev_setleri.csv`. Eşsiz derece silahın saldırısını ve takının ana değerlerini büyütmez, yalnız 3 yan stat ekler; yalnız zırhın savunması büyür.
 
-**15 seti yayıldı (kullanıcı kararı, 29 Aralık):** parçalar takı ve zırh dönüşümlü gelir. Ölçümde son parça Sv 10 yerine Sv 16’da, 13. dakika yerine yaklaşık 27. dakikada geldi. Setin parçaları değişmedi, yalnız verildikleri görevler değişti. 25 setinin dağılımı da buna göre kaydı.
+**15 seti yayıldı (kullanıcı kararı, 29 Aralık):** parçalar takı ve zırh dönüşümlü gelir. Ölçümde son parça Sv 10 yerine Sv 16’da, 13. dakika yerine 26. dakikada geldi. Setin parçaları değişmedi, yalnız verildikleri görevler değişti. 25 setinin dağılımı da buna göre kaydı.
 
-**Ölçüm (28 Aralık, bu iki karardan önce; 32 setli ve 32 setsiz karakter, evcil hayvansız):** takımın son parçası ortanca olarak 25’te Sv 25, 45’te Sv 42’de geldi. Setli karakter setsizden Sv 15’te %119, Sv 30’da %76, Sv 45’te %30, Sv 50’de %16 güçlüydü; Sv 60’tan sonra fark kalmadı. Ayrıntı: `11_OYNANIS_VE_TEKRAR_OLCUM.md`.
+**Ölçüm (28 Aralık, bu iki karardan önce; 32 setli ve 32 setsiz karakter, evcil hayvansız):** takımın son parçası ortanca olarak 25’te Sv 25, 45’te Sv 42’de geldi. Setli karakter setsizden Sv 15’te %119, Sv 30’da %76, Sv 45’te %30, Sv 50’de %16 güçlüydü; Sv 60’tan sonra fark kalmadı. O gün 45 silahını deneyen 28 karakterin 6’sı takmıştı; 17 silah nadirleştikten sonra 20’si taktı (29 Aralık). Ayrıntı: `11_OYNANIS_VE_TEKRAR_OLCUM.md`.

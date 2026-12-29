@@ -138,7 +138,7 @@ Güç farkı: Sv 10 −%18, Sv 15 −%7, Sv 20 −%4, Sv 30 +%1, Sv 40 +%3, Sv 5
 | Sv 20 / 40 / 65’e varış, dakika | 30 / 130 / 483 | 31 / 132 / 485 |
 | Sv 30’da eldeki silah | Arbalet (3), Nişancı Arbaleti | Arbalet (4) |
 | Sv 40’ta eldeki silah | Boynuz Yay (3), Bileşik Yay | Avcı Yayı (2), Çelik Yay, Arbalet |
-| Sv 50’de eldeki silah | Boynuz Yay (3), Kabuk Yayı | Çelik Yay (2), Avcı Yayı, Full Moon Bow |
+| Sv 50’de eldeki silah | Boynuz Yay (3), Kabuk Yayı | Çelik Yay (2), Avcı Yayı, Tolun Yayı |
 
 Güç farkı: Sv 10 −%26, Sv 15 −%12, Sv 20 −%4, Sv 30 +%4, Sv 40 −%9, Sv 50 −%11, Sv 65 −%13.
 
