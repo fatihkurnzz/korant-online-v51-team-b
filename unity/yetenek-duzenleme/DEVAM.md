@@ -6,8 +6,8 @@
 ## Klasör
 - `sayfa/` düzenleme sayfasının kaynağı.
 - `duzenlemeler.json` kullanıcının sayfada yaptığı yetenek değişiklikleri (koleksiyon `beceriler`; `sil:true` = silinecek).
-- `oyun/degisiklik.patch` Unity projesine işlenen 127 dosyalık değişiklik. Taban: Korant 1.4.0 (15), Unity Cloud `/main/devam-22aralik`, sürüm 69. Proje kökünde `git apply degisiklik.patch` (resimler de içinde).
-- `oyun/degisen_dosyalar.tar.xz` aynı 127 dosyanın son hâli; `oyun/dosyalar.json` önceki ve sonraki SHA-256 değerleri.
+- `oyun/degisiklik.patch` Unity projesine işlenen 135 dosyalık değişiklik. Taban: Korant 1.4.0 (15), Unity Cloud `/main/devam-22aralik`, sürüm 69. Proje kökünde `git apply degisiklik.patch` (resimler de içinde).
+- `oyun/degisen_dosyalar.tar.xz` aynı 135 dosyanın son hâli; `oyun/dosyalar.json` önceki ve sonraki SHA-256 değerleri.
 - `arac/` döküm, savaş ölçümü ve sayfa denetimi. Geçici klasör yolları içerir, yeni ortamda düzeltilir.
 
 ## Oyuna işlenenler
@@ -63,16 +63,24 @@
     - Yeni tablolar: `tablolar/esyalar/HER_ESYA_NEREDEN_GELIR` (483 eşyanın hepsi), `tablolar/yaratiklar/YARATIK_OZEL_GANIMETI`, `tablolar/gorevler/ana_gorevler`; `veri/` altında 10 yeni JSON.
     - Bulgu: 483 eşyanın 82'sinin hiçbir kaynağı yok (78 zayıf takı ve `s:asa`, `s:hancer`, `s:kalkan`, `s:tirpan`). Kendiliğinden kaynak konmaz, kullanıcıya sorulacak.
     - Oyun kodu değişmedi. Kaynak dökümü motorun kendi işlevleriyle alındı; görev setleri, ödüller ve kaynak listesi motorla karşılaştırıldı, fark 0.
+38. **70 yetenek kaydının hepsi oyunun koduna işlendi (29 Aralık, kullanıcı "sendeki oyuna da uygula, kayıtlı olsun" dedi).** Sayfadaki kayıtlarla oyunun tablosu birebir aynı.
+    - Kararlar tek dosyada: `Kurallar_beceriKararlari.cs` (5 silinen, 65 yeni ya da değişen kayıt, sayfadaki hâliyle). `Kur_skills_3` başında, oyunAyari'ndan önce çalışır. Yeni sayfa değişikliği gelirse bu dosyadaki satır değişir.
+    - Silinenler: `iz8`, `iz9`, `w_k2`, `yildirim3`, `yildirim6`. Kuşanılmış yetenek artık açık değilse (silinen ya da şartı yükselen) kayıt açılırken yuvadan düşer (`Kurallar_state.cs`).
+    - Adlar sayfadaki gibi: "korunma 1", "Korunma 2", "Arınma", "Kurt Gücü", "Güçlenme", "Minor healing", "Party Buff", "Resurrection". Kullanıcı değiştirmedikçe böyle kalır. Tabloda adı eksik olan `lanet13` Atak Kır da eklendi.
+    - Yeni resim yok: yeni on yetenek ve resmi olmayanlar hazır simge ve hazır efekt kullanır (`BeceriCizimi`, `SavasHudAyarlari.asset`, `efekt_eslemesi.json`, `EfektKatalogu.asset`, `BeceriUnsuru.cs`).
+    - Açıklamada etkisi olmayan "+%0 hasar" parçası artık yazılmaz. Oyun içi Rehber'in temel yetenek tablosu ve yetenek ağacı cümlesi yenilendi (`rehber.json`).
+    - Tanıtım savaşı: Geniş Yarma 2,5'ten 2'ye inince iki düşman tek vuruşta düşmüyordu; canları 1250 → 1000 ve 1500 → 1200 yapıldı (`GirisVerisi.cs`, `KorantGiris.asset`). Yalnız tanıtımı etkiler.
+    - Savaş kuralı sürümü yükseltilmedi (94). Güncelleme anında yarım kalmış eski bir savaş sonuçta doğrulanmayabilir; oyuncu "savaştan çekil" ile çıkar.
+    - Testler: `BeceriKararlariTestleri.cs` (39 test). Kayıtlı savaş özeti (`Sunucu/test-veri/temel_ozet.tsv`) yeni motorla yeniden üretildi; iki üretim birebir aynı. Yetenek değişikliğinden hemen önceki motorla karşılaştırıldı: 110 savaşın 2'sinde derece değişti (Anıt büyücü B → A, Nöbet suikastçı B → A).
+    - Gizli çarpanlar (`Veri_battle_A55_SKILL_DAMAGE_1`) ve denge sayıları değişmedi.
 
 ## Henüz oyuna işlenmeyenler
-`duzenlemeler.json` içindeki yetenek değişiklikleri (Taşkın Öfke, Kurt Gözü, Yıldırım Oku, Saklanma, Görünmezlik, Sıyrılma, Zihin Bulandırma ve Asa Vuruşu dışında). 26 Aralık kararları sayfa kaydında: Atik Adım (`m_k2`) ve Karşı Atış (`yay12`) artık tek düşmana vurur; Kör Etme Körlük de verir; Arınma'daki (`iz5`) işlemeyen +%15 savunma kaldırıldı. Kullanıcı "bitti" deyince sayfadan son hâli okunur, hepsi birlikte işlenir ve tek pakette çıkar. O zamana kadar ara paket yapılmaz.
+Yok. 29 Aralık'taki 70 kaydın hepsi oyunda (38. madde). Yukarıdaki eski maddelerde geçen "toplu işlenecek" ya da "yalnız sayfa kaydında" sözleri artık geçmişte kaldı. Sayfada yeni değişiklik yapılırsa `Kurallar_beceriKararlari.cs` ile karşılaştırılır.
 
 ## Sırada
-1. "bitti" gelince kayıtları oku, oyuna işle. Yeni yetenekler (`yeni_…`) ve silinenler için ağaç, simge, eski karakterlerdeki kayıtlı yetenek yuvaları denetlenir.
-2. Savaş ve arayüz testleri, Unity paketi (kod derlemesi temiz, paket henüz alınmadı; düzenleyicinin lisansı yeniden açılmalı), sonra tek paket.
-3. Denge ayarı kullanıcının kararı; kendiliğinden değiştirilmez.
+1. Telefon paketi: yalnız kullanıcı isteyince, tek seferde. Unity düzenleyicisinin lisansı yeniden açılmalı.
+2. Denge ayarı ve açık sorular (82 kaynaksız eşya, köz fiyatları, gizli çarpanlar) kullanıcının kararı; kendiliğinden değiştirilmez.
 
-Son test (29 Aralık, 35. maddedeki iki değişiklikten sonra): savaş 227 geçti; arayüz 280 geçti, 6 atlandı; sunucu 21 geçti, 1 kaldı (`Butun_savas_kipleri_temel_ozetle_ayni`; ara silahlardan önceki motorda da kalıyor, ilk farklı satır aynı). Unity derleyicisiyle 14 montajın hepsi hatasız. Paket alınmadı, telefonda denenmedi.
-Sunucu: 21 geçti, 1 kaldı. Kalan `Butun_savas_kipleri_temel_ozetle_ayni`: kayıtlı savaş özeti (`Sunucu/test-veri/temel_ozet.tsv`) önceki yetenek ve isabet değişikliklerinden beri eski; yeni takılardan önceki motor da aynı farkı verir. Yetenekler toplu işlenince özet yenilenecek. 26 Aralık'ta Sv 20 altı kuralı kaldırıldıktan ve artı sınırı +9 olduktan, 27 Aralık'ta 23. maddeden ve 28 Aralık'ta 28. maddeden sonra da sonuç aynı (yalnız bu test kalıyor, hata metni birebir aynı).
-Telefonda bakılacak: uzun takı adları (en uzunu 34 harf, "Onarılmış Draki Kolyesi (Çeviklik)"; önceki en uzun ad 24) çanta, Örs ve pazar kartlarına sığıyor mu; "Görev eşyası, yükseltilemez, pazara konamaz" yazısı ve görev ödül satırları sığıyor mu; benzer takıların resmi görünüyor mu.
+Son test (29 Aralık, 38. maddeden sonra): savaş 267 geçti; arayüz 280 geçti, 6 atlandı; sunucu 22 geçti (kayıtlı savaş özeti yenilendikten sonra). Unity derleyicisiyle 14 montajın hepsi hatasız. Paket alınmadı, telefonda denenmedi.
+Telefonda bakılacak: yeni yeteneklerin simgesi, efekti ve açıklaması; eski karakterde yuvaların düzelmesi; uzun takı adları (en uzunu 34 harf, "Onarılmış Draki Kolyesi (Çeviklik)"; önceki en uzun ad 24) çanta, Örs ve pazar kartlarına sığıyor mu; "Görev eşyası, yükseltilemez, pazara konamaz" yazısı ve görev ödül satırları sığıyor mu; benzer takıların resmi görünüyor mu.
 Bilinen yan etki: eşya kitabı ve koleksiyon toplamı 349'dan 483'e çıktı (başlangıç eşyaları ve sekiz ara silah dahil). Zayıf takıların 48'i yalnız görev ödülü olarak gelir ve koleksiyona sayılmaz, 78'i hiçbir yerden gelmez; bu yüzden 126 zayıf takı koleksiyonda toplanamaz. Koleksiyon ödüllerinin sayıları değişmedi.

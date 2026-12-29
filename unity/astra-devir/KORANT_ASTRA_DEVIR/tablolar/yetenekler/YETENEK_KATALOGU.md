@@ -102,7 +102,7 @@ Mana sütunu seviye 1 / 20 / 40 / 65 bedelidir; bütün seviyeler CSV dosyasınd
 | Tam İsabet | `yay7` | ağaç puanı 30 | 3 | 15/28/41/58 | Tek düşman: saldırı × 2 hasar. Bekleme 3 tur. |
 | Yıldırım Oku | `yay8` | ağaç puanı 35 | 3 | 15/28/41/58 | Tek düşman: saldırı × 1,4 yıldırım hasarı; %30 şansla 1 tur Sersemleme. Bekleme 3 tur. |
 | Kavisli Atış | `yay9` | ağaç puanı 40 | 4 | 23/43/63/89 | Tüm düşmanlar: saldırı × 1,2 hasar. Bekleme 4 tur. |
-| Patlayıcı Ok | `yay10` | ağaç puanı 45 | 4 | 27/50/74/105 | Tüm düşmanlar: saldırı × 1,4 hasar, canı %30 altındaki hedefe +%0 hasar; saldırı × 0,05 ateş hasarı; 2 tur Yanık. Bekleme 4 tur. |
+| Patlayıcı Ok | `yay10` | ağaç puanı 45 | 4 | 27/50/74/105 | Tüm düşmanlar: saldırı × 1,4 hasar; saldırı × 0,05 ateş hasarı; 2 tur Yanık. Bekleme 4 tur. |
 | Engerek Oku | `yay11` | ağaç puanı 50 | 4 | 23/43/63/89 | Rastgele düşmanlar: 3 kez saldırı × 1,4 hasar; %90 şansla 2 tur Zehir. Bekleme 4 tur. |
 | Karşı Atış | `yay12` | ağaç puanı 55 | 5 | 21/39/58/81 | Tek düşman: saldırı × 2 hasar, +%50 kritik şansı. Bekleme 5 tur. |
 | Gölge Oku | `yay13` | ağaç puanı 60 | 4 | 21/39/58/81 | Tek düşman: saldırı × 3 hasar, savunmanın %30 kadarını yok sayar. Bekleme 4 tur. |

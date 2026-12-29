@@ -1167,7 +1167,7 @@ Sv 21–59 arasında denge düzeliyor, ama bu kez Büyübozan %71 ile en üste �
 # Ölçümün sınırı
 
 - İki tarafı da oyunun yapay oyuncusu oynadı. Yetenekleri gerçek bir oyuncu kadar akıllı sıralamıyor; özellikle şifa, kilit ve kaçınma gerçekte daha iyi kullanılabilir.
-- Ölçüm oyunun savaş motoruyla yapıldı; telefonda ya da Unity ekranında oynanmadı. Bu yetenek kayıtları telefondaki sürüme henüz işlenmedi.
+- Ölçüm oyunun savaş motoruyla yapıldı; telefonda ya da Unity ekranında oynanmadı. Bu yetenek kayıtları 29 Aralık 2026’da oyunun koduna işlendi; telefon paketi henüz alınmadı.
 - Nitelik puanları her karakterde aynı düzenle dağıtıldı; ayrı bir denemede bütün puanı tek niteliğe vermek de ölçüldü (yukarıda, Sınıfların ham gücü).
 - Yoldaşlar ölçülmedi, gerçek oyuncu verisi yok.
 - Ara seviyelerde (ör. 12, 19, 39) A bölümü bir alttaki ölçüm seviyesinin eşyasını kullandı.

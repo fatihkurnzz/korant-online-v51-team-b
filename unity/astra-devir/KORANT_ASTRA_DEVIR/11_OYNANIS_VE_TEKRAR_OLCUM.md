@@ -5,7 +5,7 @@
 <!--omuz-bas-->
 ## Sur Bekçisi’nin yeni saldırısı: Omuz Darbesi
 
-> 29 Aralık 2026, kullanıcı isteği. Yetenek düzenleme kayıtlarında; oyuna öteki yetenek düzenlemeleriyle birlikte işlenecek.
+> 29 Aralık 2026, kullanıcı isteği. Yetenek düzenleme kayıtlarında; aynı gün öteki yetenek düzenlemeleriyle birlikte oyunun koduna işlendi.
 
 **Yetenek:** Siper ağacında 30 puanla açılır. Tek düşmana saldırının 1,8 katı hasar, bekleme 3 tur. **Yalnız canavarlara** ve hikâyenin yönettiği rakiplere (Destan askerleri) işler, gerçek oyuncuya kullanılamaz. Bütün puanını Siper ağacına veren karakterde Sv 24’te açılıyor.
 

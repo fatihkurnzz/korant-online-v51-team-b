@@ -296,7 +296,7 @@ Sayılar saldırı ya da büyü gücünün kaç katı vurduğunu gösterir. Yara
 
 ## Nasıl ölçüldü
 
-- Oyunun kendi savaş kuralları kullanıldı. Yetenek Ağacı sayfasındaki 69 kaydın hepsi ölçüme dahil; çoğu oyuna henüz işlenmedi.
+- Oyunun kendi savaş kuralları kullanıldı. Yetenek Ağacı sayfasındaki 69 kaydın hepsi ölçüme dahil; hepsi 29 Aralık 2026’da oyunun koduna işlendi.
 - Savaşları yapay oyuncular yaptı. Gerçek oyuncu daha iyi ya da farklı yetenek seçebilir, oranlar birkaç puan oynar.
 - 1'e 1'de her uzmanlık öbür yedisiyle, Sv 10'dan 65'e kadar karşılaştı. Beraberlik yarım galibiyet sayıldı.
 - PvE denemeleri zor kiplerde Sv 65 ile yapıldı, her satır 24–40 savaş. Bu yüzden yanılma payı en fazla ±20 puan.
