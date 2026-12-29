@@ -53,7 +53,7 @@
  },
  "Assets/Scripts/Motor/Kurallar_GorevSeti.cs": {
   "once": null,
-  "sonra": "44df838ca71420b16fee2f4a6aa5245cfb194d7559f8760f91fb223d30f2d9d9"
+  "sonra": "c21ca8b41167abaa4cfec6ec75aa1fb6b10056080c3dc28f75a94ede407c5043"
  },
  "Assets/Scripts/Motor/Kurallar_GorevSeti.cs.meta": {
   "once": null,
@@ -125,7 +125,7 @@
  },
  "Assets/Scripts/Motor/Kurallar_items.cs": {
   "once": "e4b356a84ea834c075321f4759be238dd156d0f9b86159b6fa71536f9b076878",
-  "sonra": "50cf6555759121a1577fc4c57b2457f5c17592ca184f19c999a295eace2e0143"
+  "sonra": "fb2d69b11f535533710875b414c5b91dc3d0ac279cd0f3082d0830b529590a4c"
  },
  "Assets/Scripts/Motor/Kurallar_items_var.cs": {
   "once": "21484b5c7f5fda998bea4916db5457628febd672618c3080f92694769ee50cdc",
@@ -193,7 +193,7 @@
  },
  "Assets/Scripts/Motor/Kurallar_silah.cs": {
   "once": "15f545a9d7c1ef4079dafeda44d38c4d5b30c7d894bdd310b28054410fe6f734",
-  "sonra": "d3fc0c4d3352d989b5a4bae670ad6deff9016ba604db42596617465ac38480ed"
+  "sonra": "13f67c1df328958f129ce14fa765a76a6c0af488226663a466616963793edf47"
  },
  "Assets/Scripts/Motor/Kurallar_skills.cs": {
   "once": "efdd425b0fb6ec19a19c0ed1a52ad0d2e4a8bd648fd8b6a3dfbe3acfca25223d",
@@ -381,7 +381,7 @@
  },
  "Assets/Tests/Savas/GorevSetiTestleri.cs": {
   "once": null,
-  "sonra": "7551f2d54538d8f2b98eec9f54286314710d4bf9895761a4858095101924f360"
+  "sonra": "cfca1d0f8438e66241b4c10c5fd8e1576b1a9b65aba2c666fa95bf7cec461470"
  },
  "Assets/Tests/Savas/GorevSetiTestleri.cs.meta": {
   "once": null,
@@ -498,5 +498,13 @@
  "Sunucu/Korant.Sunucu.Test/Ortam.cs": {
   "once": "4d9c091cfc4ef7c9726d5ad6b18f9a9f27d8981998163e73a0bedf8fb17ce221",
   "sonra": "0a4539fd627d21f30fd37c7ea3e8a1aec2fb5bb091ab5a6bc127ff382905798f"
+ },
+ "Assets/Tests/Savas/NadirSilahTestleri.cs": {
+  "once": null,
+  "sonra": "112ed75d1aa177b0533121fdf66371c0700dbc78a2888bf0cc2d067c00c6a242"
+ },
+ "Assets/Tests/Savas/NadirSilahTestleri.cs.meta": {
+  "once": null,
+  "sonra": "220680c186a81190a1e0e733418cd803891499b59f81902042ba565a67c0a134"
  }
 }

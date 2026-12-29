@@ -518,10 +518,10 @@ index 2e67ad1..6567efe 100644
      }
 diff --git a/Assets/Scripts/Motor/Kurallar_GorevSeti.cs b/Assets/Scripts/Motor/Kurallar_GorevSeti.cs
 new file mode 100644
-index 0000000..4e18a80
+index 0000000..a6e6477
 --- /dev/null
 +++ b/Assets/Scripts/Motor/Kurallar_GorevSeti.cs
-@@ -0,0 +1,128 @@
+@@ -0,0 +1,129 @@
 +using System;
 +using System.Collections.Generic;
 +
@@ -538,11 +538,12 @@ index 0000000..4e18a80
 +
 +        /// <summary>Hangi görev hangi takımın hangi parçasını verir. Zırh parçaları yuva adıyla, "silah" elin tamamıdır.</summary>
 +        internal static readonly (string gorev,int set,string parca)[] GorevSetiDagilimi={
-+            ("m02",15,"yuzuk"),("m03",15,"kupe"),("m04",15,"kemer"),("m05",15,"yuzuk"),("m06",15,"kupe"),("m07",15,"kolye"),
-+            ("m09",15,"chest"),("m09",15,"gloves"),("m09",15,"boots"),("m10",15,"helm"),("m10",15,"legs"),("m21",15,"silah"),
++            // 15 seti takı ve zırh dönüşümlü gelir, 16. seviye civarında tamamlanır (kullanıcı kararı, 29.12); 25 seti ondan sonra başlar.
++            ("m02",15,"yuzuk"),("m03",15,"boots"),("m04",15,"kemer"),("m05",15,"gloves"),("m06",15,"kupe"),("m07",15,"helm"),
++            ("m09",15,"kolye"),("m10",15,"legs"),("m21",15,"silah"),("m13",15,"yuzuk"),("m17",15,"kupe"),("m11",15,"chest"),
 +
-+            ("m12",25,"chest"),("m12",25,"kolye"),("m20",25,"boots"),("m17",25,"yuzuk"),("m25",25,"helm"),("m26",25,"legs"),
-+            ("m28",25,"gloves"),("m19",25,"kemer"),("m29",25,"silah"),("m30",25,"kupe"),("m30",25,"kupe"),("m31",25,"yuzuk"),
++            ("m12",25,"boots"),("m20",25,"yuzuk"),("m25",25,"helm"),("m26",25,"legs"),("m28",25,"gloves"),("m30",25,"kupe"),
++            ("m30",25,"kupe"),("m24",25,"chest"),("m24",25,"kolye"),("m29",25,"silah"),("m31",25,"yuzuk"),("m19",25,"kemer"),
 +
 +            ("m36",45,"yuzuk"),("m39",45,"yuzuk"),("m40",45,"kemer"),("m34",45,"kolye"),("m41",45,"helm"),("m45",45,"gloves"),
 +            ("m46",45,"boots"),("m48",45,"legs"),("m37",45,"chest"),("m37",45,"silah"),("m43",45,"kupe"),("m43",45,"kupe")};
@@ -1882,7 +1883,7 @@ index 71d08aa..f0e934a 100644
      }
  }
 diff --git a/Assets/Scripts/Motor/Kurallar_items.cs b/Assets/Scripts/Motor/Kurallar_items.cs
-index 7ffc799..76071d1 100644
+index 7ffc799..e730a83 100644
 --- a/Assets/Scripts/Motor/Kurallar_items.cs
 +++ b/Assets/Scripts/Motor/Kurallar_items.cs
 @@ -70,12 +70,10 @@ namespace Korant.Motor
@@ -2012,6 +2013,15 @@ index 7ffc799..76071d1 100644
                  return (Olur(((Ayni(z734_k, D("crit")) || Cagir(_items_isCoef, z734_k)) || Yontem(Desen("Pct$|^(critDmg|acc|ccRes|lock|mpRec|steal|dodge|rep)$", ""), "test", z734_k))) ? Cagir(_items_fmtPct, z735_v) : Metin("", z735_v, ""));
              });
              // items · 791
+@@ -1798,7 +1796,7 @@ namespace Korant.Motor
+                 V z794_tier = Yok;
+                 z793_rand = Girdi(z792_girdi, 0);
+                 z794_tier = Girdi(z792_girdi, 1);
+-                return Cagir(_rng_pickFrom, z793_rand, GanimetCesitleri(Cagir(_rng_pickFrom, z793_rand, Cagir(_rng_pickFrom, z793_rand, Cagir(_items_gearGroups, z794_tier)))));
++                return GanimetSec(z793_rand, z794_tier);
+             });
+             // items · 820
+             _items_gearDropTier = Islev((V z795_kendi, V[] z796_girdi) =>
 @@ -1822,7 +1820,7 @@ namespace Korant.Motor
              {
                  V z814_it = Yok;
@@ -2116,7 +2126,15 @@ index 7ffc799..76071d1 100644
              {
                  return Dizi();
              }
-@@ -2772,7 +2763,7 @@ namespace Korant.Motor
+@@ -2765,14 +2756,14 @@ namespace Korant.Motor
+                 z808_x = Girdi(z807_girdi, 0);
+                 return Yontem(z808_x, "includes", z803_main);
+             }));
+-            return (Olur(z805_g) ? (((D(1d) / Oku(z804_G, "length")) / Oku(z805_g, "length")) / Oku(GanimetCesitleri(z803_main), "length")) : D(0d));
++            return (Olur(z805_g) ? (D(GanimetPayi(z804_G, z805_g, z803_main)) / Oku(GanimetCesitleri(z803_main), "length")) : D(0d));
+             return Yok;
+         }
+         V Veri_items_TIERS_1() => JsonOku("[{\"req\":1,\"mat\":\"Paslı\",\"gem\":\"Bakır\"},{\"req\":10,\"mat\":\"Demir\",\"gem\":\"Pirinç\"},{\"req\":20,\"mat\":\"Çelik\",\"gem\":\"Gümüş\"},{\"req\":30,\"mat\":\"Dövme\",\"gem\":\"Akik\"},{\"req\":40,\"mat\":\"Kızıl\",\"gem\":\"Altın\"},{\"req\":50,\"mat\":\"Tunç\",\"gem\":\"Zümrüt\"},{\"req\":60,\"mat\":\"Kara\",\"gem\":\"Safir\"},{\"req\":63,\"mat\":\"Efsunlu\",\"gem\":\"Elmas\"}]");
  
          V Veri_items_WEAPON_FX_2() => JsonOku("{\"poison\":{\"name\":\"Zehir\",\"icon\":\"☠\",\"color\":14040319},\"flame\":{\"name\":\"Alev\",\"icon\":\"🔥\",\"color\":16738846},\"lightning\":{\"name\":\"Şimşek\",\"icon\":\"⚡\",\"color\":7002367},\"glacier\":{\"name\":\"Buzul\",\"icon\":\"❄\",\"color\":10414335},\"element\":{\"name\":\"Element\",\"icon\":\"✦\",\"color\":15784080}}");
  
@@ -2779,7 +2797,7 @@ index 357307b..7553c9a 100644
                          "weak", D(25d));
          }
 diff --git a/Assets/Scripts/Motor/Kurallar_silah.cs b/Assets/Scripts/Motor/Kurallar_silah.cs
-index c069b51..4d0296c 100644
+index c069b51..a702040 100644
 --- a/Assets/Scripts/Motor/Kurallar_silah.cs
 +++ b/Assets/Scripts/Motor/Kurallar_silah.cs
 @@ -61,6 +61,213 @@ namespace Korant.Motor
@@ -3066,6 +3084,67 @@ index c069b51..4d0296c 100644
          /// <summary>Aynı hamlede hedefe hiç vuruş değmediyse vuruşun taşıdığı zararlı durum da işlemez.</summary>
          bool VurusKacti(V ev,V t)
          {
+@@ -171,6 +415,60 @@ namespace Korant.Motor
+ 
+         // Silah çeşitlerinin seviyesi ayrı olduğundan her biri kendi başına düşer; zırhın çeşitleri eskisi gibi birlikte.
+         V GanimetCesitleri(V b) => b.AsString().StartsWith("w:",StringComparison.Ordinal) ? Dizi(b) : Cagir(_items_variantIds,b);
++
++        // Kullanıcı kararı (29.12): seviyesi düşük ama gücü yüksek bu 17 silah eşsiz sayılır, havuzda yüz kat nadirdir.
++        internal const double NadirOran=.01;
++        internal static readonly HashSet<string> NadirSilah=new HashSet<string>(StringComparer.Ordinal)
++        {
++            "w:dagger:1","w:sword:2","w:pstaff:4","w:axe1:5","w:bow:5","w:xbow:5","w:staff:5","w:bow:6","w:pstaff:6","w:staff:6",
++            "w:axe1:7","w:club1:7","w:axe2:7","w:mace2:7","w:mace2:7:1","w:dagger:7","w:xbow:7"
++        };
++        static List<V> Olaganlar(V grup)
++        {
++            var l=new List<V>();
++            foreach(V b in Gez(grup)) if(!NadirSilah.Contains(b.AsString())) l.Add(b);
++            return l;
++        }
++        static List<V> OlaganGruplar(V gruplar)
++        {
++            var l=new List<V>();
++            foreach(V g in Gez(gruplar)) if(Olaganlar(g).Count>0) l.Add(g);
++            return l;
++        }
++
++        /// <summary>
++        /// Havuzdan bir eşya. Nadir silah tutmazsa yerine aynı gruptan, orada yoksa başka gruptan olağan bir eşya gelir; düşme sayısı azalmaz.
++        /// </summary>
++        V GanimetSec(V zar,V kademe)
++        {
++            V gruplar=Cagir(_items_gearGroups,kademe),grup=Cagir(_rng_pickFrom,zar,gruplar);
++            V b=Cagir(_rng_pickFrom,zar,GanimetCesitleri(Cagir(_rng_pickFrom,zar,grup)));
++            if(!NadirSilah.Contains(b.AsString()) || Cagir(zar).Sayi<NadirOran) return b;
++            var l=Olaganlar(grup);
++            if(l.Count==0) l=Olaganlar(Cagir(_rng_pickFrom,zar,Dizi(OlaganGruplar(gruplar))));
++            return Cagir(_rng_pickFrom,zar,GanimetCesitleri(Cagir(_rng_pickFrom,zar,Dizi(l))));
++        }
++
++        /// <summary>GanimetSec'in bu eşyayı (çeşitleriyle) verme payı. Eşya kitabındaki düşme şansı bununla yazılır.</summary>
++        double GanimetPayi(V gruplar,V grup,V b)
++        {
++            double n=grup.Liste.Count,temel=1d/gruplar.Liste.Count;
++            if(NadirSilah.Contains(b.AsString())) return temel/n*NadirOran;
++            double olagan=Olaganlar(grup).Count,bos=0;
++            foreach(V g in Gez(gruplar)) if(g.Liste.Count>0 && Olaganlar(g).Count==0) bos++;
++            return temel*(1/n+(n-olagan)/n*(1-NadirOran)/olagan+bos*(1-NadirOran)/OlaganGruplar(gruplar).Count/olagan);
++        }
++
++        /// <summary>Testler için: kademenin havuzundan n çekiliş ve her eşyanın yazılı payı.</summary>
++        internal (Dictionary<string,int> gelen,Dictionary<string,double> pay) TestGanimet(int kademe,int n,double tohum)
++        {
++            Baslat_OyunDunyasi();
++            var gelen=new Dictionary<string,int>(StringComparer.Ordinal); var pay=new Dictionary<string,double>(StringComparer.Ordinal);
++            V zar=Cagir(_rng_rng,D(tohum)),k=D((double)kademe);
++            foreach(V g in Gez(Cagir(_items_gearGroups,k))) foreach(V b in Gez(g)) foreach(V c in Gez(GanimetCesitleri(b))) pay[c.AsString()]=Cagir(_items_gearShare,c,k).Sayi;
++            for(int i=0;i<n;i++) { string b=Cagir(_items_pickGear,zar,k).AsString(); gelen.TryGetValue(b,out int x); gelen[b]=x+1; }
++            return (gelen,pay);
++        }
+     }
+ 
+     public static partial class EsyaTablosu
 diff --git a/Assets/Scripts/Motor/Kurallar_skills.cs b/Assets/Scripts/Motor/Kurallar_skills.cs
 index a2426ed..776b89d 100644
 --- a/Assets/Scripts/Motor/Kurallar_skills.cs
@@ -4926,10 +5005,10 @@ index 89a3220..fc7f6e0 100644
     "iyi": false,
 diff --git a/Assets/Tests/Savas/GorevSetiTestleri.cs b/Assets/Tests/Savas/GorevSetiTestleri.cs
 new file mode 100644
-index 0000000..a1c94c2
+index 0000000..0b34e28
 --- /dev/null
 +++ b/Assets/Tests/Savas/GorevSetiTestleri.cs
-@@ -0,0 +1,285 @@
+@@ -0,0 +1,295 @@
 +using System;
 +using System.Collections.Generic;
 +using System.Globalization;
@@ -5033,6 +5112,16 @@ index 0000000..a1c94c2
 +            // Aynı görevin satırları bitişik durmalı; veriliş sayacı görev başınadır.
 +            var sira=Kurallar.GorevSetiDagilimi.Select(x=>x.gorev).ToArray();
 +            Assert.That(sira.Where((g,i)=>i==0 || sira[i-1]!=g).Count(),Is.EqualTo(sira.Distinct().Count()));
++        }
++
++        // Kullanıcı kararı (29.12): 15 seti tek seferde değil, görev görev gelir; gövdelik ilk bossla (m11) en sona kalır.
++        [Test] public void OnBesTakimiGorevGorevGelir()
++        {
++            var on=Kurallar.GorevSetiDagilimi.Where(x=>x.set==15).ToArray();
++            Assert.That(on.Length,Is.EqualTo(12));
++            Assert.That(on.Select(x=>x.gorev).Distinct().Count(),Is.EqualTo(12),"bir görev iki parça veriyor");
++            Assert.That(on.Last(),Is.EqualTo(("m11",15,"chest")));
++            Assert.That(Kurallar.GorevSetiDagilimi.Where(x=>x.set==25).Select(x=>x.gorev).Intersect(on.Select(x=>x.gorev)),Is.Empty);
 +        }
 +
 +        // ---- Verme ve kuşanma ---------------------------------------------------------------------------
@@ -5492,6 +5581,68 @@ index 0000000..3d731c5
 @@ -0,0 +1,2 @@
 +fileFormatVersion: 2
 +guid: 6675991bb3e0494abc00ee61bb31179a
+\ No newline at end of file
+diff --git a/Assets/Tests/Savas/NadirSilahTestleri.cs b/Assets/Tests/Savas/NadirSilahTestleri.cs
+new file mode 100644
+index 0000000..2e4dac6
+--- /dev/null
++++ b/Assets/Tests/Savas/NadirSilahTestleri.cs
+@@ -0,0 +1,47 @@
++using System;
++using System.IO;
++using System.Linq;
++using Korant.Motor;
++using NUnit.Framework;
++
++namespace Korant.Savas.Testler
++{
++    // Kullanıcı kararı (29.12): eşsiz sayılan 17 silah havuzda yüz kat nadirdir; yerlerine aynı türden olağan silah gelir.
++    public sealed class NadirSilahTestleri
++    {
++        static string Veri(string ad)
++        {
++            string kok=Environment.GetEnvironmentVariable("KORANT_VERI");
++            return File.ReadAllText(Path.Combine(string.IsNullOrEmpty(kok)?Path.Combine("Assets","StreamingAssets","Korant"):kok,ad));
++        }
++        static Kurallar kurallar;
++        [SetUp] public void Hazirla() => kurallar??=new Kurallar(KuralVerisi.Denge(KuralVerisi.TeslimTablosu(Veri("denge.json"),Veri("denge-arsivi.json"))),BeceriAdlari.Turkce);
++
++        [Test] public void OnYediSilahVardirVeListededir()
++        {
++            Assert.That(Kurallar.NadirSilah.Count,Is.EqualTo(17));
++            foreach(string b in Kurallar.NadirSilah) { var s=EsyaTablosu.Bul(b); Assert.That(s,Is.Not.Null,b); Assert.That(s.Listede && s.Seviye>1,Is.True,b); }
++        }
++
++        // Yazılı şans ile gerçekten gelen aynı kuraldan çıkar.
++        [Test] public void DusmeSansiYazilanaUyar([Range(0,7)] int kademe)
++        {
++            const int n=60000;
++            var (gelen,pay)=kurallar.TestGanimet(kademe,n,4242+kademe);
++            Assert.That(pay.Values.Sum(),Is.EqualTo(1).Within(1e-9));
++            Assert.That(gelen.Keys.Where(b=>!pay.ContainsKey(b)),Is.Empty);
++            foreach(var x in pay)
++            {
++                Assert.That(x.Value,Is.GreaterThan(0),x.Key);
++                gelen.TryGetValue(x.Key,out int g); double b=x.Value*n;
++                Assert.That(g,Is.EqualTo(b).Within(5*Math.Sqrt(b)+3),x.Key);
++            }
++            var nadir=pay.Where(x=>Kurallar.NadirSilah.Contains(x.Key)).ToArray();
++            Assert.That(nadir.Length>0,Is.EqualTo(kademe>=EnDusuk()),"kademe "+kademe);
++            foreach(var x in nadir)
++                foreach(var y in pay.Where(y=>y.Key.StartsWith("w:") && !Kurallar.NadirSilah.Contains(y.Key) && EsyaTablosu.Bul(y.Key).Tur==EsyaTablosu.Bul(x.Key).Tur))
++                    Assert.That(y.Value,Is.GreaterThanOrEqualTo(99.999*x.Value),x.Key+" "+y.Key);
++        }
++        static int EnDusuk() => Kurallar.NadirSilah.Min(b=>EsyaTablosu.Kademe(EsyaTablosu.Bul(b).Seviye));
++    }
++}
+diff --git a/Assets/Tests/Savas/NadirSilahTestleri.cs.meta b/Assets/Tests/Savas/NadirSilahTestleri.cs.meta
+new file mode 100644
+index 0000000..20f4151
+--- /dev/null
++++ b/Assets/Tests/Savas/NadirSilahTestleri.cs.meta
+@@ -0,0 +1,2 @@
++fileFormatVersion: 2
++guid: 17953b4b44964b6b9c72cf1bb2f6efa7
 \ No newline at end of file
 diff --git a/Assets/Tests/Savas/OrsTestleri.cs b/Assets/Tests/Savas/OrsTestleri.cs
 new file mode 100644
