@@ -1,0 +1,122 @@
+{
+ "aciklama": "Kesilen her yaratık için ayrı ayrı zar atılır. Çarpanlar yalnız \"esya\" satırına uygulanır; taş, mühür, özel düşme ve bey eşsizi şanslarını değiştirmez.",
+ "esya": {
+  "olagan": 0.03,
+  "azili": 0.25,
+  "yuzbasi": 1,
+  "bey": 1
+ },
+ "dereceAgirliklari": {
+  "olagan": {
+   "Standart": 78,
+   "Nadir": 22
+  },
+  "azili": {
+   "Standart": 60,
+   "Nadir": 40
+  },
+  "yuzbasi": {
+   "Standart": 45,
+   "Nadir": 55
+  },
+  "bey": {
+   "Nadir": 100
+  }
+ },
+ "kabaTas": {
+  "olagan": 0.012,
+  "azili": 0.1,
+  "yuzbasi": 0.5,
+  "bey": 1
+ },
+ "inceTas": {
+  "olagan": 0.003,
+  "azili": 0.03,
+  "yuzbasi": 0.2,
+  "bey": 0.3
+ },
+ "ustaTas": {
+  "olagan": 0,
+  "azili": 0.002,
+  "yuzbasi": 0.02,
+  "bey": 0.05
+ },
+ "ekKabaTasZari": {
+  "olagan": 0.06,
+  "azili": 0.3,
+  "yuzbasi": 1,
+  "bey": 1
+ },
+ "muhurTasi": {
+  "olagan": 0.004,
+  "azili": 0.03,
+  "yuzbasi": 0.1,
+  "bey": 0
+ },
+ "ozelDusmeAziliCarpani": 5,
+ "beyEssizi": 0.01,
+ "muhurluOdaEssizCarpani": 3,
+ "beyNisaniBedeli": 60,
+ "zorluk": {
+  "Çetin": {
+   "esya": 1.5,
+   "nadirOlmaSansi": {
+    "olagan": 0.45,
+    "azili": 0.65,
+    "yuzbasiVeBey": 1
+   },
+   "inceTas": 2,
+   "ustaTas": 3,
+   "essiz": 2,
+   "beyNisani": 2
+  },
+  "Yaman": {
+   "esya": 2,
+   "nadirOlmaSansi": {
+    "olagan": 0.65,
+    "azili": 1,
+    "yuzbasiVeBey": 1
+   },
+   "inceTas": 3,
+   "ustaTas": 6,
+   "essiz": 4,
+   "beyNisani": 3
+  }
+ },
+ "esyaSansiCarpanlari": {
+  "aciklama": "Hepsi birbiriyle çarpılır.",
+  "bolgeHakimiyeti": {
+   "deger": 1.15,
+   "bolgeler": [
+    2,
+    4
+   ],
+   "kosul": "bölgenin o haftaki sahibi oyuncunun halkı olmalı"
+  },
+  "ustunIrk": {
+   "deger": 1.2,
+   "gun": 3,
+   "kosul": "haftalık halk savaşını kazanan halk"
+  },
+  "premium": {
+   "0": 1,
+   "1": 1.05,
+   "2": 1.06,
+   "3": 1.08,
+   "4": 1.09,
+   "5": 1.1,
+   "6": 1.12,
+   "7": 1.15,
+   "8": 1.18,
+   "9": 1.2
+  }
+ },
+ "esyaDusenSavaslar": [
+  "bölge aşamaları (Olağan, Çetin, Yaman)",
+  "Kül Kulesi",
+  "Mühürlü Oda"
+ ],
+ "yalnizZaferde": true,
+ "cantaSiniri": 120,
+ "cantaDoluysa": "eşya verilmez; yerine satış akçesi ve parçalama taşı verilir (taş = parçalamanın beklenen adedi, ayrıca parçalama akçesi yok)"
+}

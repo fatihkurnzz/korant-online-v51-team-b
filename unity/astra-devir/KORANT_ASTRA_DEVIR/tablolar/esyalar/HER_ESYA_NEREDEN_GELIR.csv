@@ -1,0 +1,484 @@
+﻿kimlik;ad;grup;sınıf;kuşanma seviyesi;eşsiz;100 kat nadir silah;nereden gelir
+w:sword:0;Kısa Kılıç;Silahlar;Savaşçı;1;hayır;hayır;olağan ganimet: Sv 1-19 yaratıkların hepsi | en yüksek şans %0,362903 (yüzbaşı Yamyam Bandikut, bölüm 1-5) | tüccar: oyuncu Sv 1-20, 85 akçe | başlangıç silahı: Savaşçı
+w:axe1:0;Taş Balta;Silahlar;Savaşçı;5;hayır;hayır;olağan ganimet: Sv 1-19 yaratıkların hepsi | en yüksek şans %0,241935 (yüzbaşı Yamyam Bandikut, bölüm 1-5) | tüccar: oyuncu Sv 5-8, 85 akçe
+w:spear1:0;Kısa Mızrak;Silahlar;Savaşçı;7;hayır;hayır;olağan ganimet: Sv 1-9 yaratıkların hepsi | en yüksek şans %0,362903 (yüzbaşı Yamyam Bandikut, bölüm 1-5) | tüccar: oyuncu Sv 7-12, 85 akçe
+w:club1:0;Meşe Sopa;Silahlar;Savaşçı;3;hayır;hayır;olağan ganimet: Sv 1-9 yaratıkların hepsi | en yüksek şans %0,241935 (yüzbaşı Yamyam Bandikut, bölüm 1-5) | tüccar: oyuncu Sv 3-15, 85 akçe
+w:sword2:0;İki Elli Kılıç;Silahlar;Savaşçı;1;hayır;hayır;olağan ganimet: Sv 1-9 yaratıkların hepsi | en yüksek şans %0,362903 (yüzbaşı Yamyam Bandikut, bölüm 1-5) | tüccar: oyuncu Sv 1-10, 85 akçe
+w:axe2:0;Savaş Baltası;Silahlar;Savaşçı;2;hayır;hayır;olağan ganimet: Sv 1-9 yaratıkların hepsi | en yüksek şans %0,241935 (yüzbaşı Yamyam Bandikut, bölüm 1-5) | tüccar: oyuncu Sv 2-7, 85 akçe
+w:spear:0;Piyade Mızrağı;Silahlar;Savaşçı;4;hayır;hayır;olağan ganimet: Sv 1-9 yaratıkların hepsi | en yüksek şans %0,362903 (yüzbaşı Yamyam Bandikut, bölüm 1-5) | tüccar: oyuncu Sv 4-11, 85 akçe
+w:lance:0;Demirdiş Kargı;Silahlar;Savaşçı;6;hayır;hayır;olağan ganimet: Sv 1-29 yaratıkların hepsi | en yüksek şans %0,361348 (yüzbaşı İğneli, bölüm 2-5) | tüccar: oyuncu Sv 6-36, 85 akçe
+w:mace2:0;Büyük Tokmak;Silahlar;Savaşçı;3;hayır;hayır;olağan ganimet: Sv 1-9 yaratıkların hepsi | en yüksek şans %0,290323 (yüzbaşı Yamyam Bandikut, bölüm 1-5) | tüccar: oyuncu Sv 3-8, 85 akçe
+w:dagger:0;Kısa Hançer;Silahlar;Suikastçı;1;hayır;hayır;olağan ganimet: Sv 1-9 yaratıkların hepsi | en yüksek şans %1,451613 (yüzbaşı Yamyam Bandikut, bölüm 1-5) | tüccar: oyuncu Sv 1-9, 85 akçe | başlangıç silahı: Suikastçı
+w:bow:0;Talim Yayı;Silahlar;Suikastçı;1;hayır;hayır;olağan ganimet: Sv 1-9 yaratıkların hepsi | en yüksek şans %0,483871 (yüzbaşı Yamyam Bandikut, bölüm 1-5) | tüccar: oyuncu Sv 1-4, 85 akçe
+w:mace:0;Ağaç Tokmak;Silahlar;Şifacı / Şaman;1;hayır;hayır;olağan ganimet: Sv 1-9 yaratıkların hepsi | en yüksek şans %0,290323 (yüzbaşı Yamyam Bandikut, bölüm 1-5) | tüccar: oyuncu Sv 1-11, 85 akçe | başlangıç silahı: Şifacı / Şaman
+w:pstaff:0;Çırak Asası;Silahlar;Şifacı / Şaman;3;hayır;hayır;olağan ganimet: Sv 1-9 yaratıkların hepsi | en yüksek şans %0,290323 (yüzbaşı Yamyam Bandikut, bölüm 1-5) | tüccar: oyuncu Sv 3-23, 85 akçe
+w:staff:0;Meşe Asa;Silahlar;Büyücü;1;hayır;hayır;olağan ganimet: Sv 1-9 yaratıkların hepsi | en yüksek şans %0,483871 (yüzbaşı Yamyam Bandikut, bölüm 1-5) | tüccar: oyuncu Sv 1-3, 85 akçe | başlangıç silahı: Büyücü
+w:shield:0;Ahşap Kalkan;Kalkanlar;Savaşçı, Şifacı / Şaman;1;hayır;hayır;olağan ganimet: Sv 1-9 yaratıkların hepsi | en yüksek şans %0,725806 (yüzbaşı Yamyam Bandikut, bölüm 1-5) | tüccar: oyuncu Sv 1-7, 85 akçe | başlangıç silahı: Şifacı / Şaman
+a:warrior:0:helm;Keten Savaşçı Miğfer;Zırhlar;Savaşçı;1;hayır;hayır;olağan ganimet: Sv 1-9 yaratıkların hepsi | en yüksek şans %1,451613 (yüzbaşı Yamyam Bandikut, bölüm 1-5) | tüccar: oyuncu Sv 1-9, 45 akçe (her gün rafta olmayabilir) | öğretici bitince Nadir olarak (kendi sınıfına)
+a:warrior:0:chest;Keten Savaşçı Gövdelik;Zırhlar;Savaşçı;1;hayır;hayır;olağan ganimet: Sv 1-9 yaratıkların hepsi | en yüksek şans %1,451613 (yüzbaşı Yamyam Bandikut, bölüm 1-5) | tüccar: oyuncu Sv 1-9, 75 akçe (her gün rafta olmayabilir)
+a:warrior:0:legs;Keten Savaşçı Omuzluk;Zırhlar;Savaşçı;1;hayır;hayır;olağan ganimet: Sv 1-9 yaratıkların hepsi | en yüksek şans %1,451613 (yüzbaşı Yamyam Bandikut, bölüm 1-5) | tüccar: oyuncu Sv 1-9, 60 akçe (her gün rafta olmayabilir)
+a:warrior:0:gloves;Keten Savaşçı Eldiven;Zırhlar;Savaşçı;1;hayır;hayır;olağan ganimet: Sv 1-9 yaratıkların hepsi | en yüksek şans %1,451613 (yüzbaşı Yamyam Bandikut, bölüm 1-5) | tüccar: oyuncu Sv 1-9, 40 akçe (her gün rafta olmayabilir)
+a:warrior:0:boots;Keten Savaşçı Çizme;Zırhlar;Savaşçı;1;hayır;hayır;olağan ganimet: Sv 1-9 yaratıkların hepsi | en yüksek şans %1,451613 (yüzbaşı Yamyam Bandikut, bölüm 1-5) | tüccar: oyuncu Sv 1-9, 40 akçe (her gün rafta olmayabilir)
+a:rogue:0:helm;Bez Gölge Miğfer;Zırhlar;Suikastçı;1;hayır;hayır;olağan ganimet: Sv 1-9 yaratıkların hepsi | en yüksek şans %1,451613 (yüzbaşı Yamyam Bandikut, bölüm 1-5) | tüccar: oyuncu Sv 1-9, 45 akçe (her gün rafta olmayabilir) | öğretici bitince Nadir olarak (kendi sınıfına)
+a:rogue:0:chest;Bez Gölge Gövdelik;Zırhlar;Suikastçı;1;hayır;hayır;olağan ganimet: Sv 1-9 yaratıkların hepsi | en yüksek şans %1,451613 (yüzbaşı Yamyam Bandikut, bölüm 1-5) | tüccar: oyuncu Sv 1-9, 75 akçe (her gün rafta olmayabilir)
+a:rogue:0:legs;Bez Gölge Omuzluk;Zırhlar;Suikastçı;1;hayır;hayır;olağan ganimet: Sv 1-9 yaratıkların hepsi | en yüksek şans %1,451613 (yüzbaşı Yamyam Bandikut, bölüm 1-5) | tüccar: oyuncu Sv 1-9, 60 akçe (her gün rafta olmayabilir)
+a:rogue:0:gloves;Bez Gölge Eldiven;Zırhlar;Suikastçı;1;hayır;hayır;olağan ganimet: Sv 1-9 yaratıkların hepsi | en yüksek şans %1,451613 (yüzbaşı Yamyam Bandikut, bölüm 1-5) | tüccar: oyuncu Sv 1-9, 40 akçe (her gün rafta olmayabilir)
+a:rogue:0:boots;Bez Gölge Çizme;Zırhlar;Suikastçı;1;hayır;hayır;olağan ganimet: Sv 1-9 yaratıkların hepsi | en yüksek şans %1,451613 (yüzbaşı Yamyam Bandikut, bölüm 1-5) | tüccar: oyuncu Sv 1-9, 40 akçe (her gün rafta olmayabilir)
+a:priest:0:helm;Bez Otacı Miğfer;Zırhlar;Şifacı / Şaman;1;hayır;hayır;olağan ganimet: Sv 1-9 yaratıkların hepsi | en yüksek şans %1,451613 (yüzbaşı Yamyam Bandikut, bölüm 1-5) | tüccar: oyuncu Sv 1-9, 45 akçe (her gün rafta olmayabilir) | öğretici bitince Nadir olarak (kendi sınıfına)
+a:priest:0:chest;Bez Otacı Gövdelik;Zırhlar;Şifacı / Şaman;1;hayır;hayır;olağan ganimet: Sv 1-9 yaratıkların hepsi | en yüksek şans %1,451613 (yüzbaşı Yamyam Bandikut, bölüm 1-5) | tüccar: oyuncu Sv 1-9, 75 akçe (her gün rafta olmayabilir)
+a:priest:0:legs;Bez Otacı Omuzluk;Zırhlar;Şifacı / Şaman;1;hayır;hayır;olağan ganimet: Sv 1-9 yaratıkların hepsi | en yüksek şans %1,451613 (yüzbaşı Yamyam Bandikut, bölüm 1-5) | tüccar: oyuncu Sv 1-9, 60 akçe (her gün rafta olmayabilir)
+a:priest:0:gloves;Bez Otacı Eldiven;Zırhlar;Şifacı / Şaman;1;hayır;hayır;olağan ganimet: Sv 1-9 yaratıkların hepsi | en yüksek şans %1,451613 (yüzbaşı Yamyam Bandikut, bölüm 1-5) | tüccar: oyuncu Sv 1-9, 40 akçe (her gün rafta olmayabilir)
+a:priest:0:boots;Bez Otacı Çizme;Zırhlar;Şifacı / Şaman;1;hayır;hayır;olağan ganimet: Sv 1-9 yaratıkların hepsi | en yüksek şans %1,451613 (yüzbaşı Yamyam Bandikut, bölüm 1-5) | tüccar: oyuncu Sv 1-9, 40 akçe (her gün rafta olmayabilir)
+a:mage:0:helm;Pamuk Kâhin Başlık;Zırhlar;Büyücü;1;hayır;hayır;olağan ganimet: Sv 1-9 yaratıkların hepsi | en yüksek şans %1,451613 (yüzbaşı Yamyam Bandikut, bölüm 1-5) | tüccar: oyuncu Sv 1-9, 45 akçe (her gün rafta olmayabilir) | öğretici bitince Nadir olarak (kendi sınıfına)
+a:mage:0:chest;Pamuk Kâhin Cübbe;Zırhlar;Büyücü;1;hayır;hayır;olağan ganimet: Sv 1-9 yaratıkların hepsi | en yüksek şans %1,451613 (yüzbaşı Yamyam Bandikut, bölüm 1-5) | tüccar: oyuncu Sv 1-9, 75 akçe (her gün rafta olmayabilir)
+a:mage:0:legs;Pamuk Kâhin Omuzluk;Zırhlar;Büyücü;1;hayır;hayır;olağan ganimet: Sv 1-9 yaratıkların hepsi | en yüksek şans %1,451613 (yüzbaşı Yamyam Bandikut, bölüm 1-5) | tüccar: oyuncu Sv 1-9, 60 akçe (her gün rafta olmayabilir)
+a:mage:0:gloves;Pamuk Kâhin Eldiven;Zırhlar;Büyücü;1;hayır;hayır;olağan ganimet: Sv 1-9 yaratıkların hepsi | en yüksek şans %1,451613 (yüzbaşı Yamyam Bandikut, bölüm 1-5) | tüccar: oyuncu Sv 1-9, 40 akçe (her gün rafta olmayabilir)
+a:mage:0:boots;Pamuk Kâhin Çizme;Zırhlar;Büyücü;1;hayır;hayır;olağan ganimet: Sv 1-9 yaratıkların hepsi | en yüksek şans %1,451613 (yüzbaşı Yamyam Bandikut, bölüm 1-5) | tüccar: oyuncu Sv 1-9, 40 akçe (her gün rafta olmayabilir)
+j:ear:0;Tunç Küpe;Takılar;Bütün sınıflar;1;hayır;hayır;olağan ganimet: Sv 1-65 yaratıkların hepsi | en yüksek şans %0,072581 (yüzbaşı Yamyam Bandikut, bölüm 1-5)
+j:ear:0:1;Tunç Çeviklik Küpesi;Takılar;Bütün sınıflar;1;hayır;hayır;olağan ganimet: Sv 1-65 yaratıkların hepsi | en yüksek şans %0,072581 (yüzbaşı Yamyam Bandikut, bölüm 1-5)
+j:ear:0:2;Tunç Can Küpesi;Takılar;Bütün sınıflar;1;hayır;hayır;olağan ganimet: Sv 1-65 yaratıkların hepsi | en yüksek şans %0,072581 (yüzbaşı Yamyam Bandikut, bölüm 1-5)
+j:ear:0:3;Tunç Mana Küpesi;Takılar;Bütün sınıflar;1;hayır;hayır;olağan ganimet: Sv 1-65 yaratıkların hepsi | en yüksek şans %0,072581 (yüzbaşı Yamyam Bandikut, bölüm 1-5)
+j:ear:0:4;Tunç Zekâ Küpesi;Takılar;Bütün sınıflar;1;hayır;hayır;olağan ganimet: Sv 1-65 yaratıkların hepsi | en yüksek şans %0,072581 (yüzbaşı Yamyam Bandikut, bölüm 1-5)
+j:ring:0;Gümüş Yüzük;Takılar;Bütün sınıflar;1;hayır;hayır;olağan ganimet: Sv 1-65 yaratıkların hepsi | en yüksek şans %0,483871 (yüzbaşı Yamyam Bandikut, bölüm 1-5)
+w:axe1:1;El Baltası;Silahlar;Savaşçı;9;hayır;hayır;olağan ganimet: Sv 1-19 yaratıkların hepsi | en yüksek şans %0,241935 (yüzbaşı Yamyam Bandikut, bölüm 1-5) | tüccar: oyuncu Sv 9-26, 85 akçe
+w:axe2:1;Kütük Baltası;Silahlar;Savaşçı;8;hayır;hayır;olağan ganimet: Sv 1-9 yaratıkların hepsi | en yüksek şans %0,241935 (yüzbaşı Yamyam Bandikut, bölüm 1-5) | tüccar: oyuncu Sv 8-14, 85 akçe
+w:mace2:1;Savaş Tokmağı;Silahlar;Savaşçı;9;hayır;hayır;olağan ganimet: Sv 1-9 yaratıkların hepsi | en yüksek şans %0,290323 (yüzbaşı Yamyam Bandikut, bölüm 1-5) | tüccar: oyuncu Sv 9-16, 85 akçe
+w:dagger:1;Av Bıçağı;Silahlar;Suikastçı;29;hayır;evet;olağan ganimet: Sv 20-65 yaratıkların hepsi | en yüksek şans %0,007258 (yüzbaşı İğneli, bölüm 2-5)
+w:bow:1;Av Yayı;Silahlar;Suikastçı;5;hayır;hayır;olağan ganimet: Sv 1-9 yaratıkların hepsi | en yüksek şans %0,483871 (yüzbaşı Yamyam Bandikut, bölüm 1-5) | tüccar: oyuncu Sv 5-17, 85 akçe
+w:xbow:1;Hafif Arbalet;Silahlar;Suikastçı;8;hayır;hayır;olağan ganimet: Sv 1-9 yaratıkların hepsi | en yüksek şans %0,483871 (yüzbaşı Yamyam Bandikut, bölüm 1-5) | tüccar: oyuncu Sv 8-13, 85 akçe
+w:xbow:1:1;Nişancı Arbaleti;Silahlar;Suikastçı;14;hayır;hayır;ana görev: m21 Uzmanlık Yolu (15 seti, Suikastçı) | olağan ganimet: Sv 10-19 yaratıkların hepsi | en yüksek şans %0,721452 (yüzbaşı Hobgoblin, bölüm 1-15) | tüccar: oyuncu Sv 14-20, 170 akçe
+w:mace:1;Yolcu Topuzu;Silahlar;Şifacı / Şaman;18;hayır;hayır;olağan ganimet: Sv 10-29 yaratıkların hepsi | en yüksek şans %0,362177 (yüzbaşı Hobgoblin, bölüm 1-15) | tüccar: oyuncu Sv 18-33, 170 akçe
+w:pclub:1;Dikenli Topuz;Silahlar;Şifacı / Şaman;8;hayır;hayır;olağan ganimet: Sv 1-19 yaratıkların hepsi | en yüksek şans %0,362177 (yüzbaşı Hobgoblin, bölüm 1-15) | tüccar: oyuncu Sv 8-28, 85 akçe
+w:staff:1;Kâhin Asası;Silahlar;Büyücü;4;hayır;hayır;olağan ganimet: Sv 1-9 yaratıkların hepsi | en yüksek şans %0,483871 (yüzbaşı Yamyam Bandikut, bölüm 1-5) | tüccar: oyuncu Sv 4-7, 85 akçe
+w:shield:1;Küçük Kalkan;Kalkanlar;Savaşçı, Şifacı / Şaman;8;hayır;hayır;olağan ganimet: Sv 1-9 yaratıkların hepsi | en yüksek şans %0,725806 (yüzbaşı Yamyam Bandikut, bölüm 1-5) | tüccar: oyuncu Sv 8-9, 85 akçe
+a:warrior:1:helm;Deri Savaşçı Miğfer;Zırhlar;Savaşçı;10;hayır;hayır;ana görev: m07 Cevher Topla (15 seti, Savaşçı) | olağan ganimet: Sv 10-19 yaratıkların hepsi | en yüksek şans %1,451613 (yüzbaşı Hobgoblin, bölüm 1-15) | tüccar: oyuncu Sv 10-19, 90 akçe (her gün rafta olmayabilir)
+a:warrior:1:chest;Deri Savaşçı Gövdelik;Zırhlar;Savaşçı;10;hayır;hayır;ana görev: m11 Baş Avı (15 seti, Savaşçı) | olağan ganimet: Sv 10-19 yaratıkların hepsi | en yüksek şans %1,451613 (yüzbaşı Hobgoblin, bölüm 1-15) | tüccar: oyuncu Sv 10-19, 150 akçe (her gün rafta olmayabilir)
+a:warrior:1:legs;Deri Savaşçı Omuzluk;Zırhlar;Savaşçı;10;hayır;hayır;ana görev: m10 Sözünü Tut (15 seti, Savaşçı) | olağan ganimet: Sv 10-19 yaratıkların hepsi | en yüksek şans %1,451613 (yüzbaşı Hobgoblin, bölüm 1-15) | tüccar: oyuncu Sv 10-19, 120 akçe (her gün rafta olmayabilir)
+a:warrior:1:gloves;Deri Savaşçı Eldiven;Zırhlar;Savaşçı;10;hayır;hayır;ana görev: m05 Örs’ün Sesi (15 seti, Savaşçı) | olağan ganimet: Sv 10-19 yaratıkların hepsi | en yüksek şans %1,451613 (yüzbaşı Hobgoblin, bölüm 1-15) | tüccar: oyuncu Sv 10-19, 75 akçe (her gün rafta olmayabilir)
+a:warrior:1:boots;Deri Savaşçı Çizme;Zırhlar;Savaşçı;10;hayır;hayır;ana görev: m03 Yetenek Puanı (15 seti, Savaşçı) | olağan ganimet: Sv 10-19 yaratıkların hepsi | en yüksek şans %1,451613 (yüzbaşı Hobgoblin, bölüm 1-15) | tüccar: oyuncu Sv 10-19, 75 akçe (her gün rafta olmayabilir)
+a:rogue:1:helm;Deri Gölge Miğfer;Zırhlar;Suikastçı;10;hayır;hayır;ana görev: m07 Cevher Topla (15 seti, Suikastçı) | olağan ganimet: Sv 10-19 yaratıkların hepsi | en yüksek şans %1,451613 (yüzbaşı Hobgoblin, bölüm 1-15) | tüccar: oyuncu Sv 10-19, 90 akçe (her gün rafta olmayabilir)
+a:rogue:1:chest;Deri Gölge Gövdelik;Zırhlar;Suikastçı;10;hayır;hayır;ana görev: m11 Baş Avı (15 seti, Suikastçı) | olağan ganimet: Sv 10-19 yaratıkların hepsi | en yüksek şans %1,451613 (yüzbaşı Hobgoblin, bölüm 1-15) | tüccar: oyuncu Sv 10-19, 150 akçe (her gün rafta olmayabilir)
+a:rogue:1:legs;Deri Gölge Omuzluk;Zırhlar;Suikastçı;10;hayır;hayır;ana görev: m10 Sözünü Tut (15 seti, Suikastçı) | olağan ganimet: Sv 10-19 yaratıkların hepsi | en yüksek şans %1,451613 (yüzbaşı Hobgoblin, bölüm 1-15) | tüccar: oyuncu Sv 10-19, 120 akçe (her gün rafta olmayabilir)
+a:rogue:1:gloves;Deri Gölge Eldiven;Zırhlar;Suikastçı;10;hayır;hayır;ana görev: m05 Örs’ün Sesi (15 seti, Suikastçı) | olağan ganimet: Sv 10-19 yaratıkların hepsi | en yüksek şans %1,451613 (yüzbaşı Hobgoblin, bölüm 1-15) | tüccar: oyuncu Sv 10-19, 75 akçe (her gün rafta olmayabilir)
+a:rogue:1:boots;Deri Gölge Çizme;Zırhlar;Suikastçı;10;hayır;hayır;ana görev: m03 Yetenek Puanı (15 seti, Suikastçı) | olağan ganimet: Sv 10-19 yaratıkların hepsi | en yüksek şans %1,451613 (yüzbaşı Hobgoblin, bölüm 1-15) | tüccar: oyuncu Sv 10-19, 75 akçe (her gün rafta olmayabilir)
+a:priest:1:helm;Kapitone Otacı Miğfer;Zırhlar;Şifacı / Şaman;10;hayır;hayır;ana görev: m07 Cevher Topla (15 seti, Şifacı) | olağan ganimet: Sv 10-19 yaratıkların hepsi | en yüksek şans %1,451613 (yüzbaşı Hobgoblin, bölüm 1-15) | tüccar: oyuncu Sv 10-19, 90 akçe (her gün rafta olmayabilir)
+a:priest:1:chest;Kapitone Otacı Gövdelik;Zırhlar;Şifacı / Şaman;10;hayır;hayır;ana görev: m11 Baş Avı (15 seti, Şifacı) | olağan ganimet: Sv 10-19 yaratıkların hepsi | en yüksek şans %1,451613 (yüzbaşı Hobgoblin, bölüm 1-15) | tüccar: oyuncu Sv 10-19, 150 akçe (her gün rafta olmayabilir)
+a:priest:1:legs;Kapitone Otacı Omuzluk;Zırhlar;Şifacı / Şaman;10;hayır;hayır;ana görev: m10 Sözünü Tut (15 seti, Şifacı) | olağan ganimet: Sv 10-19 yaratıkların hepsi | en yüksek şans %1,451613 (yüzbaşı Hobgoblin, bölüm 1-15) | tüccar: oyuncu Sv 10-19, 120 akçe (her gün rafta olmayabilir)
+a:priest:1:gloves;Kapitone Otacı Eldiven;Zırhlar;Şifacı / Şaman;10;hayır;hayır;ana görev: m05 Örs’ün Sesi (15 seti, Şifacı) | olağan ganimet: Sv 10-19 yaratıkların hepsi | en yüksek şans %1,451613 (yüzbaşı Hobgoblin, bölüm 1-15) | tüccar: oyuncu Sv 10-19, 75 akçe (her gün rafta olmayabilir)
+a:priest:1:boots;Kapitone Otacı Çizme;Zırhlar;Şifacı / Şaman;10;hayır;hayır;ana görev: m03 Yetenek Puanı (15 seti, Şifacı) | olağan ganimet: Sv 10-19 yaratıkların hepsi | en yüksek şans %1,451613 (yüzbaşı Hobgoblin, bölüm 1-15) | tüccar: oyuncu Sv 10-19, 75 akçe (her gün rafta olmayabilir)
+a:mage:1:helm;İpek Kâhin Başlık;Zırhlar;Büyücü;10;hayır;hayır;ana görev: m07 Cevher Topla (15 seti, Büyücü) | olağan ganimet: Sv 10-19 yaratıkların hepsi | en yüksek şans %1,451613 (yüzbaşı Hobgoblin, bölüm 1-15) | tüccar: oyuncu Sv 10-19, 90 akçe (her gün rafta olmayabilir)
+a:mage:1:chest;İpek Kâhin Cübbe;Zırhlar;Büyücü;10;hayır;hayır;ana görev: m11 Baş Avı (15 seti, Büyücü) | olağan ganimet: Sv 10-19 yaratıkların hepsi | en yüksek şans %1,451613 (yüzbaşı Hobgoblin, bölüm 1-15) | tüccar: oyuncu Sv 10-19, 150 akçe (her gün rafta olmayabilir)
+a:mage:1:legs;İpek Kâhin Omuzluk;Zırhlar;Büyücü;10;hayır;hayır;ana görev: m10 Sözünü Tut (15 seti, Büyücü) | olağan ganimet: Sv 10-19 yaratıkların hepsi | en yüksek şans %1,451613 (yüzbaşı Hobgoblin, bölüm 1-15) | tüccar: oyuncu Sv 10-19, 120 akçe (her gün rafta olmayabilir)
+a:mage:1:gloves;İpek Kâhin Eldiven;Zırhlar;Büyücü;10;hayır;hayır;ana görev: m05 Örs’ün Sesi (15 seti, Büyücü) | olağan ganimet: Sv 10-19 yaratıkların hepsi | en yüksek şans %1,451613 (yüzbaşı Hobgoblin, bölüm 1-15) | tüccar: oyuncu Sv 10-19, 75 akçe (her gün rafta olmayabilir)
+a:mage:1:boots;İpek Kâhin Çizme;Zırhlar;Büyücü;10;hayır;hayır;ana görev: m03 Yetenek Puanı (15 seti, Büyücü) | olağan ganimet: Sv 10-19 yaratıkların hepsi | en yüksek şans %1,451613 (yüzbaşı Hobgoblin, bölüm 1-15) | tüccar: oyuncu Sv 10-19, 75 akçe (her gün rafta olmayabilir)
+j:ear:1;Gümüş Küpe;Takılar;Bütün sınıflar;1;hayır;hayır;olağan ganimet: Sv 1-65 yaratıkların hepsi | en yüksek şans %0,362903 (yüzbaşı Yamyam Bandikut, bölüm 1-5)
+j:neck:1;Lanet Tılsımı;Takılar;Bütün sınıflar;1;hayır;hayır;olağan ganimet: Sv 40-65 yaratıkların hepsi | en yüksek şans %0,120968 (azılı Kara Ağaç Hayaleti, bölüm 2-25)
+j:belt:1;Gümüş Kemer;Takılar;Bütün sınıflar;1;hayır;hayır;olağan ganimet: Sv 10-29 yaratıkların hepsi | en yüksek şans %0,725806 (yüzbaşı Hobgoblin, bölüm 1-15)
+w:sword:2;Eğri Pala;Silahlar;Savaşçı;20;hayır;evet;olağan ganimet: Sv 20-65 yaratıkların hepsi | en yüksek şans %0,002903 (yüzbaşı İğneli, bölüm 2-5)
+w:sword:2:1;Süvari Kılıcı;Silahlar;Savaşçı;21;hayır;hayır;ana görev: m29 Şamanın Çağrısı (25 seti, Savaşçı) | olağan ganimet: Sv 20-39 yaratıkların hepsi | en yüksek şans %0,362177 (yüzbaşı İğneli, bölüm 2-5) | tüccar: oyuncu Sv 21-42, 250 akçe
+w:spear1:2;Av Mızrağı;Silahlar;Savaşçı;13;hayır;hayır;olağan ganimet: Sv 10-29 yaratıkların hepsi | en yüksek şans %0,362903 (yüzbaşı Hobgoblin, bölüm 1-15) | tüccar: oyuncu Sv 13-30, 170 akçe
+w:club1:2;Kabaralı Sopa;Silahlar;Savaşçı;16;hayır;hayır;olağan ganimet: Sv 10-29 yaratıkların hepsi | en yüksek şans %0,361348 (yüzbaşı İğneli, bölüm 2-5) | tüccar: oyuncu Sv 16-36, 170 akçe
+w:sword2:2;Cenk Kılıcı;Silahlar;Savaşçı;11;hayır;hayır;olağan ganimet: Sv 10-19 yaratıkların hepsi | en yüksek şans %0,362903 (yüzbaşı Hobgoblin, bölüm 1-15) | tüccar: oyuncu Sv 11-20, 170 akçe
+w:axe2:2;İkiz Balta;Silahlar;Savaşçı;15;hayır;hayır;ana görev: m21 Uzmanlık Yolu (15 seti, Savaşçı) | olağan ganimet: Sv 10-19 yaratıkların hepsi | en yüksek şans %0,241935 (yüzbaşı Hobgoblin, bölüm 1-15) | tüccar: oyuncu Sv 15-18, 170 akçe
+w:spear:2;Uzun Mızrak;Silahlar;Savaşçı;12;hayır;hayır;olağan ganimet: Sv 10-29 yaratıkların hepsi | en yüksek şans %0,362903 (yüzbaşı Hobgoblin, bölüm 1-15) | tüccar: oyuncu Sv 12-31, 170 akçe
+w:mace2:2;Harp Gürzü;Silahlar;Savaşçı;17;hayır;hayır;olağan ganimet: Sv 10-19 yaratıkların hepsi | en yüksek şans %0,362177 (yüzbaşı Hobgoblin, bölüm 1-15) | tüccar: oyuncu Sv 17-21, 170 akçe
+w:dagger:2;İnce Hançer;Silahlar;Suikastçı;10;hayır;hayır;ana görev: m21 Uzmanlık Yolu (15 seti, Suikastçı) | olağan ganimet: Sv 10-19 yaratıkların hepsi | en yüksek şans %0,725806 (yüzbaşı Hobgoblin, bölüm 1-15) | tüccar: oyuncu Sv 10-17, 170 akçe
+w:dagger:2:1;Kemik Saplı Hançer;Silahlar;Suikastçı;26;hayır;hayır;olağan ganimet: Sv 20-29 yaratıkların hepsi | en yüksek şans %1,444355 (yüzbaşı İğneli, bölüm 2-5) | tüccar: oyuncu Sv 26-34, 250 akçe
+w:bow:2;Kısa Yay;Silahlar;Suikastçı;18;hayır;hayır;olağan ganimet: Sv 10-19 yaratıkların hepsi | en yüksek şans %0,721452 (yüzbaşı Hobgoblin, bölüm 1-15) | tüccar: oyuncu Sv 18-28, 170 akçe
+w:mace:2;Dikenli Gürz;Silahlar;Şifacı / Şaman;12;hayır;hayır;ana görev: m21 Uzmanlık Yolu (15 seti, Şifacı) | olağan ganimet: Sv 10-29 yaratıkların hepsi | en yüksek şans %0,362177 (yüzbaşı Hobgoblin, bölüm 1-15) | tüccar: oyuncu Sv 12-17, 170 akçe
+w:pstaff:2;Hacı Asası;Silahlar;Şifacı / Şaman;24;hayır;hayır;ana görev: m29 Şamanın Çağrısı (25 seti, Şifacı) | olağan ganimet: Sv 20-49 yaratıkların hepsi | en yüksek şans %0,241331 (yüzbaşı İğneli, bölüm 2-5) | tüccar: oyuncu Sv 24-54, 250 akçe
+w:staff:2;Kemik Asa;Silahlar;Büyücü;8;hayır;hayır;olağan ganimet: Sv 1-9 yaratıkların hepsi | en yüksek şans %0,483871 (yüzbaşı Yamyam Bandikut, bölüm 1-5) | tüccar: oyuncu Sv 8-10, 85 akçe
+w:shield:2;Yuvarlak Kalkan;Kalkanlar;Savaşçı, Şifacı / Şaman;10;hayır;hayır;ana görev: m21 Uzmanlık Yolu (15 seti, Şifacı) | olağan ganimet: Sv 10-19 yaratıkların hepsi | en yüksek şans %0,725806 (yüzbaşı Hobgoblin, bölüm 1-15) | tüccar: oyuncu Sv 10-15, 170 akçe
+a:warrior:2:helm;Zincir Savaşçı Miğfer;Zırhlar;Savaşçı;20;hayır;hayır;ana görev: m25 Küldeki Ayak İzleri (25 seti, Savaşçı) | olağan ganimet: Sv 20-29 yaratıkların hepsi | en yüksek şans %1,451613 (yüzbaşı İğneli, bölüm 2-5) | tüccar: oyuncu Sv 20-29, 135 akçe (her gün rafta olmayabilir)
+a:warrior:2:chest;Zincir Savaşçı Gövdelik;Zırhlar;Savaşçı;20;hayır;hayır;ana görev: m24 Kül Geçidi (25 seti, Savaşçı) | olağan ganimet: Sv 20-29 yaratıkların hepsi | en yüksek şans %1,451613 (yüzbaşı İğneli, bölüm 2-5) | tüccar: oyuncu Sv 20-29, 225 akçe (her gün rafta olmayabilir)
+a:warrior:2:legs;Zincir Savaşçı Omuzluk;Zırhlar;Savaşçı;20;hayır;hayır;ana görev: m26 Sessiz Kılıçlar (25 seti, Savaşçı) | olağan ganimet: Sv 20-29 yaratıkların hepsi | en yüksek şans %1,451613 (yüzbaşı İğneli, bölüm 2-5) | tüccar: oyuncu Sv 20-29, 180 akçe (her gün rafta olmayabilir)
+a:warrior:2:gloves;Zincir Savaşçı Eldiven;Zırhlar;Savaşçı;20;hayır;hayır;ana görev: m28 Cübbenin Sahibi (25 seti, Savaşçı) | olağan ganimet: Sv 20-29 yaratıkların hepsi | en yüksek şans %1,451613 (yüzbaşı İğneli, bölüm 2-5) | tüccar: oyuncu Sv 20-29, 115 akçe (her gün rafta olmayabilir)
+a:warrior:2:boots;Zincir Savaşçı Çizme;Zırhlar;Savaşçı;20;hayır;hayır;ana görev: m12 Vahran Fatihi (25 seti, Savaşçı) | olağan ganimet: Sv 20-29 yaratıkların hepsi | en yüksek şans %1,451613 (yüzbaşı İğneli, bölüm 2-5) | tüccar: oyuncu Sv 20-29, 115 akçe (her gün rafta olmayabilir)
+a:rogue:2:helm;Zımbalı Gölge Miğfer;Zırhlar;Suikastçı;20;hayır;hayır;ana görev: m25 Küldeki Ayak İzleri (25 seti, Suikastçı) | olağan ganimet: Sv 20-29 yaratıkların hepsi | en yüksek şans %1,451613 (yüzbaşı İğneli, bölüm 2-5) | tüccar: oyuncu Sv 20-29, 135 akçe (her gün rafta olmayabilir)
+a:rogue:2:chest;Zımbalı Gölge Gövdelik;Zırhlar;Suikastçı;20;hayır;hayır;ana görev: m24 Kül Geçidi (25 seti, Suikastçı) | olağan ganimet: Sv 20-29 yaratıkların hepsi | en yüksek şans %1,451613 (yüzbaşı İğneli, bölüm 2-5) | tüccar: oyuncu Sv 20-29, 225 akçe (her gün rafta olmayabilir)
+a:rogue:2:legs;Zımbalı Gölge Omuzluk;Zırhlar;Suikastçı;20;hayır;hayır;ana görev: m26 Sessiz Kılıçlar (25 seti, Suikastçı) | olağan ganimet: Sv 20-29 yaratıkların hepsi | en yüksek şans %1,451613 (yüzbaşı İğneli, bölüm 2-5) | tüccar: oyuncu Sv 20-29, 180 akçe (her gün rafta olmayabilir)
+a:rogue:2:gloves;Zımbalı Gölge Eldiven;Zırhlar;Suikastçı;20;hayır;hayır;ana görev: m28 Cübbenin Sahibi (25 seti, Suikastçı) | olağan ganimet: Sv 20-29 yaratıkların hepsi | en yüksek şans %1,451613 (yüzbaşı İğneli, bölüm 2-5) | tüccar: oyuncu Sv 20-29, 115 akçe (her gün rafta olmayabilir)
+a:rogue:2:boots;Zımbalı Gölge Çizme;Zırhlar;Suikastçı;20;hayır;hayır;ana görev: m12 Vahran Fatihi (25 seti, Suikastçı) | olağan ganimet: Sv 20-29 yaratıkların hepsi | en yüksek şans %1,451613 (yüzbaşı İğneli, bölüm 2-5) | tüccar: oyuncu Sv 20-29, 115 akçe (her gün rafta olmayabilir)
+a:priest:2:helm;Pul Otacı Miğfer;Zırhlar;Şifacı / Şaman;20;hayır;hayır;ana görev: m25 Küldeki Ayak İzleri (25 seti, Şifacı) | olağan ganimet: Sv 20-29 yaratıkların hepsi | en yüksek şans %1,451613 (yüzbaşı İğneli, bölüm 2-5) | tüccar: oyuncu Sv 20-29, 135 akçe (her gün rafta olmayabilir)
+a:priest:2:chest;Pul Otacı Gövdelik;Zırhlar;Şifacı / Şaman;20;hayır;hayır;ana görev: m24 Kül Geçidi (25 seti, Şifacı) | olağan ganimet: Sv 20-29 yaratıkların hepsi | en yüksek şans %1,451613 (yüzbaşı İğneli, bölüm 2-5) | tüccar: oyuncu Sv 20-29, 225 akçe (her gün rafta olmayabilir)
+a:priest:2:legs;Pul Otacı Omuzluk;Zırhlar;Şifacı / Şaman;20;hayır;hayır;ana görev: m26 Sessiz Kılıçlar (25 seti, Şifacı) | olağan ganimet: Sv 20-29 yaratıkların hepsi | en yüksek şans %1,451613 (yüzbaşı İğneli, bölüm 2-5) | tüccar: oyuncu Sv 20-29, 180 akçe (her gün rafta olmayabilir)
+a:priest:2:gloves;Pul Otacı Eldiven;Zırhlar;Şifacı / Şaman;20;hayır;hayır;ana görev: m28 Cübbenin Sahibi (25 seti, Şifacı) | olağan ganimet: Sv 20-29 yaratıkların hepsi | en yüksek şans %1,451613 (yüzbaşı İğneli, bölüm 2-5) | tüccar: oyuncu Sv 20-29, 115 akçe (her gün rafta olmayabilir)
+a:priest:2:boots;Pul Otacı Çizme;Zırhlar;Şifacı / Şaman;20;hayır;hayır;ana görev: m12 Vahran Fatihi (25 seti, Şifacı) | olağan ganimet: Sv 20-29 yaratıkların hepsi | en yüksek şans %1,451613 (yüzbaşı İğneli, bölüm 2-5) | tüccar: oyuncu Sv 20-29, 115 akçe (her gün rafta olmayabilir)
+a:mage:2:helm;Kadife Kâhin Başlık;Zırhlar;Büyücü;20;hayır;hayır;ana görev: m25 Küldeki Ayak İzleri (25 seti, Büyücü) | olağan ganimet: Sv 20-29 yaratıkların hepsi | en yüksek şans %1,451613 (yüzbaşı İğneli, bölüm 2-5) | tüccar: oyuncu Sv 20-29, 135 akçe (her gün rafta olmayabilir)
+a:mage:2:chest;Kadife Kâhin Cübbe;Zırhlar;Büyücü;20;hayır;hayır;ana görev: m24 Kül Geçidi (25 seti, Büyücü) | olağan ganimet: Sv 20-29 yaratıkların hepsi | en yüksek şans %1,451613 (yüzbaşı İğneli, bölüm 2-5) | tüccar: oyuncu Sv 20-29, 225 akçe (her gün rafta olmayabilir)
+a:mage:2:legs;Kadife Kâhin Omuzluk;Zırhlar;Büyücü;20;hayır;hayır;ana görev: m26 Sessiz Kılıçlar (25 seti, Büyücü) | olağan ganimet: Sv 20-29 yaratıkların hepsi | en yüksek şans %1,451613 (yüzbaşı İğneli, bölüm 2-5) | tüccar: oyuncu Sv 20-29, 180 akçe (her gün rafta olmayabilir)
+a:mage:2:gloves;Kadife Kâhin Eldiven;Zırhlar;Büyücü;20;hayır;hayır;ana görev: m28 Cübbenin Sahibi (25 seti, Büyücü) | olağan ganimet: Sv 20-29 yaratıkların hepsi | en yüksek şans %1,451613 (yüzbaşı İğneli, bölüm 2-5) | tüccar: oyuncu Sv 20-29, 115 akçe (her gün rafta olmayabilir)
+a:mage:2:boots;Kadife Kâhin Çizme;Zırhlar;Büyücü;20;hayır;hayır;ana görev: m12 Vahran Fatihi (25 seti, Büyücü) | olağan ganimet: Sv 20-29 yaratıkların hepsi | en yüksek şans %1,451613 (yüzbaşı İğneli, bölüm 2-5) | tüccar: oyuncu Sv 20-29, 115 akçe (her gün rafta olmayabilir)
+j:ear:2;İnci Küpe;Takılar;Bütün sınıflar;1;hayır;hayır;olağan ganimet: Sv 1-65 yaratıkların hepsi | en yüksek şans %0,362903 (yüzbaşı Yamyam Bandikut, bölüm 1-5)
+j:neck:2;Tanrıça Tılsımı;Takılar;Bütün sınıflar;1;hayır;hayır;olağan ganimet: Sv 10-19 yaratıkların hepsi | en yüksek şans %0,725806 (yüzbaşı Hobgoblin, bölüm 1-15)
+j:belt:2;Yaşam Kemeri;Takılar;Bütün sınıflar;1;hayır;hayır;olağan ganimet: Sv 30-65 yaratıkların hepsi | en yüksek şans %0,16129 (azılı Çamur Adam, bölüm 2-13 ile 2-15 arası)
+w:axe1:3;Çift Yüz Balta;Silahlar;Savaşçı;27;hayır;hayır;olağan ganimet: Sv 20-49 yaratıkların hepsi | en yüksek şans %0,361348 (yüzbaşı İğneli, bölüm 2-5) | tüccar: oyuncu Sv 27-57, 250 akçe
+w:axe2:3;Büyük Balta;Silahlar;Savaşçı;19;hayır;hayır;olağan ganimet: Sv 10-19 yaratıkların hepsi | en yüksek şans %0,241935 (yüzbaşı Hobgoblin, bölüm 1-15) | tüccar: oyuncu Sv 19-23, 170 akçe
+w:mace2:3;Büyük Gürz;Silahlar;Savaşçı;22;hayır;hayır;olağan ganimet: Sv 20-29 yaratıkların hepsi | en yüksek şans %0,241331 (yüzbaşı İğneli, bölüm 2-5) | tüccar: oyuncu Sv 22-25, 250 akçe
+w:dagger:3;Gölge Hançeri;Silahlar;Suikastçı;18;hayır;hayır;ana görev: m29 Şamanın Çağrısı (25 seti, Suikastçı) | olağan ganimet: Sv 10-19 yaratıkların hepsi | en yüksek şans %0,725806 (yüzbaşı Hobgoblin, bölüm 1-15) | tüccar: oyuncu Sv 18-25, 170 akçe
+w:bow:3;Kamış Yay;Silahlar;Suikastçı;29;hayır;hayır;olağan ganimet: Sv 20-39 yaratıkların hepsi | en yüksek şans %0,720968 (yüzbaşı İğneli, bölüm 2-5) | tüccar: oyuncu Sv 29-43, 250 akçe
+w:xbow:3;Arbalet;Silahlar;Suikastçı;21;hayır;hayır;ana görev: m29 Şamanın Çağrısı (25 seti, Suikastçı) | olağan ganimet: Sv 20-49 yaratıkların hepsi | en yüksek şans %0,720968 (yüzbaşı İğneli, bölüm 2-5) | tüccar: oyuncu Sv 21-51, 250 akçe
+w:mace:3;Tapınak Tokmağı;Silahlar;Şifacı / Şaman;34;hayır;hayır;olağan ganimet: Sv 30-59 yaratıkların hepsi | en yüksek şans %0,160369 (azılı Sentor Okçu, bölüm 3-13 ile 3-15 arası) | tüccar: oyuncu Sv 34-64, 335 akçe
+w:pclub:3;Demir Yıldız;Silahlar;Şifacı / Şaman;29;hayır;hayır;olağan ganimet: Sv 20-39 yaratıkların hepsi | en yüksek şans %0,241331 (yüzbaşı İğneli, bölüm 2-5) | tüccar: oyuncu Sv 29-44, 250 akçe
+w:staff:3;Büyücü Asası;Silahlar;Büyücü;11;hayır;hayır;ana görev: m21 Uzmanlık Yolu (15 seti, Büyücü) | olağan ganimet: Sv 10-19 yaratıkların hepsi | en yüksek şans %0,725806 (yüzbaşı Hobgoblin, bölüm 1-15) | tüccar: oyuncu Sv 11-17, 170 akçe
+w:shield:3;Büyük Kalkan;Kalkanlar;Savaşçı, Şifacı / Şaman;16;hayır;hayır;olağan ganimet: Sv 10-19 yaratıkların hepsi | en yüksek şans %0,725806 (yüzbaşı Hobgoblin, bölüm 1-15) | tüccar: oyuncu Sv 16-24, 170 akçe
+a:warrior:3:helm;Yarım Levha Miğfer;Zırhlar;Savaşçı;30;hayır;hayır;olağan ganimet: Sv 30-39 yaratıkların hepsi | en yüksek şans %0,483871 (azılı Çamur Adam, bölüm 2-13 ile 2-15 arası) | tüccar: oyuncu Sv 30-39, 180 akçe (her gün rafta olmayabilir)
+a:warrior:3:chest;Yarım Levha Gövdelik;Zırhlar;Savaşçı;30;hayır;hayır;olağan ganimet: Sv 30-39 yaratıkların hepsi | en yüksek şans %0,483871 (azılı Çamur Adam, bölüm 2-13 ile 2-15 arası) | tüccar: oyuncu Sv 30-39, 300 akçe (her gün rafta olmayabilir)
+a:warrior:3:legs;Yarım Levha Omuzluk;Zırhlar;Savaşçı;30;hayır;hayır;olağan ganimet: Sv 30-39 yaratıkların hepsi | en yüksek şans %0,483871 (azılı Çamur Adam, bölüm 2-13 ile 2-15 arası) | tüccar: oyuncu Sv 30-39, 240 akçe (her gün rafta olmayabilir)
+a:warrior:3:gloves;Yarım Levha Eldiven;Zırhlar;Savaşçı;30;hayır;hayır;olağan ganimet: Sv 30-39 yaratıkların hepsi | en yüksek şans %0,483871 (azılı Çamur Adam, bölüm 2-13 ile 2-15 arası) | tüccar: oyuncu Sv 30-39, 150 akçe (her gün rafta olmayabilir)
+a:warrior:3:boots;Yarım Levha Çizme;Zırhlar;Savaşçı;30;hayır;hayır;olağan ganimet: Sv 30-39 yaratıkların hepsi | en yüksek şans %0,483871 (azılı Çamur Adam, bölüm 2-13 ile 2-15 arası) | tüccar: oyuncu Sv 30-39, 150 akçe (her gün rafta olmayabilir)
+a:rogue:3:helm;Halka Gölge Miğfer;Zırhlar;Suikastçı;30;hayır;hayır;olağan ganimet: Sv 30-39 yaratıkların hepsi | en yüksek şans %0,483871 (azılı Çamur Adam, bölüm 2-13 ile 2-15 arası) | tüccar: oyuncu Sv 30-39, 180 akçe (her gün rafta olmayabilir)
+a:rogue:3:chest;Halka Gölge Gövdelik;Zırhlar;Suikastçı;30;hayır;hayır;olağan ganimet: Sv 30-39 yaratıkların hepsi | en yüksek şans %0,483871 (azılı Çamur Adam, bölüm 2-13 ile 2-15 arası) | tüccar: oyuncu Sv 30-39, 300 akçe (her gün rafta olmayabilir)
+a:rogue:3:legs;Halka Gölge Omuzluk;Zırhlar;Suikastçı;30;hayır;hayır;olağan ganimet: Sv 30-39 yaratıkların hepsi | en yüksek şans %0,483871 (azılı Çamur Adam, bölüm 2-13 ile 2-15 arası) | tüccar: oyuncu Sv 30-39, 240 akçe (her gün rafta olmayabilir)
+a:rogue:3:gloves;Halka Gölge Eldiven;Zırhlar;Suikastçı;30;hayır;hayır;olağan ganimet: Sv 30-39 yaratıkların hepsi | en yüksek şans %0,483871 (azılı Çamur Adam, bölüm 2-13 ile 2-15 arası) | tüccar: oyuncu Sv 30-39, 150 akçe (her gün rafta olmayabilir)
+a:rogue:3:boots;Halka Gölge Çizme;Zırhlar;Suikastçı;30;hayır;hayır;olağan ganimet: Sv 30-39 yaratıkların hepsi | en yüksek şans %0,483871 (azılı Çamur Adam, bölüm 2-13 ile 2-15 arası) | tüccar: oyuncu Sv 30-39, 150 akçe (her gün rafta olmayabilir)
+a:priest:3:helm;Lamel Otacı Miğfer;Zırhlar;Şifacı / Şaman;30;hayır;hayır;olağan ganimet: Sv 30-39 yaratıkların hepsi | en yüksek şans %0,483871 (azılı Çamur Adam, bölüm 2-13 ile 2-15 arası) | tüccar: oyuncu Sv 30-39, 180 akçe (her gün rafta olmayabilir)
+a:priest:3:chest;Lamel Otacı Gövdelik;Zırhlar;Şifacı / Şaman;30;hayır;hayır;olağan ganimet: Sv 30-39 yaratıkların hepsi | en yüksek şans %0,483871 (azılı Çamur Adam, bölüm 2-13 ile 2-15 arası) | tüccar: oyuncu Sv 30-39, 300 akçe (her gün rafta olmayabilir)
+a:priest:3:legs;Lamel Otacı Omuzluk;Zırhlar;Şifacı / Şaman;30;hayır;hayır;olağan ganimet: Sv 30-39 yaratıkların hepsi | en yüksek şans %0,483871 (azılı Çamur Adam, bölüm 2-13 ile 2-15 arası) | tüccar: oyuncu Sv 30-39, 240 akçe (her gün rafta olmayabilir)
+a:priest:3:gloves;Lamel Otacı Eldiven;Zırhlar;Şifacı / Şaman;30;hayır;hayır;olağan ganimet: Sv 30-39 yaratıkların hepsi | en yüksek şans %0,483871 (azılı Çamur Adam, bölüm 2-13 ile 2-15 arası) | tüccar: oyuncu Sv 30-39, 150 akçe (her gün rafta olmayabilir)
+a:priest:3:boots;Lamel Otacı Çizme;Zırhlar;Şifacı / Şaman;30;hayır;hayır;olağan ganimet: Sv 30-39 yaratıkların hepsi | en yüksek şans %0,483871 (azılı Çamur Adam, bölüm 2-13 ile 2-15 arası) | tüccar: oyuncu Sv 30-39, 150 akçe (her gün rafta olmayabilir)
+a:mage:3:helm;Rünlü Kâhin Başlık;Zırhlar;Büyücü;30;hayır;hayır;olağan ganimet: Sv 30-39 yaratıkların hepsi | en yüksek şans %0,483871 (azılı Çamur Adam, bölüm 2-13 ile 2-15 arası) | tüccar: oyuncu Sv 30-39, 180 akçe (her gün rafta olmayabilir)
+a:mage:3:chest;Rünlü Kâhin Cübbe;Zırhlar;Büyücü;30;hayır;hayır;olağan ganimet: Sv 30-39 yaratıkların hepsi | en yüksek şans %0,483871 (azılı Çamur Adam, bölüm 2-13 ile 2-15 arası) | tüccar: oyuncu Sv 30-39, 300 akçe (her gün rafta olmayabilir)
+a:mage:3:legs;Rünlü Kâhin Omuzluk;Zırhlar;Büyücü;30;hayır;hayır;olağan ganimet: Sv 30-39 yaratıkların hepsi | en yüksek şans %0,483871 (azılı Çamur Adam, bölüm 2-13 ile 2-15 arası) | tüccar: oyuncu Sv 30-39, 240 akçe (her gün rafta olmayabilir)
+a:mage:3:gloves;Rünlü Kâhin Eldiven;Zırhlar;Büyücü;30;hayır;hayır;olağan ganimet: Sv 30-39 yaratıkların hepsi | en yüksek şans %0,483871 (azılı Çamur Adam, bölüm 2-13 ile 2-15 arası) | tüccar: oyuncu Sv 30-39, 150 akçe (her gün rafta olmayabilir)
+a:mage:3:boots;Rünlü Kâhin Çizme;Zırhlar;Büyücü;30;hayır;hayır;olağan ganimet: Sv 30-39 yaratıkların hepsi | en yüksek şans %0,483871 (azılı Çamur Adam, bölüm 2-13 ile 2-15 arası) | tüccar: oyuncu Sv 30-39, 150 akçe (her gün rafta olmayabilir)
+j:ear:3;Altın Küpe;Takılar;Bütün sınıflar;1;hayır;hayır;olağan ganimet: Sv 1-65 yaratıkların hepsi | en yüksek şans %0,362903 (yüzbaşı Yamyam Bandikut, bölüm 1-5)
+j:belt:3;Tunç Kemer;Takılar;Bütün sınıflar;1;hayır;hayır;olağan ganimet: Sv 1-29 yaratıkların hepsi | en yüksek şans %1,451613 (yüzbaşı Yamyam Bandikut, bölüm 1-5)
+w:spear1:4;Kanatlı Mızrak;Silahlar;Savaşçı;31;hayır;hayır;olağan ganimet: Sv 30-39 yaratıkların hepsi | en yüksek şans %0,120726 (azılı Çamur Adam, bölüm 2-13 ile 2-15 arası) | tüccar: oyuncu Sv 31-61, 335 akçe
+w:club1:4;Dilimli Topuz;Silahlar;Savaşçı;37;hayır;hayır;olağan ganimet: Sv 30-39 yaratıkların hepsi | en yüksek şans %0,160369 (azılı Çamur Adam, bölüm 2-13 ile 2-15 arası) | tüccar: oyuncu Sv 37-46, 335 akçe
+w:sword2:4;Kuzey Büyük Kılıç;Silahlar;Savaşçı;21;hayır;hayır;olağan ganimet: Sv 20-39 yaratıkların hepsi | en yüksek şans %0,362177 (yüzbaşı İğneli, bölüm 2-5) | tüccar: oyuncu Sv 21-39, 250 akçe
+w:axe2:4;Yassı Balta;Silahlar;Savaşçı;24;hayır;hayır;olağan ganimet: Sv 20-29 yaratıkların hepsi | en yüksek şans %0,361348 (yüzbaşı İğneli, bölüm 2-5) | tüccar: oyuncu Sv 24-32, 250 akçe
+w:lance:4;Karanlık Tırpan;Silahlar;Savaşçı;54;hayır;hayır;olağan ganimet: Sv 50-65 yaratıkların hepsi | en yüksek şans %0,48 (azılı Kötü Büyücü, bölüm 4-13 ile 4-15 arası)
+w:mace2:4;Ağır Çekiç;Silahlar;Savaşçı;26;hayır;hayır;olağan ganimet: Sv 20-29 yaratıkların hepsi | en yüksek şans %0,241331 (yüzbaşı İğneli, bölüm 2-5) | tüccar: oyuncu Sv 26-36, 250 akçe
+w:bow:4;Avcı Yayı;Silahlar;Suikastçı;44;hayır;hayır;ana görev: m37 Çatlak Dikilitaş (45 seti, Suikastçı) | olağan ganimet: Sv 40-62 yaratıkların hepsi | en yüksek şans %0,240323 (azılı Sentor Okçu, bölüm 3-13 ile 3-15 arası) | tüccar: oyuncu Sv 44-65, 420 akçe
+w:pstaff:4;Mabet Asası;Silahlar;Şifacı / Şaman;17;hayır;evet;olağan ganimet: Sv 10-65 yaratıkların hepsi | en yüksek şans %0,002903 (yüzbaşı Hobgoblin, bölüm 1-15)
+w:staff:4;Simya Asası;Silahlar;Büyücü;18;hayır;hayır;ana görev: m29 Şamanın Çağrısı (25 seti, Büyücü) | olağan ganimet: Sv 10-19 yaratıkların hepsi | en yüksek şans %0,725806 (yüzbaşı Hobgoblin, bölüm 1-15) | tüccar: oyuncu Sv 18-25, 170 akçe
+w:staff:4:1;Ardıç Asa;Silahlar;Büyücü;26;hayır;hayır;olağan ganimet: Sv 20-29 yaratıkların hepsi | en yüksek şans %1,444355 (yüzbaşı İğneli, bölüm 2-5) | tüccar: oyuncu Sv 26-34, 250 akçe
+w:staff:4:2;Rün Asası;Silahlar;Büyücü;35;hayır;hayır;olağan ganimet: Sv 30-39 yaratıkların hepsi | en yüksek şans %0,480645 (azılı Çamur Adam, bölüm 2-13 ile 2-15 arası) | tüccar: oyuncu Sv 35-42, 335 akçe
+w:shield:4;Badem Kalkan;Kalkanlar;Savaşçı, Şifacı / Şaman;25;hayır;hayır;ana görev: m29 Şamanın Çağrısı (25 seti, Şifacı) | olağan ganimet: Sv 20-29 yaratıkların hepsi | en yüksek şans %1,451613 (yüzbaşı İğneli, bölüm 2-5) | tüccar: oyuncu Sv 25-29, 250 akçe
+a:warrior:4:helm;Tam Levha Miğfer;Zırhlar;Savaşçı;40;hayır;hayır;ana görev: m41 Taht Salonu (45 seti, Savaşçı) | olağan ganimet: Sv 40-49 yaratıkların hepsi | en yüksek şans %0,483871 (azılı Kara Ağaç Hayaleti, bölüm 2-25) | tüccar: oyuncu Sv 40-49, 225 akçe (her gün rafta olmayabilir)
+a:warrior:4:chest;Tam Levha Gövdelik;Zırhlar;Savaşçı;40;hayır;hayır;ana görev: m37 Çatlak Dikilitaş (45 seti, Savaşçı) | olağan ganimet: Sv 40-49 yaratıkların hepsi | en yüksek şans %0,483871 (azılı Kara Ağaç Hayaleti, bölüm 2-25) | tüccar: oyuncu Sv 40-49, 380 akçe (her gün rafta olmayabilir)
+a:warrior:4:legs;Tam Levha Omuzluk;Zırhlar;Savaşçı;40;hayır;hayır;ana görev: m48 Ateşsiz Kazanın Kokusu (45 seti, Savaşçı) | olağan ganimet: Sv 40-49 yaratıkların hepsi | en yüksek şans %0,483871 (azılı Kara Ağaç Hayaleti, bölüm 2-25) | tüccar: oyuncu Sv 40-49, 300 akçe (her gün rafta olmayabilir)
+a:warrior:4:gloves;Tam Levha Eldiven;Zırhlar;Savaşçı;40;hayır;hayır;ana görev: m45 Sisin Eşiği (45 seti, Savaşçı) | olağan ganimet: Sv 40-49 yaratıkların hepsi | en yüksek şans %0,483871 (azılı Kara Ağaç Hayaleti, bölüm 2-25) | tüccar: oyuncu Sv 40-49, 190 akçe (her gün rafta olmayabilir)
+a:warrior:4:boots;Tam Levha Çizme;Zırhlar;Savaşçı;40;hayır;hayır;ana görev: m46 Kemik Yığını (45 seti, Savaşçı) | olağan ganimet: Sv 40-49 yaratıkların hepsi | en yüksek şans %0,483871 (azılı Kara Ağaç Hayaleti, bölüm 2-25) | tüccar: oyuncu Sv 40-49, 190 akçe (her gün rafta olmayabilir)
+a:rogue:4:helm;Pul Gölge Miğfer;Zırhlar;Suikastçı;40;hayır;hayır;ana görev: m41 Taht Salonu (45 seti, Suikastçı) | olağan ganimet: Sv 40-49 yaratıkların hepsi | en yüksek şans %0,483871 (azılı Kara Ağaç Hayaleti, bölüm 2-25) | tüccar: oyuncu Sv 40-49, 225 akçe (her gün rafta olmayabilir)
+a:rogue:4:chest;Pul Gölge Gövdelik;Zırhlar;Suikastçı;40;hayır;hayır;ana görev: m37 Çatlak Dikilitaş (45 seti, Suikastçı) | olağan ganimet: Sv 40-49 yaratıkların hepsi | en yüksek şans %0,483871 (azılı Kara Ağaç Hayaleti, bölüm 2-25) | tüccar: oyuncu Sv 40-49, 380 akçe (her gün rafta olmayabilir)
+a:rogue:4:legs;Pul Gölge Omuzluk;Zırhlar;Suikastçı;40;hayır;hayır;ana görev: m48 Ateşsiz Kazanın Kokusu (45 seti, Suikastçı) | olağan ganimet: Sv 40-49 yaratıkların hepsi | en yüksek şans %0,483871 (azılı Kara Ağaç Hayaleti, bölüm 2-25) | tüccar: oyuncu Sv 40-49, 300 akçe (her gün rafta olmayabilir)
+a:rogue:4:gloves;Pul Gölge Eldiven;Zırhlar;Suikastçı;40;hayır;hayır;ana görev: m45 Sisin Eşiği (45 seti, Suikastçı) | olağan ganimet: Sv 40-49 yaratıkların hepsi | en yüksek şans %0,483871 (azılı Kara Ağaç Hayaleti, bölüm 2-25) | tüccar: oyuncu Sv 40-49, 190 akçe (her gün rafta olmayabilir)
+a:rogue:4:boots;Pul Gölge Çizme;Zırhlar;Suikastçı;40;hayır;hayır;ana görev: m46 Kemik Yığını (45 seti, Suikastçı) | olağan ganimet: Sv 40-49 yaratıkların hepsi | en yüksek şans %0,483871 (azılı Kara Ağaç Hayaleti, bölüm 2-25) | tüccar: oyuncu Sv 40-49, 190 akçe (her gün rafta olmayabilir)
+a:priest:4:helm;Levha Otacı Miğfer;Zırhlar;Şifacı / Şaman;40;hayır;hayır;ana görev: m41 Taht Salonu (45 seti, Şifacı) | olağan ganimet: Sv 40-49 yaratıkların hepsi | en yüksek şans %0,483871 (azılı Kara Ağaç Hayaleti, bölüm 2-25) | tüccar: oyuncu Sv 40-49, 225 akçe (her gün rafta olmayabilir)
+a:priest:4:chest;Levha Otacı Gövdelik;Zırhlar;Şifacı / Şaman;40;hayır;hayır;ana görev: m37 Çatlak Dikilitaş (45 seti, Şifacı) | olağan ganimet: Sv 40-49 yaratıkların hepsi | en yüksek şans %0,483871 (azılı Kara Ağaç Hayaleti, bölüm 2-25) | tüccar: oyuncu Sv 40-49, 380 akçe (her gün rafta olmayabilir)
+a:priest:4:legs;Levha Otacı Omuzluk;Zırhlar;Şifacı / Şaman;40;hayır;hayır;ana görev: m48 Ateşsiz Kazanın Kokusu (45 seti, Şifacı) | olağan ganimet: Sv 40-49 yaratıkların hepsi | en yüksek şans %0,483871 (azılı Kara Ağaç Hayaleti, bölüm 2-25) | tüccar: oyuncu Sv 40-49, 300 akçe (her gün rafta olmayabilir)
+a:priest:4:gloves;Levha Otacı Eldiven;Zırhlar;Şifacı / Şaman;40;hayır;hayır;ana görev: m45 Sisin Eşiği (45 seti, Şifacı) | olağan ganimet: Sv 40-49 yaratıkların hepsi | en yüksek şans %0,483871 (azılı Kara Ağaç Hayaleti, bölüm 2-25) | tüccar: oyuncu Sv 40-49, 190 akçe (her gün rafta olmayabilir)
+a:priest:4:boots;Levha Otacı Çizme;Zırhlar;Şifacı / Şaman;40;hayır;hayır;ana görev: m46 Kemik Yığını (45 seti, Şifacı) | olağan ganimet: Sv 40-49 yaratıkların hepsi | en yüksek şans %0,483871 (azılı Kara Ağaç Hayaleti, bölüm 2-25) | tüccar: oyuncu Sv 40-49, 190 akçe (her gün rafta olmayabilir)
+a:mage:4:helm;Gümüş Kâhin Başlık;Zırhlar;Büyücü;40;hayır;hayır;ana görev: m41 Taht Salonu (45 seti, Büyücü) | olağan ganimet: Sv 40-49 yaratıkların hepsi | en yüksek şans %0,483871 (azılı Kara Ağaç Hayaleti, bölüm 2-25) | tüccar: oyuncu Sv 40-49, 225 akçe (her gün rafta olmayabilir)
+a:mage:4:chest;Gümüş Kâhin Cübbe;Zırhlar;Büyücü;40;hayır;hayır;ana görev: m37 Çatlak Dikilitaş (45 seti, Büyücü) | olağan ganimet: Sv 40-49 yaratıkların hepsi | en yüksek şans %0,483871 (azılı Kara Ağaç Hayaleti, bölüm 2-25) | tüccar: oyuncu Sv 40-49, 380 akçe (her gün rafta olmayabilir)
+a:mage:4:legs;Gümüş Kâhin Omuzluk;Zırhlar;Büyücü;40;hayır;hayır;ana görev: m48 Ateşsiz Kazanın Kokusu (45 seti, Büyücü) | olağan ganimet: Sv 40-49 yaratıkların hepsi | en yüksek şans %0,483871 (azılı Kara Ağaç Hayaleti, bölüm 2-25) | tüccar: oyuncu Sv 40-49, 300 akçe (her gün rafta olmayabilir)
+a:mage:4:gloves;Gümüş Kâhin Eldiven;Zırhlar;Büyücü;40;hayır;hayır;ana görev: m45 Sisin Eşiği (45 seti, Büyücü) | olağan ganimet: Sv 40-49 yaratıkların hepsi | en yüksek şans %0,483871 (azılı Kara Ağaç Hayaleti, bölüm 2-25) | tüccar: oyuncu Sv 40-49, 190 akçe (her gün rafta olmayabilir)
+a:mage:4:boots;Gümüş Kâhin Çizme;Zırhlar;Büyücü;40;hayır;hayır;ana görev: m46 Kemik Yığını (45 seti, Büyücü) | olağan ganimet: Sv 40-49 yaratıkların hepsi | en yüksek şans %0,483871 (azılı Kara Ağaç Hayaleti, bölüm 2-25) | tüccar: oyuncu Sv 40-49, 190 akçe (her gün rafta olmayabilir)
+j:ear:4;Ak Gümüş Küpe;Takılar;Bütün sınıflar;1;hayır;hayır;olağan ganimet: Sv 20-65 yaratıkların hepsi | en yüksek şans %0,290323 (yüzbaşı İğneli, bölüm 2-5)
+j:neck:4;Billur Kolye;Takılar;Bütün sınıflar;1;hayır;hayır;olağan ganimet: Sv 1-19 yaratıkların hepsi | en yüksek şans %1,451613 (yüzbaşı Yamyam Bandikut, bölüm 1-5)
+j:ring:4;Zümrüt Yüzük;Takılar;Bütün sınıflar;1;hayır;hayır;olağan ganimet: Sv 1-65 yaratıkların hepsi | en yüksek şans %0,483871 (yüzbaşı Yamyam Bandikut, bölüm 1-5)
+w:sword:5;Hilal Kılıç;Silahlar;Savaşçı;43;hayır;hayır;olağan ganimet: Sv 40-62 yaratıkların hepsi | en yüksek şans %0,160887 (azılı Gliptodon, bölüm 3-25) | tüccar: oyuncu Sv 43-65, 420 akçe
+w:axe1:5;Satır Balta;Silahlar;Savaşçı;20;hayır;evet;olağan ganimet: Sv 20-65 yaratıkların hepsi | en yüksek şans %0,002074 (yüzbaşı İğneli, bölüm 2-5)
+w:axe2:5;Kemik Balta;Silahlar;Savaşçı;33;hayır;hayır;olağan ganimet: Sv 30-39 yaratıkların hepsi | en yüksek şans %0,160369 (azılı Çamur Adam, bölüm 2-13 ile 2-15 arası) | tüccar: oyuncu Sv 33-41, 335 akçe
+w:spear:5;Üç Dişli Mızrak;Silahlar;Savaşçı;32;hayır;hayır;olağan ganimet: Sv 30-59 yaratıkların hepsi | en yüksek şans %0,120726 (azılı Çamur Adam, bölüm 2-13 ile 2-15 arası) | tüccar: oyuncu Sv 32-62, 335 akçe
+w:mace2:5;Ağır Kırıcı;Silahlar;Savaşçı;37;hayır;hayır;olağan ganimet: Sv 30-39 yaratıkların hepsi | en yüksek şans %0,120363 (azılı Çamur Adam, bölüm 2-13 ile 2-15 arası) | tüccar: oyuncu Sv 37-43, 335 akçe
+w:dagger:5;Eğri Hançer;Silahlar;Suikastçı;45;hayır;hayır;olağan ganimet: Sv 40-65 yaratıkların hepsi | en yüksek şans %0,240726 (azılı Kara Ağaç Hayaleti, bölüm 2-25)
+w:dagger:5:1;Sürgün Hançeri;Silahlar;Suikastçı;35;hayır;hayır;ana görev: m37 Çatlak Dikilitaş (45 seti, Suikastçı) | olağan ganimet: Sv 30-39 yaratıkların hepsi | en yüksek şans %0,480645 (azılı Çamur Adam, bölüm 2-13 ile 2-15 arası) | tüccar: oyuncu Sv 35-65, 335 akçe
+w:bow:5;Bileşik Yay;Silahlar;Suikastçı;10;hayır;evet;olağan ganimet: Sv 10-65 yaratıkların hepsi | en yüksek şans %0,002903 (yüzbaşı Hobgoblin, bölüm 1-15)
+w:xbow:5;Boynuz Arbalet;Silahlar;Suikastçı;15;hayır;evet;olağan ganimet: Sv 10-65 yaratıkların hepsi | en yüksek şans %0,002903 (yüzbaşı Hobgoblin, bölüm 1-15)
+w:pclub:5;Kemik Ezen Topuz;Silahlar;Şifacı / Şaman;45;hayır;hayır;ana görev: m37 Çatlak Dikilitaş (45 seti, Şifacı) | olağan ganimet: Sv 40-49 yaratıkların hepsi | en yüksek şans %0,120449 (azılı Kara Ağaç Hayaleti, bölüm 2-25) | tüccar: oyuncu Sv 45-65, 420 akçe
+w:staff:5;Öz Asası;Silahlar;Büyücü;21;hayır;evet;olağan ganimet: Sv 20-65 yaratıkların hepsi | en yüksek şans %0,007258 (yüzbaşı İğneli, bölüm 2-5)
+w:shield:5;Sekizgen Kalkan;Kalkanlar;Savaşçı, Şifacı / Şaman;30;hayır;hayır;olağan ganimet: Sv 30-39 yaratıkların hepsi | en yüksek şans %0,241935 (azılı Çamur Adam, bölüm 2-13 ile 2-15 arası) | tüccar: oyuncu Sv 30-34, 335 akçe
+a:warrior:5:helm;Ağır Levha Miğfer;Zırhlar;Savaşçı;50;hayır;hayır;olağan ganimet: Sv 50-65 yaratıkların hepsi | en yüksek şans %0,483871 (azılı Sentor Okçu, bölüm 3-13 ile 3-15 arası) | tüccar: oyuncu Sv 50-65, 270 akçe (her gün rafta olmayabilir)
+a:warrior:5:chest;Ağır Levha Gövdelik;Zırhlar;Savaşçı;50;hayır;hayır;olağan ganimet: Sv 50-65 yaratıkların hepsi | en yüksek şans %0,483871 (azılı Sentor Okçu, bölüm 3-13 ile 3-15 arası) | tüccar: oyuncu Sv 50-65, 455 akçe (her gün rafta olmayabilir)
+a:warrior:5:legs;Ağır Levha Omuzluk;Zırhlar;Savaşçı;50;hayır;hayır;olağan ganimet: Sv 50-65 yaratıkların hepsi | en yüksek şans %0,483871 (azılı Sentor Okçu, bölüm 3-13 ile 3-15 arası) | tüccar: oyuncu Sv 50-65, 365 akçe (her gün rafta olmayabilir)
+a:warrior:5:gloves;Ağır Levha Eldiven;Zırhlar;Savaşçı;50;hayır;hayır;olağan ganimet: Sv 50-65 yaratıkların hepsi | en yüksek şans %0,483871 (azılı Sentor Okçu, bölüm 3-13 ile 3-15 arası) | tüccar: oyuncu Sv 50-65, 225 akçe (her gün rafta olmayabilir)
+a:warrior:5:boots;Ağır Levha Çizme;Zırhlar;Savaşçı;50;hayır;hayır;olağan ganimet: Sv 50-65 yaratıkların hepsi | en yüksek şans %0,483871 (azılı Sentor Okçu, bölüm 3-13 ile 3-15 arası) | tüccar: oyuncu Sv 50-65, 225 akçe (her gün rafta olmayabilir)
+a:rogue:5:helm;Levha Gölge Miğfer;Zırhlar;Suikastçı;50;hayır;hayır;olağan ganimet: Sv 50-65 yaratıkların hepsi | en yüksek şans %0,483871 (azılı Sentor Okçu, bölüm 3-13 ile 3-15 arası) | tüccar: oyuncu Sv 50-65, 270 akçe (her gün rafta olmayabilir)
+a:rogue:5:chest;Levha Gölge Gövdelik;Zırhlar;Suikastçı;50;hayır;hayır;olağan ganimet: Sv 50-65 yaratıkların hepsi | en yüksek şans %0,483871 (azılı Sentor Okçu, bölüm 3-13 ile 3-15 arası) | tüccar: oyuncu Sv 50-65, 455 akçe (her gün rafta olmayabilir)
+a:rogue:5:legs;Levha Gölge Omuzluk;Zırhlar;Suikastçı;50;hayır;hayır;olağan ganimet: Sv 50-65 yaratıkların hepsi | en yüksek şans %0,483871 (azılı Sentor Okçu, bölüm 3-13 ile 3-15 arası) | tüccar: oyuncu Sv 50-65, 365 akçe (her gün rafta olmayabilir)
+a:rogue:5:gloves;Levha Gölge Eldiven;Zırhlar;Suikastçı;50;hayır;hayır;olağan ganimet: Sv 50-65 yaratıkların hepsi | en yüksek şans %0,483871 (azılı Sentor Okçu, bölüm 3-13 ile 3-15 arası) | tüccar: oyuncu Sv 50-65, 225 akçe (her gün rafta olmayabilir)
+a:rogue:5:boots;Levha Gölge Çizme;Zırhlar;Suikastçı;50;hayır;hayır;olağan ganimet: Sv 50-65 yaratıkların hepsi | en yüksek şans %0,483871 (azılı Sentor Okçu, bölüm 3-13 ile 3-15 arası) | tüccar: oyuncu Sv 50-65, 225 akçe (her gün rafta olmayabilir)
+a:priest:5:helm;Ağır Otacı Miğfer;Zırhlar;Şifacı / Şaman;50;hayır;hayır;olağan ganimet: Sv 50-65 yaratıkların hepsi | en yüksek şans %0,483871 (azılı Sentor Okçu, bölüm 3-13 ile 3-15 arası) | tüccar: oyuncu Sv 50-65, 270 akçe (her gün rafta olmayabilir)
+a:priest:5:chest;Ağır Otacı Gövdelik;Zırhlar;Şifacı / Şaman;50;hayır;hayır;olağan ganimet: Sv 50-65 yaratıkların hepsi | en yüksek şans %0,483871 (azılı Sentor Okçu, bölüm 3-13 ile 3-15 arası) | tüccar: oyuncu Sv 50-65, 455 akçe (her gün rafta olmayabilir)
+a:priest:5:legs;Ağır Otacı Omuzluk;Zırhlar;Şifacı / Şaman;50;hayır;hayır;olağan ganimet: Sv 50-65 yaratıkların hepsi | en yüksek şans %0,483871 (azılı Sentor Okçu, bölüm 3-13 ile 3-15 arası) | tüccar: oyuncu Sv 50-65, 365 akçe (her gün rafta olmayabilir)
+a:priest:5:gloves;Ağır Otacı Eldiven;Zırhlar;Şifacı / Şaman;50;hayır;hayır;olağan ganimet: Sv 50-65 yaratıkların hepsi | en yüksek şans %0,483871 (azılı Sentor Okçu, bölüm 3-13 ile 3-15 arası) | tüccar: oyuncu Sv 50-65, 225 akçe (her gün rafta olmayabilir)
+a:priest:5:boots;Ağır Otacı Çizme;Zırhlar;Şifacı / Şaman;50;hayır;hayır;olağan ganimet: Sv 50-65 yaratıkların hepsi | en yüksek şans %0,483871 (azılı Sentor Okçu, bölüm 3-13 ile 3-15 arası) | tüccar: oyuncu Sv 50-65, 225 akçe (her gün rafta olmayabilir)
+a:mage:5:helm;Kristal Kâhin Başlık;Zırhlar;Büyücü;50;hayır;hayır;olağan ganimet: Sv 50-65 yaratıkların hepsi | en yüksek şans %0,483871 (azılı Sentor Okçu, bölüm 3-13 ile 3-15 arası) | tüccar: oyuncu Sv 50-65, 270 akçe (her gün rafta olmayabilir)
+a:mage:5:chest;Kristal Kâhin Cübbe;Zırhlar;Büyücü;50;hayır;hayır;olağan ganimet: Sv 50-65 yaratıkların hepsi | en yüksek şans %0,483871 (azılı Sentor Okçu, bölüm 3-13 ile 3-15 arası) | tüccar: oyuncu Sv 50-65, 455 akçe (her gün rafta olmayabilir)
+a:mage:5:legs;Kristal Kâhin Omuzluk;Zırhlar;Büyücü;50;hayır;hayır;olağan ganimet: Sv 50-65 yaratıkların hepsi | en yüksek şans %0,483871 (azılı Sentor Okçu, bölüm 3-13 ile 3-15 arası) | tüccar: oyuncu Sv 50-65, 365 akçe (her gün rafta olmayabilir)
+a:mage:5:gloves;Kristal Kâhin Eldiven;Zırhlar;Büyücü;50;hayır;hayır;olağan ganimet: Sv 50-65 yaratıkların hepsi | en yüksek şans %0,483871 (azılı Sentor Okçu, bölüm 3-13 ile 3-15 arası) | tüccar: oyuncu Sv 50-65, 225 akçe (her gün rafta olmayabilir)
+a:mage:5:boots;Kristal Kâhin Çizme;Zırhlar;Büyücü;50;hayır;hayır;olağan ganimet: Sv 50-65 yaratıkların hepsi | en yüksek şans %0,483871 (azılı Sentor Okçu, bölüm 3-13 ile 3-15 arası) | tüccar: oyuncu Sv 50-65, 225 akçe (her gün rafta olmayabilir)
+j:neck:5;Kara Ejder Kolyesi;Takılar;Bütün sınıflar;1;hayır;hayır;olağan ganimet: Sv 20-65 yaratıkların hepsi | en yüksek şans %0,483871 (yüzbaşı İğneli, bölüm 2-5)
+j:ring:5;Yakut Yüzük;Takılar;Bütün sınıflar;1;hayır;hayır;olağan ganimet: Sv 1-65 yaratıkların hepsi | en yüksek şans %0,483871 (yüzbaşı Yamyam Bandikut, bölüm 1-5)
+j:belt:5;Güç Kemeri;Takılar;Bütün sınıflar;1;hayır;hayır;olağan ganimet: Sv 30-65 yaratıkların hepsi | en yüksek şans %0,16129 (azılı Çamur Adam, bölüm 2-13 ile 2-15 arası)
+w:spear1:6;Partizan Mızrak;Silahlar;Savaşçı;47;hayır;hayır;olağan ganimet: Sv 40-65 yaratıkların hepsi | en yüksek şans %0,481452 (azılı Kötü Büyücü, bölüm 4-13 ile 4-15 arası)
+w:club1:6;Kurukafa Topuz;Silahlar;Savaşçı;47;hayır;hayır;olağan ganimet: Sv 40-62 yaratıkların hepsi | en yüksek şans %0,160369 (azılı Kara Ağaç Hayaleti, bölüm 2-25) | tüccar: oyuncu Sv 47-65, 420 akçe
+w:sword2:6;Çift Ağız Kılıç;Silahlar;Savaşçı;40;hayır;hayır;olağan ganimet: Sv 40-62 yaratıkların hepsi | en yüksek şans %0,160887 (azılı Gliptodon, bölüm 3-25) | tüccar: oyuncu Sv 40-65, 420 akçe
+w:axe2:6;Kemik Satırı;Silahlar;Savaşçı;42;hayır;hayır;ana görev: m37 Çatlak Dikilitaş (45 seti, Savaşçı) | olağan ganimet: Sv 40-62 yaratıkların hepsi | en yüksek şans %0,160369 (azılı Kara Ağaç Hayaleti, bölüm 2-25) | tüccar: oyuncu Sv 42-65, 420 akçe
+w:mace2:6;Ağır Yaran Gürz;Silahlar;Savaşçı;44;hayır;hayır;olağan ganimet: Sv 40-62 yaratıkların hepsi | en yüksek şans %0,240323 (azılı Gliptodon, bölüm 3-25) | tüccar: oyuncu Sv 44-65, 420 akçe
+w:dagger:6;Serap Hançeri;Silahlar;Suikastçı;41;hayır;hayır;olağan ganimet: Sv 40-65 yaratıkların hepsi | en yüksek şans %0,240726 (azılı Kara Ağaç Hayaleti, bölüm 2-25)
+w:bow:6;Boynuz Yay;Silahlar;Suikastçı;15;hayır;evet;olağan ganimet: Sv 10-65 yaratıkların hepsi | en yüksek şans %0,002903 (yüzbaşı Hobgoblin, bölüm 1-15)
+w:pstaff:6;Güneş Asası;Silahlar;Şifacı / Şaman;20;hayır;evet;olağan ganimet: Sv 20-65 yaratıkların hepsi | en yüksek şans %0,001815 (yüzbaşı İğneli, bölüm 2-5)
+w:staff:6;Kor Kertenkele;Silahlar;Büyücü;35;hayır;evet;olağan ganimet: Sv 30-65 yaratıkların hepsi | en yüksek şans %0,001613 (azılı Çamur Adam, bölüm 2-13 ile 2-15 arası)
+w:shield:6;Büyük Badem Kalkan;Kalkanlar;Savaşçı, Şifacı / Şaman;35;hayır;hayır;ana görev: m37 Çatlak Dikilitaş (45 seti, Şifacı) | olağan ganimet: Sv 30-39 yaratıkların hepsi | en yüksek şans %0,241935 (azılı Çamur Adam, bölüm 2-13 ile 2-15 arası) | tüccar: oyuncu Sv 35-45, 335 akçe
+w:shield:6:1;Sancak Muhafızı;Kalkanlar;Savaşçı, Şifacı / Şaman;41;hayır;hayır;olağan ganimet: Sv 40-65 yaratıkların hepsi | en yüksek şans %0,241935 (azılı Kara Ağaç Hayaleti, bölüm 2-25)
+j:neck:6;Gök Ejder Kolyesi;Takılar;Bütün sınıflar;1;hayır;hayır;olağan ganimet: Sv 20-65 yaratıkların hepsi | en yüksek şans %0,483871 (yüzbaşı İğneli, bölüm 2-5)
+j:ring:6;Platin Yüzük;Takılar;Bütün sınıflar;1;hayır;hayır;olağan ganimet: Sv 20-65 yaratıkların hepsi | en yüksek şans %0,362903 (yüzbaşı İğneli, bölüm 2-5)
+j:belt:6;Çeviklik Kemeri;Takılar;Bütün sınıflar;1;hayır;hayır;olağan ganimet: Sv 30-65 yaratıkların hepsi | en yüksek şans %0,16129 (azılı Çamur Adam, bölüm 2-13 ile 2-15 arası)
+w:axe1:7;Derin Yara Balta;Silahlar;Savaşçı;20;hayır;evet;olağan ganimet: Sv 20-65 yaratıkların hepsi | en yüksek şans %0,002074 (yüzbaşı İğneli, bölüm 2-5)
+w:club1:7;Başbuğ Topuzu;Silahlar;Savaşçı;35;hayır;evet;olağan ganimet: Sv 30-65 yaratıkların hepsi | en yüksek şans %0,000968 (azılı Kötü Büyücü, bölüm 4-13 ile 4-15 arası)
+w:axe2:7;Yalman Balta;Silahlar;Savaşçı;27;hayır;evet;olağan ganimet: Sv 20-65 yaratıkların hepsi | en yüksek şans %0,002074 (yüzbaşı İğneli, bölüm 2-5)
+w:mace2:7;Örs Darbesi;Silahlar;Savaşçı;35;hayır;evet;olağan ganimet: Sv 30-65 yaratıkların hepsi | en yüksek şans %0,000968 (azılı Kötü Büyücü, bölüm 4-13 ile 4-15 arası)
+w:mace2:7:1;Ocak Yaran Gürz;Silahlar;Savaşçı;30;hayır;evet;olağan ganimet: Sv 30-65 yaratıkların hepsi | en yüksek şans %0,000968 (azılı Kötü Büyücü, bölüm 4-13 ile 4-15 arası)
+w:dagger:7;Kıymık Hançer;Silahlar;Suikastçı;34;hayır;evet;olağan ganimet: Sv 30-65 yaratıkların hepsi | en yüksek şans %0,001613 (azılı Çamur Adam, bölüm 2-13 ile 2-15 arası)
+w:bow:7;Çelik Yay;Silahlar;Suikastçı;40;hayır;hayır;olağan ganimet: Sv 40-65 yaratıkların hepsi | en yüksek şans %0,48 (azılı Kötü Büyücü, bölüm 4-13 ile 4-15 arası)
+w:xbow:7;Çelik Arbalet;Silahlar;Suikastçı;25;hayır;evet;olağan ganimet: Sv 20-65 yaratıkların hepsi | en yüksek şans %0,002419 (yüzbaşı İğneli, bölüm 2-5)
+w:pclub:7;Sarsan Topuz;Silahlar;Şifacı / Şaman;55;hayır;hayır;olağan ganimet: Sv 50-65 yaratıkların hepsi | en yüksek şans %0,48 (azılı Kötü Büyücü, bölüm 4-13 ile 4-15 arası)
+w:staff:7;İksir Rün Asası;Silahlar;Büyücü;47;hayır;hayır;olağan ganimet: Sv 40-65 yaratıkların hepsi | en yüksek şans %0,480645 (azılı Kötü Büyücü, bölüm 4-13 ile 4-15 arası)
+w:staff:7:1;Vaha Asası;Silahlar;Büyücü;43;hayır;hayır;ana görev: m37 Çatlak Dikilitaş (45 seti, Büyücü) | olağan ganimet: Sv 40-62 yaratıkların hepsi | en yüksek şans %0,240726 (azılı Kara Ağaç Hayaleti, bölüm 2-25) | tüccar: oyuncu Sv 43-65, 420 akçe
+w:shield:7;Levha Kalkan;Kalkanlar;Savaşçı, Şifacı / Şaman;46;hayır;hayır;olağan ganimet: Sv 40-49 yaratıkların hepsi | en yüksek şans %0,241935 (azılı Kara Ağaç Hayaleti, bölüm 2-25) | tüccar: oyuncu Sv 46-49, 420 akçe
+w:shield:7:1;Gizli Ak Kalkan;Kalkanlar;Savaşçı, Şifacı / Şaman;50;hayır;hayır;olağan ganimet: Sv 50-65 yaratıkların hepsi | en yüksek şans %0,241935 (azılı Sentor Okçu, bölüm 3-13 ile 3-15 arası) | tüccar: oyuncu Sv 50-65, 505 akçe
+j:neck:7;Ak Ejder Kolyesi;Takılar;Bütün sınıflar;1;hayır;hayır;olağan ganimet: Sv 20-65 yaratıkların hepsi | en yüksek şans %0,483871 (yüzbaşı İğneli, bölüm 2-5)
+j:ring:7;Elmas Yüzük;Takılar;Bütün sınıflar;1;hayır;hayır;olağan ganimet: Sv 40-65 yaratıkların hepsi | en yüksek şans %0,096774 (azılı Kara Ağaç Hayaleti, bölüm 2-25)
+j:belt:7;Billur Kemer;Takılar;Bütün sınıflar;1;hayır;hayır;olağan ganimet: Sv 20-29 yaratıkların hepsi | en yüksek şans %0,483871 (yüzbaşı İğneli, bölüm 2-5)
+u:camuryaran;Çamuryaran Balta;Silahlar;Savaşçı;14;evet;hayır;özel düşme: İskelet Er Başı %1 | Kader Çarkı ve Karaborsa eşsizleri: Sv 9 ve üstü
+u:kuldilimi;Kül Dilimi Kılıç;Silahlar;Savaşçı;24;evet;hayır;özel düşme: İğneli %1, Ölmeyen %0,02 (azılısı %0,1) | Kader Çarkı ve Karaborsa eşsizleri: Sv 19 ve üstü
+u:korasa;Kor Asası;Silahlar;Büyücü;39;evet;hayır;özel düşme: Trol Kamı %0,01 (azılısı %0,05), Ağaç Hayaleti Kralı %0,3, Mana Avcısı %0,3 | bey: Mantikor %0,5 (bölüm 3-25) | 60 bey nişanıyla seçilir: Mantikor | Mühürlü Oda: Mavi Ejder %1,5 | Kader Çarkı ve Karaborsa eşsizleri: Sv 34 ve üstü
+u:tungakalkani;Tunga Kalkanı;Kalkanlar;Savaşçı, Şifacı / Şaman;12;evet;hayır;özel düşme: Hobgoblin %1, İskelet Savaşçı %0,02 (azılısı %0,1) | Kader Çarkı ve Karaborsa eşsizleri: Sv 7 ve üstü
+u:capulcudisi;Çapulcu Dişi;Silahlar;Suikastçı;55;evet;hayır;özel düşme: Al Kanat %0,01 (azılısı %0,05), Mantikor %0,3, Liç %0,3, Kara Ejder %0,3 | bey: Harpi Kraliçesi %0,5 (bölüm 3-20) | 60 bey nişanıyla seçilir: Harpi Kraliçesi | Mühürlü Oda: Kara Ejder %0,3 | Kader Çarkı ve Karaborsa eşsizleri: Sv 50 ve üstü
+u:kamtokmagi;Kam Tokmağı;Silahlar;Şifacı / Şaman;35;evet;hayır;özel düşme: Dev Golem %0,3, Trol Kralı %0,3, Altın Ejder %0,3 | Mühürlü Oda: Altın Ejder %0,3 | Kader Çarkı ve Karaborsa eşsizleri: Sv 30 ve üstü
+u:tolunyayi;Tolun Yayı;Silahlar;Suikastçı;33;evet;hayır;özel düşme: Volkan Kayası %0,01 (azılısı %0,05), Kertenkele Yüzbaşı %0,3, Dev Golem %0,3, Harpi Kraliçesi %0,3 | Mühürlü Oda: Kızıl Ejder Yavrusu %1,5 | Kader Çarkı ve Karaborsa eşsizleri: Sv 28 ve üstü
+u:ayazsiperi;Ayaz Siperi;Silahlar;Suikastçı;31;evet;hayır;bey: Kertenkele Yüzbaşı %0,5 (bölüm 2-15), Mana Avcısı %0,5 (bölüm 4-5) | 60 bey nişanıyla seçilir: Kertenkele Yüzbaşı, Mana Avcısı | Kader Çarkı ve Karaborsa eşsizleri: Sv 26 ve üstü
+u:cig;Çığ Baltası;Silahlar;Savaşçı;49;evet;hayır;özel düşme: İskelet Bey %0,01 (azılısı %0,05), Sentor Yüzbaşı %0,3, Kızıl Ejder %0,3 | bey: Trol Kralı %0,5 (bölüm 3-10), Ölüm Şövalyesi %0,5 (bölüm 4-10) | 60 bey nişanıyla seçilir: Trol Kralı, Ölüm Şövalyesi | Mühürlü Oda: Kemik Ejder %1,5, Kızıl Ejder %0,3 | Kader Çarkı ve Karaborsa eşsizleri: Sv 44 ve üstü
+u:lugias;Vahran Mızrağı;Silahlar;Savaşçı;39;evet;hayır;özel düşme: Kara Ağaç Hayaleti %0,01 (azılısı %0,05), Megantereon %0,3, Ölüm Şövalyesi %0,3 | bey: Ağaç Hayaleti Kralı %0,5 (bölüm 2-25) | 60 bey nişanıyla seçilir: Ağaç Hayaleti Kralı | Kader Çarkı ve Karaborsa eşsizleri: Sv 34 ve üstü
+u:gokyaran;Gökyaran Kılıç;Silahlar;Savaşçı;47;evet;hayır;özel düşme: İskelet Bey %0,01 (azılısı %0,05), Sentor Yüzbaşı %0,3 | Kader Çarkı ve Karaborsa eşsizleri: Sv 42 ve üstü
+u:hanguk;Sancak Palası;Silahlar;Savaşçı;10;evet;hayır;özel düşme: Hobgoblin %1, Kurtadam %1, Goblin Fedai %0,02 (azılısı %0,1), Mana Avcısı %0,3 | Kader Çarkı ve Karaborsa eşsizleri: Sv 5 ve üstü
+u:kutsalasa;Ak Yemin Asası;Silahlar;Şifacı / Şaman;15;evet;hayır;özel düşme: İskelet Er Başı %1, Yanan İskelet %0,02 (azılısı %0,1), Liç %0,3 | Kader Çarkı ve Karaborsa eşsizleri: Sv 10 ve üstü
+u:helenid;Kartal Arbaleti;Silahlar;Suikastçı;52;evet;hayır;özel düşme: Sentor İzci %0,01 (azılısı %0,05), Harpi Kraliçesi %0,3, Ölüm Şövalyesi %0,3, Kızıl Ejder %0,3 | bey: Sentor Yüzbaşı %0,5 (bölüm 3-15) | 60 bey nişanıyla seçilir: Sentor Yüzbaşı | Mühürlü Oda: Kara Ejder %1,5, Kızıl Ejder %0,3 | Kader Çarkı ve Karaborsa eşsizleri: Sv 47 ve üstü
+u:erenion;Buzul Taç Asası;Silahlar;Büyücü;32;evet;hayır;özel düşme: Kertenkele Yüzbaşı %0,3, Dev Golem %0,3 | Kader Çarkı ve Karaborsa eşsizleri: Sv 27 ve üstü
+u:kanasa;Kızıl Ocak Asası;Silahlar;Büyücü;29;evet;hayır;özel düşme: Kül Şövalye %0,6, Kertenkele Savaşçı %0,01 (azılısı %0,05), Kertenkele Yüzbaşı %0,3, Liç %0,3, Mavi Ejder %0,3 | bey: Liç %0,5 (bölüm 4-15) | 60 bey nişanıyla seçilir: Liç | Mühürlü Oda: Mavi Ejder %0,3 | Kader Çarkı ve Karaborsa eşsizleri: Sv 24 ve üstü
+u:garp;Fırtına Asası;Silahlar;Büyücü;15;evet;hayır;özel düşme: İskelet Er Başı %1, Kurtadam %1, Kurt Tazısı %0,02 (azılısı %0,1), Liç %0,3 | Kader Çarkı ve Karaborsa eşsizleri: Sv 10 ve üstü
+u:kurtcekici;Bozkurt Çekici;Silahlar;Şifacı / Şaman;40;evet;hayır;özel düşme: Yaban Smilodon %0,01 (azılısı %0,05), Ağaç Hayaleti Kralı %0,3, Mana Avcısı %0,3, Liç %0,3 | bey: Megantereon %0,5 (bölüm 3-5) | 60 bey nişanıyla seçilir: Megantereon | Kader Çarkı ve Karaborsa eşsizleri: Sv 35 ve üstü
+u:kitinyayi;Kabuk Yayı;Silahlar;Suikastçı;35;evet;hayır;özel düşme: Megantereon %0,3, Sentor Yüzbaşı %0,3, Ölüm Şövalyesi %0,3 | bey: Dev Golem %0,5 (bölüm 2-20) | 60 bey nişanıyla seçilir: Dev Golem | Kader Çarkı ve Karaborsa eşsizleri: Sv 30 ve üstü
+u:lobocekici;Gök Kurt Çekici;Silahlar;Şifacı / Şaman;36;evet;hayır;özel düşme: İntikam Şövalyesi %0,01 (azılısı %0,05), Dev Golem %0,3, Mana Avcısı %0,3, Kızıl Ejder %0,3 | bey: Adsız, Tarikat Lideri %0,5 (bölüm 4-25) | 60 bey nişanıyla seçilir: Adsız, Tarikat Lideri | Mühürlü Oda: Altın Ejder %1,5, Kızıl Ejder %0,3 | Kader Çarkı ve Karaborsa eşsizleri: Sv 31 ve üstü
+u:karakanat;Karakanat Hançer;Silahlar;Suikastçı;24;evet;hayır;özel düşme: İğneli %1, Kıskaçlı Akrep %0,02 (azılısı %0,1) | Kader Çarkı ve Karaborsa eşsizleri: Sv 19 ve üstü
+u:kitinsiper;Kabuk Siper;Kalkanlar;Savaşçı, Şifacı / Şaman;3;evet;hayır;özel düşme: Yamyam Bandikut %1, Kapkaççı %1, Kan Solucanı %0,02 (azılısı %0,1), Ölüm Şövalyesi %0,3 | Kader Çarkı ve Karaborsa eşsizleri: Sv 1 ve üstü
+u:seraptigi;Serap Tığı;Silahlar;Savaşçı;30;evet;hayır;özel düşme: Kertenkele Yüzbaşı %0,3, Mantikor %0,3, Kemik Ejder %0,3, Kara Ejder %0,3 | bey: Mareşal Marven %0,5 (bölüm 4-20) | 60 bey nişanıyla seçilir: Mareşal Marven | Mühürlü Oda: Kemik Ejder %0,3, Kara Ejder %0,3, Kızıl Ejder %1,5 | Kader Çarkı ve Karaborsa eşsizleri: Sv 25 ve üstü
+u:devcekic;Dev Örs Çekici;Silahlar;Savaşçı;46;evet;hayır;özel düşme: Trol Kralı %0,3 | Kader Çarkı ve Karaborsa eşsizleri: Sv 41 ve üstü
+u:beylersiperi;Beyler Siperi;Kalkanlar;Savaşçı, Şifacı / Şaman;21;evet;hayır;özel düşme: Kurtadam %1, İğneli %0,6, Mavi Ejder %0,3, Altın Ejder %0,3 | Mühürlü Oda: Mavi Ejder %0,3, Altın Ejder %0,3 | Kader Çarkı ve Karaborsa eşsizleri: Sv 16 ve üstü
+u:set7_m_helm;Kitin Kâhin Başlık;Zırhlar;Büyücü;55;evet;hayır;özel düşme: Megantereon %0,2, Trol Kralı %0,2
+u:set7_m_chest;Kitin Kâhin Cübbe;Zırhlar;Büyücü;55;evet;hayır;özel düşme: Megantereon %0,2, Trol Kralı %0,2
+u:set7_m_legs;Kitin Kâhin Omuzluk;Zırhlar;Büyücü;55;evet;hayır;özel düşme: Megantereon %0,2, Trol Kralı %0,2
+u:set7_m_gloves;Kitin Kâhin Eldiven;Zırhlar;Büyücü;55;evet;hayır;özel düşme: Megantereon %0,2, Trol Kralı %0,2
+u:set7_m_boots;Kitin Kâhin Çizme;Zırhlar;Büyücü;55;evet;hayır;özel düşme: Megantereon %0,2, Trol Kralı %0,2
+u:set7_p_helm;Kitin Otacı Miğfer;Zırhlar;Şifacı / Şaman;55;evet;hayır;özel düşme: Megantereon %0,2, Trol Kralı %0,2
+u:set7_p_chest;Kitin Otacı Gövdelik;Zırhlar;Şifacı / Şaman;55;evet;hayır;özel düşme: Megantereon %0,2, Trol Kralı %0,2
+u:set7_p_legs;Kitin Otacı Omuzluk;Zırhlar;Şifacı / Şaman;55;evet;hayır;özel düşme: Megantereon %0,2, Trol Kralı %0,2
+u:set7_p_gloves;Kitin Otacı Eldiven;Zırhlar;Şifacı / Şaman;55;evet;hayır;özel düşme: Megantereon %0,2, Trol Kralı %0,2
+u:set7_p_boots;Kitin Otacı Çizme;Zırhlar;Şifacı / Şaman;55;evet;hayır;özel düşme: Megantereon %0,2, Trol Kralı %0,2
+u:set7_r_helm;Kitin Gölge Miğfer;Zırhlar;Suikastçı;55;evet;hayır;özel düşme: Megantereon %0,2, Trol Kralı %0,2
+u:set7_r_chest;Kitin Gölge Gövdelik;Zırhlar;Suikastçı;55;evet;hayır;özel düşme: Megantereon %0,2, Trol Kralı %0,2
+u:set7_r_legs;Kitin Gölge Omuzluk;Zırhlar;Suikastçı;55;evet;hayır;özel düşme: Megantereon %0,2, Trol Kralı %0,2
+u:set7_r_gloves;Kitin Gölge Eldiven;Zırhlar;Suikastçı;55;evet;hayır;özel düşme: Megantereon %0,2, Trol Kralı %0,2
+u:set7_r_boots;Kitin Gölge Çizme;Zırhlar;Suikastçı;55;evet;hayır;özel düşme: Megantereon %0,2, Trol Kralı %0,2
+u:set7_w_helm;Kitin Savaşçı Miğfer;Zırhlar;Savaşçı;55;evet;hayır;özel düşme: Megantereon %0,2, Trol Kralı %0,2
+u:set7_w_chest;Kitin Savaşçı Gövdelik;Zırhlar;Savaşçı;55;evet;hayır;özel düşme: Megantereon %0,2, Trol Kralı %0,2
+u:set7_w_legs;Kitin Savaşçı Omuzluk;Zırhlar;Savaşçı;55;evet;hayır;özel düşme: Megantereon %0,2, Trol Kralı %0,2
+u:set7_w_gloves;Kitin Savaşçı Eldiven;Zırhlar;Savaşçı;55;evet;hayır;özel düşme: Megantereon %0,2, Trol Kralı %0,2
+u:set7_w_boots;Kitin Savaşçı Çizme;Zırhlar;Savaşçı;55;evet;hayır;özel düşme: Megantereon %0,2, Trol Kralı %0,2
+u:set8_m_helm;Kabuk Kâhin Başlık;Zırhlar;Büyücü;65;evet;hayır;özel düşme: Sentor Yüzbaşı %0,1, Harpi Kraliçesi %0,1, Mantikor %0,1, Mana Avcısı %0,1, Ölüm Şövalyesi %0,1, Liç %0,1, Mareşal Marven %0,1, Adsız, Tarikat Lideri %0,1
+u:set8_m_chest;Kabuk Kâhin Cübbe;Zırhlar;Büyücü;65;evet;hayır;özel düşme: Sentor Yüzbaşı %0,1, Harpi Kraliçesi %0,1, Mantikor %0,1, Mana Avcısı %0,1, Ölüm Şövalyesi %0,1, Liç %0,1, Mareşal Marven %0,1, Adsız, Tarikat Lideri %0,1
+u:set8_m_legs;Kabuk Kâhin Omuzluk;Zırhlar;Büyücü;65;evet;hayır;özel düşme: Sentor Yüzbaşı %0,1, Harpi Kraliçesi %0,1, Mantikor %0,1, Mana Avcısı %0,1, Ölüm Şövalyesi %0,1, Liç %0,1, Mareşal Marven %0,1, Adsız, Tarikat Lideri %0,1
+u:set8_m_gloves;Kabuk Kâhin Eldiven;Zırhlar;Büyücü;65;evet;hayır;özel düşme: Sentor Yüzbaşı %0,1, Harpi Kraliçesi %0,1, Mantikor %0,1, Mana Avcısı %0,1, Ölüm Şövalyesi %0,1, Liç %0,1, Mareşal Marven %0,1, Adsız, Tarikat Lideri %0,1
+u:set8_m_boots;Kabuk Kâhin Çizme;Zırhlar;Büyücü;65;evet;hayır;özel düşme: Sentor Yüzbaşı %0,1, Harpi Kraliçesi %0,1, Mantikor %0,1, Mana Avcısı %0,1, Ölüm Şövalyesi %0,1, Liç %0,1, Mareşal Marven %0,1, Adsız, Tarikat Lideri %0,1
+u:set8_p_helm;Kabuk Otacı Miğfer;Zırhlar;Şifacı / Şaman;65;evet;hayır;özel düşme: Sentor Yüzbaşı %0,1, Harpi Kraliçesi %0,1, Mantikor %0,1, Mana Avcısı %0,1, Ölüm Şövalyesi %0,1, Liç %0,1, Mareşal Marven %0,1, Adsız, Tarikat Lideri %0,1
+u:set8_p_chest;Kabuk Otacı Gövdelik;Zırhlar;Şifacı / Şaman;65;evet;hayır;özel düşme: Sentor Yüzbaşı %0,1, Harpi Kraliçesi %0,1, Mantikor %0,1, Mana Avcısı %0,1, Ölüm Şövalyesi %0,1, Liç %0,1, Mareşal Marven %0,1, Adsız, Tarikat Lideri %0,1
+u:set8_p_legs;Kabuk Otacı Omuzluk;Zırhlar;Şifacı / Şaman;65;evet;hayır;özel düşme: Sentor Yüzbaşı %0,1, Harpi Kraliçesi %0,1, Mantikor %0,1, Mana Avcısı %0,1, Ölüm Şövalyesi %0,1, Liç %0,1, Mareşal Marven %0,1, Adsız, Tarikat Lideri %0,1
+u:set8_p_gloves;Kabuk Otacı Eldiven;Zırhlar;Şifacı / Şaman;65;evet;hayır;özel düşme: Sentor Yüzbaşı %0,1, Harpi Kraliçesi %0,1, Mantikor %0,1, Mana Avcısı %0,1, Ölüm Şövalyesi %0,1, Liç %0,1, Mareşal Marven %0,1, Adsız, Tarikat Lideri %0,1
+u:set8_p_boots;Kabuk Otacı Çizme;Zırhlar;Şifacı / Şaman;65;evet;hayır;özel düşme: Sentor Yüzbaşı %0,1, Harpi Kraliçesi %0,1, Mantikor %0,1, Mana Avcısı %0,1, Ölüm Şövalyesi %0,1, Liç %0,1, Mareşal Marven %0,1, Adsız, Tarikat Lideri %0,1
+u:set8_r_helm;Kabuk Gölge Miğfer;Zırhlar;Suikastçı;65;evet;hayır;özel düşme: Sentor Yüzbaşı %0,1, Harpi Kraliçesi %0,1, Mantikor %0,1, Mana Avcısı %0,1, Ölüm Şövalyesi %0,1, Liç %0,1, Mareşal Marven %0,1, Adsız, Tarikat Lideri %0,1
+u:set8_r_chest;Kabuk Gölge Gövdelik;Zırhlar;Suikastçı;65;evet;hayır;özel düşme: Sentor Yüzbaşı %0,1, Harpi Kraliçesi %0,1, Mantikor %0,1, Mana Avcısı %0,1, Ölüm Şövalyesi %0,1, Liç %0,1, Mareşal Marven %0,1, Adsız, Tarikat Lideri %0,1
+u:set8_r_legs;Kabuk Gölge Omuzluk;Zırhlar;Suikastçı;65;evet;hayır;özel düşme: Sentor Yüzbaşı %0,1, Harpi Kraliçesi %0,1, Mantikor %0,1, Mana Avcısı %0,1, Ölüm Şövalyesi %0,1, Liç %0,1, Mareşal Marven %0,1, Adsız, Tarikat Lideri %0,1
+u:set8_r_gloves;Kabuk Gölge Eldiven;Zırhlar;Suikastçı;65;evet;hayır;özel düşme: Sentor Yüzbaşı %0,1, Harpi Kraliçesi %0,1, Mantikor %0,1, Mana Avcısı %0,1, Ölüm Şövalyesi %0,1, Liç %0,1, Mareşal Marven %0,1, Adsız, Tarikat Lideri %0,1
+u:set8_r_boots;Kabuk Gölge Çizme;Zırhlar;Suikastçı;65;evet;hayır;özel düşme: Sentor Yüzbaşı %0,1, Harpi Kraliçesi %0,1, Mantikor %0,1, Mana Avcısı %0,1, Ölüm Şövalyesi %0,1, Liç %0,1, Mareşal Marven %0,1, Adsız, Tarikat Lideri %0,1
+u:set8_w_helm;Kabuk Savaşçı Miğfer;Zırhlar;Savaşçı;65;evet;hayır;özel düşme: Sentor Yüzbaşı %0,1, Harpi Kraliçesi %0,1, Mantikor %0,1, Mana Avcısı %0,1, Ölüm Şövalyesi %0,1, Liç %0,1, Mareşal Marven %0,1, Adsız, Tarikat Lideri %0,1
+u:set8_w_chest;Kabuk Savaşçı Gövdelik;Zırhlar;Savaşçı;65;evet;hayır;özel düşme: Sentor Yüzbaşı %0,1, Harpi Kraliçesi %0,1, Mantikor %0,1, Mana Avcısı %0,1, Ölüm Şövalyesi %0,1, Liç %0,1, Mareşal Marven %0,1, Adsız, Tarikat Lideri %0,1
+u:set8_w_legs;Kabuk Savaşçı Omuzluk;Zırhlar;Savaşçı;65;evet;hayır;özel düşme: Sentor Yüzbaşı %0,1, Harpi Kraliçesi %0,1, Mantikor %0,1, Mana Avcısı %0,1, Ölüm Şövalyesi %0,1, Liç %0,1, Mareşal Marven %0,1, Adsız, Tarikat Lideri %0,1
+u:set8_w_gloves;Kabuk Savaşçı Eldiven;Zırhlar;Savaşçı;65;evet;hayır;özel düşme: Sentor Yüzbaşı %0,1, Harpi Kraliçesi %0,1, Mantikor %0,1, Mana Avcısı %0,1, Ölüm Şövalyesi %0,1, Liç %0,1, Mareşal Marven %0,1, Adsız, Tarikat Lideri %0,1
+u:set8_w_boots;Kabuk Savaşçı Çizme;Zırhlar;Savaşçı;65;evet;hayır;özel düşme: Sentor Yüzbaşı %0,1, Harpi Kraliçesi %0,1, Mantikor %0,1, Mana Avcısı %0,1, Ölüm Şövalyesi %0,1, Liç %0,1, Mareşal Marven %0,1, Adsız, Tarikat Lideri %0,1
+u:lycaonstaff;Yalvaç Kurt Asası;Silahlar;Büyücü;25;evet;hayır;özel düşme: Kül Şövalye %1, Kertenkele Yüzbaşı %0,3 | Kader Çarkı ve Karaborsa eşsizleri: Sv 20 ve üstü
+u:felankor;Felankor Yüzüğü;Takılar;Bütün sınıflar;1;evet;hayır;özel düşme: Mantikor %0,3, Mana Avcısı %0,3, Ölüm Şövalyesi %0,3, Liç %0,3, Mareşal Marven %0,3, Adsız, Tarikat Lideri %0,3 | bey: Adsız, Tarikat Lideri %0,5 (bölüm 4-25) | 60 bey nişanıyla seçilir: Adsız, Tarikat Lideri | Kader Çarkı ve Karaborsa eşsizleri: Sv 60 ve üstü
+u:roc;Cesaret Yüzüğü;Takılar;Bütün sınıflar;1;evet;hayır;özel düşme: Megantereon %0,3, Trol Kralı %0,3 | bey: Megantereon %0,5 (bölüm 3-5) | 60 bey nişanıyla seçilir: Megantereon | Kader Çarkı ve Karaborsa eşsizleri: Sv 40 ve üstü
+u:rol;Yaşam Yüzüğü;Takılar;Bütün sınıflar;1;evet;hayır;özel düşme: Megantereon %0,3, Trol Kralı %0,3 | Kader Çarkı ve Karaborsa eşsizleri: Sv 40 ve üstü
+u:rom;Büyü Yüzüğü;Takılar;Bütün sınıflar;1;evet;hayır;özel düşme: Megantereon %0,3, Trol Kralı %0,3 | Kader Çarkı ve Karaborsa eşsizleri: Sv 40 ve üstü
+u:flamering;Alev Yüzüğü;Takılar;Bütün sınıflar;1;evet;hayır;özel düşme: Sentor Yüzbaşı %0,3, Harpi Kraliçesi %0,3 | Mühürlü Oda: Kızıl Ejder Yavrusu %1,5 | Kader Çarkı ve Karaborsa eşsizleri: Sv 45 ve üstü
+u:imirring;Imir Yüzüğü;Takılar;Bütün sınıflar;1;evet;hayır;özel düşme: Sentor Yüzbaşı %0,3, Harpi Kraliçesi %0,3 | bey: Mana Avcısı %0,5 (bölüm 4-5) | 60 bey nişanıyla seçilir: Mana Avcısı | Kader Çarkı ve Karaborsa eşsizleri: Sv 45 ve üstü
+u:warear;Savaşçı Küpesi;Takılar;Bütün sınıflar;1;evet;hayır;özel düşme: Megantereon %0,3, Trol Kralı %0,3 | bey: Kertenkele Yüzbaşı %0,5 (bölüm 2-15) | 60 bey nişanıyla seçilir: Kertenkele Yüzbaşı | Kader Çarkı ve Karaborsa eşsizleri: Sv 40 ve üstü
+u:platear;Platin Küpe;Takılar;Bütün sınıflar;1;evet;hayır;özel düşme: Sentor Yüzbaşı %0,3, Harpi Kraliçesi %0,3 | bey: Harpi Kraliçesi %0,5 (bölüm 3-20) | 60 bey nişanıyla seçilir: Harpi Kraliçesi | Kader Çarkı ve Karaborsa eşsizleri: Sv 45 ve üstü
+u:sirtlankupesi;Minotor Küpesi;Takılar;Bütün sınıflar;1;evet;hayır;özel düşme: Mantikor %0,3, Mana Avcısı %0,3, Ölüm Şövalyesi %0,3, Liç %0,3, Mareşal Marven %0,3, Adsız, Tarikat Lideri %0,3 | Mühürlü Oda: Kemik Ejder %1,5 | Kader Çarkı ve Karaborsa eşsizleri: Sv 50 ve üstü
+u:eme;Elf Metali Küpe;Takılar;Bütün sınıflar;1;evet;hayır;özel düşme: Megantereon %0,3, Trol Kralı %0,3 | Kader Çarkı ve Karaborsa eşsizleri: Sv 40 ve üstü
+u:mezarkupesi;Gizli Gümüş Küpe;Takılar;Bütün sınıflar;1;evet;hayır;özel düşme: Sentor Yüzbaşı %0,3, Harpi Kraliçesi %0,3 | Kader Çarkı ve Karaborsa eşsizleri: Sv 45 ve üstü
+u:coc;Kokatris Küpesi;Takılar;Bütün sınıflar;1;evet;hayır;özel düşme: Mantikor %0,3, Mana Avcısı %0,3, Ölüm Şövalyesi %0,3, Liç %0,3, Mareşal Marven %0,3, Adsız, Tarikat Lideri %0,3 | Mühürlü Oda: Kara Ejder %1,5 | Kader Çarkı ve Karaborsa eşsizleri: Sv 50 ve üstü
+u:lkp;Ölü Kral Küpesi;Takılar;Bütün sınıflar;1;evet;hayır;özel düşme: Mantikor %0,3, Mana Avcısı %0,3, Ölüm Şövalyesi %0,3, Liç %0,3, Mareşal Marven %0,3, Adsız, Tarikat Lideri %0,3 | bey: Ölüm Şövalyesi %0,5 (bölüm 4-10) | 60 bey nişanıyla seçilir: Ölüm Şövalyesi | Kader Çarkı ve Karaborsa eşsizleri: Sv 50 ve üstü
+u:lillime;Lillime Küpesi;Takılar;Bütün sınıflar;1;evet;hayır;özel düşme: Mantikor %0,3, Mana Avcısı %0,3, Ölüm Şövalyesi %0,3, Liç %0,3, Mareşal Marven %0,3, Adsız, Tarikat Lideri %0,3 | bey: Liç %0,5 (bölüm 4-15) | 60 bey nişanıyla seçilir: Liç | Kader Çarkı ve Karaborsa eşsizleri: Sv 50 ve üstü
+u:clericear;Rahip Küpesi;Takılar;Bütün sınıflar;1;evet;hayır;özel düşme: Megantereon %0,3, Trol Kralı %0,3 | bey: Dev Golem %0,5 (bölüm 2-20) | 60 bey nişanıyla seçilir: Dev Golem | Kader Çarkı ve Karaborsa eşsizleri: Sv 40 ve üstü
+u:opalear;Opal Küpe;Takılar;Bütün sınıflar;1;evet;hayır;özel düşme: Megantereon %0,3, Trol Kralı %0,3 | bey: Kurtadam %0,5 (bölüm 1-25) | 60 bey nişanıyla seçilir: Kurtadam | Kader Çarkı ve Karaborsa eşsizleri: Sv 40 ve üstü
+u:ironbelt;Demir Kemer;Takılar;Bütün sınıflar;1;evet;hayır;özel düşme: Sentor Yüzbaşı %0,3, Harpi Kraliçesi %0,3 | bey: Mantikor %0,5 (bölüm 3-25) | 60 bey nişanıyla seçilir: Mantikor | Kader Çarkı ve Karaborsa eşsizleri: Sv 45 ve üstü
+u:glassbelt;Cam Kemer;Takılar;Bütün sınıflar;1;evet;hayır;özel düşme: Mantikor %0,3, Mana Avcısı %0,3, Ölüm Şövalyesi %0,3, Liç %0,3, Mareşal Marven %0,3, Adsız, Tarikat Lideri %0,3 | Mühürlü Oda: Kızıl Ejder %1,5 | Kader Çarkı ve Karaborsa eşsizleri: Sv 55 ve üstü
+u:beykemeri;İskelet Kemer;Takılar;Bütün sınıflar;1;evet;hayır;özel düşme: Mantikor %0,3, Mana Avcısı %0,3, Ölüm Şövalyesi %0,3, Liç %0,3, Mareşal Marven %0,3, Adsız, Tarikat Lideri %0,3 | Mühürlü Oda: Altın Ejder %1,5 | Kader Çarkı ve Karaborsa eşsizleri: Sv 50 ve üstü
+u:sos;Kurukafa Dizisi;Takılar;Bütün sınıflar;1;evet;hayır;özel düşme: Sentor Yüzbaşı %0,3, Harpi Kraliçesi %0,3 | Kader Çarkı ve Karaborsa eşsizleri: Sv 45 ve üstü
+u:elfbelt;Elf Kemeri;Takılar;Bütün sınıflar;1;evet;hayır;özel düşme: Megantereon %0,3, Trol Kralı %0,3 | bey: Ağaç Hayaleti Kralı %0,5 (bölüm 2-25) | 60 bey nişanıyla seçilir: Ağaç Hayaleti Kralı | Kader Çarkı ve Karaborsa eşsizleri: Sv 40 ve üstü
+u:judbelt;Adalet Kemeri;Takılar;Bütün sınıflar;1;evet;hayır;özel düşme: Sentor Yüzbaşı %0,3, Harpi Kraliçesi %0,3 | Kader Çarkı ve Karaborsa eşsizleri: Sv 45 ve üstü
+u:lbol;Işıklı Yaşam Kemeri;Takılar;Bütün sınıflar;1;evet;hayır;özel düşme: Sentor Yüzbaşı %0,3, Harpi Kraliçesi %0,3 | Kader Çarkı ve Karaborsa eşsizleri: Sv 45 ve üstü
+u:ironneck;Demir Kolye;Takılar;Bütün sınıflar;1;evet;hayır;özel düşme: Sentor Yüzbaşı %0,3, Harpi Kraliçesi %0,3 | bey: Sentor Yüzbaşı %0,5 (bölüm 3-15) | 60 bey nişanıyla seçilir: Sentor Yüzbaşı | Kader Çarkı ve Karaborsa eşsizleri: Sv 45 ve üstü
+u:drakistr;Draki Kolyesi (Güç);Takılar;Bütün sınıflar;1;evet;hayır;özel düşme: Mantikor %0,3, Mana Avcısı %0,3, Ölüm Şövalyesi %0,3, Liç %0,3, Mareşal Marven %0,3, Adsız, Tarikat Lideri %0,3 | Kader Çarkı ve Karaborsa eşsizleri: Sv 60 ve üstü
+u:drakidex;Draki Kolyesi (Çeviklik);Takılar;Bütün sınıflar;1;evet;hayır;özel düşme: Mantikor %0,3, Mana Avcısı %0,3, Ölüm Şövalyesi %0,3, Liç %0,3, Mareşal Marven %0,3, Adsız, Tarikat Lideri %0,3 | Kader Çarkı ve Karaborsa eşsizleri: Sv 60 ve üstü
+u:drakimp;Draki Kolyesi (Büyü);Takılar;Bütün sınıflar;1;evet;hayır;özel düşme: Mantikor %0,3, Mana Avcısı %0,3, Ölüm Şövalyesi %0,3, Liç %0,3, Mareşal Marven %0,3, Adsız, Tarikat Lideri %0,3 | Kader Çarkı ve Karaborsa eşsizleri: Sv 60 ve üstü
+u:warpend;Savaşçı Kolyesi;Takılar;Bütün sınıflar;1;evet;hayır;özel düşme: Megantereon %0,3, Trol Kralı %0,3 | Kader Çarkı ve Karaborsa eşsizleri: Sv 40 ve üstü
+u:aos;Güç Tılsımı;Takılar;Bütün sınıflar;1;evet;hayır;özel düşme: Sentor Yüzbaşı %0,3, Harpi Kraliçesi %0,3 | Kader Çarkı ve Karaborsa eşsizleri: Sv 45 ve üstü
+u:aod;Çeviklik Tılsımı;Takılar;Bütün sınıflar;1;evet;hayır;özel düşme: Sentor Yüzbaşı %0,3, Harpi Kraliçesi %0,3 | Kader Çarkı ve Karaborsa eşsizleri: Sv 45 ve üstü
+u:elepend;Element Kolyesi;Takılar;Bütün sınıflar;1;evet;hayır;özel düşme: Megantereon %0,3, Trol Kralı %0,3 | bey: Trol Kralı %0,5 (bölüm 3-10) | 60 bey nişanıyla seçilir: Trol Kralı | Kader Çarkı ve Karaborsa eşsizleri: Sv 40 ve üstü
+u:tauruspend;Taurus Kolyesi;Takılar;Bütün sınıflar;1;evet;hayır;özel düşme: Mantikor %0,3, Mana Avcısı %0,3, Ölüm Şövalyesi %0,3, Liç %0,3, Mareşal Marven %0,3, Adsız, Tarikat Lideri %0,3 | bey: Mareşal Marven %0,5 (bölüm 4-20) | 60 bey nişanıyla seçilir: Mareşal Marven | Kader Çarkı ve Karaborsa eşsizleri: Sv 60 ve üstü
+u:araratpend;Ararat Kolyesi;Takılar;Bütün sınıflar;1;evet;hayır;özel düşme: Mantikor %0,3, Mana Avcısı %0,3, Ölüm Şövalyesi %0,3, Liç %0,3, Mareşal Marven %0,3, Adsız, Tarikat Lideri %0,3 | Kader Çarkı ve Karaborsa eşsizleri: Sv 60 ve üstü
+u:lobopend;Lobo Kolyesi;Takılar;Bütün sınıflar;1;evet;hayır;özel düşme: Mantikor %0,3, Mana Avcısı %0,3, Ölüm Şövalyesi %0,3, Liç %0,3, Mareşal Marven %0,3, Adsız, Tarikat Lideri %0,3 | Kader Çarkı ve Karaborsa eşsizleri: Sv 50 ve üstü
+u:lupuspend;Lupus Kolyesi;Takılar;Bütün sınıflar;1;evet;hayır;özel düşme: Mantikor %0,3, Mana Avcısı %0,3, Ölüm Şövalyesi %0,3, Liç %0,3, Mareşal Marven %0,3, Adsız, Tarikat Lideri %0,3 | Mühürlü Oda: Mavi Ejder %1,5 | Kader Çarkı ve Karaborsa eşsizleri: Sv 50 ve üstü
+u:lycaonpend;Lycaon Kolyesi;Takılar;Bütün sınıflar;1;evet;hayır;özel düşme: Mantikor %0,3, Mana Avcısı %0,3, Ölüm Şövalyesi %0,3, Liç %0,3, Mareşal Marven %0,3, Adsız, Tarikat Lideri %0,3 | Kader Çarkı ve Karaborsa eşsizleri: Sv 50 ve üstü
+u:kekuri;Kekuri Yüzüğü;Takılar;Bütün sınıflar;1;evet;hayır;özel düşme: Kurtadam %0,3, Kertenkele Yüzbaşı %0,3, Dev Golem %0,3, Ağaç Hayaleti Kralı %0,3 | bey: Kurtadam %0,5 (bölüm 1-25) | 60 bey nişanıyla seçilir: Kurtadam | Kader Çarkı ve Karaborsa eşsizleri: Sv 25 ve üstü
+u:rogear;Suikastçı Küpesi;Takılar;Bütün sınıflar;1;evet;hayır;özel düşme: Megantereon %0,3, Trol Kralı %0,3 | Kader Çarkı ve Karaborsa eşsizleri: Sv 40 ve üstü
+u:agate;Akik Küpe;Takılar;Bütün sınıflar;1;evet;hayır;özel düşme: Sentor Yüzbaşı %0,3, Harpi Kraliçesi %0,3 | Kader Çarkı ve Karaborsa eşsizleri: Sv 45 ve üstü
+u:pontusbelt;Pontus Kemeri;Takılar;Bütün sınıflar;1;evet;hayır;özel düşme: Mantikor %0,3, Mana Avcısı %0,3, Ölüm Şövalyesi %0,3, Liç %0,3, Mareşal Marven %0,3, Adsız, Tarikat Lideri %0,3 | Kader Çarkı ve Karaborsa eşsizleri: Sv 60 ve üstü
+u:priestpend;Rahip Kolyesi;Takılar;Bütün sınıflar;1;evet;hayır;özel düşme: Megantereon %0,3, Trol Kralı %0,3 | Kader Çarkı ve Karaborsa eşsizleri: Sv 40 ve üstü
+u:pontuspend;Pontus Kolyesi;Takılar;Bütün sınıflar;1;evet;hayır;özel düşme: Mantikor %0,3, Mana Avcısı %0,3, Ölüm Şövalyesi %0,3, Liç %0,3, Mareşal Marven %0,3, Adsız, Tarikat Lideri %0,3 | Kader Çarkı ve Karaborsa eşsizleri: Sv 60 ve üstü
+j:felankor:0;Kırık Felankor Yüzüğü;Takılar;Bütün sınıflar;1;hayır;hayır;ana görev: m02 Donan (15 seti, Şifacı), m13 Meydana Çık (15 seti, Şifacı)
+j:felankor:1;Eski Felankor Yüzüğü;Takılar;Bütün sınıflar;1;hayır;hayır;ana görev: m20 Kader Çeviren (25 seti, Şifacı), m31 Derinden Gelen Ses (25 seti, Şifacı)
+j:felankor:2;Onarılmış Felankor Yüzüğü;Takılar;Bütün sınıflar;1;hayır;hayır;ana görev: m36 Bahar Komutanı (45 seti, Şifacı), m39 Mühürlerin Ardı (45 seti, Şifacı)
+j:roc:0;Kırık Cesaret Yüzüğü;Takılar;Bütün sınıflar;1;hayır;hayır;ana görev: m02 Donan (15 seti, Savaşçı), m13 Meydana Çık (15 seti, Savaşçı)
+j:roc:1;Eski Cesaret Yüzüğü;Takılar;Bütün sınıflar;1;hayır;hayır;ana görev: m20 Kader Çeviren (25 seti, Savaşçı), m31 Derinden Gelen Ses (25 seti, Savaşçı)
+j:roc:2;Onarılmış Cesaret Yüzüğü;Takılar;Bütün sınıflar;1;hayır;hayır;ana görev: m36 Bahar Komutanı (45 seti, Savaşçı), m39 Mühürlerin Ardı (45 seti, Savaşçı)
+j:rol:0;Kırık Yaşam Yüzüğü;Takılar;Bütün sınıflar;1;hayır;hayır;ana görev: m02 Donan (15 seti, Suikastçı), m13 Meydana Çık (15 seti, Suikastçı)
+j:rol:1;Eski Yaşam Yüzüğü;Takılar;Bütün sınıflar;1;hayır;hayır;ana görev: m20 Kader Çeviren (25 seti, Suikastçı), m31 Derinden Gelen Ses (25 seti, Suikastçı)
+j:rol:2;Onarılmış Yaşam Yüzüğü;Takılar;Bütün sınıflar;1;hayır;hayır;ana görev: m36 Bahar Komutanı (45 seti, Suikastçı), m39 Mühürlerin Ardı (45 seti, Suikastçı)
+j:rom:0;Kırık Büyü Yüzüğü;Takılar;Bütün sınıflar;1;hayır;hayır;ana görev: m02 Donan (15 seti, Büyücü), m13 Meydana Çık (15 seti, Büyücü)
+j:rom:1;Eski Büyü Yüzüğü;Takılar;Bütün sınıflar;1;hayır;hayır;ana görev: m20 Kader Çeviren (25 seti, Büyücü), m31 Derinden Gelen Ses (25 seti, Büyücü)
+j:rom:2;Onarılmış Büyü Yüzüğü;Takılar;Bütün sınıflar;1;hayır;hayır;ana görev: m36 Bahar Komutanı (45 seti, Büyücü), m39 Mühürlerin Ardı (45 seti, Büyücü)
+j:flamering:0;Kırık Alev Yüzüğü;Takılar;Bütün sınıflar;1;hayır;hayır;HİÇBİR YERDEN GELMEZ
+j:flamering:1;Eski Alev Yüzüğü;Takılar;Bütün sınıflar;1;hayır;hayır;HİÇBİR YERDEN GELMEZ
+j:flamering:2;Onarılmış Alev Yüzüğü;Takılar;Bütün sınıflar;1;hayır;hayır;HİÇBİR YERDEN GELMEZ
+j:imirring:0;Kırık Imir Yüzüğü;Takılar;Bütün sınıflar;1;hayır;hayır;HİÇBİR YERDEN GELMEZ
+j:imirring:1;Eski Imir Yüzüğü;Takılar;Bütün sınıflar;1;hayır;hayır;HİÇBİR YERDEN GELMEZ
+j:imirring:2;Onarılmış Imir Yüzüğü;Takılar;Bütün sınıflar;1;hayır;hayır;HİÇBİR YERDEN GELMEZ
+j:warear:0;Kırık Savaşçı Küpesi;Takılar;Bütün sınıflar;1;hayır;hayır;ana görev: m06 Hurda Ayıkla (15 seti, Savaşçı), m17 Meydan Eri (15 seti, Savaşçı)
+j:warear:1;Eski Savaşçı Küpesi;Takılar;Bütün sınıflar;1;hayır;hayır;ana görev: m30 Kemik Fal (25 seti, Savaşçı)
+j:warear:2;Onarılmış Savaşçı Küpesi;Takılar;Bütün sınıflar;1;hayır;hayır;ana görev: m43 Kızıl Bahar’ın Ardından (45 seti, Savaşçı)
+j:platear:0;Kırık Platin Küpe;Takılar;Bütün sınıflar;1;hayır;hayır;HİÇBİR YERDEN GELMEZ
+j:platear:1;Eski Platin Küpe;Takılar;Bütün sınıflar;1;hayır;hayır;HİÇBİR YERDEN GELMEZ
+j:platear:2;Onarılmış Platin Küpe;Takılar;Bütün sınıflar;1;hayır;hayır;HİÇBİR YERDEN GELMEZ
+j:sirtlankupesi:0;Kırık Minotor Küpesi;Takılar;Bütün sınıflar;1;hayır;hayır;HİÇBİR YERDEN GELMEZ
+j:sirtlankupesi:1;Eski Minotor Küpesi;Takılar;Bütün sınıflar;1;hayır;hayır;HİÇBİR YERDEN GELMEZ
+j:sirtlankupesi:2;Onarılmış Minotor Küpesi;Takılar;Bütün sınıflar;1;hayır;hayır;HİÇBİR YERDEN GELMEZ
+j:eme:0;Kırık Elf Metali Küpe;Takılar;Bütün sınıflar;1;hayır;hayır;HİÇBİR YERDEN GELMEZ
+j:eme:1;Eski Elf Metali Küpe;Takılar;Bütün sınıflar;1;hayır;hayır;HİÇBİR YERDEN GELMEZ
+j:eme:2;Onarılmış Elf Metali Küpe;Takılar;Bütün sınıflar;1;hayır;hayır;HİÇBİR YERDEN GELMEZ
+j:mezarkupesi:0;Kırık Gizli Gümüş Küpe;Takılar;Bütün sınıflar;1;hayır;hayır;HİÇBİR YERDEN GELMEZ
+j:mezarkupesi:1;Eski Gizli Gümüş Küpe;Takılar;Bütün sınıflar;1;hayır;hayır;HİÇBİR YERDEN GELMEZ
+j:mezarkupesi:2;Onarılmış Gizli Gümüş Küpe;Takılar;Bütün sınıflar;1;hayır;hayır;HİÇBİR YERDEN GELMEZ
+j:coc:0;Kırık Kokatris Küpesi;Takılar;Bütün sınıflar;1;hayır;hayır;ana görev: m06 Hurda Ayıkla (15 seti, Suikastçı), m17 Meydan Eri (15 seti, Suikastçı)
+j:coc:1;Eski Kokatris Küpesi;Takılar;Bütün sınıflar;1;hayır;hayır;ana görev: m30 Kemik Fal (25 seti, Suikastçı)
+j:coc:2;Onarılmış Kokatris Küpesi;Takılar;Bütün sınıflar;1;hayır;hayır;ana görev: m43 Kızıl Bahar’ın Ardından (45 seti, Suikastçı)
+j:lkp:0;Kırık Ölü Kral Küpesi;Takılar;Bütün sınıflar;1;hayır;hayır;ana görev: m06 Hurda Ayıkla (15 seti, Büyücü), m17 Meydan Eri (15 seti, Büyücü)
+j:lkp:1;Eski Ölü Kral Küpesi;Takılar;Bütün sınıflar;1;hayır;hayır;ana görev: m30 Kemik Fal (25 seti, Büyücü)
+j:lkp:2;Onarılmış Ölü Kral Küpesi;Takılar;Bütün sınıflar;1;hayır;hayır;ana görev: m43 Kızıl Bahar’ın Ardından (45 seti, Büyücü)
+j:lillime:0;Kırık Lillime Küpesi;Takılar;Bütün sınıflar;1;hayır;hayır;HİÇBİR YERDEN GELMEZ
+j:lillime:1;Eski Lillime Küpesi;Takılar;Bütün sınıflar;1;hayır;hayır;HİÇBİR YERDEN GELMEZ
+j:lillime:2;Onarılmış Lillime Küpesi;Takılar;Bütün sınıflar;1;hayır;hayır;HİÇBİR YERDEN GELMEZ
+j:clericear:0;Kırık Rahip Küpesi;Takılar;Bütün sınıflar;1;hayır;hayır;ana görev: m06 Hurda Ayıkla (15 seti, Şifacı), m17 Meydan Eri (15 seti, Şifacı)
+j:clericear:1;Eski Rahip Küpesi;Takılar;Bütün sınıflar;1;hayır;hayır;ana görev: m30 Kemik Fal (25 seti, Şifacı)
+j:clericear:2;Onarılmış Rahip Küpesi;Takılar;Bütün sınıflar;1;hayır;hayır;ana görev: m43 Kızıl Bahar’ın Ardından (45 seti, Şifacı)
+j:opalear:0;Kırık Opal Küpe;Takılar;Bütün sınıflar;1;hayır;hayır;HİÇBİR YERDEN GELMEZ
+j:opalear:1;Eski Opal Küpe;Takılar;Bütün sınıflar;1;hayır;hayır;HİÇBİR YERDEN GELMEZ
+j:opalear:2;Onarılmış Opal Küpe;Takılar;Bütün sınıflar;1;hayır;hayır;HİÇBİR YERDEN GELMEZ
+j:ironbelt:0;Kırık Demir Kemer;Takılar;Bütün sınıflar;1;hayır;hayır;HİÇBİR YERDEN GELMEZ
+j:ironbelt:1;Eski Demir Kemer;Takılar;Bütün sınıflar;1;hayır;hayır;HİÇBİR YERDEN GELMEZ
+j:ironbelt:2;Onarılmış Demir Kemer;Takılar;Bütün sınıflar;1;hayır;hayır;HİÇBİR YERDEN GELMEZ
+j:glassbelt:0;Kırık Cam Kemer;Takılar;Bütün sınıflar;1;hayır;hayır;ana görev: m04 İlk Kapı (15 seti, Şifacı)
+j:glassbelt:1;Eski Cam Kemer;Takılar;Bütün sınıflar;1;hayır;hayır;ana görev: m19 Avcı Seferi (25 seti, Şifacı)
+j:glassbelt:2;Onarılmış Cam Kemer;Takılar;Bütün sınıflar;1;hayır;hayır;ana görev: m40 Barışın Bekçisi (45 seti, Şifacı)
+j:beykemeri:0;Kırık İskelet Kemer;Takılar;Bütün sınıflar;1;hayır;hayır;HİÇBİR YERDEN GELMEZ
+j:beykemeri:1;Eski İskelet Kemer;Takılar;Bütün sınıflar;1;hayır;hayır;HİÇBİR YERDEN GELMEZ
+j:beykemeri:2;Onarılmış İskelet Kemer;Takılar;Bütün sınıflar;1;hayır;hayır;HİÇBİR YERDEN GELMEZ
+j:sos:0;Kırık Kurukafa Dizisi;Takılar;Bütün sınıflar;1;hayır;hayır;ana görev: m04 İlk Kapı (15 seti, Savaşçı)
+j:sos:1;Eski Kurukafa Dizisi;Takılar;Bütün sınıflar;1;hayır;hayır;ana görev: m19 Avcı Seferi (25 seti, Savaşçı)
+j:sos:2;Onarılmış Kurukafa Dizisi;Takılar;Bütün sınıflar;1;hayır;hayır;ana görev: m40 Barışın Bekçisi (45 seti, Savaşçı)
+j:elfbelt:0;Kırık Elf Kemeri;Takılar;Bütün sınıflar;1;hayır;hayır;ana görev: m04 İlk Kapı (15 seti, Suikastçı)
+j:elfbelt:1;Eski Elf Kemeri;Takılar;Bütün sınıflar;1;hayır;hayır;ana görev: m19 Avcı Seferi (25 seti, Suikastçı)
+j:elfbelt:2;Onarılmış Elf Kemeri;Takılar;Bütün sınıflar;1;hayır;hayır;ana görev: m40 Barışın Bekçisi (45 seti, Suikastçı)
+j:judbelt:0;Kırık Adalet Kemeri;Takılar;Bütün sınıflar;1;hayır;hayır;HİÇBİR YERDEN GELMEZ
+j:judbelt:1;Eski Adalet Kemeri;Takılar;Bütün sınıflar;1;hayır;hayır;HİÇBİR YERDEN GELMEZ
+j:judbelt:2;Onarılmış Adalet Kemeri;Takılar;Bütün sınıflar;1;hayır;hayır;HİÇBİR YERDEN GELMEZ
+j:lbol:0;Kırık Işıklı Yaşam Kemeri;Takılar;Bütün sınıflar;1;hayır;hayır;ana görev: m04 İlk Kapı (15 seti, Büyücü)
+j:lbol:1;Eski Işıklı Yaşam Kemeri;Takılar;Bütün sınıflar;1;hayır;hayır;ana görev: m19 Avcı Seferi (25 seti, Büyücü)
+j:lbol:2;Onarılmış Işıklı Yaşam Kemeri;Takılar;Bütün sınıflar;1;hayır;hayır;ana görev: m40 Barışın Bekçisi (45 seti, Büyücü)
+j:ironneck:0;Kırık Demir Kolye;Takılar;Bütün sınıflar;1;hayır;hayır;HİÇBİR YERDEN GELMEZ
+j:ironneck:1;Eski Demir Kolye;Takılar;Bütün sınıflar;1;hayır;hayır;HİÇBİR YERDEN GELMEZ
+j:ironneck:2;Onarılmış Demir Kolye;Takılar;Bütün sınıflar;1;hayır;hayır;HİÇBİR YERDEN GELMEZ
+j:drakistr:0;Kırık Draki Kolyesi (Güç);Takılar;Bütün sınıflar;1;hayır;hayır;HİÇBİR YERDEN GELMEZ
+j:drakistr:1;Eski Draki Kolyesi (Güç);Takılar;Bütün sınıflar;1;hayır;hayır;HİÇBİR YERDEN GELMEZ
+j:drakistr:2;Onarılmış Draki Kolyesi (Güç);Takılar;Bütün sınıflar;1;hayır;hayır;HİÇBİR YERDEN GELMEZ
+j:drakidex:0;Kırık Draki Kolyesi (Çeviklik);Takılar;Bütün sınıflar;1;hayır;hayır;HİÇBİR YERDEN GELMEZ
+j:drakidex:1;Eski Draki Kolyesi (Çeviklik);Takılar;Bütün sınıflar;1;hayır;hayır;HİÇBİR YERDEN GELMEZ
+j:drakidex:2;Onarılmış Draki Kolyesi (Çeviklik);Takılar;Bütün sınıflar;1;hayır;hayır;HİÇBİR YERDEN GELMEZ
+j:drakimp:0;Kırık Draki Kolyesi (Büyü);Takılar;Bütün sınıflar;1;hayır;hayır;HİÇBİR YERDEN GELMEZ
+j:drakimp:1;Eski Draki Kolyesi (Büyü);Takılar;Bütün sınıflar;1;hayır;hayır;HİÇBİR YERDEN GELMEZ
+j:drakimp:2;Onarılmış Draki Kolyesi (Büyü);Takılar;Bütün sınıflar;1;hayır;hayır;HİÇBİR YERDEN GELMEZ
+j:warpend:0;Kırık Savaşçı Kolyesi;Takılar;Bütün sınıflar;1;hayır;hayır;ana görev: m09 Yol Görmüş (15 seti, Savaşçı)
+j:warpend:1;Eski Savaşçı Kolyesi;Takılar;Bütün sınıflar;1;hayır;hayır;ana görev: m24 Kül Geçidi (25 seti, Savaşçı)
+j:warpend:2;Onarılmış Savaşçı Kolyesi;Takılar;Bütün sınıflar;1;hayır;hayır;ana görev: m34 Meydanın Tozu (45 seti, Savaşçı)
+j:aos:0;Kırık Güç Tılsımı;Takılar;Bütün sınıflar;1;hayır;hayır;HİÇBİR YERDEN GELMEZ
+j:aos:1;Eski Güç Tılsımı;Takılar;Bütün sınıflar;1;hayır;hayır;HİÇBİR YERDEN GELMEZ
+j:aos:2;Onarılmış Güç Tılsımı;Takılar;Bütün sınıflar;1;hayır;hayır;HİÇBİR YERDEN GELMEZ
+j:aod:0;Kırık Çeviklik Tılsımı;Takılar;Bütün sınıflar;1;hayır;hayır;ana görev: m09 Yol Görmüş (15 seti, Suikastçı)
+j:aod:1;Eski Çeviklik Tılsımı;Takılar;Bütün sınıflar;1;hayır;hayır;ana görev: m24 Kül Geçidi (25 seti, Suikastçı)
+j:aod:2;Onarılmış Çeviklik Tılsımı;Takılar;Bütün sınıflar;1;hayır;hayır;ana görev: m34 Meydanın Tozu (45 seti, Suikastçı)
+j:elepend:0;Kırık Element Kolyesi;Takılar;Bütün sınıflar;1;hayır;hayır;ana görev: m09 Yol Görmüş (15 seti, Büyücü)
+j:elepend:1;Eski Element Kolyesi;Takılar;Bütün sınıflar;1;hayır;hayır;ana görev: m24 Kül Geçidi (25 seti, Büyücü)
+j:elepend:2;Onarılmış Element Kolyesi;Takılar;Bütün sınıflar;1;hayır;hayır;ana görev: m34 Meydanın Tozu (45 seti, Büyücü)
+j:tauruspend:0;Kırık Taurus Kolyesi;Takılar;Bütün sınıflar;1;hayır;hayır;HİÇBİR YERDEN GELMEZ
+j:tauruspend:1;Eski Taurus Kolyesi;Takılar;Bütün sınıflar;1;hayır;hayır;HİÇBİR YERDEN GELMEZ
+j:tauruspend:2;Onarılmış Taurus Kolyesi;Takılar;Bütün sınıflar;1;hayır;hayır;HİÇBİR YERDEN GELMEZ
+j:araratpend:0;Kırık Ararat Kolyesi;Takılar;Bütün sınıflar;1;hayır;hayır;HİÇBİR YERDEN GELMEZ
+j:araratpend:1;Eski Ararat Kolyesi;Takılar;Bütün sınıflar;1;hayır;hayır;HİÇBİR YERDEN GELMEZ
+j:araratpend:2;Onarılmış Ararat Kolyesi;Takılar;Bütün sınıflar;1;hayır;hayır;HİÇBİR YERDEN GELMEZ
+j:lobopend:0;Kırık Lobo Kolyesi;Takılar;Bütün sınıflar;1;hayır;hayır;HİÇBİR YERDEN GELMEZ
+j:lobopend:1;Eski Lobo Kolyesi;Takılar;Bütün sınıflar;1;hayır;hayır;HİÇBİR YERDEN GELMEZ
+j:lobopend:2;Onarılmış Lobo Kolyesi;Takılar;Bütün sınıflar;1;hayır;hayır;HİÇBİR YERDEN GELMEZ
+j:lupuspend:0;Kırık Lupus Kolyesi;Takılar;Bütün sınıflar;1;hayır;hayır;HİÇBİR YERDEN GELMEZ
+j:lupuspend:1;Eski Lupus Kolyesi;Takılar;Bütün sınıflar;1;hayır;hayır;HİÇBİR YERDEN GELMEZ
+j:lupuspend:2;Onarılmış Lupus Kolyesi;Takılar;Bütün sınıflar;1;hayır;hayır;HİÇBİR YERDEN GELMEZ
+j:lycaonpend:0;Kırık Lycaon Kolyesi;Takılar;Bütün sınıflar;1;hayır;hayır;HİÇBİR YERDEN GELMEZ
+j:lycaonpend:1;Eski Lycaon Kolyesi;Takılar;Bütün sınıflar;1;hayır;hayır;HİÇBİR YERDEN GELMEZ
+j:lycaonpend:2;Onarılmış Lycaon Kolyesi;Takılar;Bütün sınıflar;1;hayır;hayır;HİÇBİR YERDEN GELMEZ
+j:kekuri:0;Kırık Kekuri Yüzüğü;Takılar;Bütün sınıflar;1;hayır;hayır;HİÇBİR YERDEN GELMEZ
+j:kekuri:1;Eski Kekuri Yüzüğü;Takılar;Bütün sınıflar;1;hayır;hayır;HİÇBİR YERDEN GELMEZ
+j:kekuri:2;Onarılmış Kekuri Yüzüğü;Takılar;Bütün sınıflar;1;hayır;hayır;HİÇBİR YERDEN GELMEZ
+j:rogear:0;Kırık Suikastçı Küpesi;Takılar;Bütün sınıflar;1;hayır;hayır;HİÇBİR YERDEN GELMEZ
+j:rogear:1;Eski Suikastçı Küpesi;Takılar;Bütün sınıflar;1;hayır;hayır;HİÇBİR YERDEN GELMEZ
+j:rogear:2;Onarılmış Suikastçı Küpesi;Takılar;Bütün sınıflar;1;hayır;hayır;HİÇBİR YERDEN GELMEZ
+j:agate:0;Kırık Akik Küpe;Takılar;Bütün sınıflar;1;hayır;hayır;HİÇBİR YERDEN GELMEZ
+j:agate:1;Eski Akik Küpe;Takılar;Bütün sınıflar;1;hayır;hayır;HİÇBİR YERDEN GELMEZ
+j:agate:2;Onarılmış Akik Küpe;Takılar;Bütün sınıflar;1;hayır;hayır;HİÇBİR YERDEN GELMEZ
+j:pontusbelt:0;Kırık Pontus Kemeri;Takılar;Bütün sınıflar;1;hayır;hayır;HİÇBİR YERDEN GELMEZ
+j:pontusbelt:1;Eski Pontus Kemeri;Takılar;Bütün sınıflar;1;hayır;hayır;HİÇBİR YERDEN GELMEZ
+j:pontusbelt:2;Onarılmış Pontus Kemeri;Takılar;Bütün sınıflar;1;hayır;hayır;HİÇBİR YERDEN GELMEZ
+j:priestpend:0;Kırık Rahip Kolyesi;Takılar;Bütün sınıflar;1;hayır;hayır;ana görev: m09 Yol Görmüş (15 seti, Şifacı)
+j:priestpend:1;Eski Rahip Kolyesi;Takılar;Bütün sınıflar;1;hayır;hayır;ana görev: m24 Kül Geçidi (25 seti, Şifacı)
+j:priestpend:2;Onarılmış Rahip Kolyesi;Takılar;Bütün sınıflar;1;hayır;hayır;ana görev: m34 Meydanın Tozu (45 seti, Şifacı)
+j:pontuspend:0;Kırık Pontus Kolyesi;Takılar;Bütün sınıflar;1;hayır;hayır;HİÇBİR YERDEN GELMEZ
+j:pontuspend:1;Eski Pontus Kolyesi;Takılar;Bütün sınıflar;1;hayır;hayır;HİÇBİR YERDEN GELMEZ
+j:pontuspend:2;Onarılmış Pontus Kolyesi;Takılar;Bütün sınıflar;1;hayır;hayır;HİÇBİR YERDEN GELMEZ
+s:asa;Kahraman Asası;Silahlar;Büyücü;5;evet;hayır;HİÇBİR YERDEN GELMEZ
+s:hancer;Kahraman Bıçağı;Silahlar;Suikastçı;5;evet;hayır;HİÇBİR YERDEN GELMEZ
+s:kalkan;Yüzbaşı Muhafız Kalkanı;Kalkanlar;Savaşçı, Şifacı / Şaman;5;evet;hayır;HİÇBİR YERDEN GELMEZ
+s:tirpan;Sert Tırpan;Silahlar;Şifacı / Şaman;5;evet;hayır;HİÇBİR YERDEN GELMEZ

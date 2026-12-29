@@ -1,0 +1,1010 @@
+{
+ "aciklama": "Eşya, nitelik, yetenek ve yoldaş dışında karakterin gücünü ya da kazancını değiştiren her şey.",
+ "sanDivani": {
+  "acilma": 25,
+  "enYuksekSeviye": 10,
+  "seviyeBasina": 0.02,
+  "statlar": {
+   "hp": "can",
+   "atk": "saldırı ve büyü",
+   "def": "savunma"
+  },
+  "bedelSan": [
+   100,
+   200,
+   300,
+   400,
+   500,
+   600,
+   700,
+   800,
+   900,
+   1000
+  ]
+ },
+ "basarimlar": {
+  "basamakBasina": 0.005,
+  "statBasinaEnCokBasamak": 10,
+  "toplamBasamak": {
+   "hp": 42,
+   "atk": 34,
+   "def": 43
+  },
+  "liste": [
+   {
+    "kimlik": "upok",
+    "ad": "Çekiç Sesi",
+    "stat": "saldırı ve büyü",
+    "basamaklar": [
+     {
+      "sayi": 10,
+      "kosul": "Örste 10 başarılı basma yap"
+     },
+     {
+      "sayi": 100,
+      "kosul": "Örste 100 başarılı basma yap"
+     },
+     {
+      "sayi": 500,
+      "kosul": "Örste 500 başarılı basma yap"
+     }
+    ]
+   },
+   {
+    "kimlik": "uptry",
+    "ad": "Yılmayan Bilek",
+    "stat": "savunma",
+    "basamaklar": [
+     {
+      "sayi": 25,
+      "kosul": "Örste 25 deneme yap"
+     },
+     {
+      "sayi": 250,
+      "kosul": "Örste 250 deneme yap"
+     },
+     {
+      "sayi": 1500,
+      "kosul": "Örste 1.500 deneme yap"
+     }
+    ]
+   },
+   {
+    "kimlik": "plus",
+    "ad": "Artının Peşinde",
+    "stat": "saldırı ve büyü",
+    "basamaklar": [
+     {
+      "sayi": 5,
+      "kosul": "Bir eşyayı +5 yap"
+     },
+     {
+      "sayi": 7,
+      "kosul": "Bir eşyayı +7 yap"
+     },
+     {
+      "sayi": 9,
+      "kosul": "Bir eşyayı +9 yap"
+     }
+    ]
+   },
+   {
+    "kimlik": "reforge",
+    "ad": "Suyun Sırrı",
+    "stat": "savunma",
+    "basamaklar": [
+     {
+      "sayi": 1,
+      "kosul": "+8 ve üstüne 1 başarılı basma yap"
+     },
+     {
+      "sayi": 5,
+      "kosul": "+8 ve üstüne 5 başarılı basma yap"
+     },
+     {
+      "sayi": 15,
+      "kosul": "+8 ve üstüne 15 başarılı basma yap"
+     }
+    ]
+   },
+   {
+    "kimlik": "break",
+    "ad": "Hurda Dağı",
+    "stat": "can",
+    "basamaklar": [
+     {
+      "sayi": 50,
+      "kosul": "50 eşya parçala ya da sat"
+     },
+     {
+      "sayi": 500,
+      "kosul": "500 eşya parçala ya da sat"
+     },
+     {
+      "sayi": 2500,
+      "kosul": "2.500 eşya parçala ya da sat"
+     }
+    ]
+   },
+   {
+    "kimlik": "craft",
+    "ad": "Taş Yontan",
+    "stat": "savunma",
+    "basamaklar": [
+     {
+      "sayi": 10,
+      "kosul": "Parçalamadan 10 bileği taşı kazan"
+     },
+     {
+      "sayi": 100,
+      "kosul": "Parçalamadan 100 bileği taşı kazan"
+     },
+     {
+      "sayi": 500,
+      "kosul": "Parçalamadan 500 bileği taşı kazan"
+     }
+    ]
+   },
+   {
+    "kimlik": "minelvl",
+    "ad": "Derin Damar",
+    "stat": "can",
+    "basamaklar": [
+     {
+      "sayi": 3,
+      "kosul": "Madeni 3. seviyeye çıkar"
+     },
+     {
+      "sayi": 6,
+      "kosul": "Madeni 6. seviyeye çıkar"
+     },
+     {
+      "sayi": 10,
+      "kosul": "Madeni 10. seviyeye çıkar"
+     }
+    ]
+   },
+   {
+    "kimlik": "ore",
+    "ad": "Cevher Yükü",
+    "stat": "savunma",
+    "basamaklar": [
+     {
+      "sayi": 2000,
+      "kosul": "Madenden 2.000 cevher topla"
+     },
+     {
+      "sayi": 20000,
+      "kosul": "Madenden 20.000 cevher topla"
+     },
+     {
+      "sayi": 150000,
+      "kosul": "Madenden 150.000 cevher topla"
+     }
+    ]
+   },
+   {
+    "kimlik": "wins",
+    "ad": "Cenk Meydanı",
+    "stat": "saldırı ve büyü",
+    "basamaklar": [
+     {
+      "sayi": 1,
+      "kosul": "1 savaş kazan"
+     },
+     {
+      "sayi": 50,
+      "kosul": "50 savaş kazan"
+     },
+     {
+      "sayi": 500,
+      "kosul": "500 savaş kazan"
+     },
+     {
+      "sayi": 3000,
+      "kosul": "3.000 savaş kazan"
+     }
+    ]
+   },
+   {
+    "kimlik": "stars",
+    "ad": "Yıldız Toplayan",
+    "stat": "can",
+    "basamaklar": [
+     {
+      "sayi": 30,
+      "kosul": "Aşamalardan 30 yıldız topla"
+     },
+     {
+      "sayi": 150,
+      "kosul": "Aşamalardan 150 yıldız topla"
+     },
+     {
+      "sayi": 300,
+      "kosul": "Aşamalardan 300 yıldız topla"
+     }
+    ]
+   },
+   {
+    "kimlik": "zones",
+    "ad": "Diyar Diyar",
+    "stat": "saldırı ve büyü",
+    "basamaklar": [
+     {
+      "sayi": 1,
+      "kosul": "1 bölgenin son Boss’unu yen"
+     },
+     {
+      "sayi": 2,
+      "kosul": "2 bölgenin son Boss’unu yen"
+     },
+     {
+      "sayi": 3,
+      "kosul": "3 bölgenin son Boss’unu yen"
+     },
+     {
+      "sayi": 4,
+      "kosul": "4 bölgenin son Boss’unu yen"
+     }
+    ]
+   },
+   {
+    "kimlik": "level",
+    "ad": "Yol Görmüş",
+    "stat": "can",
+    "basamaklar": [
+     {
+      "sayi": 10,
+      "kosul": "Seviye 10 ol"
+     },
+     {
+      "sayi": 30,
+      "kosul": "Seviye 30 ol"
+     },
+     {
+      "sayi": 50,
+      "kosul": "Seviye 50 ol"
+     },
+     {
+      "sayi": 65,
+      "kosul": "Seviye 65 ol"
+     }
+    ]
+   },
+   {
+    "kimlik": "well",
+    "ad": "Dipsiz Yürek",
+    "stat": "savunma",
+    "basamaklar": [
+     {
+      "sayi": 5,
+      "kosul": "Avcı Seferi’nde 5 adım ilerle"
+     },
+     {
+      "sayi": 10,
+      "kosul": "Avcı Seferi’nde 10 adım ilerle"
+     }
+    ]
+   },
+   {
+    "kimlik": "depth",
+    "ad": "Yerin Dibi",
+    "stat": "can",
+    "basamaklar": [
+     {
+      "sayi": 10,
+      "kosul": "Yeraltı Ocağı’nda 10. kata in"
+     },
+     {
+      "sayi": 25,
+      "kosul": "Yeraltı Ocağı’nda 25. kata in"
+     },
+     {
+      "sayi": 50,
+      "kosul": "Yeraltı Ocağı’nda 50. kata in"
+     }
+    ]
+   },
+   {
+    "kimlik": "tiers",
+    "ad": "Zorun Zoru",
+    "stat": "savunma",
+    "basamaklar": [
+     {
+      "sayi": 1,
+      "kosul": "Çetin ve Yaman kademelerde 1 bölgenin son Boss’unu yen"
+     },
+     {
+      "sayi": 4,
+      "kosul": "Çetin ve Yaman kademelerde 4 bölgenin son Boss’unu yen"
+     },
+     {
+      "sayi": 8,
+      "kosul": "Çetin ve Yaman kademelerde 8 bölgenin son Boss’unu yen"
+     }
+    ]
+   },
+   {
+    "kimlik": "bosskill",
+    "ad": "Baş Avı",
+    "stat": "saldırı ve büyü",
+    "basamaklar": [
+     {
+      "sayi": 5,
+      "kosul": "5 boss kes"
+     },
+     {
+      "sayi": 50,
+      "kosul": "50 boss kes"
+     },
+     {
+      "sayi": 300,
+      "kosul": "300 boss kes"
+     }
+    ]
+   },
+   {
+    "kimlik": "bosskind",
+    "ad": "Büyük Av",
+    "stat": "savunma",
+    "basamaklar": [
+     {
+      "sayi": 3,
+      "kosul": "3 farklı Boss’u yen"
+     },
+     {
+      "sayi": 8,
+      "kosul": "8 farklı Boss’u yen"
+     },
+     {
+      "sayi": 20,
+      "kosul": "20 farklı Boss’u yen"
+     }
+    ]
+   },
+   {
+    "kimlik": "seal",
+    "ad": "Mühür Kıran",
+    "stat": "saldırı ve büyü",
+    "basamaklar": [
+     {
+      "sayi": 1,
+      "kosul": "Mühürlü Oda’yı 1 kez kazan"
+     },
+     {
+      "sayi": 10,
+      "kosul": "Mühürlü Oda’yı 10 kez kazan"
+     },
+     {
+      "sayi": 50,
+      "kosul": "Mühürlü Oda’yı 50 kez kazan"
+     }
+    ]
+   },
+   {
+    "kimlik": "awins",
+    "ad": "Meydan Tozu",
+    "stat": "saldırı ve büyü",
+    "basamaklar": [
+     {
+      "sayi": 1,
+      "kosul": "Meydanda 1 zafer kazan"
+     },
+     {
+      "sayi": 50,
+      "kosul": "Meydanda 50 zafer kazan"
+     },
+     {
+      "sayi": 300,
+      "kosul": "Meydanda 300 zafer kazan"
+     }
+    ]
+   },
+   {
+    "kimlik": "rating",
+    "ad": "Lig Basamakları",
+    "stat": "savunma",
+    "basamaklar": [
+     {
+      "sayi": 1050,
+      "kosul": "Meydan puanını 1.050’e çıkar (Gümüş ligi)"
+     },
+     {
+      "sayi": 1150,
+      "kosul": "Meydan puanını 1.150’e çıkar (Altın ligi)"
+     },
+     {
+      "sayi": 1300,
+      "kosul": "Meydan puanını 1.300’e çıkar (Şampiyon ligi)"
+     }
+    ]
+   },
+   {
+    "kimlik": "hall",
+    "ad": "Divan Kürsüsü",
+    "stat": "can",
+    "basamaklar": [
+     {
+      "sayi": 5,
+      "kosul": "Şan Divanı’nda toplam 5 seviye al"
+     },
+     {
+      "sayi": 15,
+      "kosul": "Şan Divanı’nda toplam 15 seviye al"
+     },
+     {
+      "sayi": 30,
+      "kosul": "Şan Divanı’nda toplam 30 seviye al"
+     }
+    ]
+   },
+   {
+    "kimlik": "live",
+    "ad": "Göz Göze",
+    "stat": "saldırı ve büyü",
+    "basamaklar": [
+     {
+      "sayi": 1,
+      "kosul": "Canlı Meydan’da 1 zafer kazan"
+     },
+     {
+      "sayi": 25,
+      "kosul": "Canlı Meydan’da 25 zafer kazan"
+     }
+    ]
+   },
+   {
+    "kimlik": "season",
+    "ad": "Sezon Emektarı",
+    "stat": "can",
+    "basamaklar": [
+     {
+      "sayi": 1,
+      "kosul": "1 meydan sezonunu ödülle kapat"
+     },
+     {
+      "sayi": 3,
+      "kosul": "3 meydan sezonunu ödülle kapat"
+     },
+     {
+      "sayi": 12,
+      "kosul": "12 meydan sezonunu ödülle kapat"
+     }
+    ]
+   },
+   {
+    "kimlik": "clan",
+    "ad": "Oba Ateşi",
+    "stat": "can",
+    "basamaklar": [
+     {
+      "sayi": 1,
+      "kosul": "Bir klana katıl ya da klan kur"
+     }
+    ]
+   },
+   {
+    "kimlik": "clandmg",
+    "ad": "Dev Deviren",
+    "stat": "saldırı ve büyü",
+    "basamaklar": [
+     {
+      "sayi": 10000,
+      "kosul": "Oba Avı’nda toplam 10.000 hasar ver"
+     },
+     {
+      "sayi": 100000,
+      "kosul": "Oba Avı’nda toplam 100.000 hasar ver"
+     },
+     {
+      "sayi": 1000000,
+      "kosul": "Oba Avı’nda toplam 1.000.000 hasar ver"
+     }
+    ]
+   },
+   {
+    "kimlik": "siege",
+    "ad": "Burç Döven",
+    "stat": "savunma",
+    "basamaklar": [
+     {
+      "sayi": 1000,
+      "kosul": "Hisar Kuşatması’nda toplam 1.000 puan topla"
+     },
+     {
+      "sayi": 10000,
+      "kosul": "Hisar Kuşatması’nda toplam 10.000 puan topla"
+     },
+     {
+      "sayi": 60000,
+      "kosul": "Hisar Kuşatması’nda toplam 60.000 puan topla"
+     }
+    ]
+   },
+   {
+    "kimlik": "banner",
+    "ad": "Sancak Altında",
+    "stat": "can",
+    "basamaklar": [
+     {
+      "sayi": 9,
+      "kosul": "Sancak Savaşı’nda toplam 9 kontrol noktası al"
+     },
+     {
+      "sayi": 90,
+      "kosul": "Sancak Savaşı’nda toplam 90 kontrol noktası al"
+     },
+     {
+      "sayi": 450,
+      "kosul": "Sancak Savaşı’nda toplam 450 kontrol noktası al"
+     }
+    ]
+   },
+   {
+    "kimlik": "sold",
+    "ad": "Tezgâh Açan",
+    "stat": "savunma",
+    "basamaklar": [
+     {
+      "sayi": 1,
+      "kosul": "Pazarda 1 eşya sat"
+     },
+     {
+      "sayi": 20,
+      "kosul": "Pazarda 20 eşya sat"
+     },
+     {
+      "sayi": 100,
+      "kosul": "Pazarda 100 eşya sat"
+     }
+    ]
+   },
+   {
+    "kimlik": "bought",
+    "ad": "Pazar Gezen",
+    "stat": "can",
+    "basamaklar": [
+     {
+      "sayi": 1,
+      "kosul": "Pazardan 1 eşya satın al"
+     },
+     {
+      "sayi": 20,
+      "kosul": "Pazardan 20 eşya satın al"
+     },
+     {
+      "sayi": 100,
+      "kosul": "Pazardan 100 eşya satın al"
+     }
+    ]
+   },
+   {
+    "kimlik": "sale",
+    "ad": "Dolu Kese",
+    "stat": "savunma",
+    "basamaklar": [
+     {
+      "sayi": 5000,
+      "kosul": "Pazar satışlarından 5.000 akçe kazan"
+     },
+     {
+      "sayi": 50000,
+      "kosul": "Pazar satışlarından 50.000 akçe kazan"
+     },
+     {
+      "sayi": 500000,
+      "kosul": "Pazar satışlarından 500.000 akçe kazan"
+     }
+    ]
+   },
+   {
+    "kimlik": "codex",
+    "ad": "Gören Göz",
+    "stat": "savunma",
+    "basamaklar": [
+     {
+      "sayi": 10,
+      "kosul": "Ansiklopedide 10 yaratık keşfet"
+     },
+     {
+      "sayi": 25,
+      "kosul": "Ansiklopedide 25 yaratık keşfet"
+     },
+     {
+      "sayi": 144,
+      "kosul": "Ansiklopedide 144 yaratık keşfet"
+     }
+    ]
+   },
+   {
+    "kimlik": "kills",
+    "ad": "Bin Kesim",
+    "stat": "saldırı ve büyü",
+    "basamaklar": [
+     {
+      "sayi": 500,
+      "kosul": "Toplam 500 yaratık kes"
+     },
+     {
+      "sayi": 5000,
+      "kosul": "Toplam 5.000 yaratık kes"
+     },
+     {
+      "sayi": 30000,
+      "kosul": "Toplam 30.000 yaratık kes"
+     }
+    ]
+   },
+   {
+    "kimlik": "uniq",
+    "ad": "Nadide Sandık",
+    "stat": "can",
+    "basamaklar": [
+     {
+      "sayi": 1,
+      "kosul": "Aynı anda 1 farklı Eşsiz eşyaya sahip ol"
+     },
+     {
+      "sayi": 5,
+      "kosul": "Aynı anda 5 farklı Eşsiz eşyaya sahip ol"
+     },
+     {
+      "sayi": 12,
+      "kosul": "Aynı anda 12 farklı Eşsiz eşyaya sahip ol"
+     }
+    ]
+   },
+   {
+    "kimlik": "slots",
+    "ad": "Tam Donanım",
+    "stat": "savunma",
+    "basamaklar": [
+     {
+      "sayi": 7,
+      "kosul": "Karakterinin 7 yuvasını doldur"
+     },
+     {
+      "sayi": 13,
+      "kosul": "Karakterinin 13 yuvasını doldur"
+     }
+    ]
+   },
+   {
+    "kimlik": "wheel",
+    "ad": "Çark Çeviren",
+    "stat": "can",
+    "basamaklar": [
+     {
+      "sayi": 5,
+      "kosul": "Kader Çarkı’nı 5 kez çevir"
+     },
+     {
+      "sayi": 50,
+      "kosul": "Kader Çarkı’nı 50 kez çevir"
+     }
+    ]
+   },
+   {
+    "kimlik": "dailyall",
+    "ad": "Sözünün Eri",
+    "stat": "can",
+    "basamaklar": [
+     {
+      "sayi": 3,
+      "kosul": "Günlük görevlerin hepsini 3 gün bitir"
+     },
+     {
+      "sayi": 30,
+      "kosul": "Günlük görevlerin hepsini 30 gün bitir"
+     },
+     {
+      "sayi": 100,
+      "kosul": "Günlük görevlerin hepsini 100 gün bitir"
+     }
+    ]
+   },
+   {
+    "kimlik": "weeklyall",
+    "ad": "Haftanın Hakkı",
+    "stat": "savunma",
+    "basamaklar": [
+     {
+      "sayi": 1,
+      "kosul": "Haftalık görevlerin hepsini 1 hafta bitir"
+     },
+     {
+      "sayi": 10,
+      "kosul": "Haftalık görevlerin hepsini 10 hafta bitir"
+     },
+     {
+      "sayi": 40,
+      "kosul": "Haftalık görevlerin hepsini 40 hafta bitir"
+     }
+    ]
+   },
+   {
+    "kimlik": "cal",
+    "ad": "Kapıyı Aşındıran",
+    "stat": "can",
+    "basamaklar": [
+     {
+      "sayi": 7,
+      "kosul": "Takvimden 7 ödül al"
+     },
+     {
+      "sayi": 28,
+      "kosul": "Takvimden 28 ödül al"
+     },
+     {
+      "sayi": 100,
+      "kosul": "Takvimden 100 ödül al"
+     }
+    ]
+   },
+   {
+    "kimlik": "terr",
+    "ad": "Sınır Boyu",
+    "stat": "saldırı ve büyü",
+    "basamaklar": [
+     {
+      "sayi": 25,
+      "kosul": "Bölgelerde ırkın için 25 zafer puanı topla"
+     },
+     {
+      "sayi": 500,
+      "kosul": "Bölgelerde ırkın için 500 zafer puanı topla"
+     },
+     {
+      "sayi": 5000,
+      "kosul": "Bölgelerde ırkın için 5.000 zafer puanı topla"
+     }
+    ]
+   },
+   {
+    "kimlik": "vote",
+    "ad": "Söz Hakkı",
+    "stat": "savunma",
+    "basamaklar": [
+     {
+      "sayi": 1,
+      "kosul": "Kral seçiminde 1 hafta oy kullan"
+     },
+     {
+      "sayi": 8,
+      "kosul": "Kral seçiminde 8 hafta oy kullan"
+     },
+     {
+      "sayi": 30,
+      "kosul": "Kral seçiminde 30 hafta oy kullan"
+     }
+    ]
+   },
+   {
+    "kimlik": "ruled",
+    "ad": "Tuğ Sahibi",
+    "stat": "can",
+    "basamaklar": [
+     {
+      "sayi": 1,
+      "kosul": "1 hafta ırkının Kralı ol"
+     },
+     {
+      "sayi": 4,
+      "kosul": "4 hafta ırkının Kralı ol"
+     }
+    ]
+   }
+  ]
+ },
+ "han": [
+  {
+   "ad": "Kanlı Bal Şarabı",
+   "fiyatAkce": 600,
+   "etki": {
+    "atkPct": 8
+   },
+   "dakika": 45,
+   "savas": 5,
+   "gundeEnCok": null
+  },
+  {
+   "ad": "Demir Kalkan Birası",
+   "fiyatAkce": 600,
+   "etki": {
+    "defPct": 10,
+    "hpPct": 10
+   },
+   "dakika": 45,
+   "savas": 5,
+   "gundeEnCok": null
+  },
+  {
+   "ad": "Baharatlı Dem",
+   "fiyatAkce": 750,
+   "etki": {
+    "xpPct": 15,
+    "akcePct": 15
+   },
+   "dakika": 45,
+   "savas": 5,
+   "gundeEnCok": 2
+  },
+  {
+   "ad": "Hancı’nın Sıcak Çorbası",
+   "fiyatAkce": 500,
+   "etki": {
+    "energy": 35
+   },
+   "dakika": null,
+   "savas": null,
+   "gundeEnCok": 2
+  }
+ ],
+ "klanKarargahi": [
+  {
+   "ad": "Talim Meydanı",
+   "etki": "saldırı ve büyü; oyuncuya karşı savaşlarda işlemez",
+   "seviyeBasinaYuzde": 2,
+   "enYuksekSeviye": 5,
+   "bedelAkce": [
+    15000,
+    45000,
+    120000,
+    270000,
+    600000
+   ]
+  },
+  {
+   "ad": "Gözcü Kulesi",
+   "etki": "Meydan savunmasında can ve savunma",
+   "seviyeBasinaYuzde": 2,
+   "enYuksekSeviye": 5,
+   "bedelAkce": [
+    15000,
+    45000,
+    120000,
+    270000,
+    600000
+   ]
+  },
+  {
+   "ad": "Demirhane",
+   "etki": "yükseltme ücreti",
+   "seviyeBasinaYuzde": -2,
+   "enYuksekSeviye": 5,
+   "bedelAkce": [
+    12000,
+    36000,
+    96000,
+    216000,
+    480000
+   ]
+  },
+  {
+   "ad": "Ambar",
+   "etki": "maden üretimi",
+   "seviyeBasinaYuzde": 3,
+   "enYuksekSeviye": 5,
+   "bedelAkce": [
+    12000,
+    36000,
+    96000,
+    216000,
+    480000
+   ]
+  }
+ ],
+ "halk": {
+  "Kragmir": {
+   "orsUcretiYuzde": -10,
+   "madenYuzde": 10,
+   "savasAkcesiYuzde": 0,
+   "pazarVergisi": 0.05
+  },
+  "Elentha": {
+   "orsUcretiYuzde": 0,
+   "madenYuzde": 0,
+   "savasAkcesiYuzde": 8,
+   "pazarVergisi": 0.04
+  }
+ },
+ "premium": [
+  {
+   "seviye": 1,
+   "acilmaGunu": 0,
+   "deneyim": 0.13,
+   "akce": 0.1,
+   "esyaDusme": 0.05,
+   "madenCarpani": 1.05,
+   "ekIlanYuvasi": 2,
+   "ekMeydanHakki": 2
+  },
+  {
+   "seviye": 2,
+   "acilmaGunu": 7,
+   "deneyim": 0.16,
+   "akce": 0.12,
+   "esyaDusme": 0.06,
+   "madenCarpani": 1.06,
+   "ekIlanYuvasi": 2,
+   "ekMeydanHakki": 2
+  },
+  {
+   "seviye": 3,
+   "acilmaGunu": 15,
+   "deneyim": 0.2,
+   "akce": 0.15,
+   "esyaDusme": 0.08,
+   "madenCarpani": 1.07,
+   "ekIlanYuvasi": 3,
+   "ekMeydanHakki": 3
+  },
+  {
+   "seviye": 4,
+   "acilmaGunu": 30,
+   "deneyim": 0.24,
+   "akce": 0.18,
+   "esyaDusme": 0.09,
+   "madenCarpani": 1.09,
+   "ekIlanYuvasi": 3,
+   "ekMeydanHakki": 3
+  },
+  {
+   "seviye": 5,
+   "acilmaGunu": 60,
+   "deneyim": 0.27,
+   "akce": 0.2,
+   "esyaDusme": 0.1,
+   "madenCarpani": 1.1,
+   "ekIlanYuvasi": 4,
+   "ekMeydanHakki": 4
+  },
+  {
+   "seviye": 6,
+   "acilmaGunu": 90,
+   "deneyim": 0.32,
+   "akce": 0.22,
+   "esyaDusme": 0.12,
+   "madenCarpani": 1.11,
+   "ekIlanYuvasi": 4,
+   "ekMeydanHakki": 4
+  },
+  {
+   "seviye": 7,
+   "acilmaGunu": 120,
+   "deneyim": 0.37,
+   "akce": 0.25,
+   "esyaDusme": 0.15,
+   "madenCarpani": 1.12,
+   "ekIlanYuvasi": 5,
+   "ekMeydanHakki": 5
+  },
+  {
+   "seviye": 8,
+   "acilmaGunu": 180,
+   "deneyim": 0.42,
+   "akce": 0.28,
+   "esyaDusme": 0.18,
+   "madenCarpani": 1.14,
+   "ekIlanYuvasi": 5,
+   "ekMeydanHakki": 5
+  },
+  {
+   "seviye": 9,
+   "acilmaGunu": 270,
+   "deneyim": 0.47,
+   "akce": 0.3,
+   "esyaDusme": 0.2,
+   "madenCarpani": 1.15,
+   "ekIlanYuvasi": 6,
+   "ekMeydanHakki": 6
+  }
+ ],
+ "bolgeHakimiyeti": {
+  "yuzde": 15,
+  "1. ve 3. bölge": "akçe",
+  "2. ve 4. bölge": "eşya düşme şansı"
+ },
+ "zaferLutfu": "24 saat +%5 deneyim ve +%5 akçe",
+ "nufusBereketi": "az kalabalık halka +%15 aşama deneyimi ve +%10 akçe"
+}

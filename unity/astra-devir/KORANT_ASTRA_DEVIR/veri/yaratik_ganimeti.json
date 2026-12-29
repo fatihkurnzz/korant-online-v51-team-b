@@ -1,0 +1,5663 @@
+{
+ "aciklama": "Her yaratığın kendine özel ganimeti. Bunların yanında her yaratık seviyesinin ganimet havuzundan eşya, taş ve mühür düşürür (dusme_kurallari.json). Bölümü boş olan yaratık bölge aşamalarında yoktur (etkinlik, kip ya da Destan yaratığı).",
+ "yaratiklar": [
+  {
+   "kimlik": "devsolucan",
+   "ad": "Dev Solucan",
+   "bolge": 1,
+   "rutbe": "bey",
+   "bolumler": [],
+   "seviye": null,
+   "havuzKademesi": [],
+   "ozelEsyalar": [],
+   "beyEssizleri": []
+  },
+  {
+   "kimlik": "erlik",
+   "ad": "Mareşal Marven",
+   "bolge": 4,
+   "rutbe": "bey",
+   "bolumler": [
+    "4-20"
+   ],
+   "seviye": [
+    64,
+    64
+   ],
+   "havuzKademesi": [
+    7
+   ],
+   "ozelEsyalar": [
+    {
+     "kimlik": "u:set8_w_helm",
+     "ad": "Kabuk Savaşçı Miğfer",
+     "yuzde": 0.1,
+     "aziliYuzde": 0.5
+    },
+    {
+     "kimlik": "u:set8_w_chest",
+     "ad": "Kabuk Savaşçı Gövdelik",
+     "yuzde": 0.1,
+     "aziliYuzde": 0.5
+    },
+    {
+     "kimlik": "u:set8_w_legs",
+     "ad": "Kabuk Savaşçı Omuzluk",
+     "yuzde": 0.1,
+     "aziliYuzde": 0.5
+    },
+    {
+     "kimlik": "u:set8_w_gloves",
+     "ad": "Kabuk Savaşçı Eldiven",
+     "yuzde": 0.1,
+     "aziliYuzde": 0.5
+    },
+    {
+     "kimlik": "u:set8_w_boots",
+     "ad": "Kabuk Savaşçı Çizme",
+     "yuzde": 0.1,
+     "aziliYuzde": 0.5
+    },
+    {
+     "kimlik": "u:set8_r_helm",
+     "ad": "Kabuk Gölge Miğfer",
+     "yuzde": 0.1,
+     "aziliYuzde": 0.5
+    },
+    {
+     "kimlik": "u:set8_r_chest",
+     "ad": "Kabuk Gölge Gövdelik",
+     "yuzde": 0.1,
+     "aziliYuzde": 0.5
+    },
+    {
+     "kimlik": "u:set8_r_legs",
+     "ad": "Kabuk Gölge Omuzluk",
+     "yuzde": 0.1,
+     "aziliYuzde": 0.5
+    },
+    {
+     "kimlik": "u:set8_r_gloves",
+     "ad": "Kabuk Gölge Eldiven",
+     "yuzde": 0.1,
+     "aziliYuzde": 0.5
+    },
+    {
+     "kimlik": "u:set8_r_boots",
+     "ad": "Kabuk Gölge Çizme",
+     "yuzde": 0.1,
+     "aziliYuzde": 0.5
+    },
+    {
+     "kimlik": "u:set8_p_helm",
+     "ad": "Kabuk Otacı Miğfer",
+     "yuzde": 0.1,
+     "aziliYuzde": 0.5
+    },
+    {
+     "kimlik": "u:set8_p_chest",
+     "ad": "Kabuk Otacı Gövdelik",
+     "yuzde": 0.1,
+     "aziliYuzde": 0.5
+    },
+    {
+     "kimlik": "u:set8_p_legs",
+     "ad": "Kabuk Otacı Omuzluk",
+     "yuzde": 0.1,
+     "aziliYuzde": 0.5
+    },
+    {
+     "kimlik": "u:set8_p_gloves",
+     "ad": "Kabuk Otacı Eldiven",
+     "yuzde": 0.1,
+     "aziliYuzde": 0.5
+    },
+    {
+     "kimlik": "u:set8_p_boots",
+     "ad": "Kabuk Otacı Çizme",
+     "yuzde": 0.1,
+     "aziliYuzde": 0.5
+    },
+    {
+     "kimlik": "u:set8_m_helm",
+     "ad": "Kabuk Kâhin Başlık",
+     "yuzde": 0.1,
+     "aziliYuzde": 0.5
+    },
+    {
+     "kimlik": "u:set8_m_chest",
+     "ad": "Kabuk Kâhin Cübbe",
+     "yuzde": 0.1,
+     "aziliYuzde": 0.5
+    },
+    {
+     "kimlik": "u:set8_m_legs",
+     "ad": "Kabuk Kâhin Omuzluk",
+     "yuzde": 0.1,
+     "aziliYuzde": 0.5
+    },
+    {
+     "kimlik": "u:set8_m_gloves",
+     "ad": "Kabuk Kâhin Eldiven",
+     "yuzde": 0.1,
+     "aziliYuzde": 0.5
+    },
+    {
+     "kimlik": "u:set8_m_boots",
+     "ad": "Kabuk Kâhin Çizme",
+     "yuzde": 0.1,
+     "aziliYuzde": 0.5
+    },
+    {
+     "kimlik": "u:felankor",
+     "ad": "Felankor Yüzüğü",
+     "yuzde": 0.3,
+     "aziliYuzde": 1.5
+    },
+    {
+     "kimlik": "u:sirtlankupesi",
+     "ad": "Minotor Küpesi",
+     "yuzde": 0.3,
+     "aziliYuzde": 1.5
+    },
+    {
+     "kimlik": "u:coc",
+     "ad": "Kokatris Küpesi",
+     "yuzde": 0.3,
+     "aziliYuzde": 1.5
+    },
+    {
+     "kimlik": "u:lkp",
+     "ad": "Ölü Kral Küpesi",
+     "yuzde": 0.3,
+     "aziliYuzde": 1.5
+    },
+    {
+     "kimlik": "u:lillime",
+     "ad": "Lillime Küpesi",
+     "yuzde": 0.3,
+     "aziliYuzde": 1.5
+    },
+    {
+     "kimlik": "u:glassbelt",
+     "ad": "Cam Kemer",
+     "yuzde": 0.3,
+     "aziliYuzde": 1.5
+    },
+    {
+     "kimlik": "u:beykemeri",
+     "ad": "İskelet Kemer",
+     "yuzde": 0.3,
+     "aziliYuzde": 1.5
+    },
+    {
+     "kimlik": "u:drakistr",
+     "ad": "Draki Kolyesi (Güç)",
+     "yuzde": 0.3,
+     "aziliYuzde": 1.5
+    },
+    {
+     "kimlik": "u:drakidex",
+     "ad": "Draki Kolyesi (Çeviklik)",
+     "yuzde": 0.3,
+     "aziliYuzde": 1.5
+    },
+    {
+     "kimlik": "u:drakimp",
+     "ad": "Draki Kolyesi (Büyü)",
+     "yuzde": 0.3,
+     "aziliYuzde": 1.5
+    },
+    {
+     "kimlik": "u:tauruspend",
+     "ad": "Taurus Kolyesi",
+     "yuzde": 0.3,
+     "aziliYuzde": 1.5
+    },
+    {
+     "kimlik": "u:araratpend",
+     "ad": "Ararat Kolyesi",
+     "yuzde": 0.3,
+     "aziliYuzde": 1.5
+    },
+    {
+     "kimlik": "u:lobopend",
+     "ad": "Lobo Kolyesi",
+     "yuzde": 0.3,
+     "aziliYuzde": 1.5
+    },
+    {
+     "kimlik": "u:lupuspend",
+     "ad": "Lupus Kolyesi",
+     "yuzde": 0.3,
+     "aziliYuzde": 1.5
+    },
+    {
+     "kimlik": "u:lycaonpend",
+     "ad": "Lycaon Kolyesi",
+     "yuzde": 0.3,
+     "aziliYuzde": 1.5
+    },
+    {
+     "kimlik": "u:pontusbelt",
+     "ad": "Pontus Kemeri",
+     "yuzde": 0.3,
+     "aziliYuzde": 1.5
+    },
+    {
+     "kimlik": "u:pontuspend",
+     "ad": "Pontus Kolyesi",
+     "yuzde": 0.3,
+     "aziliYuzde": 1.5
+    }
+   ],
+   "beyEssizleri": [
+    {
+     "kimlik": "u:seraptigi",
+     "ad": "Serap Tığı",
+     "yuzde": 0.5
+    },
+    {
+     "kimlik": "u:tauruspend",
+     "ad": "Taurus Kolyesi",
+     "yuzde": 0.5
+    }
+   ]
+  },
+  {
+   "kimlik": "bozdag",
+   "ad": "Adsız, Tarikat Lideri",
+   "bolge": 4,
+   "rutbe": "bey",
+   "bolumler": [
+    "4-25"
+   ],
+   "seviye": [
+    65,
+    65
+   ],
+   "havuzKademesi": [
+    7
+   ],
+   "ozelEsyalar": [
+    {
+     "kimlik": "u:set8_w_helm",
+     "ad": "Kabuk Savaşçı Miğfer",
+     "yuzde": 0.1,
+     "aziliYuzde": 0.5
+    },
+    {
+     "kimlik": "u:set8_w_chest",
+     "ad": "Kabuk Savaşçı Gövdelik",
+     "yuzde": 0.1,
+     "aziliYuzde": 0.5
+    },
+    {
+     "kimlik": "u:set8_w_legs",
+     "ad": "Kabuk Savaşçı Omuzluk",
+     "yuzde": 0.1,
+     "aziliYuzde": 0.5
+    },
+    {
+     "kimlik": "u:set8_w_gloves",
+     "ad": "Kabuk Savaşçı Eldiven",
+     "yuzde": 0.1,
+     "aziliYuzde": 0.5
+    },
+    {
+     "kimlik": "u:set8_w_boots",
+     "ad": "Kabuk Savaşçı Çizme",
+     "yuzde": 0.1,
+     "aziliYuzde": 0.5
+    },
+    {
+     "kimlik": "u:set8_r_helm",
+     "ad": "Kabuk Gölge Miğfer",
+     "yuzde": 0.1,
+     "aziliYuzde": 0.5
+    },
+    {
+     "kimlik": "u:set8_r_chest",
+     "ad": "Kabuk Gölge Gövdelik",
+     "yuzde": 0.1,
+     "aziliYuzde": 0.5
+    },
+    {
+     "kimlik": "u:set8_r_legs",
+     "ad": "Kabuk Gölge Omuzluk",
+     "yuzde": 0.1,
+     "aziliYuzde": 0.5
+    },
+    {
+     "kimlik": "u:set8_r_gloves",
+     "ad": "Kabuk Gölge Eldiven",
+     "yuzde": 0.1,
+     "aziliYuzde": 0.5
+    },
+    {
+     "kimlik": "u:set8_r_boots",
+     "ad": "Kabuk Gölge Çizme",
+     "yuzde": 0.1,
+     "aziliYuzde": 0.5
+    },
+    {
+     "kimlik": "u:set8_p_helm",
+     "ad": "Kabuk Otacı Miğfer",
+     "yuzde": 0.1,
+     "aziliYuzde": 0.5
+    },
+    {
+     "kimlik": "u:set8_p_chest",
+     "ad": "Kabuk Otacı Gövdelik",
+     "yuzde": 0.1,
+     "aziliYuzde": 0.5
+    },
+    {
+     "kimlik": "u:set8_p_legs",
+     "ad": "Kabuk Otacı Omuzluk",
+     "yuzde": 0.1,
+     "aziliYuzde": 0.5
+    },
+    {
+     "kimlik": "u:set8_p_gloves",
+     "ad": "Kabuk Otacı Eldiven",
+     "yuzde": 0.1,
+     "aziliYuzde": 0.5
+    },
+    {
+     "kimlik": "u:set8_p_boots",
+     "ad": "Kabuk Otacı Çizme",
+     "yuzde": 0.1,
+     "aziliYuzde": 0.5
+    },
+    {
+     "kimlik": "u:set8_m_helm",
+     "ad": "Kabuk Kâhin Başlık",
+     "yuzde": 0.1,
+     "aziliYuzde": 0.5
+    },
+    {
+     "kimlik": "u:set8_m_chest",
+     "ad": "Kabuk Kâhin Cübbe",
+     "yuzde": 0.1,
+     "aziliYuzde": 0.5
+    },
+    {
+     "kimlik": "u:set8_m_legs",
+     "ad": "Kabuk Kâhin Omuzluk",
+     "yuzde": 0.1,
+     "aziliYuzde": 0.5
+    },
+    {
+     "kimlik": "u:set8_m_gloves",
+     "ad": "Kabuk Kâhin Eldiven",
+     "yuzde": 0.1,
+     "aziliYuzde": 0.5
+    },
+    {
+     "kimlik": "u:set8_m_boots",
+     "ad": "Kabuk Kâhin Çizme",
+     "yuzde": 0.1,
+     "aziliYuzde": 0.5
+    },
+    {
+     "kimlik": "u:felankor",
+     "ad": "Felankor Yüzüğü",
+     "yuzde": 0.3,
+     "aziliYuzde": 1.5
+    },
+    {
+     "kimlik": "u:sirtlankupesi",
+     "ad": "Minotor Küpesi",
+     "yuzde": 0.3,
+     "aziliYuzde": 1.5
+    },
+    {
+     "kimlik": "u:coc",
+     "ad": "Kokatris Küpesi",
+     "yuzde": 0.3,
+     "aziliYuzde": 1.5
+    },
+    {
+     "kimlik": "u:lkp",
+     "ad": "Ölü Kral Küpesi",
+     "yuzde": 0.3,
+     "aziliYuzde": 1.5
+    },
+    {
+     "kimlik": "u:lillime",
+     "ad": "Lillime Küpesi",
+     "yuzde": 0.3,
+     "aziliYuzde": 1.5
+    },
+    {
+     "kimlik": "u:glassbelt",
+     "ad": "Cam Kemer",
+     "yuzde": 0.3,
+     "aziliYuzde": 1.5
+    },
+    {
+     "kimlik": "u:beykemeri",
+     "ad": "İskelet Kemer",
+     "yuzde": 0.3,
+     "aziliYuzde": 1.5
+    },
+    {
+     "kimlik": "u:drakistr",
+     "ad": "Draki Kolyesi (Güç)",
+     "yuzde": 0.3,
+     "aziliYuzde": 1.5
+    },
+    {
+     "kimlik": "u:drakidex",
+     "ad": "Draki Kolyesi (Çeviklik)",
+     "yuzde": 0.3,
+     "aziliYuzde": 1.5
+    },
+    {
+     "kimlik": "u:drakimp",
+     "ad": "Draki Kolyesi (Büyü)",
+     "yuzde": 0.3,
+     "aziliYuzde": 1.5
+    },
+    {
+     "kimlik": "u:tauruspend",
+     "ad": "Taurus Kolyesi",
+     "yuzde": 0.3,
+     "aziliYuzde": 1.5
+    },
+    {
+     "kimlik": "u:araratpend",
+     "ad": "Ararat Kolyesi",
+     "yuzde": 0.3,
+     "aziliYuzde": 1.5
+    },
+    {
+     "kimlik": "u:lobopend",
+     "ad": "Lobo Kolyesi",
+     "yuzde": 0.3,
+     "aziliYuzde": 1.5
+    },
+    {
+     "kimlik": "u:lupuspend",
+     "ad": "Lupus Kolyesi",
+     "yuzde": 0.3,
+     "aziliYuzde": 1.5
+    },
+    {
+     "kimlik": "u:lycaonpend",
+     "ad": "Lycaon Kolyesi",
+     "yuzde": 0.3,
+     "aziliYuzde": 1.5
+    },
+    {
+     "kimlik": "u:pontusbelt",
+     "ad": "Pontus Kemeri",
+     "yuzde": 0.3,
+     "aziliYuzde": 1.5
+    },
+    {
+     "kimlik": "u:pontuspend",
+     "ad": "Pontus Kolyesi",
+     "yuzde": 0.3,
+     "aziliYuzde": 1.5
+    }
+   ],
+   "beyEssizleri": [
+    {
+     "kimlik": "u:lobocekici",
+     "ad": "Gök Kurt Çekici",
+     "yuzde": 0.5
+    },
+    {
+     "kimlik": "u:felankor",
+     "ad": "Felankor Yüzüğü",
+     "yuzde": 0.5
+    }
+   ]
+  },
+  {
+   "kimlik": "tepegoz",
+   "ad": "Tepegöz",
+   "bolge": 1,
+   "rutbe": "bey",
+   "bolumler": [],
+   "seviye": null,
+   "havuzKademesi": [],
+   "ozelEsyalar": [],
+   "beyEssizleri": []
+  },
+  {
+   "kimlik": "kristalbekci",
+   "ad": "Kristal Muhafızı",
+   "bolge": 3,
+   "rutbe": "yüzbaşı",
+   "bolumler": [],
+   "seviye": null,
+   "havuzKademesi": [],
+   "ozelEsyalar": [],
+   "beyEssizleri": []
+  },
+  {
+   "kimlik": "lavyurek",
+   "ad": "Lav Yürek",
+   "bolge": 4,
+   "rutbe": "bey",
+   "bolumler": [],
+   "seviye": null,
+   "havuzKademesi": [],
+   "ozelEsyalar": [],
+   "beyEssizleri": []
+  },
+  {
+   "kimlik": "karaduman",
+   "ad": "Kül Ağası Karadun",
+   "bolge": 1,
+   "rutbe": "bey",
+   "bolumler": [],
+   "seviye": null,
+   "havuzKademesi": [],
+   "ozelEsyalar": [],
+   "beyEssizleri": []
+  },
+  {
+   "kimlik": "small_bandicoot",
+   "ad": "Küçük Bandikut",
+   "bolge": 1,
+   "rutbe": "olağan",
+   "bolumler": [
+    "1-1",
+    "1-2",
+    "1-3",
+    "1-4",
+    "1-5"
+   ],
+   "seviye": [
+    1,
+    4
+   ],
+   "havuzKademesi": [
+    0
+   ],
+   "ozelEsyalar": [],
+   "beyEssizleri": []
+  },
+  {
+   "kimlik": "bandicoot",
+   "ad": "Bandikut",
+   "bolge": 1,
+   "rutbe": "olağan",
+   "bolumler": [
+    "1-3",
+    "1-4",
+    "1-5"
+   ],
+   "seviye": [
+    3,
+    4
+   ],
+   "havuzKademesi": [
+    0
+   ],
+   "ozelEsyalar": [],
+   "beyEssizleri": []
+  },
+  {
+   "kimlik": "wild_bandicoot",
+   "ad": "Yaban Bandikut",
+   "bolge": 1,
+   "rutbe": "olağan",
+   "bolumler": [
+    "1-2",
+    "1-3",
+    "1-4",
+    "1-5"
+   ],
+   "seviye": [
+    2,
+    4
+   ],
+   "havuzKademesi": [
+    0
+   ],
+   "ozelEsyalar": [],
+   "beyEssizleri": []
+  },
+  {
+   "kimlik": "rabid_bandicoot",
+   "ad": "Kuduz Bandikut",
+   "bolge": 1,
+   "rutbe": "olağan",
+   "bolumler": [
+    "1-2",
+    "1-3",
+    "1-4",
+    "1-5"
+   ],
+   "seviye": [
+    2,
+    4
+   ],
+   "havuzKademesi": [
+    0
+   ],
+   "ozelEsyalar": [],
+   "beyEssizleri": []
+  },
+  {
+   "kimlik": "scavenger_bandicoot",
+   "ad": "Leşçil Bandikut",
+   "bolge": 1,
+   "rutbe": "olağan",
+   "bolumler": [
+    "1-3",
+    "1-4"
+   ],
+   "seviye": [
+    3,
+    3
+   ],
+   "havuzKademesi": [
+    0
+   ],
+   "ozelEsyalar": [],
+   "beyEssizleri": []
+  },
+  {
+   "kimlik": "cannibal_bandicoot",
+   "ad": "Yamyam Bandikut",
+   "bolge": 1,
+   "rutbe": "yüzbaşı",
+   "bolumler": [
+    "1-5"
+   ],
+   "seviye": [
+    4,
+    4
+   ],
+   "havuzKademesi": [
+    0
+   ],
+   "ozelEsyalar": [
+    {
+     "kimlik": "u:kitinsiper",
+     "ad": "Kabuk Siper",
+     "yuzde": 1.0,
+     "aziliYuzde": 5.0
+    }
+   ],
+   "beyEssizleri": []
+  },
+  {
+   "kimlik": "worm",
+   "ad": "Solucan",
+   "bolge": 1,
+   "rutbe": "olağan",
+   "bolumler": [
+    "1-6",
+    "1-7",
+    "1-8",
+    "1-9",
+    "1-10"
+   ],
+   "seviye": [
+    5,
+    8
+   ],
+   "havuzKademesi": [
+    0
+   ],
+   "ozelEsyalar": [],
+   "beyEssizleri": []
+  },
+  {
+   "kimlik": "earth_worm",
+   "ad": "Toprak Solucanı",
+   "bolge": 1,
+   "rutbe": "olağan",
+   "bolumler": [
+    "1-6",
+    "1-7",
+    "1-8",
+    "1-9",
+    "1-10"
+   ],
+   "seviye": [
+    5,
+    8
+   ],
+   "havuzKademesi": [
+    0
+   ],
+   "ozelEsyalar": [],
+   "beyEssizleri": []
+  },
+  {
+   "kimlik": "blood_worm",
+   "ad": "Kan Solucanı",
+   "bolge": 1,
+   "rutbe": "olağan",
+   "bolumler": [
+    "1-6",
+    "1-7",
+    "1-8",
+    "1-9",
+    "1-10"
+   ],
+   "seviye": [
+    5,
+    8
+   ],
+   "havuzKademesi": [
+    0
+   ],
+   "ozelEsyalar": [
+    {
+     "kimlik": "u:kitinsiper",
+     "ad": "Kabuk Siper",
+     "yuzde": 0.02,
+     "aziliYuzde": 0.1
+    }
+   ],
+   "beyEssizleri": []
+  },
+  {
+   "kimlik": "cave_leech",
+   "ad": "Mağara Sülüğü",
+   "bolge": 1,
+   "rutbe": "olağan",
+   "bolumler": [
+    "1-7",
+    "1-8",
+    "1-9"
+   ],
+   "seviye": [
+    6,
+    7
+   ],
+   "havuzKademesi": [
+    0
+   ],
+   "ozelEsyalar": [],
+   "beyEssizleri": []
+  },
+  {
+   "kimlik": "wood_leech",
+   "ad": "Orman Sülüğü",
+   "bolge": 1,
+   "rutbe": "olağan",
+   "bolumler": [
+    "1-6",
+    "1-8",
+    "1-9",
+    "1-10"
+   ],
+   "seviye": [
+    5,
+    8
+   ],
+   "havuzKademesi": [
+    0
+   ],
+   "ozelEsyalar": [],
+   "beyEssizleri": []
+  },
+  {
+   "kimlik": "snatcher",
+   "ad": "Kapkaççı",
+   "bolge": 1,
+   "rutbe": "yüzbaşı",
+   "bolumler": [
+    "1-10"
+   ],
+   "seviye": [
+    8,
+    8
+   ],
+   "havuzKademesi": [
+    0
+   ],
+   "ozelEsyalar": [
+    {
+     "kimlik": "u:kitinsiper",
+     "ad": "Kabuk Siper",
+     "yuzde": 1.0,
+     "aziliYuzde": 5.0
+    }
+   ],
+   "beyEssizleri": []
+  },
+  {
+   "kimlik": "goblin",
+   "ad": "Goblin",
+   "bolge": 1,
+   "rutbe": "olağan",
+   "bolumler": [
+    "1-11",
+    "1-12",
+    "1-13",
+    "1-14",
+    "1-15"
+   ],
+   "seviye": [
+    9,
+    12
+   ],
+   "havuzKademesi": [
+    0,
+    1
+   ],
+   "ozelEsyalar": [],
+   "beyEssizleri": []
+  },
+  {
+   "kimlik": "goblin_bouncer",
+   "ad": "Goblin Fedai",
+   "bolge": 1,
+   "rutbe": "olağan",
+   "bolumler": [
+    "1-11",
+    "1-12",
+    "1-13",
+    "1-14",
+    "1-15"
+   ],
+   "seviye": [
+    9,
+    12
+   ],
+   "havuzKademesi": [
+    0,
+    1
+   ],
+   "ozelEsyalar": [
+    {
+     "kimlik": "u:hanguk",
+     "ad": "Sancak Palası",
+     "yuzde": 0.02,
+     "aziliYuzde": 0.1
+    }
+   ],
+   "beyEssizleri": []
+  },
+  {
+   "kimlik": "goblin_necromancer",
+   "ad": "Goblin Ölücü",
+   "bolge": 1,
+   "rutbe": "olağan",
+   "bolumler": [
+    "1-11",
+    "1-12",
+    "1-13",
+    "1-14",
+    "1-15"
+   ],
+   "seviye": [
+    9,
+    12
+   ],
+   "havuzKademesi": [
+    0,
+    1
+   ],
+   "ozelEsyalar": [],
+   "beyEssizleri": []
+  },
+  {
+   "kimlik": "kobold",
+   "ad": "Kobold",
+   "bolge": 1,
+   "rutbe": "olağan",
+   "bolumler": [
+    "1-13"
+   ],
+   "seviye": [
+    11,
+    11
+   ],
+   "havuzKademesi": [
+    1
+   ],
+   "ozelEsyalar": [],
+   "beyEssizleri": []
+  },
+  {
+   "kimlik": "goblin_juggler",
+   "ad": "Goblin Hokkabaz",
+   "bolge": 1,
+   "rutbe": "olağan",
+   "bolumler": [
+    "1-11",
+    "1-13",
+    "1-14"
+   ],
+   "seviye": [
+    9,
+    11
+   ],
+   "havuzKademesi": [
+    0,
+    1
+   ],
+   "ozelEsyalar": [],
+   "beyEssizleri": []
+  },
+  {
+   "kimlik": "bugbear",
+   "ad": "Öcü",
+   "bolge": 1,
+   "rutbe": "olağan",
+   "bolumler": [
+    "1-12",
+    "1-14",
+    "1-15"
+   ],
+   "seviye": [
+    10,
+    12
+   ],
+   "havuzKademesi": [
+    1
+   ],
+   "ozelEsyalar": [],
+   "beyEssizleri": []
+  },
+  {
+   "kimlik": "hobgoblin",
+   "ad": "Hobgoblin",
+   "bolge": 1,
+   "rutbe": "yüzbaşı",
+   "bolumler": [
+    "1-15"
+   ],
+   "seviye": [
+    12,
+    12
+   ],
+   "havuzKademesi": [
+    1
+   ],
+   "ozelEsyalar": [
+    {
+     "kimlik": "u:hanguk",
+     "ad": "Sancak Palası",
+     "yuzde": 1.0,
+     "aziliYuzde": 5.0
+    },
+    {
+     "kimlik": "u:tungakalkani",
+     "ad": "Tunga Kalkanı",
+     "yuzde": 1.0,
+     "aziliYuzde": 5.0
+    }
+   ],
+   "beyEssizleri": []
+  },
+  {
+   "kimlik": "skeleton",
+   "ad": "İskelet",
+   "bolge": 1,
+   "rutbe": "olağan",
+   "bolumler": [
+    "1-16",
+    "1-17",
+    "1-18",
+    "1-19",
+    "1-20"
+   ],
+   "seviye": [
+    13,
+    16
+   ],
+   "havuzKademesi": [
+    1
+   ],
+   "ozelEsyalar": [],
+   "beyEssizleri": []
+  },
+  {
+   "kimlik": "skeleton_warrior",
+   "ad": "İskelet Savaşçı",
+   "bolge": 1,
+   "rutbe": "olağan",
+   "bolumler": [
+    "1-16",
+    "1-17",
+    "1-18",
+    "1-19",
+    "1-20"
+   ],
+   "seviye": [
+    13,
+    16
+   ],
+   "havuzKademesi": [
+    1
+   ],
+   "ozelEsyalar": [
+    {
+     "kimlik": "u:tungakalkani",
+     "ad": "Tunga Kalkanı",
+     "yuzde": 0.02,
+     "aziliYuzde": 0.1
+    }
+   ],
+   "beyEssizleri": []
+  },
+  {
+   "kimlik": "burning_skeleton",
+   "ad": "Yanan İskelet",
+   "bolge": 1,
+   "rutbe": "olağan",
+   "bolumler": [
+    "1-16",
+    "1-17",
+    "1-18",
+    "1-19",
+    "1-20"
+   ],
+   "seviye": [
+    13,
+    16
+   ],
+   "havuzKademesi": [
+    1
+   ],
+   "ozelEsyalar": [
+    {
+     "kimlik": "u:kutsalasa",
+     "ad": "Ak Yemin Asası",
+     "yuzde": 0.02,
+     "aziliYuzde": 0.1
+    }
+   ],
+   "beyEssizleri": []
+  },
+  {
+   "kimlik": "skeleton_knight",
+   "ad": "İskelet Şövalye",
+   "bolge": 1,
+   "rutbe": "olağan",
+   "bolumler": [
+    "1-16",
+    "1-17",
+    "1-18",
+    "1-19",
+    "1-20"
+   ],
+   "seviye": [
+    13,
+    16
+   ],
+   "havuzKademesi": [
+    1
+   ],
+   "ozelEsyalar": [],
+   "beyEssizleri": []
+  },
+  {
+   "kimlik": "skeleton_champion",
+   "ad": "İskelet Er Başı",
+   "bolge": 1,
+   "rutbe": "yüzbaşı",
+   "bolumler": [
+    "1-20"
+   ],
+   "seviye": [
+    16,
+    16
+   ],
+   "havuzKademesi": [
+    1
+   ],
+   "ozelEsyalar": [
+    {
+     "kimlik": "u:garp",
+     "ad": "Fırtına Asası",
+     "yuzde": 1.0,
+     "aziliYuzde": 5.0
+    },
+    {
+     "kimlik": "u:kutsalasa",
+     "ad": "Ak Yemin Asası",
+     "yuzde": 1.0,
+     "aziliYuzde": 5.0
+    },
+    {
+     "kimlik": "u:camuryaran",
+     "ad": "Çamuryaran Balta",
+     "yuzde": 1.0,
+     "aziliYuzde": 5.0
+    }
+   ],
+   "beyEssizleri": []
+  },
+  {
+   "kimlik": "dire_wolf",
+   "ad": "Azman Kurt",
+   "bolge": 1,
+   "rutbe": "olağan",
+   "bolumler": [
+    "1-21",
+    "1-22",
+    "1-23",
+    "1-24"
+   ],
+   "seviye": [
+    17,
+    19
+   ],
+   "havuzKademesi": [
+    1
+   ],
+   "ozelEsyalar": [],
+   "beyEssizleri": []
+  },
+  {
+   "kimlik": "wolfhound",
+   "ad": "Kurt Tazısı",
+   "bolge": 1,
+   "rutbe": "olağan",
+   "bolumler": [
+    "1-21",
+    "1-22",
+    "1-23",
+    "1-24",
+    "1-25"
+   ],
+   "seviye": [
+    17,
+    20
+   ],
+   "havuzKademesi": [
+    1,
+    2
+   ],
+   "ozelEsyalar": [
+    {
+     "kimlik": "u:garp",
+     "ad": "Fırtına Asası",
+     "yuzde": 0.02,
+     "aziliYuzde": 0.1
+    }
+   ],
+   "beyEssizleri": []
+  },
+  {
+   "kimlik": "gloom_hound",
+   "ad": "Kasvet Tazısı",
+   "bolge": 1,
+   "rutbe": "olağan",
+   "bolumler": [
+    "1-21",
+    "1-22",
+    "1-23",
+    "1-24",
+    "1-25"
+   ],
+   "seviye": [
+    17,
+    20
+   ],
+   "havuzKademesi": [
+    1,
+    2
+   ],
+   "ozelEsyalar": [],
+   "beyEssizleri": []
+  },
+  {
+   "kimlik": "hell_hound",
+   "ad": "Cehennem Tazısı",
+   "bolge": 1,
+   "rutbe": "olağan",
+   "bolumler": [
+    "1-21",
+    "1-22",
+    "1-23",
+    "1-24"
+   ],
+   "seviye": [
+    17,
+    19
+   ],
+   "havuzKademesi": [
+    1
+   ],
+   "ozelEsyalar": [],
+   "beyEssizleri": []
+  },
+  {
+   "kimlik": "werewolf",
+   "ad": "Kurtadam",
+   "bolge": 1,
+   "rutbe": "bey",
+   "bolumler": [
+    "1-25"
+   ],
+   "seviye": [
+    20,
+    20
+   ],
+   "havuzKademesi": [
+    2
+   ],
+   "ozelEsyalar": [
+    {
+     "kimlik": "u:hanguk",
+     "ad": "Sancak Palası",
+     "yuzde": 1.0,
+     "aziliYuzde": 5.0
+    },
+    {
+     "kimlik": "u:garp",
+     "ad": "Fırtına Asası",
+     "yuzde": 1.0,
+     "aziliYuzde": 5.0
+    },
+    {
+     "kimlik": "u:beylersiperi",
+     "ad": "Beyler Siperi",
+     "yuzde": 1.0,
+     "aziliYuzde": 5.0
+    },
+    {
+     "kimlik": "u:kekuri",
+     "ad": "Kekuri Yüzüğü",
+     "yuzde": 0.3,
+     "aziliYuzde": 1.5
+    }
+   ],
+   "beyEssizleri": [
+    {
+     "kimlik": "u:kekuri",
+     "ad": "Kekuri Yüzüğü",
+     "yuzde": 0.5
+    },
+    {
+     "kimlik": "u:opalear",
+     "ad": "Opal Küpe",
+     "yuzde": 0.5
+    }
+   ]
+  },
+  {
+   "kimlik": "tarantula",
+   "ad": "Tarantula",
+   "bolge": 2,
+   "rutbe": "olağan",
+   "bolumler": [
+    "2-1",
+    "2-2",
+    "2-3",
+    "2-4",
+    "2-5"
+   ],
+   "seviye": [
+    20,
+    23
+   ],
+   "havuzKademesi": [
+    2
+   ],
+   "ozelEsyalar": [],
+   "beyEssizleri": []
+  },
+  {
+   "kimlik": "pincers_scorpion",
+   "ad": "Kıskaçlı Akrep",
+   "bolge": 2,
+   "rutbe": "olağan",
+   "bolumler": [
+    "2-1",
+    "2-2",
+    "2-3",
+    "2-4",
+    "2-5"
+   ],
+   "seviye": [
+    20,
+    23
+   ],
+   "havuzKademesi": [
+    2
+   ],
+   "ozelEsyalar": [
+    {
+     "kimlik": "u:karakanat",
+     "ad": "Karakanat Hançer",
+     "yuzde": 0.02,
+     "aziliYuzde": 0.1
+    }
+   ],
+   "beyEssizleri": []
+  },
+  {
+   "kimlik": "black_widow",
+   "ad": "Karadul",
+   "bolge": 2,
+   "rutbe": "olağan",
+   "bolumler": [
+    "2-1",
+    "2-2",
+    "2-3",
+    "2-4",
+    "2-5"
+   ],
+   "seviye": [
+    20,
+    23
+   ],
+   "havuzKademesi": [
+    2
+   ],
+   "ozelEsyalar": [],
+   "beyEssizleri": []
+  },
+  {
+   "kimlik": "scorpion",
+   "ad": "Akrep",
+   "bolge": 2,
+   "rutbe": "olağan",
+   "bolumler": [
+    "2-1",
+    "2-3",
+    "2-4",
+    "2-5"
+   ],
+   "seviye": [
+    20,
+    23
+   ],
+   "havuzKademesi": [
+    2
+   ],
+   "ozelEsyalar": [],
+   "beyEssizleri": []
+  },
+  {
+   "kimlik": "paralyzer",
+   "ad": "Uyuşturan",
+   "bolge": 2,
+   "rutbe": "olağan",
+   "bolumler": [
+    "2-2",
+    "2-3",
+    "2-4"
+   ],
+   "seviye": [
+    21,
+    23
+   ],
+   "havuzKademesi": [
+    2
+   ],
+   "ozelEsyalar": [],
+   "beyEssizleri": []
+  },
+  {
+   "kimlik": "stinger",
+   "ad": "İğneli",
+   "bolge": 2,
+   "rutbe": "yüzbaşı",
+   "bolumler": [
+    "2-5"
+   ],
+   "seviye": [
+    23,
+    23
+   ],
+   "havuzKademesi": [
+    2
+   ],
+   "ozelEsyalar": [
+    {
+     "kimlik": "u:kuldilimi",
+     "ad": "Kül Dilimi Kılıç",
+     "yuzde": 1.0,
+     "aziliYuzde": 5.0
+    },
+    {
+     "kimlik": "u:karakanat",
+     "ad": "Karakanat Hançer",
+     "yuzde": 1.0,
+     "aziliYuzde": 5.0
+    },
+    {
+     "kimlik": "u:beylersiperi",
+     "ad": "Beyler Siperi",
+     "yuzde": 0.6,
+     "aziliYuzde": 3.0
+    }
+   ],
+   "beyEssizleri": []
+  },
+  {
+   "kimlik": "zombie",
+   "ad": "Zombi",
+   "bolge": 2,
+   "rutbe": "olağan",
+   "bolumler": [
+    "2-6",
+    "2-7",
+    "2-8",
+    "2-9",
+    "2-10"
+   ],
+   "seviye": [
+    24,
+    28
+   ],
+   "havuzKademesi": [
+    2
+   ],
+   "ozelEsyalar": [],
+   "beyEssizleri": []
+  },
+  {
+   "kimlik": "undying",
+   "ad": "Ölmeyen",
+   "bolge": 2,
+   "rutbe": "olağan",
+   "bolumler": [
+    "2-6",
+    "2-7",
+    "2-8",
+    "2-9",
+    "2-10"
+   ],
+   "seviye": [
+    24,
+    28
+   ],
+   "havuzKademesi": [
+    2
+   ],
+   "ozelEsyalar": [
+    {
+     "kimlik": "u:kuldilimi",
+     "ad": "Kül Dilimi Kılıç",
+     "yuzde": 0.02,
+     "aziliYuzde": 0.1
+    }
+   ],
+   "beyEssizleri": []
+  },
+  {
+   "kimlik": "rotten_eyes",
+   "ad": "Çürük Göz",
+   "bolge": 2,
+   "rutbe": "olağan",
+   "bolumler": [
+    "2-6",
+    "2-7",
+    "2-8",
+    "2-9",
+    "2-10"
+   ],
+   "seviye": [
+    24,
+    28
+   ],
+   "havuzKademesi": [
+    2
+   ],
+   "ozelEsyalar": [],
+   "beyEssizleri": []
+  },
+  {
+   "kimlik": "decayed_zombie",
+   "ad": "Çürümüş Zombi",
+   "bolge": 2,
+   "rutbe": "olağan",
+   "bolumler": [
+    "2-7",
+    "2-8",
+    "2-9"
+   ],
+   "seviye": [
+    25,
+    27
+   ],
+   "havuzKademesi": [
+    2
+   ],
+   "ozelEsyalar": [],
+   "beyEssizleri": []
+  },
+  {
+   "kimlik": "man_eating_tarantula",
+   "ad": "Yamyam Tarantula",
+   "bolge": 2,
+   "rutbe": "olağan",
+   "bolumler": [
+    "2-6",
+    "2-8",
+    "2-9",
+    "2-10"
+   ],
+   "seviye": [
+    24,
+    28
+   ],
+   "havuzKademesi": [
+    2
+   ],
+   "ozelEsyalar": [],
+   "beyEssizleri": []
+  },
+  {
+   "kimlik": "ash_knight",
+   "ad": "Kül Şövalye",
+   "bolge": 2,
+   "rutbe": "yüzbaşı",
+   "bolumler": [
+    "2-10"
+   ],
+   "seviye": [
+    28,
+    28
+   ],
+   "havuzKademesi": [
+    2
+   ],
+   "ozelEsyalar": [
+    {
+     "kimlik": "u:lycaonstaff",
+     "ad": "Yalvaç Kurt Asası",
+     "yuzde": 1.0,
+     "aziliYuzde": 5.0
+    },
+    {
+     "kimlik": "u:kanasa",
+     "ad": "Kızıl Ocak Asası",
+     "yuzde": 0.6,
+     "aziliYuzde": 3.0
+    }
+   ],
+   "beyEssizleri": []
+  },
+  {
+   "kimlik": "lizardman",
+   "ad": "Kertenkele Adam",
+   "bolge": 2,
+   "rutbe": "olağan",
+   "bolumler": [
+    "2-11",
+    "2-12",
+    "2-13",
+    "2-14"
+   ],
+   "seviye": [
+    28,
+    31
+   ],
+   "havuzKademesi": [
+    2,
+    3
+   ],
+   "ozelEsyalar": [],
+   "beyEssizleri": []
+  },
+  {
+   "kimlik": "lizardman_warrior",
+   "ad": "Kertenkele Savaşçı",
+   "bolge": 2,
+   "rutbe": "olağan",
+   "bolumler": [
+    "2-11",
+    "2-12",
+    "2-13",
+    "2-14",
+    "2-15"
+   ],
+   "seviye": [
+    28,
+    32
+   ],
+   "havuzKademesi": [
+    2,
+    3
+   ],
+   "ozelEsyalar": [
+    {
+     "kimlik": "u:kanasa",
+     "ad": "Kızıl Ocak Asası",
+     "yuzde": 0.01,
+     "aziliYuzde": 0.05
+    }
+   ],
+   "beyEssizleri": []
+  },
+  {
+   "kimlik": "mudman",
+   "ad": "Çamur Adam",
+   "bolge": 2,
+   "rutbe": "olağan",
+   "bolumler": [
+    "2-11",
+    "2-12",
+    "2-13",
+    "2-14",
+    "2-15"
+   ],
+   "seviye": [
+    28,
+    32
+   ],
+   "havuzKademesi": [
+    2,
+    3
+   ],
+   "ozelEsyalar": [],
+   "beyEssizleri": []
+  },
+  {
+   "kimlik": "sand_man",
+   "ad": "Kum Adam",
+   "bolge": 2,
+   "rutbe": "olağan",
+   "bolumler": [
+    "2-11",
+    "2-12",
+    "2-13",
+    "2-14"
+   ],
+   "seviye": [
+    28,
+    31
+   ],
+   "havuzKademesi": [
+    2,
+    3
+   ],
+   "ozelEsyalar": [],
+   "beyEssizleri": []
+  },
+  {
+   "kimlik": "lizardman_captain",
+   "ad": "Kertenkele Yüzbaşı",
+   "bolge": 2,
+   "rutbe": "bey",
+   "bolumler": [
+    "2-15"
+   ],
+   "seviye": [
+    32,
+    32
+   ],
+   "havuzKademesi": [
+    3
+   ],
+   "ozelEsyalar": [
+    {
+     "kimlik": "u:seraptigi",
+     "ad": "Serap Tığı",
+     "yuzde": 0.3,
+     "aziliYuzde": 1.5
+    },
+    {
+     "kimlik": "u:kanasa",
+     "ad": "Kızıl Ocak Asası",
+     "yuzde": 0.3,
+     "aziliYuzde": 1.5
+    },
+    {
+     "kimlik": "u:tolunyayi",
+     "ad": "Tolun Yayı",
+     "yuzde": 0.3,
+     "aziliYuzde": 1.5
+    },
+    {
+     "kimlik": "u:erenion",
+     "ad": "Buzul Taç Asası",
+     "yuzde": 0.3,
+     "aziliYuzde": 1.5
+    },
+    {
+     "kimlik": "u:lycaonstaff",
+     "ad": "Yalvaç Kurt Asası",
+     "yuzde": 0.3,
+     "aziliYuzde": 1.5
+    },
+    {
+     "kimlik": "u:kekuri",
+     "ad": "Kekuri Yüzüğü",
+     "yuzde": 0.3,
+     "aziliYuzde": 1.5
+    }
+   ],
+   "beyEssizleri": [
+    {
+     "kimlik": "u:ayazsiperi",
+     "ad": "Ayaz Siperi",
+     "yuzde": 0.5
+    },
+    {
+     "kimlik": "u:warear",
+     "ad": "Savaşçı Küpesi",
+     "yuzde": 0.5
+    }
+   ]
+  },
+  {
+   "kimlik": "flame_rock",
+   "ad": "Alev Kayası",
+   "bolge": 2,
+   "rutbe": "olağan",
+   "bolumler": [
+    "2-16",
+    "2-17",
+    "2-18",
+    "2-19"
+   ],
+   "seviye": [
+    33,
+    35
+   ],
+   "havuzKademesi": [
+    3
+   ],
+   "ozelEsyalar": [],
+   "beyEssizleri": []
+  },
+  {
+   "kimlik": "stone_golem",
+   "ad": "Taş Golem",
+   "bolge": 2,
+   "rutbe": "olağan",
+   "bolumler": [
+    "2-16",
+    "2-17",
+    "2-18",
+    "2-19",
+    "2-20"
+   ],
+   "seviye": [
+    33,
+    36
+   ],
+   "havuzKademesi": [
+    3
+   ],
+   "ozelEsyalar": [],
+   "beyEssizleri": []
+  },
+  {
+   "kimlik": "volcanic_rock",
+   "ad": "Volkan Kayası",
+   "bolge": 2,
+   "rutbe": "olağan",
+   "bolumler": [
+    "2-16",
+    "2-17",
+    "2-18",
+    "2-19",
+    "2-20"
+   ],
+   "seviye": [
+    33,
+    36
+   ],
+   "havuzKademesi": [
+    3
+   ],
+   "ozelEsyalar": [
+    {
+     "kimlik": "u:tolunyayi",
+     "ad": "Tolun Yayı",
+     "yuzde": 0.01,
+     "aziliYuzde": 0.05
+    }
+   ],
+   "beyEssizleri": []
+  },
+  {
+   "kimlik": "giant_rock",
+   "ad": "Dev Kaya",
+   "bolge": 2,
+   "rutbe": "olağan",
+   "bolumler": [
+    "2-17",
+    "2-18",
+    "2-19"
+   ],
+   "seviye": [
+    33,
+    35
+   ],
+   "havuzKademesi": [
+    3
+   ],
+   "ozelEsyalar": [],
+   "beyEssizleri": []
+  },
+  {
+   "kimlik": "dark_stone",
+   "ad": "Kara Taş",
+   "bolge": 2,
+   "rutbe": "olağan",
+   "bolumler": [
+    "2-16",
+    "2-18",
+    "2-19"
+   ],
+   "seviye": [
+    33,
+    35
+   ],
+   "havuzKademesi": [
+    3
+   ],
+   "ozelEsyalar": [],
+   "beyEssizleri": []
+  },
+  {
+   "kimlik": "giant_golem",
+   "ad": "Dev Golem",
+   "bolge": 2,
+   "rutbe": "bey",
+   "bolumler": [
+    "2-20"
+   ],
+   "seviye": [
+    36,
+    36
+   ],
+   "havuzKademesi": [
+    3
+   ],
+   "ozelEsyalar": [
+    {
+     "kimlik": "u:kamtokmagi",
+     "ad": "Kam Tokmağı",
+     "yuzde": 0.3,
+     "aziliYuzde": 1.5
+    },
+    {
+     "kimlik": "u:tolunyayi",
+     "ad": "Tolun Yayı",
+     "yuzde": 0.3,
+     "aziliYuzde": 1.5
+    },
+    {
+     "kimlik": "u:lobocekici",
+     "ad": "Gök Kurt Çekici",
+     "yuzde": 0.3,
+     "aziliYuzde": 1.5
+    },
+    {
+     "kimlik": "u:erenion",
+     "ad": "Buzul Taç Asası",
+     "yuzde": 0.3,
+     "aziliYuzde": 1.5
+    },
+    {
+     "kimlik": "u:kekuri",
+     "ad": "Kekuri Yüzüğü",
+     "yuzde": 0.3,
+     "aziliYuzde": 1.5
+    }
+   ],
+   "beyEssizleri": [
+    {
+     "kimlik": "u:clericear",
+     "ad": "Rahip Küpesi",
+     "yuzde": 0.5
+    },
+    {
+     "kimlik": "u:kitinyayi",
+     "ad": "Kabuk Yayı",
+     "yuzde": 0.5
+    }
+   ]
+  },
+  {
+   "kimlik": "tree_ghost",
+   "ad": "Ağaç Hayaleti",
+   "bolge": 2,
+   "rutbe": "olağan",
+   "bolumler": [
+    "2-21",
+    "2-22",
+    "2-23",
+    "2-24"
+   ],
+   "seviye": [
+    37,
+    39
+   ],
+   "havuzKademesi": [
+    3
+   ],
+   "ozelEsyalar": [],
+   "beyEssizleri": []
+  },
+  {
+   "kimlik": "tree_ghost_variant",
+   "ad": "Kara Ağaç Hayaleti",
+   "bolge": 2,
+   "rutbe": "olağan",
+   "bolumler": [
+    "2-21",
+    "2-22",
+    "2-23",
+    "2-24",
+    "2-25"
+   ],
+   "seviye": [
+    37,
+    40
+   ],
+   "havuzKademesi": [
+    3,
+    4
+   ],
+   "ozelEsyalar": [
+    {
+     "kimlik": "u:lugias",
+     "ad": "Vahran Mızrağı",
+     "yuzde": 0.01,
+     "aziliYuzde": 0.05
+    }
+   ],
+   "beyEssizleri": []
+  },
+  {
+   "kimlik": "titan_sapling",
+   "ad": "Titan",
+   "bolge": 2,
+   "rutbe": "olağan",
+   "bolumler": [
+    "2-21",
+    "2-22",
+    "2-23",
+    "2-24"
+   ],
+   "seviye": [
+    37,
+    39
+   ],
+   "havuzKademesi": [
+    3
+   ],
+   "ozelEsyalar": [],
+   "beyEssizleri": []
+  },
+  {
+   "kimlik": "desert_golem",
+   "ad": "Çöl Golemi",
+   "bolge": 2,
+   "rutbe": "olağan",
+   "bolumler": [
+    "2-21",
+    "2-22",
+    "2-23",
+    "2-24",
+    "2-25"
+   ],
+   "seviye": [
+    37,
+    40
+   ],
+   "havuzKademesi": [
+    3,
+    4
+   ],
+   "ozelEsyalar": [],
+   "beyEssizleri": []
+  },
+  {
+   "kimlik": "tree_ghost_king",
+   "ad": "Ağaç Hayaleti Kralı",
+   "bolge": 2,
+   "rutbe": "bey",
+   "bolumler": [
+    "2-25"
+   ],
+   "seviye": [
+    40,
+    40
+   ],
+   "havuzKademesi": [
+    4
+   ],
+   "ozelEsyalar": [
+    {
+     "kimlik": "u:korasa",
+     "ad": "Kor Asası",
+     "yuzde": 0.3,
+     "aziliYuzde": 1.5
+    },
+    {
+     "kimlik": "u:kurtcekici",
+     "ad": "Bozkurt Çekici",
+     "yuzde": 0.3,
+     "aziliYuzde": 1.5
+    },
+    {
+     "kimlik": "u:kekuri",
+     "ad": "Kekuri Yüzüğü",
+     "yuzde": 0.3,
+     "aziliYuzde": 1.5
+    }
+   ],
+   "beyEssizleri": [
+    {
+     "kimlik": "u:lugias",
+     "ad": "Vahran Mızrağı",
+     "yuzde": 0.5
+    },
+    {
+     "kimlik": "u:elfbelt",
+     "ad": "Elf Kemeri",
+     "yuzde": 0.5
+    }
+   ]
+  },
+  {
+   "kimlik": "smilodon",
+   "ad": "Smilodon",
+   "bolge": 3,
+   "rutbe": "olağan",
+   "bolumler": [
+    "3-1",
+    "3-2",
+    "3-3",
+    "3-4"
+   ],
+   "seviye": [
+    40,
+    43
+   ],
+   "havuzKademesi": [
+    4
+   ],
+   "ozelEsyalar": [],
+   "beyEssizleri": []
+  },
+  {
+   "kimlik": "wild_smilodon",
+   "ad": "Yaban Smilodon",
+   "bolge": 3,
+   "rutbe": "olağan",
+   "bolumler": [
+    "3-1",
+    "3-2",
+    "3-3",
+    "3-4",
+    "3-5"
+   ],
+   "seviye": [
+    40,
+    43
+   ],
+   "havuzKademesi": [
+    4
+   ],
+   "ozelEsyalar": [
+    {
+     "kimlik": "u:kurtcekici",
+     "ad": "Bozkurt Çekici",
+     "yuzde": 0.01,
+     "aziliYuzde": 0.05
+    }
+   ],
+   "beyEssizleri": []
+  },
+  {
+   "kimlik": "saber_tooth",
+   "ad": "Kılıç Diş",
+   "bolge": 3,
+   "rutbe": "olağan",
+   "bolumler": [
+    "3-1",
+    "3-2",
+    "3-3",
+    "3-4"
+   ],
+   "seviye": [
+    40,
+    43
+   ],
+   "havuzKademesi": [
+    4
+   ],
+   "ozelEsyalar": [],
+   "beyEssizleri": []
+  },
+  {
+   "kimlik": "machairodus",
+   "ad": "Mahirodus",
+   "bolge": 3,
+   "rutbe": "olağan",
+   "bolumler": [
+    "3-1",
+    "3-2",
+    "3-3",
+    "3-4",
+    "3-5"
+   ],
+   "seviye": [
+    40,
+    43
+   ],
+   "havuzKademesi": [
+    4
+   ],
+   "ozelEsyalar": [],
+   "beyEssizleri": []
+  },
+  {
+   "kimlik": "meganthereon",
+   "ad": "Megantereon",
+   "bolge": 3,
+   "rutbe": "bey",
+   "bolumler": [
+    "3-5"
+   ],
+   "seviye": [
+    43,
+    43
+   ],
+   "havuzKademesi": [
+    4
+   ],
+   "ozelEsyalar": [
+    {
+     "kimlik": "u:lugias",
+     "ad": "Vahran Mızrağı",
+     "yuzde": 0.3,
+     "aziliYuzde": 1.5
+    },
+    {
+     "kimlik": "u:kitinyayi",
+     "ad": "Kabuk Yayı",
+     "yuzde": 0.3,
+     "aziliYuzde": 1.5
+    },
+    {
+     "kimlik": "u:set7_w_helm",
+     "ad": "Kitin Savaşçı Miğfer",
+     "yuzde": 0.2,
+     "aziliYuzde": 1.0
+    },
+    {
+     "kimlik": "u:set7_w_chest",
+     "ad": "Kitin Savaşçı Gövdelik",
+     "yuzde": 0.2,
+     "aziliYuzde": 1.0
+    },
+    {
+     "kimlik": "u:set7_w_legs",
+     "ad": "Kitin Savaşçı Omuzluk",
+     "yuzde": 0.2,
+     "aziliYuzde": 1.0
+    },
+    {
+     "kimlik": "u:set7_w_gloves",
+     "ad": "Kitin Savaşçı Eldiven",
+     "yuzde": 0.2,
+     "aziliYuzde": 1.0
+    },
+    {
+     "kimlik": "u:set7_w_boots",
+     "ad": "Kitin Savaşçı Çizme",
+     "yuzde": 0.2,
+     "aziliYuzde": 1.0
+    },
+    {
+     "kimlik": "u:set7_r_helm",
+     "ad": "Kitin Gölge Miğfer",
+     "yuzde": 0.2,
+     "aziliYuzde": 1.0
+    },
+    {
+     "kimlik": "u:set7_r_chest",
+     "ad": "Kitin Gölge Gövdelik",
+     "yuzde": 0.2,
+     "aziliYuzde": 1.0
+    },
+    {
+     "kimlik": "u:set7_r_legs",
+     "ad": "Kitin Gölge Omuzluk",
+     "yuzde": 0.2,
+     "aziliYuzde": 1.0
+    },
+    {
+     "kimlik": "u:set7_r_gloves",
+     "ad": "Kitin Gölge Eldiven",
+     "yuzde": 0.2,
+     "aziliYuzde": 1.0
+    },
+    {
+     "kimlik": "u:set7_r_boots",
+     "ad": "Kitin Gölge Çizme",
+     "yuzde": 0.2,
+     "aziliYuzde": 1.0
+    },
+    {
+     "kimlik": "u:set7_p_helm",
+     "ad": "Kitin Otacı Miğfer",
+     "yuzde": 0.2,
+     "aziliYuzde": 1.0
+    },
+    {
+     "kimlik": "u:set7_p_chest",
+     "ad": "Kitin Otacı Gövdelik",
+     "yuzde": 0.2,
+     "aziliYuzde": 1.0
+    },
+    {
+     "kimlik": "u:set7_p_legs",
+     "ad": "Kitin Otacı Omuzluk",
+     "yuzde": 0.2,
+     "aziliYuzde": 1.0
+    },
+    {
+     "kimlik": "u:set7_p_gloves",
+     "ad": "Kitin Otacı Eldiven",
+     "yuzde": 0.2,
+     "aziliYuzde": 1.0
+    },
+    {
+     "kimlik": "u:set7_p_boots",
+     "ad": "Kitin Otacı Çizme",
+     "yuzde": 0.2,
+     "aziliYuzde": 1.0
+    },
+    {
+     "kimlik": "u:set7_m_helm",
+     "ad": "Kitin Kâhin Başlık",
+     "yuzde": 0.2,
+     "aziliYuzde": 1.0
+    },
+    {
+     "kimlik": "u:set7_m_chest",
+     "ad": "Kitin Kâhin Cübbe",
+     "yuzde": 0.2,
+     "aziliYuzde": 1.0
+    },
+    {
+     "kimlik": "u:set7_m_legs",
+     "ad": "Kitin Kâhin Omuzluk",
+     "yuzde": 0.2,
+     "aziliYuzde": 1.0
+    },
+    {
+     "kimlik": "u:set7_m_gloves",
+     "ad": "Kitin Kâhin Eldiven",
+     "yuzde": 0.2,
+     "aziliYuzde": 1.0
+    },
+    {
+     "kimlik": "u:set7_m_boots",
+     "ad": "Kitin Kâhin Çizme",
+     "yuzde": 0.2,
+     "aziliYuzde": 1.0
+    },
+    {
+     "kimlik": "u:roc",
+     "ad": "Cesaret Yüzüğü",
+     "yuzde": 0.3,
+     "aziliYuzde": 1.5
+    },
+    {
+     "kimlik": "u:rol",
+     "ad": "Yaşam Yüzüğü",
+     "yuzde": 0.3,
+     "aziliYuzde": 1.5
+    },
+    {
+     "kimlik": "u:rom",
+     "ad": "Büyü Yüzüğü",
+     "yuzde": 0.3,
+     "aziliYuzde": 1.5
+    },
+    {
+     "kimlik": "u:warear",
+     "ad": "Savaşçı Küpesi",
+     "yuzde": 0.3,
+     "aziliYuzde": 1.5
+    },
+    {
+     "kimlik": "u:eme",
+     "ad": "Elf Metali Küpe",
+     "yuzde": 0.3,
+     "aziliYuzde": 1.5
+    },
+    {
+     "kimlik": "u:clericear",
+     "ad": "Rahip Küpesi",
+     "yuzde": 0.3,
+     "aziliYuzde": 1.5
+    },
+    {
+     "kimlik": "u:opalear",
+     "ad": "Opal Küpe",
+     "yuzde": 0.3,
+     "aziliYuzde": 1.5
+    },
+    {
+     "kimlik": "u:elfbelt",
+     "ad": "Elf Kemeri",
+     "yuzde": 0.3,
+     "aziliYuzde": 1.5
+    },
+    {
+     "kimlik": "u:warpend",
+     "ad": "Savaşçı Kolyesi",
+     "yuzde": 0.3,
+     "aziliYuzde": 1.5
+    },
+    {
+     "kimlik": "u:elepend",
+     "ad": "Element Kolyesi",
+     "yuzde": 0.3,
+     "aziliYuzde": 1.5
+    },
+    {
+     "kimlik": "u:rogear",
+     "ad": "Suikastçı Küpesi",
+     "yuzde": 0.3,
+     "aziliYuzde": 1.5
+    },
+    {
+     "kimlik": "u:priestpend",
+     "ad": "Rahip Kolyesi",
+     "yuzde": 0.3,
+     "aziliYuzde": 1.5
+    }
+   ],
+   "beyEssizleri": [
+    {
+     "kimlik": "u:kurtcekici",
+     "ad": "Bozkurt Çekici",
+     "yuzde": 0.5
+    },
+    {
+     "kimlik": "u:roc",
+     "ad": "Cesaret Yüzüğü",
+     "yuzde": 0.5
+    }
+   ]
+  },
+  {
+   "kimlik": "troll",
+   "ad": "Trol",
+   "bolge": 3,
+   "rutbe": "olağan",
+   "bolumler": [
+    "3-6",
+    "3-7",
+    "3-8",
+    "3-9"
+   ],
+   "seviye": [
+    44,
+    47
+   ],
+   "havuzKademesi": [
+    4
+   ],
+   "ozelEsyalar": [],
+   "beyEssizleri": []
+  },
+  {
+   "kimlik": "troll_warrior",
+   "ad": "Trol Savaşçı",
+   "bolge": 3,
+   "rutbe": "olağan",
+   "bolumler": [
+    "3-6",
+    "3-7",
+    "3-8",
+    "3-9",
+    "3-10"
+   ],
+   "seviye": [
+    44,
+    48
+   ],
+   "havuzKademesi": [
+    4
+   ],
+   "ozelEsyalar": [],
+   "beyEssizleri": []
+  },
+  {
+   "kimlik": "troll_shaman",
+   "ad": "Trol Kamı",
+   "bolge": 3,
+   "rutbe": "olağan",
+   "bolumler": [
+    "3-6",
+    "3-7",
+    "3-8",
+    "3-9",
+    "3-10"
+   ],
+   "seviye": [
+    44,
+    48
+   ],
+   "havuzKademesi": [
+    4
+   ],
+   "ozelEsyalar": [
+    {
+     "kimlik": "u:korasa",
+     "ad": "Kor Asası",
+     "yuzde": 0.01,
+     "aziliYuzde": 0.05
+    }
+   ],
+   "beyEssizleri": []
+  },
+  {
+   "kimlik": "troll_witch_doctor",
+   "ad": "Trol Otacısı",
+   "bolge": 3,
+   "rutbe": "olağan",
+   "bolumler": [
+    "3-6"
+   ],
+   "seviye": [
+    44,
+    44
+   ],
+   "havuzKademesi": [
+    4
+   ],
+   "ozelEsyalar": [],
+   "beyEssizleri": []
+  },
+  {
+   "kimlik": "troll_berserker",
+   "ad": "Trol Gözü Dönmüş",
+   "bolge": 3,
+   "rutbe": "olağan",
+   "bolumler": [
+    "3-7"
+   ],
+   "seviye": [
+    45,
+    45
+   ],
+   "havuzKademesi": [
+    4
+   ],
+   "ozelEsyalar": [],
+   "beyEssizleri": []
+  },
+  {
+   "kimlik": "half_troll_warrior",
+   "ad": "Yarı Trol Savaşçı",
+   "bolge": 3,
+   "rutbe": "olağan",
+   "bolumler": [
+    "3-8"
+   ],
+   "seviye": [
+    46,
+    46
+   ],
+   "havuzKademesi": [
+    4
+   ],
+   "ozelEsyalar": [],
+   "beyEssizleri": []
+  },
+  {
+   "kimlik": "troll_captain",
+   "ad": "Trol Yüzbaşı",
+   "bolge": 3,
+   "rutbe": "olağan",
+   "bolumler": [
+    "3-8",
+    "3-9"
+   ],
+   "seviye": [
+    46,
+    47
+   ],
+   "havuzKademesi": [
+    4
+   ],
+   "ozelEsyalar": [],
+   "beyEssizleri": []
+  },
+  {
+   "kimlik": "half_troll_captain",
+   "ad": "Yarı Trol Yüzbaşı",
+   "bolge": 3,
+   "rutbe": "olağan",
+   "bolumler": [
+    "3-9"
+   ],
+   "seviye": [
+    47,
+    47
+   ],
+   "havuzKademesi": [
+    4
+   ],
+   "ozelEsyalar": [],
+   "beyEssizleri": []
+  },
+  {
+   "kimlik": "troll_king",
+   "ad": "Trol Kralı",
+   "bolge": 3,
+   "rutbe": "bey",
+   "bolumler": [
+    "3-10"
+   ],
+   "seviye": [
+    48,
+    48
+   ],
+   "havuzKademesi": [
+    4
+   ],
+   "ozelEsyalar": [
+    {
+     "kimlik": "u:devcekic",
+     "ad": "Dev Örs Çekici",
+     "yuzde": 0.3,
+     "aziliYuzde": 1.5
+    },
+    {
+     "kimlik": "u:kamtokmagi",
+     "ad": "Kam Tokmağı",
+     "yuzde": 0.3,
+     "aziliYuzde": 1.5
+    },
+    {
+     "kimlik": "u:set7_w_helm",
+     "ad": "Kitin Savaşçı Miğfer",
+     "yuzde": 0.2,
+     "aziliYuzde": 1.0
+    },
+    {
+     "kimlik": "u:set7_w_chest",
+     "ad": "Kitin Savaşçı Gövdelik",
+     "yuzde": 0.2,
+     "aziliYuzde": 1.0
+    },
+    {
+     "kimlik": "u:set7_w_legs",
+     "ad": "Kitin Savaşçı Omuzluk",
+     "yuzde": 0.2,
+     "aziliYuzde": 1.0
+    },
+    {
+     "kimlik": "u:set7_w_gloves",
+     "ad": "Kitin Savaşçı Eldiven",
+     "yuzde": 0.2,
+     "aziliYuzde": 1.0
+    },
+    {
+     "kimlik": "u:set7_w_boots",
+     "ad": "Kitin Savaşçı Çizme",
+     "yuzde": 0.2,
+     "aziliYuzde": 1.0
+    },
+    {
+     "kimlik": "u:set7_r_helm",
+     "ad": "Kitin Gölge Miğfer",
+     "yuzde": 0.2,
+     "aziliYuzde": 1.0
+    },
+    {
+     "kimlik": "u:set7_r_chest",
+     "ad": "Kitin Gölge Gövdelik",
+     "yuzde": 0.2,
+     "aziliYuzde": 1.0
+    },
+    {
+     "kimlik": "u:set7_r_legs",
+     "ad": "Kitin Gölge Omuzluk",
+     "yuzde": 0.2,
+     "aziliYuzde": 1.0
+    },
+    {
+     "kimlik": "u:set7_r_gloves",
+     "ad": "Kitin Gölge Eldiven",
+     "yuzde": 0.2,
+     "aziliYuzde": 1.0
+    },
+    {
+     "kimlik": "u:set7_r_boots",
+     "ad": "Kitin Gölge Çizme",
+     "yuzde": 0.2,
+     "aziliYuzde": 1.0
+    },
+    {
+     "kimlik": "u:set7_p_helm",
+     "ad": "Kitin Otacı Miğfer",
+     "yuzde": 0.2,
+     "aziliYuzde": 1.0
+    },
+    {
+     "kimlik": "u:set7_p_chest",
+     "ad": "Kitin Otacı Gövdelik",
+     "yuzde": 0.2,
+     "aziliYuzde": 1.0
+    },
+    {
+     "kimlik": "u:set7_p_legs",
+     "ad": "Kitin Otacı Omuzluk",
+     "yuzde": 0.2,
+     "aziliYuzde": 1.0
+    },
+    {
+     "kimlik": "u:set7_p_gloves",
+     "ad": "Kitin Otacı Eldiven",
+     "yuzde": 0.2,
+     "aziliYuzde": 1.0
+    },
+    {
+     "kimlik": "u:set7_p_boots",
+     "ad": "Kitin Otacı Çizme",
+     "yuzde": 0.2,
+     "aziliYuzde": 1.0
+    },
+    {
+     "kimlik": "u:set7_m_helm",
+     "ad": "Kitin Kâhin Başlık",
+     "yuzde": 0.2,
+     "aziliYuzde": 1.0
+    },
+    {
+     "kimlik": "u:set7_m_chest",
+     "ad": "Kitin Kâhin Cübbe",
+     "yuzde": 0.2,
+     "aziliYuzde": 1.0
+    },
+    {
+     "kimlik": "u:set7_m_legs",
+     "ad": "Kitin Kâhin Omuzluk",
+     "yuzde": 0.2,
+     "aziliYuzde": 1.0
+    },
+    {
+     "kimlik": "u:set7_m_gloves",
+     "ad": "Kitin Kâhin Eldiven",
+     "yuzde": 0.2,
+     "aziliYuzde": 1.0
+    },
+    {
+     "kimlik": "u:set7_m_boots",
+     "ad": "Kitin Kâhin Çizme",
+     "yuzde": 0.2,
+     "aziliYuzde": 1.0
+    },
+    {
+     "kimlik": "u:roc",
+     "ad": "Cesaret Yüzüğü",
+     "yuzde": 0.3,
+     "aziliYuzde": 1.5
+    },
+    {
+     "kimlik": "u:rol",
+     "ad": "Yaşam Yüzüğü",
+     "yuzde": 0.3,
+     "aziliYuzde": 1.5
+    },
+    {
+     "kimlik": "u:rom",
+     "ad": "Büyü Yüzüğü",
+     "yuzde": 0.3,
+     "aziliYuzde": 1.5
+    },
+    {
+     "kimlik": "u:warear",
+     "ad": "Savaşçı Küpesi",
+     "yuzde": 0.3,
+     "aziliYuzde": 1.5
+    },
+    {
+     "kimlik": "u:eme",
+     "ad": "Elf Metali Küpe",
+     "yuzde": 0.3,
+     "aziliYuzde": 1.5
+    },
+    {
+     "kimlik": "u:clericear",
+     "ad": "Rahip Küpesi",
+     "yuzde": 0.3,
+     "aziliYuzde": 1.5
+    },
+    {
+     "kimlik": "u:opalear",
+     "ad": "Opal Küpe",
+     "yuzde": 0.3,
+     "aziliYuzde": 1.5
+    },
+    {
+     "kimlik": "u:elfbelt",
+     "ad": "Elf Kemeri",
+     "yuzde": 0.3,
+     "aziliYuzde": 1.5
+    },
+    {
+     "kimlik": "u:warpend",
+     "ad": "Savaşçı Kolyesi",
+     "yuzde": 0.3,
+     "aziliYuzde": 1.5
+    },
+    {
+     "kimlik": "u:elepend",
+     "ad": "Element Kolyesi",
+     "yuzde": 0.3,
+     "aziliYuzde": 1.5
+    },
+    {
+     "kimlik": "u:rogear",
+     "ad": "Suikastçı Küpesi",
+     "yuzde": 0.3,
+     "aziliYuzde": 1.5
+    },
+    {
+     "kimlik": "u:priestpend",
+     "ad": "Rahip Kolyesi",
+     "yuzde": 0.3,
+     "aziliYuzde": 1.5
+    }
+   ],
+   "beyEssizleri": [
+    {
+     "kimlik": "u:cig",
+     "ad": "Çığ Baltası",
+     "yuzde": 0.5
+    },
+    {
+     "kimlik": "u:elepend",
+     "ad": "Element Kolyesi",
+     "yuzde": 0.5
+    }
+   ]
+  },
+  {
+   "kimlik": "centaur",
+   "ad": "Sentor",
+   "bolge": 3,
+   "rutbe": "olağan",
+   "bolumler": [
+    "3-11",
+    "3-12",
+    "3-13",
+    "3-14"
+   ],
+   "seviye": [
+    48,
+    51
+   ],
+   "havuzKademesi": [
+    4,
+    5
+   ],
+   "ozelEsyalar": [],
+   "beyEssizleri": []
+  },
+  {
+   "kimlik": "centaur_ranger",
+   "ad": "Sentor İzci",
+   "bolge": 3,
+   "rutbe": "olağan",
+   "bolumler": [
+    "3-11",
+    "3-12",
+    "3-13",
+    "3-14",
+    "3-15"
+   ],
+   "seviye": [
+    48,
+    52
+   ],
+   "havuzKademesi": [
+    4,
+    5
+   ],
+   "ozelEsyalar": [
+    {
+     "kimlik": "u:helenid",
+     "ad": "Kartal Arbaleti",
+     "yuzde": 0.01,
+     "aziliYuzde": 0.05
+    }
+   ],
+   "beyEssizleri": []
+  },
+  {
+   "kimlik": "centaur_archer",
+   "ad": "Sentor Okçu",
+   "bolge": 3,
+   "rutbe": "olağan",
+   "bolumler": [
+    "3-11",
+    "3-12",
+    "3-13",
+    "3-14",
+    "3-15"
+   ],
+   "seviye": [
+    48,
+    52
+   ],
+   "havuzKademesi": [
+    4,
+    5
+   ],
+   "ozelEsyalar": [],
+   "beyEssizleri": []
+  },
+  {
+   "kimlik": "centaur_sniper",
+   "ad": "Sentor Keskin Nişancı",
+   "bolge": 3,
+   "rutbe": "olağan",
+   "bolumler": [
+    "3-11",
+    "3-12",
+    "3-13",
+    "3-14"
+   ],
+   "seviye": [
+    48,
+    51
+   ],
+   "havuzKademesi": [
+    4,
+    5
+   ],
+   "ozelEsyalar": [],
+   "beyEssizleri": []
+  },
+  {
+   "kimlik": "centaur_captain",
+   "ad": "Sentor Yüzbaşı",
+   "bolge": 3,
+   "rutbe": "bey",
+   "bolumler": [
+    "3-15"
+   ],
+   "seviye": [
+    52,
+    52
+   ],
+   "havuzKademesi": [
+    5
+   ],
+   "ozelEsyalar": [
+    {
+     "kimlik": "u:kitinyayi",
+     "ad": "Kabuk Yayı",
+     "yuzde": 0.3,
+     "aziliYuzde": 1.5
+    },
+    {
+     "kimlik": "u:cig",
+     "ad": "Çığ Baltası",
+     "yuzde": 0.3,
+     "aziliYuzde": 1.5
+    },
+    {
+     "kimlik": "u:gokyaran",
+     "ad": "Gökyaran Kılıç",
+     "yuzde": 0.3,
+     "aziliYuzde": 1.5
+    },
+    {
+     "kimlik": "u:set8_w_helm",
+     "ad": "Kabuk Savaşçı Miğfer",
+     "yuzde": 0.1,
+     "aziliYuzde": 0.5
+    },
+    {
+     "kimlik": "u:set8_w_chest",
+     "ad": "Kabuk Savaşçı Gövdelik",
+     "yuzde": 0.1,
+     "aziliYuzde": 0.5
+    },
+    {
+     "kimlik": "u:set8_w_legs",
+     "ad": "Kabuk Savaşçı Omuzluk",
+     "yuzde": 0.1,
+     "aziliYuzde": 0.5
+    },
+    {
+     "kimlik": "u:set8_w_gloves",
+     "ad": "Kabuk Savaşçı Eldiven",
+     "yuzde": 0.1,
+     "aziliYuzde": 0.5
+    },
+    {
+     "kimlik": "u:set8_w_boots",
+     "ad": "Kabuk Savaşçı Çizme",
+     "yuzde": 0.1,
+     "aziliYuzde": 0.5
+    },
+    {
+     "kimlik": "u:set8_r_helm",
+     "ad": "Kabuk Gölge Miğfer",
+     "yuzde": 0.1,
+     "aziliYuzde": 0.5
+    },
+    {
+     "kimlik": "u:set8_r_chest",
+     "ad": "Kabuk Gölge Gövdelik",
+     "yuzde": 0.1,
+     "aziliYuzde": 0.5
+    },
+    {
+     "kimlik": "u:set8_r_legs",
+     "ad": "Kabuk Gölge Omuzluk",
+     "yuzde": 0.1,
+     "aziliYuzde": 0.5
+    },
+    {
+     "kimlik": "u:set8_r_gloves",
+     "ad": "Kabuk Gölge Eldiven",
+     "yuzde": 0.1,
+     "aziliYuzde": 0.5
+    },
+    {
+     "kimlik": "u:set8_r_boots",
+     "ad": "Kabuk Gölge Çizme",
+     "yuzde": 0.1,
+     "aziliYuzde": 0.5
+    },
+    {
+     "kimlik": "u:set8_p_helm",
+     "ad": "Kabuk Otacı Miğfer",
+     "yuzde": 0.1,
+     "aziliYuzde": 0.5
+    },
+    {
+     "kimlik": "u:set8_p_chest",
+     "ad": "Kabuk Otacı Gövdelik",
+     "yuzde": 0.1,
+     "aziliYuzde": 0.5
+    },
+    {
+     "kimlik": "u:set8_p_legs",
+     "ad": "Kabuk Otacı Omuzluk",
+     "yuzde": 0.1,
+     "aziliYuzde": 0.5
+    },
+    {
+     "kimlik": "u:set8_p_gloves",
+     "ad": "Kabuk Otacı Eldiven",
+     "yuzde": 0.1,
+     "aziliYuzde": 0.5
+    },
+    {
+     "kimlik": "u:set8_p_boots",
+     "ad": "Kabuk Otacı Çizme",
+     "yuzde": 0.1,
+     "aziliYuzde": 0.5
+    },
+    {
+     "kimlik": "u:set8_m_helm",
+     "ad": "Kabuk Kâhin Başlık",
+     "yuzde": 0.1,
+     "aziliYuzde": 0.5
+    },
+    {
+     "kimlik": "u:set8_m_chest",
+     "ad": "Kabuk Kâhin Cübbe",
+     "yuzde": 0.1,
+     "aziliYuzde": 0.5
+    },
+    {
+     "kimlik": "u:set8_m_legs",
+     "ad": "Kabuk Kâhin Omuzluk",
+     "yuzde": 0.1,
+     "aziliYuzde": 0.5
+    },
+    {
+     "kimlik": "u:set8_m_gloves",
+     "ad": "Kabuk Kâhin Eldiven",
+     "yuzde": 0.1,
+     "aziliYuzde": 0.5
+    },
+    {
+     "kimlik": "u:set8_m_boots",
+     "ad": "Kabuk Kâhin Çizme",
+     "yuzde": 0.1,
+     "aziliYuzde": 0.5
+    },
+    {
+     "kimlik": "u:flamering",
+     "ad": "Alev Yüzüğü",
+     "yuzde": 0.3,
+     "aziliYuzde": 1.5
+    },
+    {
+     "kimlik": "u:imirring",
+     "ad": "Imir Yüzüğü",
+     "yuzde": 0.3,
+     "aziliYuzde": 1.5
+    },
+    {
+     "kimlik": "u:platear",
+     "ad": "Platin Küpe",
+     "yuzde": 0.3,
+     "aziliYuzde": 1.5
+    },
+    {
+     "kimlik": "u:mezarkupesi",
+     "ad": "Gizli Gümüş Küpe",
+     "yuzde": 0.3,
+     "aziliYuzde": 1.5
+    },
+    {
+     "kimlik": "u:ironbelt",
+     "ad": "Demir Kemer",
+     "yuzde": 0.3,
+     "aziliYuzde": 1.5
+    },
+    {
+     "kimlik": "u:sos",
+     "ad": "Kurukafa Dizisi",
+     "yuzde": 0.3,
+     "aziliYuzde": 1.5
+    },
+    {
+     "kimlik": "u:judbelt",
+     "ad": "Adalet Kemeri",
+     "yuzde": 0.3,
+     "aziliYuzde": 1.5
+    },
+    {
+     "kimlik": "u:lbol",
+     "ad": "Işıklı Yaşam Kemeri",
+     "yuzde": 0.3,
+     "aziliYuzde": 1.5
+    },
+    {
+     "kimlik": "u:ironneck",
+     "ad": "Demir Kolye",
+     "yuzde": 0.3,
+     "aziliYuzde": 1.5
+    },
+    {
+     "kimlik": "u:aos",
+     "ad": "Güç Tılsımı",
+     "yuzde": 0.3,
+     "aziliYuzde": 1.5
+    },
+    {
+     "kimlik": "u:aod",
+     "ad": "Çeviklik Tılsımı",
+     "yuzde": 0.3,
+     "aziliYuzde": 1.5
+    },
+    {
+     "kimlik": "u:agate",
+     "ad": "Akik Küpe",
+     "yuzde": 0.3,
+     "aziliYuzde": 1.5
+    }
+   ],
+   "beyEssizleri": [
+    {
+     "kimlik": "u:helenid",
+     "ad": "Kartal Arbaleti",
+     "yuzde": 0.5
+    },
+    {
+     "kimlik": "u:ironneck",
+     "ad": "Demir Kolye",
+     "yuzde": 0.5
+    }
+   ]
+  },
+  {
+   "kimlik": "falcon",
+   "ad": "Doğan",
+   "bolge": 3,
+   "rutbe": "olağan",
+   "bolumler": [
+    "3-16",
+    "3-17",
+    "3-18",
+    "3-19"
+   ],
+   "seviye": [
+    53,
+    55
+   ],
+   "havuzKademesi": [
+    5
+   ],
+   "ozelEsyalar": [],
+   "beyEssizleri": []
+  },
+  {
+   "kimlik": "crimson_wing",
+   "ad": "Al Kanat",
+   "bolge": 3,
+   "rutbe": "olağan",
+   "bolumler": [
+    "3-16",
+    "3-17",
+    "3-18",
+    "3-19",
+    "3-20"
+   ],
+   "seviye": [
+    53,
+    56
+   ],
+   "havuzKademesi": [
+    5
+   ],
+   "ozelEsyalar": [
+    {
+     "kimlik": "u:capulcudisi",
+     "ad": "Çapulcu Dişi",
+     "yuzde": 0.01,
+     "aziliYuzde": 0.05
+    }
+   ],
+   "beyEssizleri": []
+  },
+  {
+   "kimlik": "hornet",
+   "ad": "Eşek Arısı",
+   "bolge": 3,
+   "rutbe": "olağan",
+   "bolumler": [
+    "3-16",
+    "3-18",
+    "3-19"
+   ],
+   "seviye": [
+    53,
+    55
+   ],
+   "havuzKademesi": [
+    5
+   ],
+   "ozelEsyalar": [],
+   "beyEssizleri": []
+  },
+  {
+   "kimlik": "harpy",
+   "ad": "Harpi",
+   "bolge": 3,
+   "rutbe": "olağan",
+   "bolumler": [
+    "3-16",
+    "3-17",
+    "3-18",
+    "3-19",
+    "3-20"
+   ],
+   "seviye": [
+    53,
+    56
+   ],
+   "havuzKademesi": [
+    5
+   ],
+   "ozelEsyalar": [],
+   "beyEssizleri": []
+  },
+  {
+   "kimlik": "raven_harpy",
+   "ad": "Kuzgun Harpi",
+   "bolge": 3,
+   "rutbe": "olağan",
+   "bolumler": [
+    "3-17",
+    "3-19"
+   ],
+   "seviye": [
+    53,
+    55
+   ],
+   "havuzKademesi": [
+    5
+   ],
+   "ozelEsyalar": [],
+   "beyEssizleri": []
+  },
+  {
+   "kimlik": "gargoyle",
+   "ad": "Gargoyl",
+   "bolge": 3,
+   "rutbe": "olağan",
+   "bolumler": [
+    "3-18"
+   ],
+   "seviye": [
+    54,
+    54
+   ],
+   "havuzKademesi": [
+    5
+   ],
+   "ozelEsyalar": [],
+   "beyEssizleri": []
+  },
+  {
+   "kimlik": "harpy_queen",
+   "ad": "Harpi Kraliçesi",
+   "bolge": 3,
+   "rutbe": "bey",
+   "bolumler": [
+    "3-20"
+   ],
+   "seviye": [
+    56,
+    56
+   ],
+   "havuzKademesi": [
+    5
+   ],
+   "ozelEsyalar": [
+    {
+     "kimlik": "u:tolunyayi",
+     "ad": "Tolun Yayı",
+     "yuzde": 0.3,
+     "aziliYuzde": 1.5
+    },
+    {
+     "kimlik": "u:helenid",
+     "ad": "Kartal Arbaleti",
+     "yuzde": 0.3,
+     "aziliYuzde": 1.5
+    },
+    {
+     "kimlik": "u:set8_w_helm",
+     "ad": "Kabuk Savaşçı Miğfer",
+     "yuzde": 0.1,
+     "aziliYuzde": 0.5
+    },
+    {
+     "kimlik": "u:set8_w_chest",
+     "ad": "Kabuk Savaşçı Gövdelik",
+     "yuzde": 0.1,
+     "aziliYuzde": 0.5
+    },
+    {
+     "kimlik": "u:set8_w_legs",
+     "ad": "Kabuk Savaşçı Omuzluk",
+     "yuzde": 0.1,
+     "aziliYuzde": 0.5
+    },
+    {
+     "kimlik": "u:set8_w_gloves",
+     "ad": "Kabuk Savaşçı Eldiven",
+     "yuzde": 0.1,
+     "aziliYuzde": 0.5
+    },
+    {
+     "kimlik": "u:set8_w_boots",
+     "ad": "Kabuk Savaşçı Çizme",
+     "yuzde": 0.1,
+     "aziliYuzde": 0.5
+    },
+    {
+     "kimlik": "u:set8_r_helm",
+     "ad": "Kabuk Gölge Miğfer",
+     "yuzde": 0.1,
+     "aziliYuzde": 0.5
+    },
+    {
+     "kimlik": "u:set8_r_chest",
+     "ad": "Kabuk Gölge Gövdelik",
+     "yuzde": 0.1,
+     "aziliYuzde": 0.5
+    },
+    {
+     "kimlik": "u:set8_r_legs",
+     "ad": "Kabuk Gölge Omuzluk",
+     "yuzde": 0.1,
+     "aziliYuzde": 0.5
+    },
+    {
+     "kimlik": "u:set8_r_gloves",
+     "ad": "Kabuk Gölge Eldiven",
+     "yuzde": 0.1,
+     "aziliYuzde": 0.5
+    },
+    {
+     "kimlik": "u:set8_r_boots",
+     "ad": "Kabuk Gölge Çizme",
+     "yuzde": 0.1,
+     "aziliYuzde": 0.5
+    },
+    {
+     "kimlik": "u:set8_p_helm",
+     "ad": "Kabuk Otacı Miğfer",
+     "yuzde": 0.1,
+     "aziliYuzde": 0.5
+    },
+    {
+     "kimlik": "u:set8_p_chest",
+     "ad": "Kabuk Otacı Gövdelik",
+     "yuzde": 0.1,
+     "aziliYuzde": 0.5
+    },
+    {
+     "kimlik": "u:set8_p_legs",
+     "ad": "Kabuk Otacı Omuzluk",
+     "yuzde": 0.1,
+     "aziliYuzde": 0.5
+    },
+    {
+     "kimlik": "u:set8_p_gloves",
+     "ad": "Kabuk Otacı Eldiven",
+     "yuzde": 0.1,
+     "aziliYuzde": 0.5
+    },
+    {
+     "kimlik": "u:set8_p_boots",
+     "ad": "Kabuk Otacı Çizme",
+     "yuzde": 0.1,
+     "aziliYuzde": 0.5
+    },
+    {
+     "kimlik": "u:set8_m_helm",
+     "ad": "Kabuk Kâhin Başlık",
+     "yuzde": 0.1,
+     "aziliYuzde": 0.5
+    },
+    {
+     "kimlik": "u:set8_m_chest",
+     "ad": "Kabuk Kâhin Cübbe",
+     "yuzde": 0.1,
+     "aziliYuzde": 0.5
+    },
+    {
+     "kimlik": "u:set8_m_legs",
+     "ad": "Kabuk Kâhin Omuzluk",
+     "yuzde": 0.1,
+     "aziliYuzde": 0.5
+    },
+    {
+     "kimlik": "u:set8_m_gloves",
+     "ad": "Kabuk Kâhin Eldiven",
+     "yuzde": 0.1,
+     "aziliYuzde": 0.5
+    },
+    {
+     "kimlik": "u:set8_m_boots",
+     "ad": "Kabuk Kâhin Çizme",
+     "yuzde": 0.1,
+     "aziliYuzde": 0.5
+    },
+    {
+     "kimlik": "u:flamering",
+     "ad": "Alev Yüzüğü",
+     "yuzde": 0.3,
+     "aziliYuzde": 1.5
+    },
+    {
+     "kimlik": "u:imirring",
+     "ad": "Imir Yüzüğü",
+     "yuzde": 0.3,
+     "aziliYuzde": 1.5
+    },
+    {
+     "kimlik": "u:platear",
+     "ad": "Platin Küpe",
+     "yuzde": 0.3,
+     "aziliYuzde": 1.5
+    },
+    {
+     "kimlik": "u:mezarkupesi",
+     "ad": "Gizli Gümüş Küpe",
+     "yuzde": 0.3,
+     "aziliYuzde": 1.5
+    },
+    {
+     "kimlik": "u:ironbelt",
+     "ad": "Demir Kemer",
+     "yuzde": 0.3,
+     "aziliYuzde": 1.5
+    },
+    {
+     "kimlik": "u:sos",
+     "ad": "Kurukafa Dizisi",
+     "yuzde": 0.3,
+     "aziliYuzde": 1.5
+    },
+    {
+     "kimlik": "u:judbelt",
+     "ad": "Adalet Kemeri",
+     "yuzde": 0.3,
+     "aziliYuzde": 1.5
+    },
+    {
+     "kimlik": "u:lbol",
+     "ad": "Işıklı Yaşam Kemeri",
+     "yuzde": 0.3,
+     "aziliYuzde": 1.5
+    },
+    {
+     "kimlik": "u:ironneck",
+     "ad": "Demir Kolye",
+     "yuzde": 0.3,
+     "aziliYuzde": 1.5
+    },
+    {
+     "kimlik": "u:aos",
+     "ad": "Güç Tılsımı",
+     "yuzde": 0.3,
+     "aziliYuzde": 1.5
+    },
+    {
+     "kimlik": "u:aod",
+     "ad": "Çeviklik Tılsımı",
+     "yuzde": 0.3,
+     "aziliYuzde": 1.5
+    },
+    {
+     "kimlik": "u:agate",
+     "ad": "Akik Küpe",
+     "yuzde": 0.3,
+     "aziliYuzde": 1.5
+    }
+   ],
+   "beyEssizleri": [
+    {
+     "kimlik": "u:capulcudisi",
+     "ad": "Çapulcu Dişi",
+     "yuzde": 0.5
+    },
+    {
+     "kimlik": "u:platear",
+     "ad": "Platin Küpe",
+     "yuzde": 0.5
+    }
+   ]
+  },
+  {
+   "kimlik": "ape",
+   "ad": "Maymun",
+   "bolge": 3,
+   "rutbe": "olağan",
+   "bolumler": [
+    "3-21",
+    "3-22",
+    "3-23",
+    "3-24"
+   ],
+   "seviye": [
+    57,
+    59
+   ],
+   "havuzKademesi": [
+    5
+   ],
+   "ozelEsyalar": [],
+   "beyEssizleri": []
+  },
+  {
+   "kimlik": "glyptodont",
+   "ad": "Gliptodon",
+   "bolge": 3,
+   "rutbe": "olağan",
+   "bolumler": [
+    "3-21",
+    "3-22",
+    "3-23",
+    "3-24",
+    "3-25"
+   ],
+   "seviye": [
+    57,
+    60
+   ],
+   "havuzKademesi": [
+    5,
+    6
+   ],
+   "ozelEsyalar": [],
+   "beyEssizleri": []
+  },
+  {
+   "kimlik": "twin_ape",
+   "ad": "İkiz Maymun",
+   "bolge": 3,
+   "rutbe": "olağan",
+   "bolumler": [
+    "3-24"
+   ],
+   "seviye": [
+    59,
+    59
+   ],
+   "havuzKademesi": [
+    5
+   ],
+   "ozelEsyalar": [],
+   "beyEssizleri": []
+  },
+  {
+   "kimlik": "stegodon",
+   "ad": "Stegodon",
+   "bolge": 3,
+   "rutbe": "olağan",
+   "bolumler": [],
+   "seviye": null,
+   "havuzKademesi": [],
+   "ozelEsyalar": [],
+   "beyEssizleri": []
+  },
+  {
+   "kimlik": "mastodon",
+   "ad": "Mastodon",
+   "bolge": 3,
+   "rutbe": "olağan",
+   "bolumler": [
+    "3-21"
+   ],
+   "seviye": [
+    57,
+    57
+   ],
+   "havuzKademesi": [
+    5
+   ],
+   "ozelEsyalar": [],
+   "beyEssizleri": []
+  },
+  {
+   "kimlik": "lycan",
+   "ad": "Likan",
+   "bolge": 3,
+   "rutbe": "olağan",
+   "bolumler": [
+    "3-22"
+   ],
+   "seviye": [
+    58,
+    58
+   ],
+   "havuzKademesi": [
+    5
+   ],
+   "ozelEsyalar": [],
+   "beyEssizleri": []
+  },
+  {
+   "kimlik": "loup_garou",
+   "ad": "Kurt Kılıklı",
+   "bolge": 3,
+   "rutbe": "olağan",
+   "bolumler": [
+    "3-21",
+    "3-22",
+    "3-23",
+    "3-24",
+    "3-25"
+   ],
+   "seviye": [
+    57,
+    60
+   ],
+   "havuzKademesi": [
+    5,
+    6
+   ],
+   "ozelEsyalar": [],
+   "beyEssizleri": []
+  },
+  {
+   "kimlik": "minotaur",
+   "ad": "Minotor",
+   "bolge": 3,
+   "rutbe": "olağan",
+   "bolumler": [
+    "3-23"
+   ],
+   "seviye": [
+    58,
+    58
+   ],
+   "havuzKademesi": [
+    5
+   ],
+   "ozelEsyalar": [],
+   "beyEssizleri": []
+  },
+  {
+   "kimlik": "leader_of_barbarian",
+   "ad": "Barbar Önderi",
+   "bolge": 3,
+   "rutbe": "olağan",
+   "bolumler": [
+    "3-23",
+    "3-24"
+   ],
+   "seviye": [
+    58,
+    59
+   ],
+   "havuzKademesi": [
+    5
+   ],
+   "ozelEsyalar": [],
+   "beyEssizleri": []
+  },
+  {
+   "kimlik": "manticore",
+   "ad": "Mantikor",
+   "bolge": 3,
+   "rutbe": "bey",
+   "bolumler": [
+    "3-25"
+   ],
+   "seviye": [
+    60,
+    60
+   ],
+   "havuzKademesi": [
+    6
+   ],
+   "ozelEsyalar": [
+    {
+     "kimlik": "u:seraptigi",
+     "ad": "Serap Tığı",
+     "yuzde": 0.3,
+     "aziliYuzde": 1.5
+    },
+    {
+     "kimlik": "u:capulcudisi",
+     "ad": "Çapulcu Dişi",
+     "yuzde": 0.3,
+     "aziliYuzde": 1.5
+    },
+    {
+     "kimlik": "u:set8_w_helm",
+     "ad": "Kabuk Savaşçı Miğfer",
+     "yuzde": 0.1,
+     "aziliYuzde": 0.5
+    },
+    {
+     "kimlik": "u:set8_w_chest",
+     "ad": "Kabuk Savaşçı Gövdelik",
+     "yuzde": 0.1,
+     "aziliYuzde": 0.5
+    },
+    {
+     "kimlik": "u:set8_w_legs",
+     "ad": "Kabuk Savaşçı Omuzluk",
+     "yuzde": 0.1,
+     "aziliYuzde": 0.5
+    },
+    {
+     "kimlik": "u:set8_w_gloves",
+     "ad": "Kabuk Savaşçı Eldiven",
+     "yuzde": 0.1,
+     "aziliYuzde": 0.5
+    },
+    {
+     "kimlik": "u:set8_w_boots",
+     "ad": "Kabuk Savaşçı Çizme",
+     "yuzde": 0.1,
+     "aziliYuzde": 0.5
+    },
+    {
+     "kimlik": "u:set8_r_helm",
+     "ad": "Kabuk Gölge Miğfer",
+     "yuzde": 0.1,
+     "aziliYuzde": 0.5
+    },
+    {
+     "kimlik": "u:set8_r_chest",
+     "ad": "Kabuk Gölge Gövdelik",
+     "yuzde": 0.1,
+     "aziliYuzde": 0.5
+    },
+    {
+     "kimlik": "u:set8_r_legs",
+     "ad": "Kabuk Gölge Omuzluk",
+     "yuzde": 0.1,
+     "aziliYuzde": 0.5
+    },
+    {
+     "kimlik": "u:set8_r_gloves",
+     "ad": "Kabuk Gölge Eldiven",
+     "yuzde": 0.1,
+     "aziliYuzde": 0.5
+    },
+    {
+     "kimlik": "u:set8_r_boots",
+     "ad": "Kabuk Gölge Çizme",
+     "yuzde": 0.1,
+     "aziliYuzde": 0.5
+    },
+    {
+     "kimlik": "u:set8_p_helm",
+     "ad": "Kabuk Otacı Miğfer",
+     "yuzde": 0.1,
+     "aziliYuzde": 0.5
+    },
+    {
+     "kimlik": "u:set8_p_chest",
+     "ad": "Kabuk Otacı Gövdelik",
+     "yuzde": 0.1,
+     "aziliYuzde": 0.5
+    },
+    {
+     "kimlik": "u:set8_p_legs",
+     "ad": "Kabuk Otacı Omuzluk",
+     "yuzde": 0.1,
+     "aziliYuzde": 0.5
+    },
+    {
+     "kimlik": "u:set8_p_gloves",
+     "ad": "Kabuk Otacı Eldiven",
+     "yuzde": 0.1,
+     "aziliYuzde": 0.5
+    },
+    {
+     "kimlik": "u:set8_p_boots",
+     "ad": "Kabuk Otacı Çizme",
+     "yuzde": 0.1,
+     "aziliYuzde": 0.5
+    },
+    {
+     "kimlik": "u:set8_m_helm",
+     "ad": "Kabuk Kâhin Başlık",
+     "yuzde": 0.1,
+     "aziliYuzde": 0.5
+    },
+    {
+     "kimlik": "u:set8_m_chest",
+     "ad": "Kabuk Kâhin Cübbe",
+     "yuzde": 0.1,
+     "aziliYuzde": 0.5
+    },
+    {
+     "kimlik": "u:set8_m_legs",
+     "ad": "Kabuk Kâhin Omuzluk",
+     "yuzde": 0.1,
+     "aziliYuzde": 0.5
+    },
+    {
+     "kimlik": "u:set8_m_gloves",
+     "ad": "Kabuk Kâhin Eldiven",
+     "yuzde": 0.1,
+     "aziliYuzde": 0.5
+    },
+    {
+     "kimlik": "u:set8_m_boots",
+     "ad": "Kabuk Kâhin Çizme",
+     "yuzde": 0.1,
+     "aziliYuzde": 0.5
+    },
+    {
+     "kimlik": "u:felankor",
+     "ad": "Felankor Yüzüğü",
+     "yuzde": 0.3,
+     "aziliYuzde": 1.5
+    },
+    {
+     "kimlik": "u:sirtlankupesi",
+     "ad": "Minotor Küpesi",
+     "yuzde": 0.3,
+     "aziliYuzde": 1.5
+    },
+    {
+     "kimlik": "u:coc",
+     "ad": "Kokatris Küpesi",
+     "yuzde": 0.3,
+     "aziliYuzde": 1.5
+    },
+    {
+     "kimlik": "u:lkp",
+     "ad": "Ölü Kral Küpesi",
+     "yuzde": 0.3,
+     "aziliYuzde": 1.5
+    },
+    {
+     "kimlik": "u:lillime",
+     "ad": "Lillime Küpesi",
+     "yuzde": 0.3,
+     "aziliYuzde": 1.5
+    },
+    {
+     "kimlik": "u:glassbelt",
+     "ad": "Cam Kemer",
+     "yuzde": 0.3,
+     "aziliYuzde": 1.5
+    },
+    {
+     "kimlik": "u:beykemeri",
+     "ad": "İskelet Kemer",
+     "yuzde": 0.3,
+     "aziliYuzde": 1.5
+    },
+    {
+     "kimlik": "u:drakistr",
+     "ad": "Draki Kolyesi (Güç)",
+     "yuzde": 0.3,
+     "aziliYuzde": 1.5
+    },
+    {
+     "kimlik": "u:drakidex",
+     "ad": "Draki Kolyesi (Çeviklik)",
+     "yuzde": 0.3,
+     "aziliYuzde": 1.5
+    },
+    {
+     "kimlik": "u:drakimp",
+     "ad": "Draki Kolyesi (Büyü)",
+     "yuzde": 0.3,
+     "aziliYuzde": 1.5
+    },
+    {
+     "kimlik": "u:tauruspend",
+     "ad": "Taurus Kolyesi",
+     "yuzde": 0.3,
+     "aziliYuzde": 1.5
+    },
+    {
+     "kimlik": "u:araratpend",
+     "ad": "Ararat Kolyesi",
+     "yuzde": 0.3,
+     "aziliYuzde": 1.5
+    },
+    {
+     "kimlik": "u:lobopend",
+     "ad": "Lobo Kolyesi",
+     "yuzde": 0.3,
+     "aziliYuzde": 1.5
+    },
+    {
+     "kimlik": "u:lupuspend",
+     "ad": "Lupus Kolyesi",
+     "yuzde": 0.3,
+     "aziliYuzde": 1.5
+    },
+    {
+     "kimlik": "u:lycaonpend",
+     "ad": "Lycaon Kolyesi",
+     "yuzde": 0.3,
+     "aziliYuzde": 1.5
+    },
+    {
+     "kimlik": "u:pontusbelt",
+     "ad": "Pontus Kemeri",
+     "yuzde": 0.3,
+     "aziliYuzde": 1.5
+    },
+    {
+     "kimlik": "u:pontuspend",
+     "ad": "Pontus Kolyesi",
+     "yuzde": 0.3,
+     "aziliYuzde": 1.5
+    }
+   ],
+   "beyEssizleri": [
+    {
+     "kimlik": "u:korasa",
+     "ad": "Kor Asası",
+     "yuzde": 0.5
+    },
+    {
+     "kimlik": "u:ironbelt",
+     "ad": "Demir Kemer",
+     "yuzde": 0.5
+    }
+   ]
+  },
+  {
+   "kimlik": "ghost",
+   "ad": "Hayalet",
+   "bolge": 4,
+   "rutbe": "olağan",
+   "bolumler": [
+    "4-1",
+    "4-2",
+    "4-3",
+    "4-4"
+   ],
+   "seviye": [
+    60,
+    61
+   ],
+   "havuzKademesi": [
+    6
+   ],
+   "ozelEsyalar": [],
+   "beyEssizleri": []
+  },
+  {
+   "kimlik": "ghost_warrior",
+   "ad": "Hayalet Savaşçı",
+   "bolge": 4,
+   "rutbe": "olağan",
+   "bolumler": [
+    "4-1",
+    "4-2",
+    "4-3",
+    "4-4",
+    "4-5"
+   ],
+   "seviye": [
+    60,
+    61
+   ],
+   "havuzKademesi": [
+    6
+   ],
+   "ozelEsyalar": [],
+   "beyEssizleri": []
+  },
+  {
+   "kimlik": "specter",
+   "ad": "Hortlak",
+   "bolge": 4,
+   "rutbe": "olağan",
+   "bolumler": [
+    "4-1",
+    "4-2",
+    "4-3",
+    "4-4",
+    "4-5"
+   ],
+   "seviye": [
+    60,
+    61
+   ],
+   "havuzKademesi": [
+    6
+   ],
+   "ozelEsyalar": [],
+   "beyEssizleri": []
+  },
+  {
+   "kimlik": "wraith",
+   "ad": "Gölge Ruh",
+   "bolge": 4,
+   "rutbe": "olağan",
+   "bolumler": [
+    "4-1"
+   ],
+   "seviye": [
+    60,
+    60
+   ],
+   "havuzKademesi": [
+    6
+   ],
+   "ozelEsyalar": [],
+   "beyEssizleri": []
+  },
+  {
+   "kimlik": "phantom",
+   "ad": "Hayal",
+   "bolge": 4,
+   "rutbe": "olağan",
+   "bolumler": [
+    "4-2"
+   ],
+   "seviye": [
+    60,
+    60
+   ],
+   "havuzKademesi": [
+    6
+   ],
+   "ozelEsyalar": [],
+   "beyEssizleri": []
+  },
+  {
+   "kimlik": "shadow",
+   "ad": "Gölge",
+   "bolge": 4,
+   "rutbe": "olağan",
+   "bolumler": [
+    "4-3"
+   ],
+   "seviye": [
+    60,
+    60
+   ],
+   "havuzKademesi": [
+    6
+   ],
+   "ozelEsyalar": [],
+   "beyEssizleri": []
+  },
+  {
+   "kimlik": "red_ghost",
+   "ad": "Kızıl Hayalet",
+   "bolge": 4,
+   "rutbe": "olağan",
+   "bolumler": [
+    "4-3",
+    "4-4"
+   ],
+   "seviye": [
+    60,
+    61
+   ],
+   "havuzKademesi": [
+    6
+   ],
+   "ozelEsyalar": [],
+   "beyEssizleri": []
+  },
+  {
+   "kimlik": "wandering_spectre",
+   "ad": "Gezgin Hortlak",
+   "bolge": 4,
+   "rutbe": "olağan",
+   "bolumler": [
+    "4-4"
+   ],
+   "seviye": [
+    61,
+    61
+   ],
+   "havuzKademesi": [
+    6
+   ],
+   "ozelEsyalar": [],
+   "beyEssizleri": []
+  },
+  {
+   "kimlik": "shadow_spectre",
+   "ad": "Gölge Hortlak",
+   "bolge": 4,
+   "rutbe": "olağan",
+   "bolumler": [],
+   "seviye": null,
+   "havuzKademesi": [],
+   "ozelEsyalar": [],
+   "beyEssizleri": []
+  },
+  {
+   "kimlik": "mana_spectre",
+   "ad": "Mana Hortlağı",
+   "bolge": 4,
+   "rutbe": "olağan",
+   "bolumler": [],
+   "seviye": null,
+   "havuzKademesi": [],
+   "ozelEsyalar": [],
+   "beyEssizleri": []
+  },
+  {
+   "kimlik": "mage_ghost",
+   "ad": "Büyücü Hayalet",
+   "bolge": 4,
+   "rutbe": "olağan",
+   "bolumler": [],
+   "seviye": null,
+   "havuzKademesi": [],
+   "ozelEsyalar": [],
+   "beyEssizleri": []
+  },
+  {
+   "kimlik": "wandering_knight_ghost",
+   "ad": "Gezgin Şövalye Hayaleti",
+   "bolge": 4,
+   "rutbe": "olağan",
+   "bolumler": [],
+   "seviye": null,
+   "havuzKademesi": [],
+   "ozelEsyalar": [],
+   "beyEssizleri": []
+  },
+  {
+   "kimlik": "mana_predator",
+   "ad": "Mana Avcısı",
+   "bolge": 4,
+   "rutbe": "bey",
+   "bolumler": [
+    "4-5"
+   ],
+   "seviye": [
+    61,
+    61
+   ],
+   "havuzKademesi": [
+    6
+   ],
+   "ozelEsyalar": [
+    {
+     "kimlik": "u:lobocekici",
+     "ad": "Gök Kurt Çekici",
+     "yuzde": 0.3,
+     "aziliYuzde": 1.5
+    },
+    {
+     "kimlik": "u:kurtcekici",
+     "ad": "Bozkurt Çekici",
+     "yuzde": 0.3,
+     "aziliYuzde": 1.5
+    },
+    {
+     "kimlik": "u:korasa",
+     "ad": "Kor Asası",
+     "yuzde": 0.3,
+     "aziliYuzde": 1.5
+    },
+    {
+     "kimlik": "u:hanguk",
+     "ad": "Sancak Palası",
+     "yuzde": 0.3,
+     "aziliYuzde": 1.5
+    },
+    {
+     "kimlik": "u:set8_w_helm",
+     "ad": "Kabuk Savaşçı Miğfer",
+     "yuzde": 0.1,
+     "aziliYuzde": 0.5
+    },
+    {
+     "kimlik": "u:set8_w_chest",
+     "ad": "Kabuk Savaşçı Gövdelik",
+     "yuzde": 0.1,
+     "aziliYuzde": 0.5
+    },
+    {
+     "kimlik": "u:set8_w_legs",
+     "ad": "Kabuk Savaşçı Omuzluk",
+     "yuzde": 0.1,
+     "aziliYuzde": 0.5
+    },
+    {
+     "kimlik": "u:set8_w_gloves",
+     "ad": "Kabuk Savaşçı Eldiven",
+     "yuzde": 0.1,
+     "aziliYuzde": 0.5
+    },
+    {
+     "kimlik": "u:set8_w_boots",
+     "ad": "Kabuk Savaşçı Çizme",
+     "yuzde": 0.1,
+     "aziliYuzde": 0.5
+    },
+    {
+     "kimlik": "u:set8_r_helm",
+     "ad": "Kabuk Gölge Miğfer",
+     "yuzde": 0.1,
+     "aziliYuzde": 0.5
+    },
+    {
+     "kimlik": "u:set8_r_chest",
+     "ad": "Kabuk Gölge Gövdelik",
+     "yuzde": 0.1,
+     "aziliYuzde": 0.5
+    },
+    {
+     "kimlik": "u:set8_r_legs",
+     "ad": "Kabuk Gölge Omuzluk",
+     "yuzde": 0.1,
+     "aziliYuzde": 0.5
+    },
+    {
+     "kimlik": "u:set8_r_gloves",
+     "ad": "Kabuk Gölge Eldiven",
+     "yuzde": 0.1,
+     "aziliYuzde": 0.5
+    },
+    {
+     "kimlik": "u:set8_r_boots",
+     "ad": "Kabuk Gölge Çizme",
+     "yuzde": 0.1,
+     "aziliYuzde": 0.5
+    },
+    {
+     "kimlik": "u:set8_p_helm",
+     "ad": "Kabuk Otacı Miğfer",
+     "yuzde": 0.1,
+     "aziliYuzde": 0.5
+    },
+    {
+     "kimlik": "u:set8_p_chest",
+     "ad": "Kabuk Otacı Gövdelik",
+     "yuzde": 0.1,
+     "aziliYuzde": 0.5
+    },
+    {
+     "kimlik": "u:set8_p_legs",
+     "ad": "Kabuk Otacı Omuzluk",
+     "yuzde": 0.1,
+     "aziliYuzde": 0.5
+    },
+    {
+     "kimlik": "u:set8_p_gloves",
+     "ad": "Kabuk Otacı Eldiven",
+     "yuzde": 0.1,
+     "aziliYuzde": 0.5
+    },
+    {
+     "kimlik": "u:set8_p_boots",
+     "ad": "Kabuk Otacı Çizme",
+     "yuzde": 0.1,
+     "aziliYuzde": 0.5
+    },
+    {
+     "kimlik": "u:set8_m_helm",
+     "ad": "Kabuk Kâhin Başlık",
+     "yuzde": 0.1,
+     "aziliYuzde": 0.5
+    },
+    {
+     "kimlik": "u:set8_m_chest",
+     "ad": "Kabuk Kâhin Cübbe",
+     "yuzde": 0.1,
+     "aziliYuzde": 0.5
+    },
+    {
+     "kimlik": "u:set8_m_legs",
+     "ad": "Kabuk Kâhin Omuzluk",
+     "yuzde": 0.1,
+     "aziliYuzde": 0.5
+    },
+    {
+     "kimlik": "u:set8_m_gloves",
+     "ad": "Kabuk Kâhin Eldiven",
+     "yuzde": 0.1,
+     "aziliYuzde": 0.5
+    },
+    {
+     "kimlik": "u:set8_m_boots",
+     "ad": "Kabuk Kâhin Çizme",
+     "yuzde": 0.1,
+     "aziliYuzde": 0.5
+    },
+    {
+     "kimlik": "u:felankor",
+     "ad": "Felankor Yüzüğü",
+     "yuzde": 0.3,
+     "aziliYuzde": 1.5
+    },
+    {
+     "kimlik": "u:sirtlankupesi",
+     "ad": "Minotor Küpesi",
+     "yuzde": 0.3,
+     "aziliYuzde": 1.5
+    },
+    {
+     "kimlik": "u:coc",
+     "ad": "Kokatris Küpesi",
+     "yuzde": 0.3,
+     "aziliYuzde": 1.5
+    },
+    {
+     "kimlik": "u:lkp",
+     "ad": "Ölü Kral Küpesi",
+     "yuzde": 0.3,
+     "aziliYuzde": 1.5
+    },
+    {
+     "kimlik": "u:lillime",
+     "ad": "Lillime Küpesi",
+     "yuzde": 0.3,
+     "aziliYuzde": 1.5
+    },
+    {
+     "kimlik": "u:glassbelt",
+     "ad": "Cam Kemer",
+     "yuzde": 0.3,
+     "aziliYuzde": 1.5
+    },
+    {
+     "kimlik": "u:beykemeri",
+     "ad": "İskelet Kemer",
+     "yuzde": 0.3,
+     "aziliYuzde": 1.5
+    },
+    {
+     "kimlik": "u:drakistr",
+     "ad": "Draki Kolyesi (Güç)",
+     "yuzde": 0.3,
+     "aziliYuzde": 1.5
+    },
+    {
+     "kimlik": "u:drakidex",
+     "ad": "Draki Kolyesi (Çeviklik)",
+     "yuzde": 0.3,
+     "aziliYuzde": 1.5
+    },
+    {
+     "kimlik": "u:drakimp",
+     "ad": "Draki Kolyesi (Büyü)",
+     "yuzde": 0.3,
+     "aziliYuzde": 1.5
+    },
+    {
+     "kimlik": "u:tauruspend",
+     "ad": "Taurus Kolyesi",
+     "yuzde": 0.3,
+     "aziliYuzde": 1.5
+    },
+    {
+     "kimlik": "u:araratpend",
+     "ad": "Ararat Kolyesi",
+     "yuzde": 0.3,
+     "aziliYuzde": 1.5
+    },
+    {
+     "kimlik": "u:lobopend",
+     "ad": "Lobo Kolyesi",
+     "yuzde": 0.3,
+     "aziliYuzde": 1.5
+    },
+    {
+     "kimlik": "u:lupuspend",
+     "ad": "Lupus Kolyesi",
+     "yuzde": 0.3,
+     "aziliYuzde": 1.5
+    },
+    {
+     "kimlik": "u:lycaonpend",
+     "ad": "Lycaon Kolyesi",
+     "yuzde": 0.3,
+     "aziliYuzde": 1.5
+    },
+    {
+     "kimlik": "u:pontusbelt",
+     "ad": "Pontus Kemeri",
+     "yuzde": 0.3,
+     "aziliYuzde": 1.5
+    },
+    {
+     "kimlik": "u:pontuspend",
+     "ad": "Pontus Kolyesi",
+     "yuzde": 0.3,
+     "aziliYuzde": 1.5
+    }
+   ],
+   "beyEssizleri": [
+    {
+     "kimlik": "u:ayazsiperi",
+     "ad": "Ayaz Siperi",
+     "yuzde": 0.5
+    },
+    {
+     "kimlik": "u:imirring",
+     "ad": "Imir Yüzüğü",
+     "yuzde": 0.5
+    }
+   ]
+  },
+  {
+   "kimlik": "dark_soldier",
+   "ad": "Kara Asker",
+   "bolge": 4,
+   "rutbe": "olağan",
+   "bolumler": [
+    "4-6",
+    "4-7",
+    "4-8",
+    "4-9"
+   ],
+   "seviye": [
+    61,
+    62
+   ],
+   "havuzKademesi": [
+    6
+   ],
+   "ozelEsyalar": [],
+   "beyEssizleri": []
+  },
+  {
+   "kimlik": "black_guard",
+   "ad": "Kara Muhafız",
+   "bolge": 4,
+   "rutbe": "olağan",
+   "bolumler": [
+    "4-6",
+    "4-7",
+    "4-8",
+    "4-9",
+    "4-10"
+   ],
+   "seviye": [
+    61,
+    62
+   ],
+   "havuzKademesi": [
+    6
+   ],
+   "ozelEsyalar": [],
+   "beyEssizleri": []
+  },
+  {
+   "kimlik": "doom_soldier",
+   "ad": "Kıyamet Askeri",
+   "bolge": 4,
+   "rutbe": "olağan",
+   "bolumler": [
+    "4-7"
+   ],
+   "seviye": [
+    61,
+    61
+   ],
+   "havuzKademesi": [
+    6
+   ],
+   "ozelEsyalar": [],
+   "beyEssizleri": []
+  },
+  {
+   "kimlik": "dark_knight",
+   "ad": "Kara Şövalye",
+   "bolge": 4,
+   "rutbe": "olağan",
+   "bolumler": [
+    "4-8"
+   ],
+   "seviye": [
+    61,
+    61
+   ],
+   "havuzKademesi": [
+    6
+   ],
+   "ozelEsyalar": [],
+   "beyEssizleri": []
+  },
+  {
+   "kimlik": "shade_knight",
+   "ad": "Gölge Şövalye",
+   "bolge": 4,
+   "rutbe": "olağan",
+   "bolumler": [
+    "4-8",
+    "4-9"
+   ],
+   "seviye": [
+    61,
+    62
+   ],
+   "havuzKademesi": [
+    6
+   ],
+   "ozelEsyalar": [],
+   "beyEssizleri": []
+  },
+  {
+   "kimlik": "shadow_knight",
+   "ad": "Karanlık Şövalye",
+   "bolge": 4,
+   "rutbe": "olağan",
+   "bolumler": [
+    "4-9"
+   ],
+   "seviye": [
+    62,
+    62
+   ],
+   "havuzKademesi": [
+    6
+   ],
+   "ozelEsyalar": [],
+   "beyEssizleri": []
+  },
+  {
+   "kimlik": "dread_knight",
+   "ad": "Dehşet Şövalyesi",
+   "bolge": 4,
+   "rutbe": "olağan",
+   "bolumler": [],
+   "seviye": null,
+   "havuzKademesi": [],
+   "ozelEsyalar": [],
+   "beyEssizleri": []
+  },
+  {
+   "kimlik": "doom_knight",
+   "ad": "Kıyamet Şövalyesi",
+   "bolge": 4,
+   "rutbe": "olağan",
+   "bolumler": [
+    "4-6"
+   ],
+   "seviye": [
+    61,
+    61
+   ],
+   "havuzKademesi": [
+    6
+   ],
+   "ozelEsyalar": [],
+   "beyEssizleri": []
+  },
+  {
+   "kimlik": "revenge_knight",
+   "ad": "İntikam Şövalyesi",
+   "bolge": 4,
+   "rutbe": "olağan",
+   "bolumler": [
+    "4-6",
+    "4-7",
+    "4-8",
+    "4-9",
+    "4-10"
+   ],
+   "seviye": [
+    61,
+    62
+   ],
+   "havuzKademesi": [
+    6
+   ],
+   "ozelEsyalar": [
+    {
+     "kimlik": "u:lobocekici",
+     "ad": "Gök Kurt Çekici",
+     "yuzde": 0.01,
+     "aziliYuzde": 0.05
+    }
+   ],
+   "beyEssizleri": []
+  },
+  {
+   "kimlik": "death_knight",
+   "ad": "Ölüm Şövalyesi",
+   "bolge": 4,
+   "rutbe": "bey",
+   "bolumler": [
+    "4-10"
+   ],
+   "seviye": [
+    62,
+    62
+   ],
+   "havuzKademesi": [
+    6
+   ],
+   "ozelEsyalar": [
+    {
+     "kimlik": "u:lugias",
+     "ad": "Vahran Mızrağı",
+     "yuzde": 0.3,
+     "aziliYuzde": 1.5
+    },
+    {
+     "kimlik": "u:helenid",
+     "ad": "Kartal Arbaleti",
+     "yuzde": 0.3,
+     "aziliYuzde": 1.5
+    },
+    {
+     "kimlik": "u:kitinyayi",
+     "ad": "Kabuk Yayı",
+     "yuzde": 0.3,
+     "aziliYuzde": 1.5
+    },
+    {
+     "kimlik": "u:kitinsiper",
+     "ad": "Kabuk Siper",
+     "yuzde": 0.3,
+     "aziliYuzde": 1.5
+    },
+    {
+     "kimlik": "u:set8_w_helm",
+     "ad": "Kabuk Savaşçı Miğfer",
+     "yuzde": 0.1,
+     "aziliYuzde": 0.5
+    },
+    {
+     "kimlik": "u:set8_w_chest",
+     "ad": "Kabuk Savaşçı Gövdelik",
+     "yuzde": 0.1,
+     "aziliYuzde": 0.5
+    },
+    {
+     "kimlik": "u:set8_w_legs",
+     "ad": "Kabuk Savaşçı Omuzluk",
+     "yuzde": 0.1,
+     "aziliYuzde": 0.5
+    },
+    {
+     "kimlik": "u:set8_w_gloves",
+     "ad": "Kabuk Savaşçı Eldiven",
+     "yuzde": 0.1,
+     "aziliYuzde": 0.5
+    },
+    {
+     "kimlik": "u:set8_w_boots",
+     "ad": "Kabuk Savaşçı Çizme",
+     "yuzde": 0.1,
+     "aziliYuzde": 0.5
+    },
+    {
+     "kimlik": "u:set8_r_helm",
+     "ad": "Kabuk Gölge Miğfer",
+     "yuzde": 0.1,
+     "aziliYuzde": 0.5
+    },
+    {
+     "kimlik": "u:set8_r_chest",
+     "ad": "Kabuk Gölge Gövdelik",
+     "yuzde": 0.1,
+     "aziliYuzde": 0.5
+    },
+    {
+     "kimlik": "u:set8_r_legs",
+     "ad": "Kabuk Gölge Omuzluk",
+     "yuzde": 0.1,
+     "aziliYuzde": 0.5
+    },
+    {
+     "kimlik": "u:set8_r_gloves",
+     "ad": "Kabuk Gölge Eldiven",
+     "yuzde": 0.1,
+     "aziliYuzde": 0.5
+    },
+    {
+     "kimlik": "u:set8_r_boots",
+     "ad": "Kabuk Gölge Çizme",
+     "yuzde": 0.1,
+     "aziliYuzde": 0.5
+    },
+    {
+     "kimlik": "u:set8_p_helm",
+     "ad": "Kabuk Otacı Miğfer",
+     "yuzde": 0.1,
+     "aziliYuzde": 0.5
+    },
+    {
+     "kimlik": "u:set8_p_chest",
+     "ad": "Kabuk Otacı Gövdelik",
+     "yuzde": 0.1,
+     "aziliYuzde": 0.5
+    },
+    {
+     "kimlik": "u:set8_p_legs",
+     "ad": "Kabuk Otacı Omuzluk",
+     "yuzde": 0.1,
+     "aziliYuzde": 0.5
+    },
+    {
+     "kimlik": "u:set8_p_gloves",
+     "ad": "Kabuk Otacı Eldiven",
+     "yuzde": 0.1,
+     "aziliYuzde": 0.5
+    },
+    {
+     "kimlik": "u:set8_p_boots",
+     "ad": "Kabuk Otacı Çizme",
+     "yuzde": 0.1,
+     "aziliYuzde": 0.5
+    },
+    {
+     "kimlik": "u:set8_m_helm",
+     "ad": "Kabuk Kâhin Başlık",
+     "yuzde": 0.1,
+     "aziliYuzde": 0.5
+    },
+    {
+     "kimlik": "u:set8_m_chest",
+     "ad": "Kabuk Kâhin Cübbe",
+     "yuzde": 0.1,
+     "aziliYuzde": 0.5
+    },
+    {
+     "kimlik": "u:set8_m_legs",
+     "ad": "Kabuk Kâhin Omuzluk",
+     "yuzde": 0.1,
+     "aziliYuzde": 0.5
+    },
+    {
+     "kimlik": "u:set8_m_gloves",
+     "ad": "Kabuk Kâhin Eldiven",
+     "yuzde": 0.1,
+     "aziliYuzde": 0.5
+    },
+    {
+     "kimlik": "u:set8_m_boots",
+     "ad": "Kabuk Kâhin Çizme",
+     "yuzde": 0.1,
+     "aziliYuzde": 0.5
+    },
+    {
+     "kimlik": "u:felankor",
+     "ad": "Felankor Yüzüğü",
+     "yuzde": 0.3,
+     "aziliYuzde": 1.5
+    },
+    {
+     "kimlik": "u:sirtlankupesi",
+     "ad": "Minotor Küpesi",
+     "yuzde": 0.3,
+     "aziliYuzde": 1.5
+    },
+    {
+     "kimlik": "u:coc",
+     "ad": "Kokatris Küpesi",
+     "yuzde": 0.3,
+     "aziliYuzde": 1.5
+    },
+    {
+     "kimlik": "u:lkp",
+     "ad": "Ölü Kral Küpesi",
+     "yuzde": 0.3,
+     "aziliYuzde": 1.5
+    },
+    {
+     "kimlik": "u:lillime",
+     "ad": "Lillime Küpesi",
+     "yuzde": 0.3,
+     "aziliYuzde": 1.5
+    },
+    {
+     "kimlik": "u:glassbelt",
+     "ad": "Cam Kemer",
+     "yuzde": 0.3,
+     "aziliYuzde": 1.5
+    },
+    {
+     "kimlik": "u:beykemeri",
+     "ad": "İskelet Kemer",
+     "yuzde": 0.3,
+     "aziliYuzde": 1.5
+    },
+    {
+     "kimlik": "u:drakistr",
+     "ad": "Draki Kolyesi (Güç)",
+     "yuzde": 0.3,
+     "aziliYuzde": 1.5
+    },
+    {
+     "kimlik": "u:drakidex",
+     "ad": "Draki Kolyesi (Çeviklik)",
+     "yuzde": 0.3,
+     "aziliYuzde": 1.5
+    },
+    {
+     "kimlik": "u:drakimp",
+     "ad": "Draki Kolyesi (Büyü)",
+     "yuzde": 0.3,
+     "aziliYuzde": 1.5
+    },
+    {
+     "kimlik": "u:tauruspend",
+     "ad": "Taurus Kolyesi",
+     "yuzde": 0.3,
+     "aziliYuzde": 1.5
+    },
+    {
+     "kimlik": "u:araratpend",
+     "ad": "Ararat Kolyesi",
+     "yuzde": 0.3,
+     "aziliYuzde": 1.5
+    },
+    {
+     "kimlik": "u:lobopend",
+     "ad": "Lobo Kolyesi",
+     "yuzde": 0.3,
+     "aziliYuzde": 1.5
+    },
+    {
+     "kimlik": "u:lupuspend",
+     "ad": "Lupus Kolyesi",
+     "yuzde": 0.3,
+     "aziliYuzde": 1.5
+    },
+    {
+     "kimlik": "u:lycaonpend",
+     "ad": "Lycaon Kolyesi",
+     "yuzde": 0.3,
+     "aziliYuzde": 1.5
+    },
+    {
+     "kimlik": "u:pontusbelt",
+     "ad": "Pontus Kemeri",
+     "yuzde": 0.3,
+     "aziliYuzde": 1.5
+    },
+    {
+     "kimlik": "u:pontuspend",
+     "ad": "Pontus Kolyesi",
+     "yuzde": 0.3,
+     "aziliYuzde": 1.5
+    }
+   ],
+   "beyEssizleri": [
+    {
+     "kimlik": "u:cig",
+     "ad": "Çığ Baltası",
+     "yuzde": 0.5
+    },
+    {
+     "kimlik": "u:lkp",
+     "ad": "Ölü Kral Küpesi",
+     "yuzde": 0.5
+    }
+   ]
+  },
+  {
+   "kimlik": "evil_wizard",
+   "ad": "Kötü Büyücü",
+   "bolge": 4,
+   "rutbe": "olağan",
+   "bolumler": [
+    "4-11",
+    "4-12",
+    "4-13",
+    "4-14",
+    "4-15"
+   ],
+   "seviye": [
+    62,
+    63
+   ],
+   "havuzKademesi": [
+    6,
+    7
+   ],
+   "ozelEsyalar": [],
+   "beyEssizleri": []
+  },
+  {
+   "kimlik": "skeleton_lord",
+   "ad": "İskelet Bey",
+   "bolge": 4,
+   "rutbe": "olağan",
+   "bolumler": [
+    "4-11",
+    "4-12",
+    "4-13",
+    "4-14",
+    "4-15"
+   ],
+   "seviye": [
+    62,
+    63
+   ],
+   "havuzKademesi": [
+    6,
+    7
+   ],
+   "ozelEsyalar": [
+    {
+     "kimlik": "u:cig",
+     "ad": "Çığ Baltası",
+     "yuzde": 0.01,
+     "aziliYuzde": 0.05
+    },
+    {
+     "kimlik": "u:gokyaran",
+     "ad": "Gökyaran Kılıç",
+     "yuzde": 0.01,
+     "aziliYuzde": 0.05
+    }
+   ],
+   "beyEssizleri": []
+  },
+  {
+   "kimlik": "death_wizard",
+   "ad": "Ölüm Büyücüsü",
+   "bolge": 4,
+   "rutbe": "olağan",
+   "bolumler": [
+    "4-13"
+   ],
+   "seviye": [
+    63,
+    63
+   ],
+   "havuzKademesi": [
+    7
+   ],
+   "ozelEsyalar": [],
+   "beyEssizleri": []
+  },
+  {
+   "kimlik": "reaper",
+   "ad": "Orakçı",
+   "bolge": 4,
+   "rutbe": "olağan",
+   "bolumler": [
+    "4-11",
+    "4-13",
+    "4-14"
+   ],
+   "seviye": [
+    62,
+    63
+   ],
+   "havuzKademesi": [
+    6,
+    7
+   ],
+   "ozelEsyalar": [],
+   "beyEssizleri": []
+  },
+  {
+   "kimlik": "screamer",
+   "ad": "Çığlıkçı",
+   "bolge": 4,
+   "rutbe": "olağan",
+   "bolumler": [
+    "4-12",
+    "4-14"
+   ],
+   "seviye": [
+    62,
+    63
+   ],
+   "havuzKademesi": [
+    6,
+    7
+   ],
+   "ozelEsyalar": [],
+   "beyEssizleri": []
+  },
+  {
+   "kimlik": "lamentation",
+   "ad": "Ağıtçı",
+   "bolge": 4,
+   "rutbe": "olağan",
+   "bolumler": [
+    "4-11",
+    "4-12",
+    "4-13",
+    "4-14"
+   ],
+   "seviye": [
+    62,
+    63
+   ],
+   "havuzKademesi": [
+    6,
+    7
+   ],
+   "ozelEsyalar": [],
+   "beyEssizleri": []
+  },
+  {
+   "kimlik": "lich",
+   "ad": "Liç",
+   "bolge": 4,
+   "rutbe": "bey",
+   "bolumler": [
+    "4-15"
+   ],
+   "seviye": [
+    63,
+    63
+   ],
+   "havuzKademesi": [
+    7
+   ],
+   "ozelEsyalar": [
+    {
+     "kimlik": "u:capulcudisi",
+     "ad": "Çapulcu Dişi",
+     "yuzde": 0.3,
+     "aziliYuzde": 1.5
+    },
+    {
+     "kimlik": "u:kurtcekici",
+     "ad": "Bozkurt Çekici",
+     "yuzde": 0.3,
+     "aziliYuzde": 1.5
+    },
+    {
+     "kimlik": "u:kutsalasa",
+     "ad": "Ak Yemin Asası",
+     "yuzde": 0.3,
+     "aziliYuzde": 1.5
+    },
+    {
+     "kimlik": "u:garp",
+     "ad": "Fırtına Asası",
+     "yuzde": 0.3,
+     "aziliYuzde": 1.5
+    },
+    {
+     "kimlik": "u:set8_w_helm",
+     "ad": "Kabuk Savaşçı Miğfer",
+     "yuzde": 0.1,
+     "aziliYuzde": 0.5
+    },
+    {
+     "kimlik": "u:set8_w_chest",
+     "ad": "Kabuk Savaşçı Gövdelik",
+     "yuzde": 0.1,
+     "aziliYuzde": 0.5
+    },
+    {
+     "kimlik": "u:set8_w_legs",
+     "ad": "Kabuk Savaşçı Omuzluk",
+     "yuzde": 0.1,
+     "aziliYuzde": 0.5
+    },
+    {
+     "kimlik": "u:set8_w_gloves",
+     "ad": "Kabuk Savaşçı Eldiven",
+     "yuzde": 0.1,
+     "aziliYuzde": 0.5
+    },
+    {
+     "kimlik": "u:set8_w_boots",
+     "ad": "Kabuk Savaşçı Çizme",
+     "yuzde": 0.1,
+     "aziliYuzde": 0.5
+    },
+    {
+     "kimlik": "u:set8_r_helm",
+     "ad": "Kabuk Gölge Miğfer",
+     "yuzde": 0.1,
+     "aziliYuzde": 0.5
+    },
+    {
+     "kimlik": "u:set8_r_chest",
+     "ad": "Kabuk Gölge Gövdelik",
+     "yuzde": 0.1,
+     "aziliYuzde": 0.5
+    },
+    {
+     "kimlik": "u:set8_r_legs",
+     "ad": "Kabuk Gölge Omuzluk",
+     "yuzde": 0.1,
+     "aziliYuzde": 0.5
+    },
+    {
+     "kimlik": "u:set8_r_gloves",
+     "ad": "Kabuk Gölge Eldiven",
+     "yuzde": 0.1,
+     "aziliYuzde": 0.5
+    },
+    {
+     "kimlik": "u:set8_r_boots",
+     "ad": "Kabuk Gölge Çizme",
+     "yuzde": 0.1,
+     "aziliYuzde": 0.5
+    },
+    {
+     "kimlik": "u:set8_p_helm",
+     "ad": "Kabuk Otacı Miğfer",
+     "yuzde": 0.1,
+     "aziliYuzde": 0.5
+    },
+    {
+     "kimlik": "u:set8_p_chest",
+     "ad": "Kabuk Otacı Gövdelik",
+     "yuzde": 0.1,
+     "aziliYuzde": 0.5
+    },
+    {
+     "kimlik": "u:set8_p_legs",
+     "ad": "Kabuk Otacı Omuzluk",
+     "yuzde": 0.1,
+     "aziliYuzde": 0.5
+    },
+    {
+     "kimlik": "u:set8_p_gloves",
+     "ad": "Kabuk Otacı Eldiven",
+     "yuzde": 0.1,
+     "aziliYuzde": 0.5
+    },
+    {
+     "kimlik": "u:set8_p_boots",
+     "ad": "Kabuk Otacı Çizme",
+     "yuzde": 0.1,
+     "aziliYuzde": 0.5
+    },
+    {
+     "kimlik": "u:set8_m_helm",
+     "ad": "Kabuk Kâhin Başlık",
+     "yuzde": 0.1,
+     "aziliYuzde": 0.5
+    },
+    {
+     "kimlik": "u:set8_m_chest",
+     "ad": "Kabuk Kâhin Cübbe",
+     "yuzde": 0.1,
+     "aziliYuzde": 0.5
+    },
+    {
+     "kimlik": "u:set8_m_legs",
+     "ad": "Kabuk Kâhin Omuzluk",
+     "yuzde": 0.1,
+     "aziliYuzde": 0.5
+    },
+    {
+     "kimlik": "u:set8_m_gloves",
+     "ad": "Kabuk Kâhin Eldiven",
+     "yuzde": 0.1,
+     "aziliYuzde": 0.5
+    },
+    {
+     "kimlik": "u:set8_m_boots",
+     "ad": "Kabuk Kâhin Çizme",
+     "yuzde": 0.1,
+     "aziliYuzde": 0.5
+    },
+    {
+     "kimlik": "u:kanasa",
+     "ad": "Kızıl Ocak Asası",
+     "yuzde": 0.3,
+     "aziliYuzde": 1.5
+    },
+    {
+     "kimlik": "u:felankor",
+     "ad": "Felankor Yüzüğü",
+     "yuzde": 0.3,
+     "aziliYuzde": 1.5
+    },
+    {
+     "kimlik": "u:sirtlankupesi",
+     "ad": "Minotor Küpesi",
+     "yuzde": 0.3,
+     "aziliYuzde": 1.5
+    },
+    {
+     "kimlik": "u:coc",
+     "ad": "Kokatris Küpesi",
+     "yuzde": 0.3,
+     "aziliYuzde": 1.5
+    },
+    {
+     "kimlik": "u:lkp",
+     "ad": "Ölü Kral Küpesi",
+     "yuzde": 0.3,
+     "aziliYuzde": 1.5
+    },
+    {
+     "kimlik": "u:lillime",
+     "ad": "Lillime Küpesi",
+     "yuzde": 0.3,
+     "aziliYuzde": 1.5
+    },
+    {
+     "kimlik": "u:glassbelt",
+     "ad": "Cam Kemer",
+     "yuzde": 0.3,
+     "aziliYuzde": 1.5
+    },
+    {
+     "kimlik": "u:beykemeri",
+     "ad": "İskelet Kemer",
+     "yuzde": 0.3,
+     "aziliYuzde": 1.5
+    },
+    {
+     "kimlik": "u:drakistr",
+     "ad": "Draki Kolyesi (Güç)",
+     "yuzde": 0.3,
+     "aziliYuzde": 1.5
+    },
+    {
+     "kimlik": "u:drakidex",
+     "ad": "Draki Kolyesi (Çeviklik)",
+     "yuzde": 0.3,
+     "aziliYuzde": 1.5
+    },
+    {
+     "kimlik": "u:drakimp",
+     "ad": "Draki Kolyesi (Büyü)",
+     "yuzde": 0.3,
+     "aziliYuzde": 1.5
+    },
+    {
+     "kimlik": "u:tauruspend",
+     "ad": "Taurus Kolyesi",
+     "yuzde": 0.3,
+     "aziliYuzde": 1.5
+    },
+    {
+     "kimlik": "u:araratpend",
+     "ad": "Ararat Kolyesi",
+     "yuzde": 0.3,
+     "aziliYuzde": 1.5
+    },
+    {
+     "kimlik": "u:lobopend",
+     "ad": "Lobo Kolyesi",
+     "yuzde": 0.3,
+     "aziliYuzde": 1.5
+    },
+    {
+     "kimlik": "u:lupuspend",
+     "ad": "Lupus Kolyesi",
+     "yuzde": 0.3,
+     "aziliYuzde": 1.5
+    },
+    {
+     "kimlik": "u:lycaonpend",
+     "ad": "Lycaon Kolyesi",
+     "yuzde": 0.3,
+     "aziliYuzde": 1.5
+    },
+    {
+     "kimlik": "u:pontusbelt",
+     "ad": "Pontus Kemeri",
+     "yuzde": 0.3,
+     "aziliYuzde": 1.5
+    },
+    {
+     "kimlik": "u:pontuspend",
+     "ad": "Pontus Kolyesi",
+     "yuzde": 0.3,
+     "aziliYuzde": 1.5
+    }
+   ],
+   "beyEssizleri": [
+    {
+     "kimlik": "u:kanasa",
+     "ad": "Kızıl Ocak Asası",
+     "yuzde": 0.5
+    },
+    {
+     "kimlik": "u:lillime",
+     "ad": "Lillime Küpesi",
+     "yuzde": 0.5
+    }
+   ]
+  },
+  {
+   "kimlik": "dark_mare",
+   "ad": "Kara Kısrak",
+   "bolge": 4,
+   "rutbe": "olağan",
+   "bolumler": [
+    "4-16",
+    "4-17",
+    "4-18",
+    "4-19"
+   ],
+   "seviye": [
+    63,
+    64
+   ],
+   "havuzKademesi": [
+    7
+   ],
+   "ozelEsyalar": [],
+   "beyEssizleri": []
+  },
+  {
+   "kimlik": "shade_mare",
+   "ad": "Gölge Kısrak",
+   "bolge": 4,
+   "rutbe": "olağan",
+   "bolumler": [
+    "4-16",
+    "4-17",
+    "4-18",
+    "4-19"
+   ],
+   "seviye": [
+    63,
+    64
+   ],
+   "havuzKademesi": [
+    7
+   ],
+   "ozelEsyalar": [],
+   "beyEssizleri": []
+  },
+  {
+   "kimlik": "death_mare",
+   "ad": "Ölüm Kısrağı",
+   "bolge": 4,
+   "rutbe": "olağan",
+   "bolumler": [
+    "4-16",
+    "4-17",
+    "4-18",
+    "4-19",
+    "4-20"
+   ],
+   "seviye": [
+    63,
+    64
+   ],
+   "havuzKademesi": [
+    7
+   ],
+   "ozelEsyalar": [],
+   "beyEssizleri": []
+  },
+  {
+   "kimlik": "dread_mare",
+   "ad": "Dehşet Kısrağı",
+   "bolge": 4,
+   "rutbe": "olağan",
+   "bolumler": [
+    "4-16",
+    "4-17",
+    "4-18",
+    "4-19",
+    "4-20"
+   ],
+   "seviye": [
+    63,
+    64
+   ],
+   "havuzKademesi": [
+    7
+   ],
+   "ozelEsyalar": [],
+   "beyEssizleri": []
+  },
+  {
+   "kimlik": "lamia",
+   "ad": "Lamia",
+   "bolge": 4,
+   "rutbe": "olağan",
+   "bolumler": [
+    "4-21",
+    "4-22",
+    "4-23",
+    "4-24",
+    "4-25"
+   ],
+   "seviye": [
+    64,
+    65
+   ],
+   "havuzKademesi": [
+    7
+   ],
+   "ozelEsyalar": [],
+   "beyEssizleri": []
+  },
+  {
+   "kimlik": "nightmare",
+   "ad": "Karabasan",
+   "bolge": 4,
+   "rutbe": "olağan",
+   "bolumler": [
+    "4-21",
+    "4-23",
+    "4-24"
+   ],
+   "seviye": [
+    64,
+    65
+   ],
+   "havuzKademesi": [
+    7
+   ],
+   "ozelEsyalar": [],
+   "beyEssizleri": []
+  },
+  {
+   "kimlik": "dragon_servant",
+   "ad": "Ejder Hizmetkârı",
+   "bolge": 4,
+   "rutbe": "olağan",
+   "bolumler": [
+    "4-21",
+    "4-22",
+    "4-23",
+    "4-24"
+   ],
+   "seviye": [
+    64,
+    65
+   ],
+   "havuzKademesi": [
+    7
+   ],
+   "ozelEsyalar": [],
+   "beyEssizleri": []
+  },
+  {
+   "kimlik": "dragon_knight",
+   "ad": "Ejder Şövalyesi",
+   "bolge": 4,
+   "rutbe": "olağan",
+   "bolumler": [
+    "4-21",
+    "4-22",
+    "4-23",
+    "4-24",
+    "4-25"
+   ],
+   "seviye": [
+    64,
+    65
+   ],
+   "havuzKademesi": [
+    7
+   ],
+   "ozelEsyalar": [],
+   "beyEssizleri": []
+  },
+  {
+   "kimlik": "snake_queen",
+   "ad": "Yılan Kraliçe",
+   "bolge": 4,
+   "rutbe": "olağan",
+   "bolumler": [
+    "4-22",
+    "4-23",
+    "4-24"
+   ],
+   "seviye": [
+    64,
+    65
+   ],
+   "havuzKademesi": [
+    7
+   ],
+   "ozelEsyalar": [],
+   "beyEssizleri": []
+  },
+  {
+   "kimlik": "red_dragon_hatchling",
+   "ad": "Kızıl Ejder Yavrusu",
+   "bolge": 3,
+   "rutbe": "bey",
+   "bolumler": [],
+   "seviye": null,
+   "havuzKademesi": [],
+   "ozelEsyalar": [],
+   "beyEssizleri": [
+    {
+     "kimlik": "u:tolunyayi",
+     "ad": "Tolun Yayı",
+     "yuzde": 0.5
+    },
+    {
+     "kimlik": "u:flamering",
+     "ad": "Alev Yüzüğü",
+     "yuzde": 0.5
+    }
+   ]
+  },
+  {
+   "kimlik": "bone_dragon",
+   "ad": "Kemik Ejder",
+   "bolge": 4,
+   "rutbe": "bey",
+   "bolumler": [],
+   "seviye": null,
+   "havuzKademesi": [],
+   "ozelEsyalar": [
+    {
+     "kimlik": "u:seraptigi",
+     "ad": "Serap Tığı",
+     "yuzde": 0.3,
+     "aziliYuzde": 1.5
+    }
+   ],
+   "beyEssizleri": [
+    {
+     "kimlik": "u:cig",
+     "ad": "Çığ Baltası",
+     "yuzde": 0.5
+    },
+    {
+     "kimlik": "u:sirtlankupesi",
+     "ad": "Minotor Küpesi",
+     "yuzde": 0.5
+    }
+   ]
+  },
+  {
+   "kimlik": "blue_dragon",
+   "ad": "Mavi Ejder",
+   "bolge": 4,
+   "rutbe": "bey",
+   "bolumler": [],
+   "seviye": null,
+   "havuzKademesi": [],
+   "ozelEsyalar": [
+    {
+     "kimlik": "u:beylersiperi",
+     "ad": "Beyler Siperi",
+     "yuzde": 0.3,
+     "aziliYuzde": 1.5
+    },
+    {
+     "kimlik": "u:kanasa",
+     "ad": "Kızıl Ocak Asası",
+     "yuzde": 0.3,
+     "aziliYuzde": 1.5
+    }
+   ],
+   "beyEssizleri": [
+    {
+     "kimlik": "u:korasa",
+     "ad": "Kor Asası",
+     "yuzde": 0.5
+    },
+    {
+     "kimlik": "u:lupuspend",
+     "ad": "Lupus Kolyesi",
+     "yuzde": 0.5
+    }
+   ]
+  },
+  {
+   "kimlik": "dark_dragon",
+   "ad": "Kara Ejder",
+   "bolge": 4,
+   "rutbe": "bey",
+   "bolumler": [],
+   "seviye": null,
+   "havuzKademesi": [],
+   "ozelEsyalar": [
+    {
+     "kimlik": "u:capulcudisi",
+     "ad": "Çapulcu Dişi",
+     "yuzde": 0.3,
+     "aziliYuzde": 1.5
+    },
+    {
+     "kimlik": "u:seraptigi",
+     "ad": "Serap Tığı",
+     "yuzde": 0.3,
+     "aziliYuzde": 1.5
+    }
+   ],
+   "beyEssizleri": [
+    {
+     "kimlik": "u:helenid",
+     "ad": "Kartal Arbaleti",
+     "yuzde": 0.5
+    },
+    {
+     "kimlik": "u:coc",
+     "ad": "Kokatris Küpesi",
+     "yuzde": 0.5
+    }
+   ]
+  },
+  {
+   "kimlik": "gold_dragon",
+   "ad": "Altın Ejder",
+   "bolge": 4,
+   "rutbe": "bey",
+   "bolumler": [],
+   "seviye": null,
+   "havuzKademesi": [],
+   "ozelEsyalar": [
+    {
+     "kimlik": "u:beylersiperi",
+     "ad": "Beyler Siperi",
+     "yuzde": 0.3,
+     "aziliYuzde": 1.5
+    },
+    {
+     "kimlik": "u:kamtokmagi",
+     "ad": "Kam Tokmağı",
+     "yuzde": 0.3,
+     "aziliYuzde": 1.5
+    }
+   ],
+   "beyEssizleri": [
+    {
+     "kimlik": "u:lobocekici",
+     "ad": "Gök Kurt Çekici",
+     "yuzde": 0.5
+    },
+    {
+     "kimlik": "u:beykemeri",
+     "ad": "İskelet Kemer",
+     "yuzde": 0.5
+    }
+   ]
+  },
+  {
+   "kimlik": "red_dragon",
+   "ad": "Kızıl Ejder",
+   "bolge": 4,
+   "rutbe": "bey",
+   "bolumler": [],
+   "seviye": null,
+   "havuzKademesi": [],
+   "ozelEsyalar": [
+    {
+     "kimlik": "u:cig",
+     "ad": "Çığ Baltası",
+     "yuzde": 0.3,
+     "aziliYuzde": 1.5
+    },
+    {
+     "kimlik": "u:helenid",
+     "ad": "Kartal Arbaleti",
+     "yuzde": 0.3,
+     "aziliYuzde": 1.5
+    },
+    {
+     "kimlik": "u:lobocekici",
+     "ad": "Gök Kurt Çekici",
+     "yuzde": 0.3,
+     "aziliYuzde": 1.5
+    }
+   ],
+   "beyEssizleri": [
+    {
+     "kimlik": "u:seraptigi",
+     "ad": "Serap Tığı",
+     "yuzde": 0.5
+    },
+    {
+     "kimlik": "u:glassbelt",
+     "ad": "Cam Kemer",
+     "yuzde": 0.5
+    }
+   ]
+  },
+  {
+   "kimlik": "rabbit",
+   "ad": "Tavşan",
+   "bolge": 1,
+   "rutbe": "olağan",
+   "bolumler": [],
+   "seviye": null,
+   "havuzKademesi": [],
+   "ozelEsyalar": [],
+   "beyEssizleri": []
+  }
+ ]
+}

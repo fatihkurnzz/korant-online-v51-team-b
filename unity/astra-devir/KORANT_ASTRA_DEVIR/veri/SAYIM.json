@@ -17,5 +17,13 @@
  "sinifSeviyeSatiri": 260,
  "yoldas": 6,
  "dogrulamaHamlesi": 1232,
- "dogrulamaKarakteri": 120
+ "dogrulamaKarakteri": 120,
+ "anaGorev": 64,
+ "destanBolumu": 8,
+ "gorevSetiParcasi": 151,
+ "gorevOduluEsyaCesidi": 126,
+ "kaynagiOlanEsya": 401,
+ "kaynagiOlmayanEsya": 82,
+ "basarim": 41,
+ "tuccarEsyasi": 194
 }

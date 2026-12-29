@@ -1,7 +1,7 @@
 # 4. Sınıflar, uzmanlıklar ve yetenekler
 
 ## 4.1 Dosyalar
-`veri/siniflar.json` (sınıf, uzmanlık, ağaç), `veri/nitelikler.json`, `veri/sinif_seviye.json` ve `tablolar/sinif_seviye.csv` (4 sınıfın 1-65 her seviyedeki çıplak değerleri), `veri/yetenekler.json` (154 oyuncu yeteneği), `veri/durumlar.json` (33 durum).
+`veri/siniflar.json` (sınıf, uzmanlık, ağaç), `veri/nitelikler.json`, `veri/sinif_seviye.json` ve `tablolar/sinif_seviye.csv` (4 sınıfın 1-65 her seviyedeki çıplak değerleri), `veri/yetenekler.json` (155 oyuncu yeteneği), `veri/durumlar.json` (33 durum).
 
 ## 4.2 Sınıf temelleri
 | | Savaşçı | Suikastçı | Şifacı / Şaman | Büyücü |

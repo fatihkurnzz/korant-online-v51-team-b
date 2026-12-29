@@ -149,7 +149,6 @@ En çok artı: silah, kalkan ve zırhta **+9**, takıda **+3**. Silah, kalkan ve
 - **Kırılma Muskası oyundan kaldırıldı; kurma.** Eşyayı koruyan hiçbir malzeme yoktur. Oyuncunun elindeki eski muskalar kayıt açılınca bire bir Tav Közü olur; bu, eski kaydı korumak içindir, yeni bir köz kaynağı değildir.
 - Taş, akçe ve köz **her denemede** harcanır; başarısız olunca geri gelmez.
 - Tek eşyayı arka arkaya basarak sağ çıkarma ihtimali (+1'den, közsüz / her adımda közlü): +5 %56 / %100, +6 %34 / %70, +7 %10 / %28, +8 %0,5 / %4,2, +9 %0,01 / %0,21.
-- Ekranda basmadan önce şans ve "tutmazsa eşya yok olur" uyarısı açıkça yazmalıdır.
 - **Sis havasında** (dünyanın hava durumu; savaş durumu değildir) şans, kendisinin %5'i kadar artar; artış en çok 3 puandır.
 - Ücret = yuvarla(40 x (kademe + 1) x (şimdiki artı + 1)² x derece payı (1 / 2 / 6)). Ork halkında (Kragmir) %10 indirim vardır. Her satırın ücreti `sonrakiArti.ucretAkce` alanındadır.
 - Taş türü eşyanın **derecesine** göredir: Standart Kaba, Nadir İnce, Eşsiz Usta bileği taşı ister. Taş yalnız parçalamadan, ganimetten, ödülden ve tüccardan gelir; **tozdan taş yapımı kaldırıldı**, oyunda toz diye bir malzeme yoktur.
@@ -162,6 +161,8 @@ En çok artı: silah, kalkan ve zırhta **+9**, takıda **+3**. Silah, kalkan ve
 **Parçalama** eşyanın kendi derecesindeki bileği taşından verir. Beklenen adet = yuvarla((2 + kademe) x derece payı (1 / 4 / 40) x (1 + eklenen artı x 0,5)) ÷ (Standart 10, Nadir 30, Eşsiz 90). Tam kısmı kesin gelir, küsuratı bir taş daha gelme şansıdır. Yanında satış fiyatının %20'si kadar akçe gelir (en az 1). Her satırın sonucu `parcalama` alanındadır.
 
 ## 3.10 Düşme
+**Nereden ne gelir, hangi görev ne verir:** `12_ESYA_KAYNAKLARI_VE_GOREVLER.md`. Bu bölüm yalnız yaratık ganimetinin oranlarıdır.
+
 | | Olağan | Azılı | Yüzbaşı | Bey |
 |---|---|---|---|---|
 | Eşya | %3 | %25 | %100 | %100 |
@@ -270,7 +271,7 @@ Kullanıcı bunları düşük seviyelerde kullanmak için istedi. 42 eşsiz tak�
 - Örnek: `u:roc` Cesaret Yüzüğü'nün benzerleri `j:roc:0` Kırık, `j:roc:1` Eski, `j:roc:2` Onarılmış Cesaret Yüzüğü.
 - **Her değer, asıl takının aynı artıdaki değerinin yüzdesidir**, buçuk yukarı yuvarlanır. Yüzdeli değerler ve direnç puanları da tam sayıya yuvarlanır; sıfıra düşen değer yazılmaz. Asıl takıyı değiştirirsen benzerlerini de yeniden hesapla.
 - Eşsiz değildirler: Standart ve Nadir dereceleri vardır (Nadir'de 2 yan stat). Yan statlar küçültülmez, kademeye göre gelir.
-- Kuşanma seviyesi 1, en çok +3. Kendi resimleri yoktur; asıl takının resmini kullanırlar.
+- Kuşanma seviyesi 1, en çok +3.
 - **Yalnız ana görev ödülü olarak gelirler (3.16).** Yaratıklardan düşmezler, satılmazlar, çarkta ve rakiplerde yokturlar. `dusmeSeviyesi` boş, `benzer.dusuyor` false'tur. Nereden ve ne şansla düşeceklerini kullanıcı söyleyecek (`07_ACIK_SORULAR.md`); kendin karar verme.
 - Veri dosyasında `benzer: {asil, kuvvetYuzde, dusuyor}` alanıyla ayrılırlar.
 
@@ -288,7 +289,7 @@ Kullanıcı düşük ve orta seviyedeki boşluklar için istedi. Sekiz sıradan 
 | `w:dagger:5:1` | Sürgün Hançeri | 35 | 44 · 46 · 50 · 52 · 55 · 59 · 63 · 69 |
 | `w:staff:4:2` | Rün Asası | 35 | 50 · 54 · 56 · 59 · 63 · 65 · 68 · 73 |
 
-Kendi çizimleri yoktur; aynı türdeki bir silahın çizimini kullanırlar (`BenzerTaki.SilahAsli`). Tüccarda satılır, kendi kademesinde düşer ve yapay rakiplerde çıkar; o kademedeki öteki silahların düşme payı bu yüzden biraz azalır.
+Tüccarda satılır, kendi kademesinde düşer ve yapay rakiplerde çıkar; o kademedeki öteki silahların düşme payı bu yüzden biraz azalır.
 
 ## 3.16 Görev setleri (28 Aralık)
 Ana görevler her karaktere 15, 25 ve 45. seviye için birer tam takım verir. Kod: `Kurallar_GorevSeti.cs`.
@@ -317,10 +318,10 @@ Ana görevler her karaktere 15, 25 ve 45. seviye için birer tam takım verir. K
 | Görev | Koşul | Takım | Verdiği |
 |---|---|---|---|
 | `m02` Donan | Çanta’dan bir eşya kuşan; eşya gücü artırır. | 15 | Yüzük |
-| `m03` Yetenek Puanı | Karakter ekranında bir stat puanı dağıt; stat puanı 2. seviyeden itibaren gelir. 10. seviyede açılan yetenek ağacına verilen puan da sayılır. | 15 | Çizme |
+| `m03` Yetenek Puanı | Bir nitelik puanı dağıt; nitelik puanı 2. seviyeden itibaren gelir. 10. seviyede açılan yetenek ağacına verilen puan da sayılır. | 15 | Çizme |
 | `m04` İlk Kapı | Vahran Ovası’nın 5. aşamasındaki kapı kaptanını yen. | 15 | Kemer |
 | `m05` Örs’ün Sesi | Örs’te bir geliştirme denemesi yap; başarı gerekmez. | 15 | Eldiven |
-| `m06` Hurda Ayıkla | Çanta’da ya da Parçala ekranında 5 eşya parçala ya da sat; akçe ve bazen Bileği Taşı kazan. | 15 | Küpe |
+| `m06` Hurda Ayıkla | 5 eşya parçala ya da sat; akçe ve bazen Bileği Taşı kazan. | 15 | Küpe |
 | `m07` Cevher Topla | Maden’de biriken cevheri topla. | 15 | Miğfer |
 | `m09` Yol Görmüş | Seviyeni 10’a çıkar. | 15 | Kolye |
 | `m10` Sözünü Tut | Günlük görevlerden birinin ödülünü al. | 15 | Omuzluk |

@@ -1,0 +1,4081 @@
+{
+ "aciklama": "Savaş kiplerinin bitiş ödülleri. Yaratık başına akçe ve deneyim ayrıca gelir. \"esya\" ödülü oyuncunun seviyesindeki ganimet havuzundan Nadir bir eşyadır.",
+ "bolgeAsamasi": {
+  "ilkGecisAkce": "50 x bölüm seviyesi x (zorluk + 1); zorluk: Olağan 0, Çetin 1, Yaman 2",
+  "ilkGecisYakut": {
+   "Olağan": {
+    "kapi": 5,
+    "bey": 20
+   },
+   "Çetin": {
+    "gate": 10,
+    "boss": 30
+   },
+   "Yaman": {
+    "gate": 15,
+    "boss": 50
+   }
+  },
+  "ilkGecisTas": {
+   "kapi": {
+    "tur": "tas",
+    "ad": "Kaba Bileği Taşı",
+    "adet": 1
+   },
+   "bey": {
+    "tur": "tas",
+    "ad": "İnce Bileği Taşı",
+    "adet": 1
+   },
+   "not": "yalnız Olağan turda"
+  }
+ },
+ "yeraltiOcagi": {
+  "acilma": 30,
+  "enerji": 8,
+  "katlar": [
+   {
+    "kat": 1,
+    "odul": [
+     {
+      "tur": "tas",
+      "ad": "İnce Bileği Taşı",
+      "adet": 1
+     },
+     {
+      "tur": "esya",
+      "ad": "Ganimet havuzundan eşya",
+      "derece": "Nadir",
+      "adet": 1
+     }
+    ]
+   },
+   {
+    "kat": 2,
+    "odul": [
+     {
+      "tur": "tas",
+      "ad": "İnce Bileği Taşı",
+      "adet": 1
+     },
+     {
+      "tur": "esya",
+      "ad": "Ganimet havuzundan eşya",
+      "derece": "Nadir",
+      "adet": 1
+     }
+    ]
+   },
+   {
+    "kat": 3,
+    "odul": [
+     {
+      "tur": "tas",
+      "ad": "İnce Bileği Taşı",
+      "adet": 1
+     },
+     {
+      "tur": "esya",
+      "ad": "Ganimet havuzundan eşya",
+      "derece": "Nadir",
+      "adet": 1
+     }
+    ]
+   },
+   {
+    "kat": 4,
+    "odul": [
+     {
+      "tur": "tas",
+      "ad": "İnce Bileği Taşı",
+      "adet": 1
+     },
+     {
+      "tur": "esya",
+      "ad": "Ganimet havuzundan eşya",
+      "derece": "Nadir",
+      "adet": 1
+     }
+    ]
+   },
+   {
+    "kat": 5,
+    "odul": [
+     {
+      "tur": "tas",
+      "ad": "İnce Bileği Taşı",
+      "adet": 1
+     },
+     {
+      "tur": "esya",
+      "ad": "Ganimet havuzundan eşya",
+      "derece": "Nadir",
+      "adet": 1
+     },
+     {
+      "tur": "tas",
+      "ad": "Usta Bileği Taşı",
+      "adet": 1
+     },
+     {
+      "tur": "yakut",
+      "ad": "Yakut",
+      "adet": 5
+     }
+    ]
+   },
+   {
+    "kat": 6,
+    "odul": [
+     {
+      "tur": "tas",
+      "ad": "İnce Bileği Taşı",
+      "adet": 1
+     },
+     {
+      "tur": "esya",
+      "ad": "Ganimet havuzundan eşya",
+      "derece": "Nadir",
+      "adet": 1
+     }
+    ]
+   },
+   {
+    "kat": 7,
+    "odul": [
+     {
+      "tur": "tas",
+      "ad": "İnce Bileği Taşı",
+      "adet": 1
+     },
+     {
+      "tur": "esya",
+      "ad": "Ganimet havuzundan eşya",
+      "derece": "Nadir",
+      "adet": 1
+     }
+    ]
+   },
+   {
+    "kat": 8,
+    "odul": [
+     {
+      "tur": "tas",
+      "ad": "İnce Bileği Taşı",
+      "adet": 1
+     },
+     {
+      "tur": "esya",
+      "ad": "Ganimet havuzundan eşya",
+      "derece": "Nadir",
+      "adet": 1
+     }
+    ]
+   },
+   {
+    "kat": 9,
+    "odul": [
+     {
+      "tur": "tas",
+      "ad": "İnce Bileği Taşı",
+      "adet": 1
+     },
+     {
+      "tur": "esya",
+      "ad": "Ganimet havuzundan eşya",
+      "derece": "Nadir",
+      "adet": 1
+     }
+    ]
+   },
+   {
+    "kat": 10,
+    "odul": [
+     {
+      "tur": "tas",
+      "ad": "İnce Bileği Taşı",
+      "adet": 1
+     },
+     {
+      "tur": "esya",
+      "ad": "Ganimet havuzundan eşya",
+      "derece": "Nadir",
+      "adet": 1
+     },
+     {
+      "tur": "tas",
+      "ad": "Usta Bileği Taşı",
+      "adet": 1
+     },
+     {
+      "tur": "yakut",
+      "ad": "Yakut",
+      "adet": 5
+     }
+    ]
+   },
+   {
+    "kat": 11,
+    "odul": [
+     {
+      "tur": "tas",
+      "ad": "İnce Bileği Taşı",
+      "adet": 1
+     },
+     {
+      "tur": "esya",
+      "ad": "Ganimet havuzundan eşya",
+      "derece": "Nadir",
+      "adet": 1
+     }
+    ]
+   },
+   {
+    "kat": 12,
+    "odul": [
+     {
+      "tur": "tas",
+      "ad": "İnce Bileği Taşı",
+      "adet": 1
+     },
+     {
+      "tur": "esya",
+      "ad": "Ganimet havuzundan eşya",
+      "derece": "Nadir",
+      "adet": 1
+     }
+    ]
+   },
+   {
+    "kat": 13,
+    "odul": [
+     {
+      "tur": "tas",
+      "ad": "İnce Bileği Taşı",
+      "adet": 1
+     },
+     {
+      "tur": "esya",
+      "ad": "Ganimet havuzundan eşya",
+      "derece": "Nadir",
+      "adet": 1
+     }
+    ]
+   },
+   {
+    "kat": 14,
+    "odul": [
+     {
+      "tur": "tas",
+      "ad": "İnce Bileği Taşı",
+      "adet": 1
+     },
+     {
+      "tur": "esya",
+      "ad": "Ganimet havuzundan eşya",
+      "derece": "Nadir",
+      "adet": 1
+     }
+    ]
+   },
+   {
+    "kat": 15,
+    "odul": [
+     {
+      "tur": "tas",
+      "ad": "İnce Bileği Taşı",
+      "adet": 1
+     },
+     {
+      "tur": "esya",
+      "ad": "Ganimet havuzundan eşya",
+      "derece": "Nadir",
+      "adet": 1
+     },
+     {
+      "tur": "tas",
+      "ad": "Usta Bileği Taşı",
+      "adet": 1
+     },
+     {
+      "tur": "yakut",
+      "ad": "Yakut",
+      "adet": 5
+     }
+    ]
+   },
+   {
+    "kat": 16,
+    "odul": [
+     {
+      "tur": "tas",
+      "ad": "İnce Bileği Taşı",
+      "adet": 1
+     },
+     {
+      "tur": "esya",
+      "ad": "Ganimet havuzundan eşya",
+      "derece": "Nadir",
+      "adet": 1
+     }
+    ]
+   },
+   {
+    "kat": 17,
+    "odul": [
+     {
+      "tur": "tas",
+      "ad": "İnce Bileği Taşı",
+      "adet": 1
+     },
+     {
+      "tur": "esya",
+      "ad": "Ganimet havuzundan eşya",
+      "derece": "Nadir",
+      "adet": 1
+     }
+    ]
+   },
+   {
+    "kat": 18,
+    "odul": [
+     {
+      "tur": "tas",
+      "ad": "İnce Bileği Taşı",
+      "adet": 1
+     },
+     {
+      "tur": "esya",
+      "ad": "Ganimet havuzundan eşya",
+      "derece": "Nadir",
+      "adet": 1
+     }
+    ]
+   },
+   {
+    "kat": 19,
+    "odul": [
+     {
+      "tur": "tas",
+      "ad": "İnce Bileği Taşı",
+      "adet": 1
+     },
+     {
+      "tur": "esya",
+      "ad": "Ganimet havuzundan eşya",
+      "derece": "Nadir",
+      "adet": 1
+     }
+    ]
+   },
+   {
+    "kat": 20,
+    "odul": [
+     {
+      "tur": "tas",
+      "ad": "İnce Bileği Taşı",
+      "adet": 1
+     },
+     {
+      "tur": "esya",
+      "ad": "Ganimet havuzundan eşya",
+      "derece": "Nadir",
+      "adet": 1
+     },
+     {
+      "tur": "tas",
+      "ad": "Usta Bileği Taşı",
+      "adet": 1
+     },
+     {
+      "tur": "yakut",
+      "ad": "Yakut",
+      "adet": 5
+     }
+    ]
+   },
+   {
+    "kat": 21,
+    "odul": [
+     {
+      "tur": "tas",
+      "ad": "İnce Bileği Taşı",
+      "adet": 1
+     },
+     {
+      "tur": "esya",
+      "ad": "Ganimet havuzundan eşya",
+      "derece": "Nadir",
+      "adet": 1
+     }
+    ]
+   },
+   {
+    "kat": 22,
+    "odul": [
+     {
+      "tur": "tas",
+      "ad": "İnce Bileği Taşı",
+      "adet": 1
+     },
+     {
+      "tur": "esya",
+      "ad": "Ganimet havuzundan eşya",
+      "derece": "Nadir",
+      "adet": 1
+     }
+    ]
+   },
+   {
+    "kat": 23,
+    "odul": [
+     {
+      "tur": "tas",
+      "ad": "İnce Bileği Taşı",
+      "adet": 1
+     },
+     {
+      "tur": "esya",
+      "ad": "Ganimet havuzundan eşya",
+      "derece": "Nadir",
+      "adet": 1
+     }
+    ]
+   },
+   {
+    "kat": 24,
+    "odul": [
+     {
+      "tur": "tas",
+      "ad": "İnce Bileği Taşı",
+      "adet": 1
+     },
+     {
+      "tur": "esya",
+      "ad": "Ganimet havuzundan eşya",
+      "derece": "Nadir",
+      "adet": 1
+     }
+    ]
+   },
+   {
+    "kat": 25,
+    "odul": [
+     {
+      "tur": "tas",
+      "ad": "İnce Bileği Taşı",
+      "adet": 1
+     },
+     {
+      "tur": "esya",
+      "ad": "Ganimet havuzundan eşya",
+      "derece": "Nadir",
+      "adet": 1
+     },
+     {
+      "tur": "tas",
+      "ad": "Usta Bileği Taşı",
+      "adet": 1
+     },
+     {
+      "tur": "yakut",
+      "ad": "Yakut",
+      "adet": 5
+     }
+    ]
+   },
+   {
+    "kat": 26,
+    "odul": [
+     {
+      "tur": "tas",
+      "ad": "İnce Bileği Taşı",
+      "adet": 1
+     },
+     {
+      "tur": "esya",
+      "ad": "Ganimet havuzundan eşya",
+      "derece": "Nadir",
+      "adet": 1
+     }
+    ]
+   },
+   {
+    "kat": 27,
+    "odul": [
+     {
+      "tur": "tas",
+      "ad": "İnce Bileği Taşı",
+      "adet": 1
+     },
+     {
+      "tur": "esya",
+      "ad": "Ganimet havuzundan eşya",
+      "derece": "Nadir",
+      "adet": 1
+     }
+    ]
+   },
+   {
+    "kat": 28,
+    "odul": [
+     {
+      "tur": "tas",
+      "ad": "İnce Bileği Taşı",
+      "adet": 1
+     },
+     {
+      "tur": "esya",
+      "ad": "Ganimet havuzundan eşya",
+      "derece": "Nadir",
+      "adet": 1
+     }
+    ]
+   },
+   {
+    "kat": 29,
+    "odul": [
+     {
+      "tur": "tas",
+      "ad": "İnce Bileği Taşı",
+      "adet": 1
+     },
+     {
+      "tur": "esya",
+      "ad": "Ganimet havuzundan eşya",
+      "derece": "Nadir",
+      "adet": 1
+     }
+    ]
+   },
+   {
+    "kat": 30,
+    "odul": [
+     {
+      "tur": "tas",
+      "ad": "İnce Bileği Taşı",
+      "adet": 1
+     },
+     {
+      "tur": "esya",
+      "ad": "Ganimet havuzundan eşya",
+      "derece": "Nadir",
+      "adet": 1
+     },
+     {
+      "tur": "tas",
+      "ad": "Usta Bileği Taşı",
+      "adet": 1
+     },
+     {
+      "tur": "yakut",
+      "ad": "Yakut",
+      "adet": 5
+     }
+    ]
+   },
+   {
+    "kat": 31,
+    "odul": [
+     {
+      "tur": "tas",
+      "ad": "İnce Bileği Taşı",
+      "adet": 1
+     },
+     {
+      "tur": "esya",
+      "ad": "Ganimet havuzundan eşya",
+      "derece": "Nadir",
+      "adet": 1
+     }
+    ]
+   },
+   {
+    "kat": 32,
+    "odul": [
+     {
+      "tur": "tas",
+      "ad": "İnce Bileği Taşı",
+      "adet": 1
+     },
+     {
+      "tur": "esya",
+      "ad": "Ganimet havuzundan eşya",
+      "derece": "Nadir",
+      "adet": 1
+     }
+    ]
+   },
+   {
+    "kat": 33,
+    "odul": [
+     {
+      "tur": "tas",
+      "ad": "İnce Bileği Taşı",
+      "adet": 1
+     },
+     {
+      "tur": "esya",
+      "ad": "Ganimet havuzundan eşya",
+      "derece": "Nadir",
+      "adet": 1
+     }
+    ]
+   },
+   {
+    "kat": 34,
+    "odul": [
+     {
+      "tur": "tas",
+      "ad": "İnce Bileği Taşı",
+      "adet": 1
+     },
+     {
+      "tur": "esya",
+      "ad": "Ganimet havuzundan eşya",
+      "derece": "Nadir",
+      "adet": 1
+     }
+    ]
+   },
+   {
+    "kat": 35,
+    "odul": [
+     {
+      "tur": "tas",
+      "ad": "İnce Bileği Taşı",
+      "adet": 1
+     },
+     {
+      "tur": "esya",
+      "ad": "Ganimet havuzundan eşya",
+      "derece": "Nadir",
+      "adet": 1
+     },
+     {
+      "tur": "tas",
+      "ad": "Usta Bileği Taşı",
+      "adet": 1
+     },
+     {
+      "tur": "yakut",
+      "ad": "Yakut",
+      "adet": 5
+     }
+    ]
+   },
+   {
+    "kat": 36,
+    "odul": [
+     {
+      "tur": "tas",
+      "ad": "İnce Bileği Taşı",
+      "adet": 1
+     },
+     {
+      "tur": "esya",
+      "ad": "Ganimet havuzundan eşya",
+      "derece": "Nadir",
+      "adet": 1
+     }
+    ]
+   },
+   {
+    "kat": 37,
+    "odul": [
+     {
+      "tur": "tas",
+      "ad": "İnce Bileği Taşı",
+      "adet": 1
+     },
+     {
+      "tur": "esya",
+      "ad": "Ganimet havuzundan eşya",
+      "derece": "Nadir",
+      "adet": 1
+     }
+    ]
+   },
+   {
+    "kat": 38,
+    "odul": [
+     {
+      "tur": "tas",
+      "ad": "İnce Bileği Taşı",
+      "adet": 1
+     },
+     {
+      "tur": "esya",
+      "ad": "Ganimet havuzundan eşya",
+      "derece": "Nadir",
+      "adet": 1
+     }
+    ]
+   },
+   {
+    "kat": 39,
+    "odul": [
+     {
+      "tur": "tas",
+      "ad": "İnce Bileği Taşı",
+      "adet": 1
+     },
+     {
+      "tur": "esya",
+      "ad": "Ganimet havuzundan eşya",
+      "derece": "Nadir",
+      "adet": 1
+     }
+    ]
+   },
+   {
+    "kat": 40,
+    "odul": [
+     {
+      "tur": "tas",
+      "ad": "İnce Bileği Taşı",
+      "adet": 1
+     },
+     {
+      "tur": "esya",
+      "ad": "Ganimet havuzundan eşya",
+      "derece": "Nadir",
+      "adet": 1
+     },
+     {
+      "tur": "tas",
+      "ad": "Usta Bileği Taşı",
+      "adet": 1
+     },
+     {
+      "tur": "yakut",
+      "ad": "Yakut",
+      "adet": 5
+     }
+    ]
+   },
+   {
+    "kat": 41,
+    "odul": [
+     {
+      "tur": "tas",
+      "ad": "İnce Bileği Taşı",
+      "adet": 1
+     },
+     {
+      "tur": "esya",
+      "ad": "Ganimet havuzundan eşya",
+      "derece": "Nadir",
+      "adet": 1
+     }
+    ]
+   },
+   {
+    "kat": 42,
+    "odul": [
+     {
+      "tur": "tas",
+      "ad": "İnce Bileği Taşı",
+      "adet": 1
+     },
+     {
+      "tur": "esya",
+      "ad": "Ganimet havuzundan eşya",
+      "derece": "Nadir",
+      "adet": 1
+     }
+    ]
+   },
+   {
+    "kat": 43,
+    "odul": [
+     {
+      "tur": "tas",
+      "ad": "İnce Bileği Taşı",
+      "adet": 1
+     },
+     {
+      "tur": "esya",
+      "ad": "Ganimet havuzundan eşya",
+      "derece": "Nadir",
+      "adet": 1
+     }
+    ]
+   },
+   {
+    "kat": 44,
+    "odul": [
+     {
+      "tur": "tas",
+      "ad": "İnce Bileği Taşı",
+      "adet": 1
+     },
+     {
+      "tur": "esya",
+      "ad": "Ganimet havuzundan eşya",
+      "derece": "Nadir",
+      "adet": 1
+     }
+    ]
+   },
+   {
+    "kat": 45,
+    "odul": [
+     {
+      "tur": "tas",
+      "ad": "İnce Bileği Taşı",
+      "adet": 1
+     },
+     {
+      "tur": "esya",
+      "ad": "Ganimet havuzundan eşya",
+      "derece": "Nadir",
+      "adet": 1
+     },
+     {
+      "tur": "tas",
+      "ad": "Usta Bileği Taşı",
+      "adet": 1
+     },
+     {
+      "tur": "yakut",
+      "ad": "Yakut",
+      "adet": 5
+     }
+    ]
+   },
+   {
+    "kat": 46,
+    "odul": [
+     {
+      "tur": "tas",
+      "ad": "İnce Bileği Taşı",
+      "adet": 1
+     },
+     {
+      "tur": "esya",
+      "ad": "Ganimet havuzundan eşya",
+      "derece": "Nadir",
+      "adet": 1
+     }
+    ]
+   },
+   {
+    "kat": 47,
+    "odul": [
+     {
+      "tur": "tas",
+      "ad": "İnce Bileği Taşı",
+      "adet": 1
+     },
+     {
+      "tur": "esya",
+      "ad": "Ganimet havuzundan eşya",
+      "derece": "Nadir",
+      "adet": 1
+     }
+    ]
+   },
+   {
+    "kat": 48,
+    "odul": [
+     {
+      "tur": "tas",
+      "ad": "İnce Bileği Taşı",
+      "adet": 1
+     },
+     {
+      "tur": "esya",
+      "ad": "Ganimet havuzundan eşya",
+      "derece": "Nadir",
+      "adet": 1
+     }
+    ]
+   },
+   {
+    "kat": 49,
+    "odul": [
+     {
+      "tur": "tas",
+      "ad": "İnce Bileği Taşı",
+      "adet": 1
+     },
+     {
+      "tur": "esya",
+      "ad": "Ganimet havuzundan eşya",
+      "derece": "Nadir",
+      "adet": 1
+     }
+    ]
+   },
+   {
+    "kat": 50,
+    "odul": [
+     {
+      "tur": "tas",
+      "ad": "İnce Bileği Taşı",
+      "adet": 1
+     },
+     {
+      "tur": "esya",
+      "ad": "Ganimet havuzundan eşya",
+      "derece": "Nadir",
+      "adet": 1
+     },
+     {
+      "tur": "tas",
+      "ad": "Usta Bileği Taşı",
+      "adet": 1
+     },
+     {
+      "tur": "yakut",
+      "ad": "Yakut",
+      "adet": 5
+     }
+    ]
+   },
+   {
+    "kat": 51,
+    "odul": [
+     {
+      "tur": "tas",
+      "ad": "İnce Bileği Taşı",
+      "adet": 1
+     },
+     {
+      "tur": "esya",
+      "ad": "Ganimet havuzundan eşya",
+      "derece": "Nadir",
+      "adet": 1
+     },
+     {
+      "tur": "tas",
+      "ad": "Usta Bileği Taşı",
+      "adet": 1
+     },
+     {
+      "tur": "parca",
+      "ad": "Kor Parçası",
+      "adet": 3
+     }
+    ]
+   },
+   {
+    "kat": 52,
+    "odul": [
+     {
+      "tur": "tas",
+      "ad": "İnce Bileği Taşı",
+      "adet": 1
+     },
+     {
+      "tur": "esya",
+      "ad": "Ganimet havuzundan eşya",
+      "derece": "Nadir",
+      "adet": 1
+     },
+     {
+      "tur": "tas",
+      "ad": "Usta Bileği Taşı",
+      "adet": 1
+     },
+     {
+      "tur": "parca",
+      "ad": "Ayaz Parçası",
+      "adet": 3
+     }
+    ]
+   },
+   {
+    "kat": 53,
+    "odul": [
+     {
+      "tur": "tas",
+      "ad": "İnce Bileği Taşı",
+      "adet": 1
+     },
+     {
+      "tur": "esya",
+      "ad": "Ganimet havuzundan eşya",
+      "derece": "Nadir",
+      "adet": 1
+     },
+     {
+      "tur": "tas",
+      "ad": "Usta Bileği Taşı",
+      "adet": 1
+     },
+     {
+      "tur": "parca",
+      "ad": "Şimşek Parçası",
+      "adet": 3
+     }
+    ]
+   },
+   {
+    "kat": 54,
+    "odul": [
+     {
+      "tur": "tas",
+      "ad": "İnce Bileği Taşı",
+      "adet": 1
+     },
+     {
+      "tur": "esya",
+      "ad": "Ganimet havuzundan eşya",
+      "derece": "Nadir",
+      "adet": 1
+     },
+     {
+      "tur": "tas",
+      "ad": "Usta Bileği Taşı",
+      "adet": 1
+     },
+     {
+      "tur": "parca",
+      "ad": "Kor Parçası",
+      "adet": 3
+     }
+    ]
+   },
+   {
+    "kat": 55,
+    "odul": [
+     {
+      "tur": "tas",
+      "ad": "İnce Bileği Taşı",
+      "adet": 1
+     },
+     {
+      "tur": "esya",
+      "ad": "Ganimet havuzundan eşya",
+      "derece": "Nadir",
+      "adet": 1
+     },
+     {
+      "tur": "tas",
+      "ad": "Usta Bileği Taşı",
+      "adet": 2
+     },
+     {
+      "tur": "yakut",
+      "ad": "Yakut",
+      "adet": 5
+     },
+     {
+      "tur": "parca",
+      "ad": "Ayaz Parçası",
+      "adet": 3
+     }
+    ]
+   },
+   {
+    "kat": 56,
+    "odul": [
+     {
+      "tur": "tas",
+      "ad": "İnce Bileği Taşı",
+      "adet": 1
+     },
+     {
+      "tur": "esya",
+      "ad": "Ganimet havuzundan eşya",
+      "derece": "Nadir",
+      "adet": 1
+     },
+     {
+      "tur": "tas",
+      "ad": "Usta Bileği Taşı",
+      "adet": 1
+     },
+     {
+      "tur": "parca",
+      "ad": "Şimşek Parçası",
+      "adet": 3
+     }
+    ]
+   },
+   {
+    "kat": 57,
+    "odul": [
+     {
+      "tur": "tas",
+      "ad": "İnce Bileği Taşı",
+      "adet": 1
+     },
+     {
+      "tur": "esya",
+      "ad": "Ganimet havuzundan eşya",
+      "derece": "Nadir",
+      "adet": 1
+     },
+     {
+      "tur": "tas",
+      "ad": "Usta Bileği Taşı",
+      "adet": 1
+     },
+     {
+      "tur": "parca",
+      "ad": "Kor Parçası",
+      "adet": 3
+     }
+    ]
+   },
+   {
+    "kat": 58,
+    "odul": [
+     {
+      "tur": "tas",
+      "ad": "İnce Bileği Taşı",
+      "adet": 1
+     },
+     {
+      "tur": "esya",
+      "ad": "Ganimet havuzundan eşya",
+      "derece": "Nadir",
+      "adet": 1
+     },
+     {
+      "tur": "tas",
+      "ad": "Usta Bileği Taşı",
+      "adet": 1
+     },
+     {
+      "tur": "parca",
+      "ad": "Ayaz Parçası",
+      "adet": 3
+     }
+    ]
+   },
+   {
+    "kat": 59,
+    "odul": [
+     {
+      "tur": "tas",
+      "ad": "İnce Bileği Taşı",
+      "adet": 1
+     },
+     {
+      "tur": "esya",
+      "ad": "Ganimet havuzundan eşya",
+      "derece": "Nadir",
+      "adet": 1
+     },
+     {
+      "tur": "tas",
+      "ad": "Usta Bileği Taşı",
+      "adet": 1
+     },
+     {
+      "tur": "parca",
+      "ad": "Şimşek Parçası",
+      "adet": 3
+     }
+    ]
+   },
+   {
+    "kat": 60,
+    "odul": [
+     {
+      "tur": "tas",
+      "ad": "İnce Bileği Taşı",
+      "adet": 1
+     },
+     {
+      "tur": "esya",
+      "ad": "Ganimet havuzundan eşya",
+      "derece": "Nadir",
+      "adet": 1
+     },
+     {
+      "tur": "tas",
+      "ad": "Usta Bileği Taşı",
+      "adet": 2
+     },
+     {
+      "tur": "yakut",
+      "ad": "Yakut",
+      "adet": 35
+     },
+     {
+      "tur": "parca",
+      "ad": "Kor Parçası",
+      "adet": 3
+     }
+    ]
+   }
+  ]
+ },
+ "kulKulesi": {
+  "acilma": 65,
+  "enerji": 8,
+  "not": "120. kata kadar yazıldı; kural sonrasında da aynıdır.",
+  "akce": "2400 + 180 x kat",
+  "katlar": [
+   {
+    "kat": 1,
+    "odul": [
+     {
+      "tur": "akce",
+      "ad": "Akçe",
+      "adet": 2580
+     },
+     {
+      "tur": "tas",
+      "ad": "Kaba Bileği Taşı",
+      "adet": 2
+     }
+    ]
+   },
+   {
+    "kat": 2,
+    "odul": [
+     {
+      "tur": "akce",
+      "ad": "Akçe",
+      "adet": 2760
+     },
+     {
+      "tur": "tas",
+      "ad": "Kaba Bileği Taşı",
+      "adet": 2
+     }
+    ]
+   },
+   {
+    "kat": 3,
+    "odul": [
+     {
+      "tur": "akce",
+      "ad": "Akçe",
+      "adet": 2940
+     },
+     {
+      "tur": "tas",
+      "ad": "Kaba Bileği Taşı",
+      "adet": 2
+     }
+    ]
+   },
+   {
+    "kat": 4,
+    "odul": [
+     {
+      "tur": "akce",
+      "ad": "Akçe",
+      "adet": 3120
+     },
+     {
+      "tur": "tas",
+      "ad": "Kaba Bileği Taşı",
+      "adet": 2
+     }
+    ]
+   },
+   {
+    "kat": 5,
+    "odul": [
+     {
+      "tur": "akce",
+      "ad": "Akçe",
+      "adet": 3300
+     },
+     {
+      "tur": "tas",
+      "ad": "Kaba Bileği Taşı",
+      "adet": 2
+     }
+    ]
+   },
+   {
+    "kat": 6,
+    "odul": [
+     {
+      "tur": "akce",
+      "ad": "Akçe",
+      "adet": 3480
+     },
+     {
+      "tur": "tas",
+      "ad": "Kaba Bileği Taşı",
+      "adet": 2
+     }
+    ]
+   },
+   {
+    "kat": 7,
+    "odul": [
+     {
+      "tur": "akce",
+      "ad": "Akçe",
+      "adet": 3660
+     },
+     {
+      "tur": "tas",
+      "ad": "Kaba Bileği Taşı",
+      "adet": 2
+     }
+    ]
+   },
+   {
+    "kat": 8,
+    "odul": [
+     {
+      "tur": "akce",
+      "ad": "Akçe",
+      "adet": 3840
+     },
+     {
+      "tur": "tas",
+      "ad": "Kaba Bileği Taşı",
+      "adet": 2
+     }
+    ]
+   },
+   {
+    "kat": 9,
+    "odul": [
+     {
+      "tur": "akce",
+      "ad": "Akçe",
+      "adet": 4020
+     },
+     {
+      "tur": "tas",
+      "ad": "Kaba Bileği Taşı",
+      "adet": 2
+     }
+    ]
+   },
+   {
+    "kat": 10,
+    "odul": [
+     {
+      "tur": "akce",
+      "ad": "Akçe",
+      "adet": 4200
+     },
+     {
+      "tur": "tas",
+      "ad": "Kaba Bileği Taşı",
+      "adet": 3
+     },
+     {
+      "tur": "yakut",
+      "ad": "Yakut",
+      "adet": 15
+     },
+     {
+      "tur": "esya",
+      "ad": "Ganimet havuzundan eşya",
+      "derece": "Nadir",
+      "adet": 1
+     }
+    ]
+   },
+   {
+    "kat": 11,
+    "odul": [
+     {
+      "tur": "akce",
+      "ad": "Akçe",
+      "adet": 4380
+     },
+     {
+      "tur": "tas",
+      "ad": "Kaba Bileği Taşı",
+      "adet": 3
+     }
+    ]
+   },
+   {
+    "kat": 12,
+    "odul": [
+     {
+      "tur": "akce",
+      "ad": "Akçe",
+      "adet": 4560
+     },
+     {
+      "tur": "tas",
+      "ad": "Kaba Bileği Taşı",
+      "adet": 3
+     }
+    ]
+   },
+   {
+    "kat": 13,
+    "odul": [
+     {
+      "tur": "akce",
+      "ad": "Akçe",
+      "adet": 4740
+     },
+     {
+      "tur": "tas",
+      "ad": "Kaba Bileği Taşı",
+      "adet": 3
+     }
+    ]
+   },
+   {
+    "kat": 14,
+    "odul": [
+     {
+      "tur": "akce",
+      "ad": "Akçe",
+      "adet": 4920
+     },
+     {
+      "tur": "tas",
+      "ad": "Kaba Bileği Taşı",
+      "adet": 3
+     }
+    ]
+   },
+   {
+    "kat": 15,
+    "odul": [
+     {
+      "tur": "akce",
+      "ad": "Akçe",
+      "adet": 5100
+     },
+     {
+      "tur": "tas",
+      "ad": "Kaba Bileği Taşı",
+      "adet": 3
+     }
+    ]
+   },
+   {
+    "kat": 16,
+    "odul": [
+     {
+      "tur": "akce",
+      "ad": "Akçe",
+      "adet": 5280
+     },
+     {
+      "tur": "tas",
+      "ad": "Kaba Bileği Taşı",
+      "adet": 3
+     }
+    ]
+   },
+   {
+    "kat": 17,
+    "odul": [
+     {
+      "tur": "akce",
+      "ad": "Akçe",
+      "adet": 5460
+     },
+     {
+      "tur": "tas",
+      "ad": "Kaba Bileği Taşı",
+      "adet": 3
+     }
+    ]
+   },
+   {
+    "kat": 18,
+    "odul": [
+     {
+      "tur": "akce",
+      "ad": "Akçe",
+      "adet": 5640
+     },
+     {
+      "tur": "tas",
+      "ad": "Kaba Bileği Taşı",
+      "adet": 3
+     }
+    ]
+   },
+   {
+    "kat": 19,
+    "odul": [
+     {
+      "tur": "akce",
+      "ad": "Akçe",
+      "adet": 5820
+     },
+     {
+      "tur": "tas",
+      "ad": "Kaba Bileği Taşı",
+      "adet": 3
+     }
+    ]
+   },
+   {
+    "kat": 20,
+    "odul": [
+     {
+      "tur": "akce",
+      "ad": "Akçe",
+      "adet": 6000
+     },
+     {
+      "tur": "tas",
+      "ad": "Kaba Bileği Taşı",
+      "adet": 4
+     },
+     {
+      "tur": "yakut",
+      "ad": "Yakut",
+      "adet": 15
+     },
+     {
+      "tur": "esya",
+      "ad": "Ganimet havuzundan eşya",
+      "derece": "Nadir",
+      "adet": 1
+     }
+    ]
+   },
+   {
+    "kat": 21,
+    "odul": [
+     {
+      "tur": "akce",
+      "ad": "Akçe",
+      "adet": 6180
+     },
+     {
+      "tur": "tas",
+      "ad": "Kaba Bileği Taşı",
+      "adet": 4
+     }
+    ]
+   },
+   {
+    "kat": 22,
+    "odul": [
+     {
+      "tur": "akce",
+      "ad": "Akçe",
+      "adet": 6360
+     },
+     {
+      "tur": "tas",
+      "ad": "Kaba Bileği Taşı",
+      "adet": 4
+     }
+    ]
+   },
+   {
+    "kat": 23,
+    "odul": [
+     {
+      "tur": "akce",
+      "ad": "Akçe",
+      "adet": 6540
+     },
+     {
+      "tur": "tas",
+      "ad": "Kaba Bileği Taşı",
+      "adet": 4
+     }
+    ]
+   },
+   {
+    "kat": 24,
+    "odul": [
+     {
+      "tur": "akce",
+      "ad": "Akçe",
+      "adet": 6720
+     },
+     {
+      "tur": "tas",
+      "ad": "Kaba Bileği Taşı",
+      "adet": 4
+     }
+    ]
+   },
+   {
+    "kat": 25,
+    "odul": [
+     {
+      "tur": "akce",
+      "ad": "Akçe",
+      "adet": 6900
+     },
+     {
+      "tur": "tas",
+      "ad": "Kaba Bileği Taşı",
+      "adet": 4
+     }
+    ]
+   },
+   {
+    "kat": 26,
+    "odul": [
+     {
+      "tur": "akce",
+      "ad": "Akçe",
+      "adet": 7080
+     },
+     {
+      "tur": "tas",
+      "ad": "Kaba Bileği Taşı",
+      "adet": 4
+     }
+    ]
+   },
+   {
+    "kat": 27,
+    "odul": [
+     {
+      "tur": "akce",
+      "ad": "Akçe",
+      "adet": 7260
+     },
+     {
+      "tur": "tas",
+      "ad": "Kaba Bileği Taşı",
+      "adet": 4
+     }
+    ]
+   },
+   {
+    "kat": 28,
+    "odul": [
+     {
+      "tur": "akce",
+      "ad": "Akçe",
+      "adet": 7440
+     },
+     {
+      "tur": "tas",
+      "ad": "Kaba Bileği Taşı",
+      "adet": 4
+     }
+    ]
+   },
+   {
+    "kat": 29,
+    "odul": [
+     {
+      "tur": "akce",
+      "ad": "Akçe",
+      "adet": 7620
+     },
+     {
+      "tur": "tas",
+      "ad": "Kaba Bileği Taşı",
+      "adet": 4
+     }
+    ]
+   },
+   {
+    "kat": 30,
+    "odul": [
+     {
+      "tur": "akce",
+      "ad": "Akçe",
+      "adet": 7800
+     },
+     {
+      "tur": "tas",
+      "ad": "Kaba Bileği Taşı",
+      "adet": 5
+     },
+     {
+      "tur": "yakut",
+      "ad": "Yakut",
+      "adet": 15
+     },
+     {
+      "tur": "esya",
+      "ad": "Ganimet havuzundan eşya",
+      "derece": "Nadir",
+      "adet": 1
+     }
+    ]
+   },
+   {
+    "kat": 31,
+    "odul": [
+     {
+      "tur": "akce",
+      "ad": "Akçe",
+      "adet": 7980
+     },
+     {
+      "tur": "tas",
+      "ad": "Kaba Bileği Taşı",
+      "adet": 5
+     }
+    ]
+   },
+   {
+    "kat": 32,
+    "odul": [
+     {
+      "tur": "akce",
+      "ad": "Akçe",
+      "adet": 8160
+     },
+     {
+      "tur": "tas",
+      "ad": "Kaba Bileği Taşı",
+      "adet": 5
+     }
+    ]
+   },
+   {
+    "kat": 33,
+    "odul": [
+     {
+      "tur": "akce",
+      "ad": "Akçe",
+      "adet": 8340
+     },
+     {
+      "tur": "tas",
+      "ad": "Kaba Bileği Taşı",
+      "adet": 5
+     }
+    ]
+   },
+   {
+    "kat": 34,
+    "odul": [
+     {
+      "tur": "akce",
+      "ad": "Akçe",
+      "adet": 8520
+     },
+     {
+      "tur": "tas",
+      "ad": "Kaba Bileği Taşı",
+      "adet": 5
+     }
+    ]
+   },
+   {
+    "kat": 35,
+    "odul": [
+     {
+      "tur": "akce",
+      "ad": "Akçe",
+      "adet": 8700
+     },
+     {
+      "tur": "tas",
+      "ad": "Kaba Bileği Taşı",
+      "adet": 5
+     }
+    ]
+   },
+   {
+    "kat": 36,
+    "odul": [
+     {
+      "tur": "akce",
+      "ad": "Akçe",
+      "adet": 8880
+     },
+     {
+      "tur": "tas",
+      "ad": "Kaba Bileği Taşı",
+      "adet": 5
+     }
+    ]
+   },
+   {
+    "kat": 37,
+    "odul": [
+     {
+      "tur": "akce",
+      "ad": "Akçe",
+      "adet": 9060
+     },
+     {
+      "tur": "tas",
+      "ad": "Kaba Bileği Taşı",
+      "adet": 5
+     }
+    ]
+   },
+   {
+    "kat": 38,
+    "odul": [
+     {
+      "tur": "akce",
+      "ad": "Akçe",
+      "adet": 9240
+     },
+     {
+      "tur": "tas",
+      "ad": "Kaba Bileği Taşı",
+      "adet": 5
+     }
+    ]
+   },
+   {
+    "kat": 39,
+    "odul": [
+     {
+      "tur": "akce",
+      "ad": "Akçe",
+      "adet": 9420
+     },
+     {
+      "tur": "tas",
+      "ad": "Kaba Bileği Taşı",
+      "adet": 5
+     }
+    ]
+   },
+   {
+    "kat": 40,
+    "odul": [
+     {
+      "tur": "akce",
+      "ad": "Akçe",
+      "adet": 9600
+     },
+     {
+      "tur": "tas",
+      "ad": "Kaba Bileği Taşı",
+      "adet": 6
+     },
+     {
+      "tur": "yakut",
+      "ad": "Yakut",
+      "adet": 15
+     },
+     {
+      "tur": "esya",
+      "ad": "Ganimet havuzundan eşya",
+      "derece": "Nadir",
+      "adet": 1
+     }
+    ]
+   },
+   {
+    "kat": 41,
+    "odul": [
+     {
+      "tur": "akce",
+      "ad": "Akçe",
+      "adet": 9780
+     },
+     {
+      "tur": "tas",
+      "ad": "Kaba Bileği Taşı",
+      "adet": 6
+     }
+    ]
+   },
+   {
+    "kat": 42,
+    "odul": [
+     {
+      "tur": "akce",
+      "ad": "Akçe",
+      "adet": 9960
+     },
+     {
+      "tur": "tas",
+      "ad": "Kaba Bileği Taşı",
+      "adet": 6
+     }
+    ]
+   },
+   {
+    "kat": 43,
+    "odul": [
+     {
+      "tur": "akce",
+      "ad": "Akçe",
+      "adet": 10140
+     },
+     {
+      "tur": "tas",
+      "ad": "Kaba Bileği Taşı",
+      "adet": 6
+     }
+    ]
+   },
+   {
+    "kat": 44,
+    "odul": [
+     {
+      "tur": "akce",
+      "ad": "Akçe",
+      "adet": 10320
+     },
+     {
+      "tur": "tas",
+      "ad": "Kaba Bileği Taşı",
+      "adet": 6
+     }
+    ]
+   },
+   {
+    "kat": 45,
+    "odul": [
+     {
+      "tur": "akce",
+      "ad": "Akçe",
+      "adet": 10500
+     },
+     {
+      "tur": "tas",
+      "ad": "Kaba Bileği Taşı",
+      "adet": 6
+     }
+    ]
+   },
+   {
+    "kat": 46,
+    "odul": [
+     {
+      "tur": "akce",
+      "ad": "Akçe",
+      "adet": 10680
+     },
+     {
+      "tur": "tas",
+      "ad": "Kaba Bileği Taşı",
+      "adet": 6
+     }
+    ]
+   },
+   {
+    "kat": 47,
+    "odul": [
+     {
+      "tur": "akce",
+      "ad": "Akçe",
+      "adet": 10860
+     },
+     {
+      "tur": "tas",
+      "ad": "Kaba Bileği Taşı",
+      "adet": 6
+     }
+    ]
+   },
+   {
+    "kat": 48,
+    "odul": [
+     {
+      "tur": "akce",
+      "ad": "Akçe",
+      "adet": 11040
+     },
+     {
+      "tur": "tas",
+      "ad": "Kaba Bileği Taşı",
+      "adet": 6
+     }
+    ]
+   },
+   {
+    "kat": 49,
+    "odul": [
+     {
+      "tur": "akce",
+      "ad": "Akçe",
+      "adet": 11220
+     },
+     {
+      "tur": "tas",
+      "ad": "Kaba Bileği Taşı",
+      "adet": 6
+     }
+    ]
+   },
+   {
+    "kat": 50,
+    "odul": [
+     {
+      "tur": "akce",
+      "ad": "Akçe",
+      "adet": 11400
+     },
+     {
+      "tur": "tas",
+      "ad": "İnce Bileği Taşı",
+      "adet": 1
+     },
+     {
+      "tur": "tas",
+      "ad": "Kaba Bileği Taşı",
+      "adet": 3
+     },
+     {
+      "tur": "yakut",
+      "ad": "Yakut",
+      "adet": 15
+     },
+     {
+      "tur": "esya",
+      "ad": "Ganimet havuzundan eşya",
+      "derece": "Nadir",
+      "adet": 1
+     }
+    ]
+   },
+   {
+    "kat": 51,
+    "odul": [
+     {
+      "tur": "akce",
+      "ad": "Akçe",
+      "adet": 11580
+     },
+     {
+      "tur": "tas",
+      "ad": "İnce Bileği Taşı",
+      "adet": 1
+     },
+     {
+      "tur": "tas",
+      "ad": "Kaba Bileği Taşı",
+      "adet": 3
+     }
+    ]
+   },
+   {
+    "kat": 52,
+    "odul": [
+     {
+      "tur": "akce",
+      "ad": "Akçe",
+      "adet": 11760
+     },
+     {
+      "tur": "tas",
+      "ad": "İnce Bileği Taşı",
+      "adet": 1
+     },
+     {
+      "tur": "tas",
+      "ad": "Kaba Bileği Taşı",
+      "adet": 3
+     }
+    ]
+   },
+   {
+    "kat": 53,
+    "odul": [
+     {
+      "tur": "akce",
+      "ad": "Akçe",
+      "adet": 11940
+     },
+     {
+      "tur": "tas",
+      "ad": "İnce Bileği Taşı",
+      "adet": 1
+     },
+     {
+      "tur": "tas",
+      "ad": "Kaba Bileği Taşı",
+      "adet": 3
+     }
+    ]
+   },
+   {
+    "kat": 54,
+    "odul": [
+     {
+      "tur": "akce",
+      "ad": "Akçe",
+      "adet": 12120
+     },
+     {
+      "tur": "tas",
+      "ad": "İnce Bileği Taşı",
+      "adet": 1
+     },
+     {
+      "tur": "tas",
+      "ad": "Kaba Bileği Taşı",
+      "adet": 3
+     }
+    ]
+   },
+   {
+    "kat": 55,
+    "odul": [
+     {
+      "tur": "akce",
+      "ad": "Akçe",
+      "adet": 12300
+     },
+     {
+      "tur": "tas",
+      "ad": "İnce Bileği Taşı",
+      "adet": 1
+     },
+     {
+      "tur": "tas",
+      "ad": "Kaba Bileği Taşı",
+      "adet": 3
+     }
+    ]
+   },
+   {
+    "kat": 56,
+    "odul": [
+     {
+      "tur": "akce",
+      "ad": "Akçe",
+      "adet": 12480
+     },
+     {
+      "tur": "tas",
+      "ad": "İnce Bileği Taşı",
+      "adet": 1
+     },
+     {
+      "tur": "tas",
+      "ad": "Kaba Bileği Taşı",
+      "adet": 3
+     }
+    ]
+   },
+   {
+    "kat": 57,
+    "odul": [
+     {
+      "tur": "akce",
+      "ad": "Akçe",
+      "adet": 12660
+     },
+     {
+      "tur": "tas",
+      "ad": "İnce Bileği Taşı",
+      "adet": 1
+     },
+     {
+      "tur": "tas",
+      "ad": "Kaba Bileği Taşı",
+      "adet": 3
+     }
+    ]
+   },
+   {
+    "kat": 58,
+    "odul": [
+     {
+      "tur": "akce",
+      "ad": "Akçe",
+      "adet": 12840
+     },
+     {
+      "tur": "tas",
+      "ad": "İnce Bileği Taşı",
+      "adet": 1
+     },
+     {
+      "tur": "tas",
+      "ad": "Kaba Bileği Taşı",
+      "adet": 3
+     }
+    ]
+   },
+   {
+    "kat": 59,
+    "odul": [
+     {
+      "tur": "akce",
+      "ad": "Akçe",
+      "adet": 13020
+     },
+     {
+      "tur": "tas",
+      "ad": "İnce Bileği Taşı",
+      "adet": 1
+     },
+     {
+      "tur": "tas",
+      "ad": "Kaba Bileği Taşı",
+      "adet": 3
+     }
+    ]
+   },
+   {
+    "kat": 60,
+    "odul": [
+     {
+      "tur": "akce",
+      "ad": "Akçe",
+      "adet": 13200
+     },
+     {
+      "tur": "tas",
+      "ad": "İnce Bileği Taşı",
+      "adet": 2
+     },
+     {
+      "tur": "yakut",
+      "ad": "Yakut",
+      "adet": 15
+     },
+     {
+      "tur": "esya",
+      "ad": "Ganimet havuzundan eşya",
+      "derece": "Nadir",
+      "adet": 1
+     }
+    ]
+   },
+   {
+    "kat": 61,
+    "odul": [
+     {
+      "tur": "akce",
+      "ad": "Akçe",
+      "adet": 13380
+     },
+     {
+      "tur": "tas",
+      "ad": "İnce Bileği Taşı",
+      "adet": 2
+     }
+    ]
+   },
+   {
+    "kat": 62,
+    "odul": [
+     {
+      "tur": "akce",
+      "ad": "Akçe",
+      "adet": 13560
+     },
+     {
+      "tur": "tas",
+      "ad": "İnce Bileği Taşı",
+      "adet": 2
+     }
+    ]
+   },
+   {
+    "kat": 63,
+    "odul": [
+     {
+      "tur": "akce",
+      "ad": "Akçe",
+      "adet": 13740
+     },
+     {
+      "tur": "tas",
+      "ad": "İnce Bileği Taşı",
+      "adet": 2
+     }
+    ]
+   },
+   {
+    "kat": 64,
+    "odul": [
+     {
+      "tur": "akce",
+      "ad": "Akçe",
+      "adet": 13920
+     },
+     {
+      "tur": "tas",
+      "ad": "İnce Bileği Taşı",
+      "adet": 2
+     }
+    ]
+   },
+   {
+    "kat": 65,
+    "odul": [
+     {
+      "tur": "akce",
+      "ad": "Akçe",
+      "adet": 14100
+     },
+     {
+      "tur": "tas",
+      "ad": "İnce Bileği Taşı",
+      "adet": 2
+     }
+    ]
+   },
+   {
+    "kat": 66,
+    "odul": [
+     {
+      "tur": "akce",
+      "ad": "Akçe",
+      "adet": 14280
+     },
+     {
+      "tur": "tas",
+      "ad": "İnce Bileği Taşı",
+      "adet": 2
+     }
+    ]
+   },
+   {
+    "kat": 67,
+    "odul": [
+     {
+      "tur": "akce",
+      "ad": "Akçe",
+      "adet": 14460
+     },
+     {
+      "tur": "tas",
+      "ad": "İnce Bileği Taşı",
+      "adet": 2
+     }
+    ]
+   },
+   {
+    "kat": 68,
+    "odul": [
+     {
+      "tur": "akce",
+      "ad": "Akçe",
+      "adet": 14640
+     },
+     {
+      "tur": "tas",
+      "ad": "İnce Bileği Taşı",
+      "adet": 2
+     }
+    ]
+   },
+   {
+    "kat": 69,
+    "odul": [
+     {
+      "tur": "akce",
+      "ad": "Akçe",
+      "adet": 14820
+     },
+     {
+      "tur": "tas",
+      "ad": "İnce Bileği Taşı",
+      "adet": 2
+     }
+    ]
+   },
+   {
+    "kat": 70,
+    "odul": [
+     {
+      "tur": "akce",
+      "ad": "Akçe",
+      "adet": 15000
+     },
+     {
+      "tur": "tas",
+      "ad": "İnce Bileği Taşı",
+      "adet": 2
+     },
+     {
+      "tur": "tas",
+      "ad": "Kaba Bileği Taşı",
+      "adet": 1
+     },
+     {
+      "tur": "yakut",
+      "ad": "Yakut",
+      "adet": 15
+     },
+     {
+      "tur": "esya",
+      "ad": "Ganimet havuzundan eşya",
+      "derece": "Nadir",
+      "adet": 1
+     }
+    ]
+   },
+   {
+    "kat": 71,
+    "odul": [
+     {
+      "tur": "akce",
+      "ad": "Akçe",
+      "adet": 15180
+     },
+     {
+      "tur": "tas",
+      "ad": "İnce Bileği Taşı",
+      "adet": 2
+     },
+     {
+      "tur": "tas",
+      "ad": "Kaba Bileği Taşı",
+      "adet": 1
+     }
+    ]
+   },
+   {
+    "kat": 72,
+    "odul": [
+     {
+      "tur": "akce",
+      "ad": "Akçe",
+      "adet": 15360
+     },
+     {
+      "tur": "tas",
+      "ad": "İnce Bileği Taşı",
+      "adet": 2
+     },
+     {
+      "tur": "tas",
+      "ad": "Kaba Bileği Taşı",
+      "adet": 1
+     }
+    ]
+   },
+   {
+    "kat": 73,
+    "odul": [
+     {
+      "tur": "akce",
+      "ad": "Akçe",
+      "adet": 15540
+     },
+     {
+      "tur": "tas",
+      "ad": "İnce Bileği Taşı",
+      "adet": 2
+     },
+     {
+      "tur": "tas",
+      "ad": "Kaba Bileği Taşı",
+      "adet": 1
+     }
+    ]
+   },
+   {
+    "kat": 74,
+    "odul": [
+     {
+      "tur": "akce",
+      "ad": "Akçe",
+      "adet": 15720
+     },
+     {
+      "tur": "tas",
+      "ad": "İnce Bileği Taşı",
+      "adet": 2
+     },
+     {
+      "tur": "tas",
+      "ad": "Kaba Bileği Taşı",
+      "adet": 1
+     }
+    ]
+   },
+   {
+    "kat": 75,
+    "odul": [
+     {
+      "tur": "akce",
+      "ad": "Akçe",
+      "adet": 15900
+     },
+     {
+      "tur": "tas",
+      "ad": "İnce Bileği Taşı",
+      "adet": 2
+     },
+     {
+      "tur": "tas",
+      "ad": "Kaba Bileği Taşı",
+      "adet": 1
+     }
+    ]
+   },
+   {
+    "kat": 76,
+    "odul": [
+     {
+      "tur": "akce",
+      "ad": "Akçe",
+      "adet": 16080
+     },
+     {
+      "tur": "tas",
+      "ad": "İnce Bileği Taşı",
+      "adet": 2
+     },
+     {
+      "tur": "tas",
+      "ad": "Kaba Bileği Taşı",
+      "adet": 1
+     }
+    ]
+   },
+   {
+    "kat": 77,
+    "odul": [
+     {
+      "tur": "akce",
+      "ad": "Akçe",
+      "adet": 16260
+     },
+     {
+      "tur": "tas",
+      "ad": "İnce Bileği Taşı",
+      "adet": 2
+     },
+     {
+      "tur": "tas",
+      "ad": "Kaba Bileği Taşı",
+      "adet": 1
+     }
+    ]
+   },
+   {
+    "kat": 78,
+    "odul": [
+     {
+      "tur": "akce",
+      "ad": "Akçe",
+      "adet": 16440
+     },
+     {
+      "tur": "tas",
+      "ad": "İnce Bileği Taşı",
+      "adet": 2
+     },
+     {
+      "tur": "tas",
+      "ad": "Kaba Bileği Taşı",
+      "adet": 1
+     }
+    ]
+   },
+   {
+    "kat": 79,
+    "odul": [
+     {
+      "tur": "akce",
+      "ad": "Akçe",
+      "adet": 16620
+     },
+     {
+      "tur": "tas",
+      "ad": "İnce Bileği Taşı",
+      "adet": 2
+     },
+     {
+      "tur": "tas",
+      "ad": "Kaba Bileği Taşı",
+      "adet": 1
+     }
+    ]
+   },
+   {
+    "kat": 80,
+    "odul": [
+     {
+      "tur": "akce",
+      "ad": "Akçe",
+      "adet": 16800
+     },
+     {
+      "tur": "tas",
+      "ad": "İnce Bileği Taşı",
+      "adet": 2
+     },
+     {
+      "tur": "tas",
+      "ad": "Kaba Bileği Taşı",
+      "adet": 2
+     },
+     {
+      "tur": "yakut",
+      "ad": "Yakut",
+      "adet": 15
+     },
+     {
+      "tur": "esya",
+      "ad": "Ganimet havuzundan eşya",
+      "derece": "Nadir",
+      "adet": 1
+     }
+    ]
+   },
+   {
+    "kat": 81,
+    "odul": [
+     {
+      "tur": "akce",
+      "ad": "Akçe",
+      "adet": 16980
+     },
+     {
+      "tur": "tas",
+      "ad": "İnce Bileği Taşı",
+      "adet": 2
+     },
+     {
+      "tur": "tas",
+      "ad": "Kaba Bileği Taşı",
+      "adet": 2
+     }
+    ]
+   },
+   {
+    "kat": 82,
+    "odul": [
+     {
+      "tur": "akce",
+      "ad": "Akçe",
+      "adet": 17160
+     },
+     {
+      "tur": "tas",
+      "ad": "İnce Bileği Taşı",
+      "adet": 2
+     },
+     {
+      "tur": "tas",
+      "ad": "Kaba Bileği Taşı",
+      "adet": 2
+     }
+    ]
+   },
+   {
+    "kat": 83,
+    "odul": [
+     {
+      "tur": "akce",
+      "ad": "Akçe",
+      "adet": 17340
+     },
+     {
+      "tur": "tas",
+      "ad": "İnce Bileği Taşı",
+      "adet": 2
+     },
+     {
+      "tur": "tas",
+      "ad": "Kaba Bileği Taşı",
+      "adet": 2
+     }
+    ]
+   },
+   {
+    "kat": 84,
+    "odul": [
+     {
+      "tur": "akce",
+      "ad": "Akçe",
+      "adet": 17520
+     },
+     {
+      "tur": "tas",
+      "ad": "İnce Bileği Taşı",
+      "adet": 2
+     },
+     {
+      "tur": "tas",
+      "ad": "Kaba Bileği Taşı",
+      "adet": 2
+     }
+    ]
+   },
+   {
+    "kat": 85,
+    "odul": [
+     {
+      "tur": "akce",
+      "ad": "Akçe",
+      "adet": 17700
+     },
+     {
+      "tur": "tas",
+      "ad": "İnce Bileği Taşı",
+      "adet": 2
+     },
+     {
+      "tur": "tas",
+      "ad": "Kaba Bileği Taşı",
+      "adet": 2
+     }
+    ]
+   },
+   {
+    "kat": 86,
+    "odul": [
+     {
+      "tur": "akce",
+      "ad": "Akçe",
+      "adet": 17880
+     },
+     {
+      "tur": "tas",
+      "ad": "İnce Bileği Taşı",
+      "adet": 2
+     },
+     {
+      "tur": "tas",
+      "ad": "Kaba Bileği Taşı",
+      "adet": 2
+     }
+    ]
+   },
+   {
+    "kat": 87,
+    "odul": [
+     {
+      "tur": "akce",
+      "ad": "Akçe",
+      "adet": 18060
+     },
+     {
+      "tur": "tas",
+      "ad": "İnce Bileği Taşı",
+      "adet": 2
+     },
+     {
+      "tur": "tas",
+      "ad": "Kaba Bileği Taşı",
+      "adet": 2
+     }
+    ]
+   },
+   {
+    "kat": 88,
+    "odul": [
+     {
+      "tur": "akce",
+      "ad": "Akçe",
+      "adet": 18240
+     },
+     {
+      "tur": "tas",
+      "ad": "İnce Bileği Taşı",
+      "adet": 2
+     },
+     {
+      "tur": "tas",
+      "ad": "Kaba Bileği Taşı",
+      "adet": 2
+     }
+    ]
+   },
+   {
+    "kat": 89,
+    "odul": [
+     {
+      "tur": "akce",
+      "ad": "Akçe",
+      "adet": 18420
+     },
+     {
+      "tur": "tas",
+      "ad": "İnce Bileği Taşı",
+      "adet": 2
+     },
+     {
+      "tur": "tas",
+      "ad": "Kaba Bileği Taşı",
+      "adet": 2
+     }
+    ]
+   },
+   {
+    "kat": 90,
+    "odul": [
+     {
+      "tur": "akce",
+      "ad": "Akçe",
+      "adet": 18600
+     },
+     {
+      "tur": "tas",
+      "ad": "İnce Bileği Taşı",
+      "adet": 2
+     },
+     {
+      "tur": "tas",
+      "ad": "Kaba Bileği Taşı",
+      "adet": 3
+     },
+     {
+      "tur": "yakut",
+      "ad": "Yakut",
+      "adet": 15
+     },
+     {
+      "tur": "esya",
+      "ad": "Ganimet havuzundan eşya",
+      "derece": "Nadir",
+      "adet": 1
+     }
+    ]
+   },
+   {
+    "kat": 91,
+    "odul": [
+     {
+      "tur": "akce",
+      "ad": "Akçe",
+      "adet": 18780
+     },
+     {
+      "tur": "tas",
+      "ad": "İnce Bileği Taşı",
+      "adet": 2
+     },
+     {
+      "tur": "tas",
+      "ad": "Kaba Bileği Taşı",
+      "adet": 3
+     }
+    ]
+   },
+   {
+    "kat": 92,
+    "odul": [
+     {
+      "tur": "akce",
+      "ad": "Akçe",
+      "adet": 18960
+     },
+     {
+      "tur": "tas",
+      "ad": "İnce Bileği Taşı",
+      "adet": 2
+     },
+     {
+      "tur": "tas",
+      "ad": "Kaba Bileği Taşı",
+      "adet": 3
+     }
+    ]
+   },
+   {
+    "kat": 93,
+    "odul": [
+     {
+      "tur": "akce",
+      "ad": "Akçe",
+      "adet": 19140
+     },
+     {
+      "tur": "tas",
+      "ad": "İnce Bileği Taşı",
+      "adet": 2
+     },
+     {
+      "tur": "tas",
+      "ad": "Kaba Bileği Taşı",
+      "adet": 3
+     }
+    ]
+   },
+   {
+    "kat": 94,
+    "odul": [
+     {
+      "tur": "akce",
+      "ad": "Akçe",
+      "adet": 19320
+     },
+     {
+      "tur": "tas",
+      "ad": "İnce Bileği Taşı",
+      "adet": 2
+     },
+     {
+      "tur": "tas",
+      "ad": "Kaba Bileği Taşı",
+      "adet": 3
+     }
+    ]
+   },
+   {
+    "kat": 95,
+    "odul": [
+     {
+      "tur": "akce",
+      "ad": "Akçe",
+      "adet": 19500
+     },
+     {
+      "tur": "tas",
+      "ad": "İnce Bileği Taşı",
+      "adet": 2
+     },
+     {
+      "tur": "tas",
+      "ad": "Kaba Bileği Taşı",
+      "adet": 3
+     }
+    ]
+   },
+   {
+    "kat": 96,
+    "odul": [
+     {
+      "tur": "akce",
+      "ad": "Akçe",
+      "adet": 19680
+     },
+     {
+      "tur": "tas",
+      "ad": "İnce Bileği Taşı",
+      "adet": 2
+     },
+     {
+      "tur": "tas",
+      "ad": "Kaba Bileği Taşı",
+      "adet": 3
+     }
+    ]
+   },
+   {
+    "kat": 97,
+    "odul": [
+     {
+      "tur": "akce",
+      "ad": "Akçe",
+      "adet": 19860
+     },
+     {
+      "tur": "tas",
+      "ad": "İnce Bileği Taşı",
+      "adet": 2
+     },
+     {
+      "tur": "tas",
+      "ad": "Kaba Bileği Taşı",
+      "adet": 3
+     }
+    ]
+   },
+   {
+    "kat": 98,
+    "odul": [
+     {
+      "tur": "akce",
+      "ad": "Akçe",
+      "adet": 20040
+     },
+     {
+      "tur": "tas",
+      "ad": "İnce Bileği Taşı",
+      "adet": 2
+     },
+     {
+      "tur": "tas",
+      "ad": "Kaba Bileği Taşı",
+      "adet": 3
+     }
+    ]
+   },
+   {
+    "kat": 99,
+    "odul": [
+     {
+      "tur": "akce",
+      "ad": "Akçe",
+      "adet": 20220
+     },
+     {
+      "tur": "tas",
+      "ad": "İnce Bileği Taşı",
+      "adet": 2
+     },
+     {
+      "tur": "tas",
+      "ad": "Kaba Bileği Taşı",
+      "adet": 3
+     }
+    ]
+   },
+   {
+    "kat": 100,
+    "odul": [
+     {
+      "tur": "akce",
+      "ad": "Akçe",
+      "adet": 20400
+     },
+     {
+      "tur": "tas",
+      "ad": "İnce Bileği Taşı",
+      "adet": 3
+     },
+     {
+      "tur": "yakut",
+      "ad": "Yakut",
+      "adet": 15
+     },
+     {
+      "tur": "esya",
+      "ad": "Ganimet havuzundan eşya",
+      "derece": "Nadir",
+      "adet": 1
+     }
+    ]
+   },
+   {
+    "kat": 101,
+    "odul": [
+     {
+      "tur": "akce",
+      "ad": "Akçe",
+      "adet": 20580
+     },
+     {
+      "tur": "tas",
+      "ad": "İnce Bileği Taşı",
+      "adet": 3
+     }
+    ]
+   },
+   {
+    "kat": 102,
+    "odul": [
+     {
+      "tur": "akce",
+      "ad": "Akçe",
+      "adet": 20760
+     },
+     {
+      "tur": "tas",
+      "ad": "İnce Bileği Taşı",
+      "adet": 3
+     }
+    ]
+   },
+   {
+    "kat": 103,
+    "odul": [
+     {
+      "tur": "akce",
+      "ad": "Akçe",
+      "adet": 20940
+     },
+     {
+      "tur": "tas",
+      "ad": "İnce Bileği Taşı",
+      "adet": 3
+     }
+    ]
+   },
+   {
+    "kat": 104,
+    "odul": [
+     {
+      "tur": "akce",
+      "ad": "Akçe",
+      "adet": 21120
+     },
+     {
+      "tur": "tas",
+      "ad": "İnce Bileği Taşı",
+      "adet": 3
+     }
+    ]
+   },
+   {
+    "kat": 105,
+    "odul": [
+     {
+      "tur": "akce",
+      "ad": "Akçe",
+      "adet": 21300
+     },
+     {
+      "tur": "tas",
+      "ad": "İnce Bileği Taşı",
+      "adet": 3
+     }
+    ]
+   },
+   {
+    "kat": 106,
+    "odul": [
+     {
+      "tur": "akce",
+      "ad": "Akçe",
+      "adet": 21480
+     },
+     {
+      "tur": "tas",
+      "ad": "İnce Bileği Taşı",
+      "adet": 3
+     }
+    ]
+   },
+   {
+    "kat": 107,
+    "odul": [
+     {
+      "tur": "akce",
+      "ad": "Akçe",
+      "adet": 21660
+     },
+     {
+      "tur": "tas",
+      "ad": "İnce Bileği Taşı",
+      "adet": 3
+     }
+    ]
+   },
+   {
+    "kat": 108,
+    "odul": [
+     {
+      "tur": "akce",
+      "ad": "Akçe",
+      "adet": 21840
+     },
+     {
+      "tur": "tas",
+      "ad": "İnce Bileği Taşı",
+      "adet": 3
+     }
+    ]
+   },
+   {
+    "kat": 109,
+    "odul": [
+     {
+      "tur": "akce",
+      "ad": "Akçe",
+      "adet": 22020
+     },
+     {
+      "tur": "tas",
+      "ad": "İnce Bileği Taşı",
+      "adet": 3
+     }
+    ]
+   },
+   {
+    "kat": 110,
+    "odul": [
+     {
+      "tur": "akce",
+      "ad": "Akçe",
+      "adet": 22200
+     },
+     {
+      "tur": "tas",
+      "ad": "İnce Bileği Taşı",
+      "adet": 3
+     },
+     {
+      "tur": "tas",
+      "ad": "Kaba Bileği Taşı",
+      "adet": 1
+     },
+     {
+      "tur": "yakut",
+      "ad": "Yakut",
+      "adet": 15
+     },
+     {
+      "tur": "esya",
+      "ad": "Ganimet havuzundan eşya",
+      "derece": "Nadir",
+      "adet": 1
+     }
+    ]
+   },
+   {
+    "kat": 111,
+    "odul": [
+     {
+      "tur": "akce",
+      "ad": "Akçe",
+      "adet": 22380
+     },
+     {
+      "tur": "tas",
+      "ad": "İnce Bileği Taşı",
+      "adet": 3
+     },
+     {
+      "tur": "tas",
+      "ad": "Kaba Bileği Taşı",
+      "adet": 1
+     }
+    ]
+   },
+   {
+    "kat": 112,
+    "odul": [
+     {
+      "tur": "akce",
+      "ad": "Akçe",
+      "adet": 22560
+     },
+     {
+      "tur": "tas",
+      "ad": "İnce Bileği Taşı",
+      "adet": 3
+     },
+     {
+      "tur": "tas",
+      "ad": "Kaba Bileği Taşı",
+      "adet": 1
+     }
+    ]
+   },
+   {
+    "kat": 113,
+    "odul": [
+     {
+      "tur": "akce",
+      "ad": "Akçe",
+      "adet": 22740
+     },
+     {
+      "tur": "tas",
+      "ad": "İnce Bileği Taşı",
+      "adet": 3
+     },
+     {
+      "tur": "tas",
+      "ad": "Kaba Bileği Taşı",
+      "adet": 1
+     }
+    ]
+   },
+   {
+    "kat": 114,
+    "odul": [
+     {
+      "tur": "akce",
+      "ad": "Akçe",
+      "adet": 22920
+     },
+     {
+      "tur": "tas",
+      "ad": "İnce Bileği Taşı",
+      "adet": 3
+     },
+     {
+      "tur": "tas",
+      "ad": "Kaba Bileği Taşı",
+      "adet": 1
+     }
+    ]
+   },
+   {
+    "kat": 115,
+    "odul": [
+     {
+      "tur": "akce",
+      "ad": "Akçe",
+      "adet": 23100
+     },
+     {
+      "tur": "tas",
+      "ad": "İnce Bileği Taşı",
+      "adet": 3
+     },
+     {
+      "tur": "tas",
+      "ad": "Kaba Bileği Taşı",
+      "adet": 1
+     }
+    ]
+   },
+   {
+    "kat": 116,
+    "odul": [
+     {
+      "tur": "akce",
+      "ad": "Akçe",
+      "adet": 23280
+     },
+     {
+      "tur": "tas",
+      "ad": "İnce Bileği Taşı",
+      "adet": 3
+     },
+     {
+      "tur": "tas",
+      "ad": "Kaba Bileği Taşı",
+      "adet": 1
+     }
+    ]
+   },
+   {
+    "kat": 117,
+    "odul": [
+     {
+      "tur": "akce",
+      "ad": "Akçe",
+      "adet": 23460
+     },
+     {
+      "tur": "tas",
+      "ad": "İnce Bileği Taşı",
+      "adet": 3
+     },
+     {
+      "tur": "tas",
+      "ad": "Kaba Bileği Taşı",
+      "adet": 1
+     }
+    ]
+   },
+   {
+    "kat": 118,
+    "odul": [
+     {
+      "tur": "akce",
+      "ad": "Akçe",
+      "adet": 23640
+     },
+     {
+      "tur": "tas",
+      "ad": "İnce Bileği Taşı",
+      "adet": 3
+     },
+     {
+      "tur": "tas",
+      "ad": "Kaba Bileği Taşı",
+      "adet": 1
+     }
+    ]
+   },
+   {
+    "kat": 119,
+    "odul": [
+     {
+      "tur": "akce",
+      "ad": "Akçe",
+      "adet": 23820
+     },
+     {
+      "tur": "tas",
+      "ad": "İnce Bileği Taşı",
+      "adet": 3
+     },
+     {
+      "tur": "tas",
+      "ad": "Kaba Bileği Taşı",
+      "adet": 1
+     }
+    ]
+   },
+   {
+    "kat": 120,
+    "odul": [
+     {
+      "tur": "akce",
+      "ad": "Akçe",
+      "adet": 24000
+     },
+     {
+      "tur": "tas",
+      "ad": "İnce Bileği Taşı",
+      "adet": 3
+     },
+     {
+      "tur": "tas",
+      "ad": "Kaba Bileği Taşı",
+      "adet": 2
+     },
+     {
+      "tur": "yakut",
+      "ad": "Yakut",
+      "adet": 15
+     },
+     {
+      "tur": "esya",
+      "ad": "Ganimet havuzundan eşya",
+      "derece": "Nadir",
+      "adet": 1
+     }
+    ]
+   }
+  ]
+ },
+ "avciSeferi": {
+  "acilma": 25,
+  "gunluk": 2,
+  "adim": 10,
+  "tas": [
+   {
+    "adim": 1,
+    "odul": {
+     "tur": "tas",
+     "ad": "Kaba Bileği Taşı",
+     "adet": 1
+    }
+   },
+   {
+    "adim": 2,
+    "odul": {
+     "tur": "tas",
+     "ad": "Kaba Bileği Taşı",
+     "adet": 1
+    }
+   },
+   {
+    "adim": 3,
+    "odul": {
+     "tur": "tas",
+     "ad": "Kaba Bileği Taşı",
+     "adet": 1
+    }
+   },
+   {
+    "adim": 4,
+    "odul": {
+     "tur": "tas",
+     "ad": "Kaba Bileği Taşı",
+     "adet": 1
+    }
+   },
+   {
+    "adim": 5,
+    "odul": {
+     "tur": "tas",
+     "ad": "İnce Bileği Taşı",
+     "adet": 1
+    }
+   },
+   {
+    "adim": 6,
+    "odul": {
+     "tur": "tas",
+     "ad": "İnce Bileği Taşı",
+     "adet": 1
+    }
+   },
+   {
+    "adim": 7,
+    "odul": {
+     "tur": "tas",
+     "ad": "İnce Bileği Taşı",
+     "adet": 1
+    }
+   },
+   {
+    "adim": 8,
+    "odul": {
+     "tur": "tas",
+     "ad": "İnce Bileği Taşı",
+     "adet": 1
+    }
+   },
+   {
+    "adim": 9,
+    "odul": {
+     "tur": "tas",
+     "ad": "Usta Bileği Taşı",
+     "adet": 1
+    }
+   },
+   {
+    "adim": 10,
+    "odul": {
+     "tur": "tas",
+     "ad": "Usta Bileği Taşı",
+     "adet": 1
+    }
+   }
+  ]
+ },
+ "yarik": {
+  "acilma": 35,
+  "gunluk": 3,
+  "odul": "kazanınca 3, 4 ya da 5 element parçası (eşit şans), kaybedince geçilen dalga kadar; her parçanın türü rastgele: Kor Parçası, Ayaz Parçası, Şimşek Parçası"
+ },
+ "muhurluOda": {
+  "acilma": 30,
+  "bedel": "1 Mühür Taşı",
+  "odul": "kesilenlerin ganimeti (bey eşsizi 3 kat, bey nişanı yok) ve 1 İnce Bileği Taşı"
+ },
+ "tasYemini": {
+  "acilma": 30,
+  "haftada": 1,
+  "odul": "3000 + 120 x seviye akçe ve 4 Kaba Bileği Taşı"
+ },
+ "zindanEki": [
+  {
+   "ad": "Demir Deri",
+   "akceYuzde": 40,
+   "deneyimYuzde": 0,
+   "odul": null
+  },
+  {
+   "ad": "Kızgın Sürü",
+   "akceYuzde": 0,
+   "deneyimYuzde": 30,
+   "odul": null
+  },
+  {
+   "ad": "Tez Ayak",
+   "akceYuzde": 0,
+   "deneyimYuzde": 0,
+   "odul": {
+    "tur": "tas",
+    "ad": "Kaba Bileği Taşı",
+    "adet": 3
+   }
+  },
+  {
+   "ad": "Kor Kabuk",
+   "akceYuzde": 0,
+   "deneyimYuzde": 0,
+   "odul": {
+    "tur": "parca",
+    "ad": "Kor Parçası",
+    "adet": 2
+   }
+  },
+  {
+   "ad": "Ayaz Kabuk",
+   "akceYuzde": 0,
+   "deneyimYuzde": 0,
+   "odul": {
+    "tur": "parca",
+    "ad": "Ayaz Parçası",
+    "adet": 2
+   }
+  },
+  {
+   "ad": "Kalkan Duvarı",
+   "akceYuzde": 0,
+   "deneyimYuzde": 0,
+   "odul": {
+    "tur": "tas",
+    "ad": "İnce Bileği Taşı",
+    "adet": 1
+   }
+  }
+ ],
+ "meydan": {
+  "acilma": 12,
+  "gunlukHak": 10,
+  "sanKazanKaybet": [
+   30,
+   8
+  ],
+  "gununIlkZaferiYakut": 5
+ },
+ "canliMeydan": {
+  "acilma": 30,
+  "sanKazanKaybet": [
+   45,
+   12
+  ]
+ },
+ "meydanSezonu": {
+  "ligler": [
+   {
+    "lig": "Bronz",
+    "enAzPuan": 0,
+    "yakut": 30,
+    "elementParcasi": 2,
+    "ustaTas": 0
+   },
+   {
+    "lig": "Gümüş",
+    "enAzPuan": 1050,
+    "yakut": 80,
+    "elementParcasi": 4,
+    "ustaTas": 1
+   },
+   {
+    "lig": "Altın",
+    "enAzPuan": 1150,
+    "yakut": 150,
+    "elementParcasi": 8,
+    "ustaTas": 2
+   },
+   {
+    "lig": "Şampiyon",
+    "enAzPuan": 1300,
+    "yakut": 300,
+    "elementParcasi": 14,
+    "ustaTas": 4
+   }
+  ],
+  "siralama": [
+   {
+    "ilk": 1,
+    "yakut": 500,
+    "elementParcasi": 20
+   },
+   {
+    "ilk": 3,
+    "yakut": 300,
+    "elementParcasi": 14
+   },
+   {
+    "ilk": 10,
+    "yakut": 200,
+    "elementParcasi": 10
+   },
+   {
+    "ilk": 50,
+    "yakut": 100,
+    "elementParcasi": 6
+   },
+   {
+    "ilk": 100,
+    "yakut": 50,
+    "elementParcasi": 3
+   }
+  ]
+ },
+ "siralamaOdulleri": {
+  "gunluk": [
+   {
+    "ilk": 1,
+    "odul": [
+     {
+      "tur": "yakut",
+      "ad": "Yakut",
+      "adet": 20
+     },
+     {
+      "tur": "tas",
+      "ad": "İnce Bileği Taşı",
+      "adet": 2
+     }
+    ]
+   },
+   {
+    "ilk": 3,
+    "odul": [
+     {
+      "tur": "yakut",
+      "ad": "Yakut",
+      "adet": 10
+     },
+     {
+      "tur": "tas",
+      "ad": "İnce Bileği Taşı",
+      "adet": 1
+     }
+    ]
+   },
+   {
+    "ilk": 10,
+    "odul": [
+     {
+      "tur": "tas",
+      "ad": "Kaba Bileği Taşı",
+      "adet": 3
+     }
+    ]
+   }
+  ],
+  "haftalik": [
+   {
+    "ilk": 1,
+    "odul": [
+     {
+      "tur": "yakut",
+      "ad": "Yakut",
+      "adet": 60
+     },
+     {
+      "tur": "tas",
+      "ad": "İnce Bileği Taşı",
+      "adet": 6
+     }
+    ]
+   },
+   {
+    "ilk": 3,
+    "odul": [
+     {
+      "tur": "yakut",
+      "ad": "Yakut",
+      "adet": 30
+     },
+     {
+      "tur": "tas",
+      "ad": "İnce Bileği Taşı",
+      "adet": 3
+     }
+    ]
+   },
+   {
+    "ilk": 10,
+    "odul": [
+     {
+      "tur": "tas",
+      "ad": "Kaba Bileği Taşı",
+      "adet": 9
+     }
+    ]
+   }
+  ],
+  "aylik": [
+   {
+    "ilk": 1,
+    "odul": [
+     {
+      "tur": "yakut",
+      "ad": "Yakut",
+      "adet": 160
+     },
+     {
+      "tur": "tas",
+      "ad": "İnce Bileği Taşı",
+      "adet": 16
+     }
+    ]
+   },
+   {
+    "ilk": 3,
+    "odul": [
+     {
+      "tur": "yakut",
+      "ad": "Yakut",
+      "adet": 80
+     },
+     {
+      "tur": "tas",
+      "ad": "İnce Bileği Taşı",
+      "adet": 8
+     }
+    ]
+   },
+   {
+    "ilk": 10,
+    "odul": [
+     {
+      "tur": "tas",
+      "ad": "Kaba Bileği Taşı",
+      "adet": 24
+     }
+    ]
+   }
+  ]
+ },
+ "anitSavasi": {
+  "acilma": 20,
+  "gunluk": 5,
+  "kazanan": {
+   "akce": "60 x seviye",
+   "san": 40
+  },
+  "kaybeden": {
+   "akce": "20 x seviye",
+   "san": 10
+  }
+ },
+ "kristalNobeti": {
+  "sandiklar": [
+   {
+    "ad": "Altın Sandık",
+    "odul": [
+     {
+      "tur": "akce",
+      "ad": "Akçe",
+      "adet": 60000
+     },
+     {
+      "tur": "yakut",
+      "ad": "Yakut",
+      "adet": 40
+     },
+     {
+      "tur": "tas",
+      "ad": "Usta Bileği Taşı",
+      "adet": 2
+     },
+     {
+      "tur": "seal",
+      "ad": "Mühür Taşı",
+      "adet": 1
+     }
+    ]
+   },
+   {
+    "ad": "Mavi Sandık",
+    "odul": [
+     {
+      "tur": "akce",
+      "ad": "Akçe",
+      "adet": 30000
+     },
+     {
+      "tur": "yakut",
+      "ad": "Yakut",
+      "adet": 15
+     },
+     {
+      "tur": "tas",
+      "ad": "İnce Bileği Taşı",
+      "adet": 3
+     }
+    ]
+   }
+  ],
+  "haftada": 1
+ },
+ "dunyaBaskini": {
+  "gunluk": 3,
+  "esikYuzde": [
+   33,
+   66,
+   100
+  ],
+  "armaganlar": [
+   [
+    {
+     "tur": "akce",
+     "ad": "Akçe",
+     "adet": 2500
+    },
+    {
+     "tur": "tas",
+     "ad": "İnce Bileği Taşı",
+     "adet": 2
+    }
+   ],
+   [
+    {
+     "tur": "akce",
+     "ad": "Akçe",
+     "adet": 5000
+    },
+    {
+     "tur": "tas",
+     "ad": "İnce Bileği Taşı",
+     "adet": 3
+    },
+    {
+     "tur": "seal",
+     "ad": "Mühür Taşı",
+     "adet": 1
+    }
+   ],
+   [
+    {
+     "tur": "akce",
+     "ad": "Akçe",
+     "adet": 8000
+    },
+    {
+     "tur": "tas",
+     "ad": "Usta Bileği Taşı",
+     "adet": 1
+    },
+    {
+     "tur": "seal",
+     "ad": "Mühür Taşı",
+     "adet": 2
+    }
+   ]
+  ]
+ },
+ "klanVeEtkinlik": {
+  "akin": {
+   "san": "puan / 20 (aşağı yuvarlanır)",
+   "tas": {
+    "enAzPuan": 300,
+    "odul": {
+     "tur": "tas",
+     "ad": "İnce Bileği Taşı",
+     "adet": 1
+    }
+   },
+   "gunluk": 3
+  },
+  "sancak": {
+   "acilma": 40,
+   "san": "10 + 20 x alınan nokta"
+  },
+  "hisar": {
+   "acilma": 40,
+   "san": "15 x geçilen dalga"
+  },
+  "obaAviSavasi": {
+   "san": 20,
+   "gunluk": 1
+  },
+  "dunyaBaskiniSavasi": {
+   "san": 15
+  },
+  "gununUstunIrki": {
+   "kosul": "o gün Meydan’da en az bir kez dövüşen oyuncuya ertesi gün",
+   "kazananHalk": {
+    "yakut": 15,
+    "san": 60
+   },
+   "berabere": {
+    "yakut": 10,
+    "san": 40
+   },
+   "otekiHalk": {
+    "yakut": 5,
+    "san": 20
+   }
+  }
+ },
+ "zaferAniti": {
+  "kazananHalk": {
+   "akce": 1200,
+   "enerji": 25,
+   "bonus": "24 saat +%5 deneyim ve +%5 akçe"
+  },
+  "kaybedenHalk": {
+   "akce": 500,
+   "enerji": 15
+  }
+ },
+ "obaAvi": {
+  "sandiklar": [
+   [
+    {
+     "tur": "tas",
+     "ad": "Kaba Bileği Taşı",
+     "adet": 3
+    }
+   ],
+   [
+    {
+     "tur": "tas",
+     "ad": "İnce Bileği Taşı",
+     "adet": 2
+    }
+   ],
+   [
+    {
+     "tur": "tas",
+     "ad": "Usta Bileği Taşı",
+     "adet": 1
+    }
+   ],
+   [
+    {
+     "tur": "yakut",
+     "ad": "Yakut",
+     "adet": 20
+    },
+    {
+     "tur": "seal",
+     "ad": "Mühür Taşı",
+     "adet": 1
+    }
+   ]
+  ],
+  "siralama": [
+   {
+    "ilk": 1,
+    "enAzKisi": 5,
+    "obaNisani": 60,
+    "odul": [
+     {
+      "tur": "yakut",
+      "ad": "Yakut",
+      "adet": 15
+     },
+     {
+      "tur": "tas",
+      "ad": "İnce Bileği Taşı",
+      "adet": 2
+     }
+    ]
+   },
+   {
+    "ilk": 3,
+    "enAzKisi": 5,
+    "obaNisani": 40,
+    "odul": [
+     {
+      "tur": "yakut",
+      "ad": "Yakut",
+      "adet": 8
+     },
+     {
+      "tur": "tas",
+      "ad": "İnce Bileği Taşı",
+      "adet": 1
+     }
+    ]
+   },
+   {
+    "ilk": 10,
+    "enAzKisi": 8,
+    "obaNisani": 25,
+    "odul": [
+     {
+      "tur": "tas",
+      "ad": "Kaba Bileği Taşı",
+      "adet": 3
+     }
+    ]
+   },
+   {
+    "ilk": null,
+    "enAzKisi": 1,
+    "obaNisani": 10,
+    "odul": [
+     {
+      "tur": "tas",
+      "ad": "Kaba Bileği Taşı",
+      "adet": 1
+     }
+    ]
+   }
+  ]
+ },
+ "balik": {
+  "gunluk": 30,
+  "nadirlik": [
+   {
+    "ad": "Sıradan",
+    "agirlik": 56,
+    "akce": 6
+   },
+   {
+    "ad": "Seçkin",
+    "agirlik": 26,
+    "akce": 18
+   },
+   {
+    "ad": "Nadir",
+    "agirlik": 12,
+    "akce": 55,
+    "ekOdulSansi": 0.08,
+    "ekOdul": {
+     "tur": "tas",
+     "ad": "Kaba Bileği Taşı",
+     "adet": 2
+    }
+   },
+   {
+    "ad": "Destansı",
+    "agirlik": 5,
+    "akce": 160,
+    "ekOdulSansi": 0.15,
+    "ekOdul": {
+     "tur": "tas",
+     "ad": "Kaba Bileği Taşı",
+     "adet": 1
+    }
+   },
+   {
+    "ad": "Efsane",
+    "agirlik": 1,
+    "akce": 600,
+    "ekOdulSansi": 0.35,
+    "ekOdul": {
+     "tur": "tas",
+     "ad": "İnce Bileği Taşı",
+     "adet": 1
+    }
+   }
+  ]
+ }
+}

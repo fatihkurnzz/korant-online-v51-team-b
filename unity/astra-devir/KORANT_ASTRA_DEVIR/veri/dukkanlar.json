@@ -1,0 +1,2448 @@
+{
+ "aciklama": "Eşya, taş, köz ve hak satan bütün yerler. Fiyatlar ayrıca yazılmadıkça sabittir.",
+ "kaderCarki": {
+  "bedel": "aynı türden 10 element parçası",
+  "takasEdilir": true,
+  "oduller": [
+   {
+    "ad": "Usta Bileği Taşı",
+    "yuzde": 30.0,
+    "odul": {
+     "tur": "tas",
+     "ad": "Usta Bileği Taşı",
+     "adet": 1
+    }
+   },
+   {
+    "ad": "3 İnce Bileği Taşı",
+    "yuzde": 25.0,
+    "odul": {
+     "tur": "tas",
+     "ad": "İnce Bileği Taşı",
+     "adet": 3
+    }
+   },
+   {
+    "ad": "Nadir kademe eşyası",
+    "yuzde": 22.0,
+    "odul": {
+     "tur": "esya",
+     "ad": "Ganimet havuzundan eşya",
+     "derece": "Nadir",
+     "adet": 1
+    }
+   },
+   {
+    "ad": "2 Usta Bileği Taşı",
+    "yuzde": 15.0,
+    "odul": {
+     "tur": "tas",
+     "ad": "Usta Bileği Taşı",
+     "adet": 2
+    }
+   },
+   {
+    "ad": "20 Yakut",
+    "yuzde": 6.0,
+    "odul": {
+     "tur": "yakut",
+     "ad": "Yakut",
+     "adet": 20
+    }
+   },
+   {
+    "ad": "Eşsiz eşya",
+    "yuzde": 2.0,
+    "odul": {
+     "tur": "essiz",
+     "ad": "Eşsiz havuzundan eşya",
+     "adet": 1
+    }
+   }
+  ]
+ },
+ "ucretsizCark": {
+  "gunde": 1,
+  "takasEdilir": false,
+  "oduller": [
+   {
+    "ad": "300 Akçe",
+    "yuzde": 30.0,
+    "odul": {
+     "tur": "akce",
+     "ad": "Akçe",
+     "adet": 300
+    }
+   },
+   {
+    "ad": "2 Kaba Bileği Taşı",
+    "yuzde": 22.0,
+    "odul": {
+     "tur": "tas",
+     "ad": "Kaba Bileği Taşı",
+     "adet": 2
+    }
+   },
+   {
+    "ad": "4 Kaba Bileği Taşı",
+    "yuzde": 18.0,
+    "odul": {
+     "tur": "tas",
+     "ad": "Kaba Bileği Taşı",
+     "adet": 4
+    }
+   },
+   {
+    "ad": "İnce Bileği Taşı",
+    "yuzde": 12.0,
+    "odul": {
+     "tur": "tas",
+     "ad": "İnce Bileği Taşı",
+     "adet": 1
+    }
+   },
+   {
+    "ad": "3 Yakut",
+    "yuzde": 8.0,
+    "odul": {
+     "tur": "yakut",
+     "ad": "Yakut",
+     "adet": 3
+    }
+   },
+   {
+    "ad": "Standart kademe eşyası",
+    "yuzde": 6.0,
+    "odul": {
+     "tur": "esya",
+     "ad": "Ganimet havuzundan eşya",
+     "derece": "Standart",
+     "adet": 1
+    }
+   },
+   {
+    "ad": "3 İnce Bileği Taşı",
+    "yuzde": 3.0,
+    "odul": {
+     "tur": "tas",
+     "ad": "İnce Bileği Taşı",
+     "adet": 3
+    }
+   },
+   {
+    "ad": "Usta Bileği Taşı",
+    "yuzde": 1.0,
+    "odul": {
+     "tur": "tas",
+     "ad": "Usta Bileği Taşı",
+     "adet": 1
+    }
+   }
+  ]
+ },
+ "karaborsa": {
+  "para": "Yakut",
+  "raf": 9,
+  "yenilenmeSaat": 8.0,
+  "indirimYuzde": [
+   5,
+   25
+  ],
+  "havuzEsyasi": {
+   "adet": 5,
+   "derece": "Nadir",
+   "ustKademeSansi": 0.3,
+   "fiyatKademeyeGore": [
+    45,
+    57,
+    69,
+    81,
+    93,
+    105,
+    117,
+    129
+   ]
+  },
+  "essiz": {
+   "adet": 2,
+   "fiyatKademeyeGore": [
+    320,
+    350,
+    380,
+    410,
+    440,
+    470,
+    500,
+    530
+   ]
+  },
+  "malzeme": [
+   {
+    "odul": {
+     "tur": "tas",
+     "ad": "Usta Bileği Taşı",
+     "adet": 2
+    },
+    "fiyat": 110
+   },
+   {
+    "odul": {
+     "tur": "seal",
+     "ad": "Mühür Taşı",
+     "adet": 2
+    },
+    "fiyat": 90
+   },
+   {
+    "odul": {
+     "tur": "tas",
+     "ad": "İnce Bileği Taşı",
+     "adet": 5
+    },
+    "fiyat": 60
+   },
+   {
+    "odul": {
+     "tur": "tas",
+     "ad": "Kaba Bileği Taşı",
+     "adet": 30
+    },
+    "fiyat": 55
+   }
+  ],
+  "takasEdilir": true
+ },
+ "yakutDukkani": [
+  {
+   "ad": "Enerji Erzağı",
+   "fiyat": 30,
+   "para": "Yakut",
+   "gundeEnCok": 3,
+   "odul": {
+    "tur": "energy",
+    "ad": "Enerji",
+    "adet": 60
+   }
+  },
+  {
+   "ad": "Meydan Bileti",
+   "fiyat": 20,
+   "para": "Yakut",
+   "gundeEnCok": 2,
+   "odul": {
+    "tur": "hak",
+    "ad": "Meydan hakkı",
+    "adet": 5
+   }
+  },
+  {
+   "ad": "Usta Bileği Taşı",
+   "fiyat": 60,
+   "para": "Yakut",
+   "gundeEnCok": 2,
+   "odul": {
+    "tur": "tas",
+    "ad": "Usta Bileği Taşı",
+    "adet": 1
+   }
+  },
+  {
+   "ad": "Mühür Taşı",
+   "fiyat": 50,
+   "para": "Yakut",
+   "gundeEnCok": 2,
+   "odul": {
+    "tur": "seal",
+    "ad": "Mühür Taşı",
+    "adet": 1
+   }
+  }
+ ],
+ "sanDukkani": [
+  {
+   "ad": "İnce Bileği Taşı",
+   "fiyat": 120,
+   "para": "Şan",
+   "gundeEnCok": 3,
+   "odul": {
+    "tur": "tas",
+    "ad": "İnce Bileği Taşı",
+    "adet": 1
+   }
+  },
+  {
+   "ad": "Usta Bileği Taşı",
+   "fiyat": 400,
+   "para": "Şan",
+   "gundeEnCok": 1,
+   "odul": {
+    "tur": "tas",
+    "ad": "Usta Bileği Taşı",
+    "adet": 1
+   }
+  },
+  {
+   "ad": "15 Kaba Bileği Taşı",
+   "fiyat": 90,
+   "para": "Şan",
+   "gundeEnCok": 3,
+   "odul": {
+    "tur": "tas",
+    "ad": "Kaba Bileği Taşı",
+    "adet": 15
+   }
+  },
+  {
+   "ad": "Savaşçı Erzağı",
+   "fiyat": 80,
+   "para": "Şan",
+   "gundeEnCok": 2,
+   "odul": {
+    "tur": "energy",
+    "ad": "Enerji",
+    "adet": 30
+   }
+  },
+  {
+   "ad": "Mühür Taşı",
+   "fiyat": 350,
+   "para": "Şan",
+   "gundeEnCok": 1,
+   "odul": {
+    "tur": "seal",
+    "ad": "Mühür Taşı",
+    "adet": 1
+   }
+  },
+  {
+   "ad": "Meydan Bileti",
+   "fiyat": 150,
+   "para": "Şan",
+   "gundeEnCok": 1,
+   "odul": {
+    "tur": "hak",
+    "ad": "Meydan hakkı",
+    "adet": 2
+   }
+  }
+ ],
+ "klanDukkani": [
+  {
+   "ad": "3 Kaba Bileği Taşı",
+   "fiyat": 30,
+   "para": "Oba Nişanı",
+   "haftadaEnCok": 10,
+   "klanSeviyesi": 1,
+   "odul": {
+    "tur": "tas",
+    "ad": "Kaba Bileği Taşı",
+    "adet": 3
+   }
+  },
+  {
+   "ad": "Oba Erzağı",
+   "fiyat": 50,
+   "para": "Oba Nişanı",
+   "haftadaEnCok": 7,
+   "klanSeviyesi": 1,
+   "odul": {
+    "tur": "energy",
+    "ad": "Enerji",
+    "adet": 30
+   }
+  },
+  {
+   "ad": "İnce Bileği Taşı",
+   "fiyat": 60,
+   "para": "Oba Nişanı",
+   "haftadaEnCok": 6,
+   "klanSeviyesi": 3,
+   "odul": {
+    "tur": "tas",
+    "ad": "İnce Bileği Taşı",
+    "adet": 1
+   }
+  },
+  {
+   "ad": "Mühür Taşı",
+   "fiyat": 150,
+   "para": "Oba Nişanı",
+   "haftadaEnCok": 2,
+   "klanSeviyesi": 7,
+   "odul": {
+    "tur": "seal",
+    "ad": "Mühür Taşı",
+    "adet": 1
+   }
+  },
+  {
+   "ad": "Usta Bileği Taşı",
+   "fiyat": 250,
+   "para": "Oba Nişanı",
+   "haftadaEnCok": 2,
+   "klanSeviyesi": 9,
+   "odul": {
+    "tur": "tas",
+    "ad": "Usta Bileği Taşı",
+    "adet": 1
+   }
+  }
+ ],
+ "tuccar": {
+  "esyalar": [
+   {
+    "kimlik": "w:sword:0",
+    "ad": "Kısa Kılıç",
+    "oyuncuSeviyesi": [
+     1,
+     20
+    ],
+    "fiyatAkce": 85,
+    "hergun": true
+   },
+   {
+    "kimlik": "w:dagger:0",
+    "ad": "Kısa Hançer",
+    "oyuncuSeviyesi": [
+     1,
+     9
+    ],
+    "fiyatAkce": 85,
+    "hergun": true
+   },
+   {
+    "kimlik": "w:mace:0",
+    "ad": "Ağaç Tokmak",
+    "oyuncuSeviyesi": [
+     1,
+     11
+    ],
+    "fiyatAkce": 85,
+    "hergun": true
+   },
+   {
+    "kimlik": "w:staff:0",
+    "ad": "Meşe Asa",
+    "oyuncuSeviyesi": [
+     1,
+     3
+    ],
+    "fiyatAkce": 85,
+    "hergun": true
+   },
+   {
+    "kimlik": "w:shield:0",
+    "ad": "Ahşap Kalkan",
+    "oyuncuSeviyesi": [
+     1,
+     7
+    ],
+    "fiyatAkce": 85,
+    "hergun": true
+   },
+   {
+    "kimlik": "w:sword2:0",
+    "ad": "İki Elli Kılıç",
+    "oyuncuSeviyesi": [
+     1,
+     10
+    ],
+    "fiyatAkce": 85,
+    "hergun": true
+   },
+   {
+    "kimlik": "w:bow:0",
+    "ad": "Talim Yayı",
+    "oyuncuSeviyesi": [
+     1,
+     4
+    ],
+    "fiyatAkce": 85,
+    "hergun": true
+   },
+   {
+    "kimlik": "a:warrior:0:helm",
+    "ad": "Keten Savaşçı Miğfer",
+    "oyuncuSeviyesi": [
+     1,
+     9
+    ],
+    "fiyatAkce": 45,
+    "hergun": false
+   },
+   {
+    "kimlik": "a:warrior:0:legs",
+    "ad": "Keten Savaşçı Omuzluk",
+    "oyuncuSeviyesi": [
+     1,
+     9
+    ],
+    "fiyatAkce": 60,
+    "hergun": false
+   },
+   {
+    "kimlik": "a:warrior:0:gloves",
+    "ad": "Keten Savaşçı Eldiven",
+    "oyuncuSeviyesi": [
+     1,
+     9
+    ],
+    "fiyatAkce": 40,
+    "hergun": false
+   },
+   {
+    "kimlik": "a:warrior:0:boots",
+    "ad": "Keten Savaşçı Çizme",
+    "oyuncuSeviyesi": [
+     1,
+     9
+    ],
+    "fiyatAkce": 40,
+    "hergun": false
+   },
+   {
+    "kimlik": "a:rogue:0:helm",
+    "ad": "Bez Gölge Miğfer",
+    "oyuncuSeviyesi": [
+     1,
+     9
+    ],
+    "fiyatAkce": 45,
+    "hergun": false
+   },
+   {
+    "kimlik": "a:rogue:0:chest",
+    "ad": "Bez Gölge Gövdelik",
+    "oyuncuSeviyesi": [
+     1,
+     9
+    ],
+    "fiyatAkce": 75,
+    "hergun": false
+   },
+   {
+    "kimlik": "a:rogue:0:gloves",
+    "ad": "Bez Gölge Eldiven",
+    "oyuncuSeviyesi": [
+     1,
+     9
+    ],
+    "fiyatAkce": 40,
+    "hergun": false
+   },
+   {
+    "kimlik": "a:rogue:0:boots",
+    "ad": "Bez Gölge Çizme",
+    "oyuncuSeviyesi": [
+     1,
+     9
+    ],
+    "fiyatAkce": 40,
+    "hergun": false
+   },
+   {
+    "kimlik": "a:priest:0:chest",
+    "ad": "Bez Otacı Gövdelik",
+    "oyuncuSeviyesi": [
+     1,
+     9
+    ],
+    "fiyatAkce": 75,
+    "hergun": false
+   },
+   {
+    "kimlik": "a:priest:0:legs",
+    "ad": "Bez Otacı Omuzluk",
+    "oyuncuSeviyesi": [
+     1,
+     9
+    ],
+    "fiyatAkce": 60,
+    "hergun": false
+   },
+   {
+    "kimlik": "a:mage:0:legs",
+    "ad": "Pamuk Kâhin Omuzluk",
+    "oyuncuSeviyesi": [
+     1,
+     9
+    ],
+    "fiyatAkce": 60,
+    "hergun": false
+   },
+   {
+    "kimlik": "a:mage:0:gloves",
+    "ad": "Pamuk Kâhin Eldiven",
+    "oyuncuSeviyesi": [
+     1,
+     9
+    ],
+    "fiyatAkce": 40,
+    "hergun": false
+   },
+   {
+    "kimlik": "a:warrior:0:chest",
+    "ad": "Keten Savaşçı Gövdelik",
+    "oyuncuSeviyesi": [
+     1,
+     9
+    ],
+    "fiyatAkce": 75,
+    "hergun": false
+   },
+   {
+    "kimlik": "a:rogue:0:legs",
+    "ad": "Bez Gölge Omuzluk",
+    "oyuncuSeviyesi": [
+     1,
+     9
+    ],
+    "fiyatAkce": 60,
+    "hergun": false
+   },
+   {
+    "kimlik": "a:priest:0:helm",
+    "ad": "Bez Otacı Miğfer",
+    "oyuncuSeviyesi": [
+     1,
+     9
+    ],
+    "fiyatAkce": 45,
+    "hergun": false
+   },
+   {
+    "kimlik": "a:priest:0:gloves",
+    "ad": "Bez Otacı Eldiven",
+    "oyuncuSeviyesi": [
+     1,
+     9
+    ],
+    "fiyatAkce": 40,
+    "hergun": false
+   },
+   {
+    "kimlik": "a:mage:0:chest",
+    "ad": "Pamuk Kâhin Cübbe",
+    "oyuncuSeviyesi": [
+     1,
+     9
+    ],
+    "fiyatAkce": 75,
+    "hergun": false
+   },
+   {
+    "kimlik": "a:mage:0:boots",
+    "ad": "Pamuk Kâhin Çizme",
+    "oyuncuSeviyesi": [
+     1,
+     9
+    ],
+    "fiyatAkce": 40,
+    "hergun": false
+   },
+   {
+    "kimlik": "a:priest:0:boots",
+    "ad": "Bez Otacı Çizme",
+    "oyuncuSeviyesi": [
+     1,
+     9
+    ],
+    "fiyatAkce": 40,
+    "hergun": false
+   },
+   {
+    "kimlik": "a:mage:0:helm",
+    "ad": "Pamuk Kâhin Başlık",
+    "oyuncuSeviyesi": [
+     1,
+     9
+    ],
+    "fiyatAkce": 45,
+    "hergun": false
+   },
+   {
+    "kimlik": "w:axe2:0",
+    "ad": "Savaş Baltası",
+    "oyuncuSeviyesi": [
+     2,
+     7
+    ],
+    "fiyatAkce": 85,
+    "hergun": true
+   },
+   {
+    "kimlik": "w:club1:0",
+    "ad": "Meşe Sopa",
+    "oyuncuSeviyesi": [
+     3,
+     15
+    ],
+    "fiyatAkce": 85,
+    "hergun": true
+   },
+   {
+    "kimlik": "w:mace2:0",
+    "ad": "Büyük Tokmak",
+    "oyuncuSeviyesi": [
+     3,
+     8
+    ],
+    "fiyatAkce": 85,
+    "hergun": true
+   },
+   {
+    "kimlik": "w:pstaff:0",
+    "ad": "Çırak Asası",
+    "oyuncuSeviyesi": [
+     3,
+     23
+    ],
+    "fiyatAkce": 85,
+    "hergun": true
+   },
+   {
+    "kimlik": "w:staff:1",
+    "ad": "Kâhin Asası",
+    "oyuncuSeviyesi": [
+     4,
+     7
+    ],
+    "fiyatAkce": 85,
+    "hergun": true
+   },
+   {
+    "kimlik": "w:spear:0",
+    "ad": "Piyade Mızrağı",
+    "oyuncuSeviyesi": [
+     4,
+     11
+    ],
+    "fiyatAkce": 85,
+    "hergun": true
+   },
+   {
+    "kimlik": "w:axe1:0",
+    "ad": "Taş Balta",
+    "oyuncuSeviyesi": [
+     5,
+     8
+    ],
+    "fiyatAkce": 85,
+    "hergun": true
+   },
+   {
+    "kimlik": "w:bow:1",
+    "ad": "Av Yayı",
+    "oyuncuSeviyesi": [
+     5,
+     17
+    ],
+    "fiyatAkce": 85,
+    "hergun": true
+   },
+   {
+    "kimlik": "w:lance:0",
+    "ad": "Demirdiş Kargı",
+    "oyuncuSeviyesi": [
+     6,
+     36
+    ],
+    "fiyatAkce": 85,
+    "hergun": true
+   },
+   {
+    "kimlik": "w:spear1:0",
+    "ad": "Kısa Mızrak",
+    "oyuncuSeviyesi": [
+     7,
+     12
+    ],
+    "fiyatAkce": 85,
+    "hergun": true
+   },
+   {
+    "kimlik": "w:staff:2",
+    "ad": "Kemik Asa",
+    "oyuncuSeviyesi": [
+     8,
+     10
+    ],
+    "fiyatAkce": 85,
+    "hergun": true
+   },
+   {
+    "kimlik": "w:shield:1",
+    "ad": "Küçük Kalkan",
+    "oyuncuSeviyesi": [
+     8,
+     9
+    ],
+    "fiyatAkce": 85,
+    "hergun": true
+   },
+   {
+    "kimlik": "w:axe2:1",
+    "ad": "Kütük Baltası",
+    "oyuncuSeviyesi": [
+     8,
+     14
+    ],
+    "fiyatAkce": 85,
+    "hergun": true
+   },
+   {
+    "kimlik": "w:xbow:1",
+    "ad": "Hafif Arbalet",
+    "oyuncuSeviyesi": [
+     8,
+     13
+    ],
+    "fiyatAkce": 85,
+    "hergun": true
+   },
+   {
+    "kimlik": "w:pclub:1",
+    "ad": "Dikenli Topuz",
+    "oyuncuSeviyesi": [
+     8,
+     28
+    ],
+    "fiyatAkce": 85,
+    "hergun": true
+   },
+   {
+    "kimlik": "w:axe1:1",
+    "ad": "El Baltası",
+    "oyuncuSeviyesi": [
+     9,
+     26
+    ],
+    "fiyatAkce": 85,
+    "hergun": true
+   },
+   {
+    "kimlik": "w:mace2:1",
+    "ad": "Savaş Tokmağı",
+    "oyuncuSeviyesi": [
+     9,
+     16
+    ],
+    "fiyatAkce": 85,
+    "hergun": true
+   },
+   {
+    "kimlik": "w:dagger:2",
+    "ad": "İnce Hançer",
+    "oyuncuSeviyesi": [
+     10,
+     17
+    ],
+    "fiyatAkce": 170,
+    "hergun": true
+   },
+   {
+    "kimlik": "w:shield:2",
+    "ad": "Yuvarlak Kalkan",
+    "oyuncuSeviyesi": [
+     10,
+     15
+    ],
+    "fiyatAkce": 170,
+    "hergun": true
+   },
+   {
+    "kimlik": "a:warrior:1:gloves",
+    "ad": "Deri Savaşçı Eldiven",
+    "oyuncuSeviyesi": [
+     10,
+     19
+    ],
+    "fiyatAkce": 75,
+    "hergun": false
+   },
+   {
+    "kimlik": "a:rogue:1:helm",
+    "ad": "Deri Gölge Miğfer",
+    "oyuncuSeviyesi": [
+     10,
+     19
+    ],
+    "fiyatAkce": 90,
+    "hergun": false
+   },
+   {
+    "kimlik": "a:rogue:1:chest",
+    "ad": "Deri Gölge Gövdelik",
+    "oyuncuSeviyesi": [
+     10,
+     19
+    ],
+    "fiyatAkce": 150,
+    "hergun": false
+   },
+   {
+    "kimlik": "a:rogue:1:legs",
+    "ad": "Deri Gölge Omuzluk",
+    "oyuncuSeviyesi": [
+     10,
+     19
+    ],
+    "fiyatAkce": 120,
+    "hergun": false
+   },
+   {
+    "kimlik": "a:rogue:1:boots",
+    "ad": "Deri Gölge Çizme",
+    "oyuncuSeviyesi": [
+     10,
+     19
+    ],
+    "fiyatAkce": 75,
+    "hergun": false
+   },
+   {
+    "kimlik": "a:priest:1:helm",
+    "ad": "Kapitone Otacı Miğfer",
+    "oyuncuSeviyesi": [
+     10,
+     19
+    ],
+    "fiyatAkce": 90,
+    "hergun": false
+   },
+   {
+    "kimlik": "a:priest:1:legs",
+    "ad": "Kapitone Otacı Omuzluk",
+    "oyuncuSeviyesi": [
+     10,
+     19
+    ],
+    "fiyatAkce": 120,
+    "hergun": false
+   },
+   {
+    "kimlik": "a:priest:1:gloves",
+    "ad": "Kapitone Otacı Eldiven",
+    "oyuncuSeviyesi": [
+     10,
+     19
+    ],
+    "fiyatAkce": 75,
+    "hergun": false
+   },
+   {
+    "kimlik": "a:priest:1:boots",
+    "ad": "Kapitone Otacı Çizme",
+    "oyuncuSeviyesi": [
+     10,
+     19
+    ],
+    "fiyatAkce": 75,
+    "hergun": false
+   },
+   {
+    "kimlik": "a:mage:1:chest",
+    "ad": "İpek Kâhin Cübbe",
+    "oyuncuSeviyesi": [
+     10,
+     19
+    ],
+    "fiyatAkce": 150,
+    "hergun": false
+   },
+   {
+    "kimlik": "a:mage:1:gloves",
+    "ad": "İpek Kâhin Eldiven",
+    "oyuncuSeviyesi": [
+     10,
+     19
+    ],
+    "fiyatAkce": 75,
+    "hergun": false
+   },
+   {
+    "kimlik": "a:mage:1:boots",
+    "ad": "İpek Kâhin Çizme",
+    "oyuncuSeviyesi": [
+     10,
+     19
+    ],
+    "fiyatAkce": 75,
+    "hergun": false
+   },
+   {
+    "kimlik": "a:warrior:1:chest",
+    "ad": "Deri Savaşçı Gövdelik",
+    "oyuncuSeviyesi": [
+     10,
+     19
+    ],
+    "fiyatAkce": 150,
+    "hergun": false
+   },
+   {
+    "kimlik": "a:priest:1:chest",
+    "ad": "Kapitone Otacı Gövdelik",
+    "oyuncuSeviyesi": [
+     10,
+     19
+    ],
+    "fiyatAkce": 150,
+    "hergun": false
+   },
+   {
+    "kimlik": "a:mage:1:helm",
+    "ad": "İpek Kâhin Başlık",
+    "oyuncuSeviyesi": [
+     10,
+     19
+    ],
+    "fiyatAkce": 90,
+    "hergun": false
+   },
+   {
+    "kimlik": "a:mage:1:legs",
+    "ad": "İpek Kâhin Omuzluk",
+    "oyuncuSeviyesi": [
+     10,
+     19
+    ],
+    "fiyatAkce": 120,
+    "hergun": false
+   },
+   {
+    "kimlik": "a:warrior:1:helm",
+    "ad": "Deri Savaşçı Miğfer",
+    "oyuncuSeviyesi": [
+     10,
+     19
+    ],
+    "fiyatAkce": 90,
+    "hergun": false
+   },
+   {
+    "kimlik": "a:warrior:1:legs",
+    "ad": "Deri Savaşçı Omuzluk",
+    "oyuncuSeviyesi": [
+     10,
+     19
+    ],
+    "fiyatAkce": 120,
+    "hergun": false
+   },
+   {
+    "kimlik": "a:rogue:1:gloves",
+    "ad": "Deri Gölge Eldiven",
+    "oyuncuSeviyesi": [
+     10,
+     19
+    ],
+    "fiyatAkce": 75,
+    "hergun": false
+   },
+   {
+    "kimlik": "a:warrior:1:boots",
+    "ad": "Deri Savaşçı Çizme",
+    "oyuncuSeviyesi": [
+     10,
+     19
+    ],
+    "fiyatAkce": 75,
+    "hergun": false
+   },
+   {
+    "kimlik": "w:staff:3",
+    "ad": "Büyücü Asası",
+    "oyuncuSeviyesi": [
+     11,
+     17
+    ],
+    "fiyatAkce": 170,
+    "hergun": true
+   },
+   {
+    "kimlik": "w:sword2:2",
+    "ad": "Cenk Kılıcı",
+    "oyuncuSeviyesi": [
+     11,
+     20
+    ],
+    "fiyatAkce": 170,
+    "hergun": true
+   },
+   {
+    "kimlik": "w:mace:2",
+    "ad": "Dikenli Gürz",
+    "oyuncuSeviyesi": [
+     12,
+     17
+    ],
+    "fiyatAkce": 170,
+    "hergun": true
+   },
+   {
+    "kimlik": "w:spear:2",
+    "ad": "Uzun Mızrak",
+    "oyuncuSeviyesi": [
+     12,
+     31
+    ],
+    "fiyatAkce": 170,
+    "hergun": true
+   },
+   {
+    "kimlik": "w:spear1:2",
+    "ad": "Av Mızrağı",
+    "oyuncuSeviyesi": [
+     13,
+     30
+    ],
+    "fiyatAkce": 170,
+    "hergun": true
+   },
+   {
+    "kimlik": "w:xbow:1:1",
+    "ad": "Nişancı Arbaleti",
+    "oyuncuSeviyesi": [
+     14,
+     20
+    ],
+    "fiyatAkce": 170,
+    "hergun": true
+   },
+   {
+    "kimlik": "w:axe2:2",
+    "ad": "İkiz Balta",
+    "oyuncuSeviyesi": [
+     15,
+     18
+    ],
+    "fiyatAkce": 170,
+    "hergun": true
+   },
+   {
+    "kimlik": "w:club1:2",
+    "ad": "Kabaralı Sopa",
+    "oyuncuSeviyesi": [
+     16,
+     36
+    ],
+    "fiyatAkce": 170,
+    "hergun": true
+   },
+   {
+    "kimlik": "w:shield:3",
+    "ad": "Büyük Kalkan",
+    "oyuncuSeviyesi": [
+     16,
+     24
+    ],
+    "fiyatAkce": 170,
+    "hergun": true
+   },
+   {
+    "kimlik": "w:mace2:2",
+    "ad": "Harp Gürzü",
+    "oyuncuSeviyesi": [
+     17,
+     21
+    ],
+    "fiyatAkce": 170,
+    "hergun": true
+   },
+   {
+    "kimlik": "w:dagger:3",
+    "ad": "Gölge Hançeri",
+    "oyuncuSeviyesi": [
+     18,
+     25
+    ],
+    "fiyatAkce": 170,
+    "hergun": true
+   },
+   {
+    "kimlik": "w:mace:1",
+    "ad": "Yolcu Topuzu",
+    "oyuncuSeviyesi": [
+     18,
+     33
+    ],
+    "fiyatAkce": 170,
+    "hergun": true
+   },
+   {
+    "kimlik": "w:staff:4",
+    "ad": "Simya Asası",
+    "oyuncuSeviyesi": [
+     18,
+     25
+    ],
+    "fiyatAkce": 170,
+    "hergun": true
+   },
+   {
+    "kimlik": "w:bow:2",
+    "ad": "Kısa Yay",
+    "oyuncuSeviyesi": [
+     18,
+     28
+    ],
+    "fiyatAkce": 170,
+    "hergun": true
+   },
+   {
+    "kimlik": "w:axe2:3",
+    "ad": "Büyük Balta",
+    "oyuncuSeviyesi": [
+     19,
+     23
+    ],
+    "fiyatAkce": 170,
+    "hergun": true
+   },
+   {
+    "kimlik": "a:warrior:2:helm",
+    "ad": "Zincir Savaşçı Miğfer",
+    "oyuncuSeviyesi": [
+     20,
+     29
+    ],
+    "fiyatAkce": 135,
+    "hergun": false
+   },
+   {
+    "kimlik": "a:rogue:2:helm",
+    "ad": "Zımbalı Gölge Miğfer",
+    "oyuncuSeviyesi": [
+     20,
+     29
+    ],
+    "fiyatAkce": 135,
+    "hergun": false
+   },
+   {
+    "kimlik": "a:rogue:2:chest",
+    "ad": "Zımbalı Gölge Gövdelik",
+    "oyuncuSeviyesi": [
+     20,
+     29
+    ],
+    "fiyatAkce": 225,
+    "hergun": false
+   },
+   {
+    "kimlik": "a:rogue:2:boots",
+    "ad": "Zımbalı Gölge Çizme",
+    "oyuncuSeviyesi": [
+     20,
+     29
+    ],
+    "fiyatAkce": 115,
+    "hergun": false
+   },
+   {
+    "kimlik": "a:priest:2:helm",
+    "ad": "Pul Otacı Miğfer",
+    "oyuncuSeviyesi": [
+     20,
+     29
+    ],
+    "fiyatAkce": 135,
+    "hergun": false
+   },
+   {
+    "kimlik": "a:priest:2:chest",
+    "ad": "Pul Otacı Gövdelik",
+    "oyuncuSeviyesi": [
+     20,
+     29
+    ],
+    "fiyatAkce": 225,
+    "hergun": false
+   },
+   {
+    "kimlik": "a:priest:2:legs",
+    "ad": "Pul Otacı Omuzluk",
+    "oyuncuSeviyesi": [
+     20,
+     29
+    ],
+    "fiyatAkce": 180,
+    "hergun": false
+   },
+   {
+    "kimlik": "a:priest:2:boots",
+    "ad": "Pul Otacı Çizme",
+    "oyuncuSeviyesi": [
+     20,
+     29
+    ],
+    "fiyatAkce": 115,
+    "hergun": false
+   },
+   {
+    "kimlik": "a:mage:2:helm",
+    "ad": "Kadife Kâhin Başlık",
+    "oyuncuSeviyesi": [
+     20,
+     29
+    ],
+    "fiyatAkce": 135,
+    "hergun": false
+   },
+   {
+    "kimlik": "a:mage:2:chest",
+    "ad": "Kadife Kâhin Cübbe",
+    "oyuncuSeviyesi": [
+     20,
+     29
+    ],
+    "fiyatAkce": 225,
+    "hergun": false
+   },
+   {
+    "kimlik": "a:mage:2:legs",
+    "ad": "Kadife Kâhin Omuzluk",
+    "oyuncuSeviyesi": [
+     20,
+     29
+    ],
+    "fiyatAkce": 180,
+    "hergun": false
+   },
+   {
+    "kimlik": "a:mage:2:gloves",
+    "ad": "Kadife Kâhin Eldiven",
+    "oyuncuSeviyesi": [
+     20,
+     29
+    ],
+    "fiyatAkce": 115,
+    "hergun": false
+   },
+   {
+    "kimlik": "a:warrior:2:legs",
+    "ad": "Zincir Savaşçı Omuzluk",
+    "oyuncuSeviyesi": [
+     20,
+     29
+    ],
+    "fiyatAkce": 180,
+    "hergun": false
+   },
+   {
+    "kimlik": "a:rogue:2:legs",
+    "ad": "Zımbalı Gölge Omuzluk",
+    "oyuncuSeviyesi": [
+     20,
+     29
+    ],
+    "fiyatAkce": 180,
+    "hergun": false
+   },
+   {
+    "kimlik": "a:priest:2:gloves",
+    "ad": "Pul Otacı Eldiven",
+    "oyuncuSeviyesi": [
+     20,
+     29
+    ],
+    "fiyatAkce": 115,
+    "hergun": false
+   },
+   {
+    "kimlik": "a:warrior:2:chest",
+    "ad": "Zincir Savaşçı Gövdelik",
+    "oyuncuSeviyesi": [
+     20,
+     29
+    ],
+    "fiyatAkce": 225,
+    "hergun": false
+   },
+   {
+    "kimlik": "a:rogue:2:gloves",
+    "ad": "Zımbalı Gölge Eldiven",
+    "oyuncuSeviyesi": [
+     20,
+     29
+    ],
+    "fiyatAkce": 115,
+    "hergun": false
+   },
+   {
+    "kimlik": "a:warrior:2:gloves",
+    "ad": "Zincir Savaşçı Eldiven",
+    "oyuncuSeviyesi": [
+     20,
+     29
+    ],
+    "fiyatAkce": 115,
+    "hergun": false
+   },
+   {
+    "kimlik": "a:warrior:2:boots",
+    "ad": "Zincir Savaşçı Çizme",
+    "oyuncuSeviyesi": [
+     20,
+     29
+    ],
+    "fiyatAkce": 115,
+    "hergun": false
+   },
+   {
+    "kimlik": "a:mage:2:boots",
+    "ad": "Kadife Kâhin Çizme",
+    "oyuncuSeviyesi": [
+     20,
+     29
+    ],
+    "fiyatAkce": 115,
+    "hergun": false
+   },
+   {
+    "kimlik": "w:sword:2:1",
+    "ad": "Süvari Kılıcı",
+    "oyuncuSeviyesi": [
+     21,
+     42
+    ],
+    "fiyatAkce": 250,
+    "hergun": true
+   },
+   {
+    "kimlik": "w:sword2:4",
+    "ad": "Kuzey Büyük Kılıç",
+    "oyuncuSeviyesi": [
+     21,
+     39
+    ],
+    "fiyatAkce": 250,
+    "hergun": true
+   },
+   {
+    "kimlik": "w:xbow:3",
+    "ad": "Arbalet",
+    "oyuncuSeviyesi": [
+     21,
+     51
+    ],
+    "fiyatAkce": 250,
+    "hergun": true
+   },
+   {
+    "kimlik": "w:mace2:3",
+    "ad": "Büyük Gürz",
+    "oyuncuSeviyesi": [
+     22,
+     25
+    ],
+    "fiyatAkce": 250,
+    "hergun": true
+   },
+   {
+    "kimlik": "w:pstaff:2",
+    "ad": "Hacı Asası",
+    "oyuncuSeviyesi": [
+     24,
+     54
+    ],
+    "fiyatAkce": 250,
+    "hergun": true
+   },
+   {
+    "kimlik": "w:axe2:4",
+    "ad": "Yassı Balta",
+    "oyuncuSeviyesi": [
+     24,
+     32
+    ],
+    "fiyatAkce": 250,
+    "hergun": true
+   },
+   {
+    "kimlik": "w:shield:4",
+    "ad": "Badem Kalkan",
+    "oyuncuSeviyesi": [
+     25,
+     29
+    ],
+    "fiyatAkce": 250,
+    "hergun": true
+   },
+   {
+    "kimlik": "w:dagger:2:1",
+    "ad": "Kemik Saplı Hançer",
+    "oyuncuSeviyesi": [
+     26,
+     34
+    ],
+    "fiyatAkce": 250,
+    "hergun": true
+   },
+   {
+    "kimlik": "w:staff:4:1",
+    "ad": "Ardıç Asa",
+    "oyuncuSeviyesi": [
+     26,
+     34
+    ],
+    "fiyatAkce": 250,
+    "hergun": true
+   },
+   {
+    "kimlik": "w:mace2:4",
+    "ad": "Ağır Çekiç",
+    "oyuncuSeviyesi": [
+     26,
+     36
+    ],
+    "fiyatAkce": 250,
+    "hergun": true
+   },
+   {
+    "kimlik": "w:axe1:3",
+    "ad": "Çift Yüz Balta",
+    "oyuncuSeviyesi": [
+     27,
+     57
+    ],
+    "fiyatAkce": 250,
+    "hergun": true
+   },
+   {
+    "kimlik": "w:pclub:3",
+    "ad": "Demir Yıldız",
+    "oyuncuSeviyesi": [
+     29,
+     44
+    ],
+    "fiyatAkce": 250,
+    "hergun": true
+   },
+   {
+    "kimlik": "w:bow:3",
+    "ad": "Kamış Yay",
+    "oyuncuSeviyesi": [
+     29,
+     43
+    ],
+    "fiyatAkce": 250,
+    "hergun": true
+   },
+   {
+    "kimlik": "w:shield:5",
+    "ad": "Sekizgen Kalkan",
+    "oyuncuSeviyesi": [
+     30,
+     34
+    ],
+    "fiyatAkce": 335,
+    "hergun": true
+   },
+   {
+    "kimlik": "a:warrior:3:legs",
+    "ad": "Yarım Levha Omuzluk",
+    "oyuncuSeviyesi": [
+     30,
+     39
+    ],
+    "fiyatAkce": 240,
+    "hergun": false
+   },
+   {
+    "kimlik": "a:warrior:3:boots",
+    "ad": "Yarım Levha Çizme",
+    "oyuncuSeviyesi": [
+     30,
+     39
+    ],
+    "fiyatAkce": 150,
+    "hergun": false
+   },
+   {
+    "kimlik": "a:rogue:3:helm",
+    "ad": "Halka Gölge Miğfer",
+    "oyuncuSeviyesi": [
+     30,
+     39
+    ],
+    "fiyatAkce": 180,
+    "hergun": false
+   },
+   {
+    "kimlik": "a:rogue:3:chest",
+    "ad": "Halka Gölge Gövdelik",
+    "oyuncuSeviyesi": [
+     30,
+     39
+    ],
+    "fiyatAkce": 300,
+    "hergun": false
+   },
+   {
+    "kimlik": "a:rogue:3:legs",
+    "ad": "Halka Gölge Omuzluk",
+    "oyuncuSeviyesi": [
+     30,
+     39
+    ],
+    "fiyatAkce": 240,
+    "hergun": false
+   },
+   {
+    "kimlik": "a:rogue:3:gloves",
+    "ad": "Halka Gölge Eldiven",
+    "oyuncuSeviyesi": [
+     30,
+     39
+    ],
+    "fiyatAkce": 150,
+    "hergun": false
+   },
+   {
+    "kimlik": "a:priest:3:chest",
+    "ad": "Lamel Otacı Gövdelik",
+    "oyuncuSeviyesi": [
+     30,
+     39
+    ],
+    "fiyatAkce": 300,
+    "hergun": false
+   },
+   {
+    "kimlik": "a:priest:3:legs",
+    "ad": "Lamel Otacı Omuzluk",
+    "oyuncuSeviyesi": [
+     30,
+     39
+    ],
+    "fiyatAkce": 240,
+    "hergun": false
+   },
+   {
+    "kimlik": "a:mage:3:helm",
+    "ad": "Rünlü Kâhin Başlık",
+    "oyuncuSeviyesi": [
+     30,
+     39
+    ],
+    "fiyatAkce": 180,
+    "hergun": false
+   },
+   {
+    "kimlik": "a:mage:3:legs",
+    "ad": "Rünlü Kâhin Omuzluk",
+    "oyuncuSeviyesi": [
+     30,
+     39
+    ],
+    "fiyatAkce": 240,
+    "hergun": false
+   },
+   {
+    "kimlik": "a:mage:3:gloves",
+    "ad": "Rünlü Kâhin Eldiven",
+    "oyuncuSeviyesi": [
+     30,
+     39
+    ],
+    "fiyatAkce": 150,
+    "hergun": false
+   },
+   {
+    "kimlik": "a:mage:3:boots",
+    "ad": "Rünlü Kâhin Çizme",
+    "oyuncuSeviyesi": [
+     30,
+     39
+    ],
+    "fiyatAkce": 150,
+    "hergun": false
+   },
+   {
+    "kimlik": "a:warrior:3:helm",
+    "ad": "Yarım Levha Miğfer",
+    "oyuncuSeviyesi": [
+     30,
+     39
+    ],
+    "fiyatAkce": 180,
+    "hergun": false
+   },
+   {
+    "kimlik": "a:warrior:3:chest",
+    "ad": "Yarım Levha Gövdelik",
+    "oyuncuSeviyesi": [
+     30,
+     39
+    ],
+    "fiyatAkce": 300,
+    "hergun": false
+   },
+   {
+    "kimlik": "a:warrior:3:gloves",
+    "ad": "Yarım Levha Eldiven",
+    "oyuncuSeviyesi": [
+     30,
+     39
+    ],
+    "fiyatAkce": 150,
+    "hergun": false
+   },
+   {
+    "kimlik": "a:rogue:3:boots",
+    "ad": "Halka Gölge Çizme",
+    "oyuncuSeviyesi": [
+     30,
+     39
+    ],
+    "fiyatAkce": 150,
+    "hergun": false
+   },
+   {
+    "kimlik": "a:priest:3:helm",
+    "ad": "Lamel Otacı Miğfer",
+    "oyuncuSeviyesi": [
+     30,
+     39
+    ],
+    "fiyatAkce": 180,
+    "hergun": false
+   },
+   {
+    "kimlik": "a:priest:3:gloves",
+    "ad": "Lamel Otacı Eldiven",
+    "oyuncuSeviyesi": [
+     30,
+     39
+    ],
+    "fiyatAkce": 150,
+    "hergun": false
+   },
+   {
+    "kimlik": "a:mage:3:chest",
+    "ad": "Rünlü Kâhin Cübbe",
+    "oyuncuSeviyesi": [
+     30,
+     39
+    ],
+    "fiyatAkce": 300,
+    "hergun": false
+   },
+   {
+    "kimlik": "a:priest:3:boots",
+    "ad": "Lamel Otacı Çizme",
+    "oyuncuSeviyesi": [
+     30,
+     39
+    ],
+    "fiyatAkce": 150,
+    "hergun": false
+   },
+   {
+    "kimlik": "w:spear1:4",
+    "ad": "Kanatlı Mızrak",
+    "oyuncuSeviyesi": [
+     31,
+     61
+    ],
+    "fiyatAkce": 335,
+    "hergun": true
+   },
+   {
+    "kimlik": "w:spear:5",
+    "ad": "Üç Dişli Mızrak",
+    "oyuncuSeviyesi": [
+     32,
+     62
+    ],
+    "fiyatAkce": 335,
+    "hergun": true
+   },
+   {
+    "kimlik": "w:axe2:5",
+    "ad": "Kemik Balta",
+    "oyuncuSeviyesi": [
+     33,
+     41
+    ],
+    "fiyatAkce": 335,
+    "hergun": true
+   },
+   {
+    "kimlik": "w:mace:3",
+    "ad": "Tapınak Tokmağı",
+    "oyuncuSeviyesi": [
+     34,
+     64
+    ],
+    "fiyatAkce": 335,
+    "hergun": true
+   },
+   {
+    "kimlik": "w:dagger:5:1",
+    "ad": "Sürgün Hançeri",
+    "oyuncuSeviyesi": [
+     35,
+     65
+    ],
+    "fiyatAkce": 335,
+    "hergun": true
+   },
+   {
+    "kimlik": "w:staff:4:2",
+    "ad": "Rün Asası",
+    "oyuncuSeviyesi": [
+     35,
+     42
+    ],
+    "fiyatAkce": 335,
+    "hergun": true
+   },
+   {
+    "kimlik": "w:shield:6",
+    "ad": "Büyük Badem Kalkan",
+    "oyuncuSeviyesi": [
+     35,
+     45
+    ],
+    "fiyatAkce": 335,
+    "hergun": true
+   },
+   {
+    "kimlik": "w:club1:4",
+    "ad": "Dilimli Topuz",
+    "oyuncuSeviyesi": [
+     37,
+     46
+    ],
+    "fiyatAkce": 335,
+    "hergun": true
+   },
+   {
+    "kimlik": "w:mace2:5",
+    "ad": "Ağır Kırıcı",
+    "oyuncuSeviyesi": [
+     37,
+     43
+    ],
+    "fiyatAkce": 335,
+    "hergun": true
+   },
+   {
+    "kimlik": "w:sword2:6",
+    "ad": "Çift Ağız Kılıç",
+    "oyuncuSeviyesi": [
+     40,
+     65
+    ],
+    "fiyatAkce": 420,
+    "hergun": true
+   },
+   {
+    "kimlik": "a:warrior:4:helm",
+    "ad": "Tam Levha Miğfer",
+    "oyuncuSeviyesi": [
+     40,
+     49
+    ],
+    "fiyatAkce": 225,
+    "hergun": false
+   },
+   {
+    "kimlik": "a:warrior:4:chest",
+    "ad": "Tam Levha Gövdelik",
+    "oyuncuSeviyesi": [
+     40,
+     49
+    ],
+    "fiyatAkce": 380,
+    "hergun": false
+   },
+   {
+    "kimlik": "a:warrior:4:gloves",
+    "ad": "Tam Levha Eldiven",
+    "oyuncuSeviyesi": [
+     40,
+     49
+    ],
+    "fiyatAkce": 190,
+    "hergun": false
+   },
+   {
+    "kimlik": "a:warrior:4:boots",
+    "ad": "Tam Levha Çizme",
+    "oyuncuSeviyesi": [
+     40,
+     49
+    ],
+    "fiyatAkce": 190,
+    "hergun": false
+   },
+   {
+    "kimlik": "a:rogue:4:helm",
+    "ad": "Pul Gölge Miğfer",
+    "oyuncuSeviyesi": [
+     40,
+     49
+    ],
+    "fiyatAkce": 225,
+    "hergun": false
+   },
+   {
+    "kimlik": "a:rogue:4:boots",
+    "ad": "Pul Gölge Çizme",
+    "oyuncuSeviyesi": [
+     40,
+     49
+    ],
+    "fiyatAkce": 190,
+    "hergun": false
+   },
+   {
+    "kimlik": "a:priest:4:helm",
+    "ad": "Levha Otacı Miğfer",
+    "oyuncuSeviyesi": [
+     40,
+     49
+    ],
+    "fiyatAkce": 225,
+    "hergun": false
+   },
+   {
+    "kimlik": "a:priest:4:boots",
+    "ad": "Levha Otacı Çizme",
+    "oyuncuSeviyesi": [
+     40,
+     49
+    ],
+    "fiyatAkce": 190,
+    "hergun": false
+   },
+   {
+    "kimlik": "a:mage:4:chest",
+    "ad": "Gümüş Kâhin Cübbe",
+    "oyuncuSeviyesi": [
+     40,
+     49
+    ],
+    "fiyatAkce": 380,
+    "hergun": false
+   },
+   {
+    "kimlik": "a:mage:4:legs",
+    "ad": "Gümüş Kâhin Omuzluk",
+    "oyuncuSeviyesi": [
+     40,
+     49
+    ],
+    "fiyatAkce": 300,
+    "hergun": false
+   },
+   {
+    "kimlik": "a:mage:4:gloves",
+    "ad": "Gümüş Kâhin Eldiven",
+    "oyuncuSeviyesi": [
+     40,
+     49
+    ],
+    "fiyatAkce": 190,
+    "hergun": false
+   },
+   {
+    "kimlik": "a:mage:4:boots",
+    "ad": "Gümüş Kâhin Çizme",
+    "oyuncuSeviyesi": [
+     40,
+     49
+    ],
+    "fiyatAkce": 190,
+    "hergun": false
+   },
+   {
+    "kimlik": "a:rogue:4:chest",
+    "ad": "Pul Gölge Gövdelik",
+    "oyuncuSeviyesi": [
+     40,
+     49
+    ],
+    "fiyatAkce": 380,
+    "hergun": false
+   },
+   {
+    "kimlik": "a:rogue:4:gloves",
+    "ad": "Pul Gölge Eldiven",
+    "oyuncuSeviyesi": [
+     40,
+     49
+    ],
+    "fiyatAkce": 190,
+    "hergun": false
+   },
+   {
+    "kimlik": "a:priest:4:chest",
+    "ad": "Levha Otacı Gövdelik",
+    "oyuncuSeviyesi": [
+     40,
+     49
+    ],
+    "fiyatAkce": 380,
+    "hergun": false
+   },
+   {
+    "kimlik": "a:priest:4:gloves",
+    "ad": "Levha Otacı Eldiven",
+    "oyuncuSeviyesi": [
+     40,
+     49
+    ],
+    "fiyatAkce": 190,
+    "hergun": false
+   },
+   {
+    "kimlik": "a:mage:4:helm",
+    "ad": "Gümüş Kâhin Başlık",
+    "oyuncuSeviyesi": [
+     40,
+     49
+    ],
+    "fiyatAkce": 225,
+    "hergun": false
+   },
+   {
+    "kimlik": "a:warrior:4:legs",
+    "ad": "Tam Levha Omuzluk",
+    "oyuncuSeviyesi": [
+     40,
+     49
+    ],
+    "fiyatAkce": 300,
+    "hergun": false
+   },
+   {
+    "kimlik": "a:priest:4:legs",
+    "ad": "Levha Otacı Omuzluk",
+    "oyuncuSeviyesi": [
+     40,
+     49
+    ],
+    "fiyatAkce": 300,
+    "hergun": false
+   },
+   {
+    "kimlik": "a:rogue:4:legs",
+    "ad": "Pul Gölge Omuzluk",
+    "oyuncuSeviyesi": [
+     40,
+     49
+    ],
+    "fiyatAkce": 300,
+    "hergun": false
+   },
+   {
+    "kimlik": "w:axe2:6",
+    "ad": "Kemik Satırı",
+    "oyuncuSeviyesi": [
+     42,
+     65
+    ],
+    "fiyatAkce": 420,
+    "hergun": true
+   },
+   {
+    "kimlik": "w:sword:5",
+    "ad": "Hilal Kılıç",
+    "oyuncuSeviyesi": [
+     43,
+     65
+    ],
+    "fiyatAkce": 420,
+    "hergun": true
+   },
+   {
+    "kimlik": "w:staff:7:1",
+    "ad": "Vaha Asası",
+    "oyuncuSeviyesi": [
+     43,
+     65
+    ],
+    "fiyatAkce": 420,
+    "hergun": true
+   },
+   {
+    "kimlik": "w:mace2:6",
+    "ad": "Ağır Yaran Gürz",
+    "oyuncuSeviyesi": [
+     44,
+     65
+    ],
+    "fiyatAkce": 420,
+    "hergun": true
+   },
+   {
+    "kimlik": "w:bow:4",
+    "ad": "Avcı Yayı",
+    "oyuncuSeviyesi": [
+     44,
+     65
+    ],
+    "fiyatAkce": 420,
+    "hergun": true
+   },
+   {
+    "kimlik": "w:pclub:5",
+    "ad": "Kemik Ezen Topuz",
+    "oyuncuSeviyesi": [
+     45,
+     65
+    ],
+    "fiyatAkce": 420,
+    "hergun": true
+   },
+   {
+    "kimlik": "w:shield:7",
+    "ad": "Levha Kalkan",
+    "oyuncuSeviyesi": [
+     46,
+     49
+    ],
+    "fiyatAkce": 420,
+    "hergun": true
+   },
+   {
+    "kimlik": "w:club1:6",
+    "ad": "Kurukafa Topuz",
+    "oyuncuSeviyesi": [
+     47,
+     65
+    ],
+    "fiyatAkce": 420,
+    "hergun": true
+   },
+   {
+    "kimlik": "w:shield:7:1",
+    "ad": "Gizli Ak Kalkan",
+    "oyuncuSeviyesi": [
+     50,
+     65
+    ],
+    "fiyatAkce": 505,
+    "hergun": true
+   },
+   {
+    "kimlik": "a:warrior:5:helm",
+    "ad": "Ağır Levha Miğfer",
+    "oyuncuSeviyesi": [
+     50,
+     65
+    ],
+    "fiyatAkce": 270,
+    "hergun": false
+   },
+   {
+    "kimlik": "a:warrior:5:legs",
+    "ad": "Ağır Levha Omuzluk",
+    "oyuncuSeviyesi": [
+     50,
+     65
+    ],
+    "fiyatAkce": 365,
+    "hergun": false
+   },
+   {
+    "kimlik": "a:warrior:5:gloves",
+    "ad": "Ağır Levha Eldiven",
+    "oyuncuSeviyesi": [
+     50,
+     65
+    ],
+    "fiyatAkce": 225,
+    "hergun": false
+   },
+   {
+    "kimlik": "a:rogue:5:chest",
+    "ad": "Levha Gölge Gövdelik",
+    "oyuncuSeviyesi": [
+     50,
+     65
+    ],
+    "fiyatAkce": 455,
+    "hergun": false
+   },
+   {
+    "kimlik": "a:rogue:5:gloves",
+    "ad": "Levha Gölge Eldiven",
+    "oyuncuSeviyesi": [
+     50,
+     65
+    ],
+    "fiyatAkce": 225,
+    "hergun": false
+   },
+   {
+    "kimlik": "a:rogue:5:boots",
+    "ad": "Levha Gölge Çizme",
+    "oyuncuSeviyesi": [
+     50,
+     65
+    ],
+    "fiyatAkce": 225,
+    "hergun": false
+   },
+   {
+    "kimlik": "a:priest:5:helm",
+    "ad": "Ağır Otacı Miğfer",
+    "oyuncuSeviyesi": [
+     50,
+     65
+    ],
+    "fiyatAkce": 270,
+    "hergun": false
+   },
+   {
+    "kimlik": "a:priest:5:chest",
+    "ad": "Ağır Otacı Gövdelik",
+    "oyuncuSeviyesi": [
+     50,
+     65
+    ],
+    "fiyatAkce": 455,
+    "hergun": false
+   },
+   {
+    "kimlik": "a:priest:5:gloves",
+    "ad": "Ağır Otacı Eldiven",
+    "oyuncuSeviyesi": [
+     50,
+     65
+    ],
+    "fiyatAkce": 225,
+    "hergun": false
+   },
+   {
+    "kimlik": "a:priest:5:boots",
+    "ad": "Ağır Otacı Çizme",
+    "oyuncuSeviyesi": [
+     50,
+     65
+    ],
+    "fiyatAkce": 225,
+    "hergun": false
+   },
+   {
+    "kimlik": "a:mage:5:helm",
+    "ad": "Kristal Kâhin Başlık",
+    "oyuncuSeviyesi": [
+     50,
+     65
+    ],
+    "fiyatAkce": 270,
+    "hergun": false
+   },
+   {
+    "kimlik": "a:mage:5:chest",
+    "ad": "Kristal Kâhin Cübbe",
+    "oyuncuSeviyesi": [
+     50,
+     65
+    ],
+    "fiyatAkce": 455,
+    "hergun": false
+   },
+   {
+    "kimlik": "a:warrior:5:chest",
+    "ad": "Ağır Levha Gövdelik",
+    "oyuncuSeviyesi": [
+     50,
+     65
+    ],
+    "fiyatAkce": 455,
+    "hergun": false
+   },
+   {
+    "kimlik": "a:priest:5:legs",
+    "ad": "Ağır Otacı Omuzluk",
+    "oyuncuSeviyesi": [
+     50,
+     65
+    ],
+    "fiyatAkce": 365,
+    "hergun": false
+   },
+   {
+    "kimlik": "a:mage:5:legs",
+    "ad": "Kristal Kâhin Omuzluk",
+    "oyuncuSeviyesi": [
+     50,
+     65
+    ],
+    "fiyatAkce": 365,
+    "hergun": false
+   },
+   {
+    "kimlik": "a:mage:5:gloves",
+    "ad": "Kristal Kâhin Eldiven",
+    "oyuncuSeviyesi": [
+     50,
+     65
+    ],
+    "fiyatAkce": 225,
+    "hergun": false
+   },
+   {
+    "kimlik": "a:mage:5:boots",
+    "ad": "Kristal Kâhin Çizme",
+    "oyuncuSeviyesi": [
+     50,
+     65
+    ],
+    "fiyatAkce": 225,
+    "hergun": false
+   },
+   {
+    "kimlik": "a:warrior:5:boots",
+    "ad": "Ağır Levha Çizme",
+    "oyuncuSeviyesi": [
+     50,
+     65
+    ],
+    "fiyatAkce": 225,
+    "hergun": false
+   },
+   {
+    "kimlik": "a:rogue:5:legs",
+    "ad": "Levha Gölge Omuzluk",
+    "oyuncuSeviyesi": [
+     50,
+     65
+    ],
+    "fiyatAkce": 365,
+    "hergun": false
+   },
+   {
+    "kimlik": "a:rogue:5:helm",
+    "ad": "Levha Gölge Miğfer",
+    "oyuncuSeviyesi": [
+     50,
+     65
+    ],
+    "fiyatAkce": 270,
+    "hergun": false
+   }
+  ],
+  "esyaGundeEnCok": 3,
+  "kabaTas": {
+   "fiyatAkce": 1500,
+   "gundeEnCok": 5
+  },
+  "zirhRafi": "her gün rastgele 12 parça",
+  "parsomen": [
+   {
+    "ad": "Enerji Parşömeni",
+    "etki": "+20 enerji",
+    "fiyatAkce": "60 + 8 x seviye, 5 katına yuvarlanır",
+    "gundeEnCok": 2
+   },
+   {
+    "ad": "Meydan Parşömeni",
+    "etki": "+1 Meydan hakkı",
+    "fiyatAkce": "120 + 10 x seviye, 5 katına yuvarlanır",
+    "gundeEnCok": 1,
+    "acilma": 12
+   }
+  ]
+ },
+ "madenTakasi": [
+  {
+   "cevher": 1,
+   "odul": {
+    "tur": "akce",
+    "ad": "Akçe",
+    "adet": 3
+   }
+  },
+  {
+   "cevher": 60,
+   "odul": {
+    "tur": "tas",
+    "ad": "Kaba Bileği Taşı",
+    "adet": 1
+   }
+  },
+  {
+   "cevher": 200,
+   "odul": {
+    "tur": "tas",
+    "ad": "İnce Bileği Taşı",
+    "adet": 1
+   }
+  }
+ ],
+ "kozPaketleri": [
+  {
+   "ad": "Köz Tutamı",
+   "adet": 5,
+   "fiyatTL": 49.0
+  },
+  {
+   "ad": "Köz Kesesi",
+   "adet": 20,
+   "fiyatTL": 149.0
+  },
+  {
+   "ad": "Köz Mangalı",
+   "adet": 50,
+   "fiyatTL": 299.0
+  },
+  {
+   "ad": "Köz Ocağı",
+   "adet": 120,
+   "fiyatTL": 599.0
+  }
+ ],
+ "pazar": {
+  "ilanUcreti": 0.01,
+  "vergi": {
+   "Kragmir": 0.05,
+   "Elentha": 0.04
+  },
+  "pahaliIlanEkVergi": [
+   {
+    "uzeri": 50000,
+    "ek": 0.02
+   },
+   {
+    "uzeri": 500000,
+    "ek": 0.05
+   }
+  ],
+  "gunlukIslem": 20,
+  "ilanYuvasi": 8,
+  "ilanSaat": 48,
+  "hesapYasiGun": 3,
+  "yapaySatici": {
+   "ilan": 24,
+   "esya": "bakan oyuncunun kademesindeki ganimet havuzundan; %30 bir alt kademe",
+   "derece": {
+    "Standart": 50,
+    "Nadir": 50
+   },
+   "arti": {
+    "0": 50,
+    "3": 25,
+    "5": 15,
+    "7": 10
+   },
+   "fiyat": "eşyanın değeri x 0,7 ile 1,6 arası",
+   "artiNotu": "artı eşyanın alt ve üst sınırına çekilir"
+  },
+  "yapayKoz": {
+   "ilan": 3,
+   "adet": 1,
+   "fiyatAkce": 250000,
+   "enAzAkce": 125000,
+   "enCokAkce": 750000
+  }
+ }
+}

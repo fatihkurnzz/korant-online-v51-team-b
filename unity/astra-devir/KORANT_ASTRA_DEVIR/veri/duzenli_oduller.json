@@ -1,0 +1,936 @@
+{
+ "aciklama": "Düzenli ödüller. Hepsinin eşyası takas edilemez. Kendi halkı az kalabalıksa gelen Nüfus Bereketi görev akçesini %10 artırır.",
+ "gunluk": [
+  {
+   "ad": "5 savaş kazan",
+   "gerekenSayi": 5,
+   "odul": [
+    {
+     "tur": "energy",
+     "ad": "Enerji",
+     "adet": 25
+    }
+   ]
+  },
+  {
+   "ad": "Örste 3 deneme yap",
+   "gerekenSayi": 3,
+   "odul": [
+    {
+     "tur": "tas",
+     "ad": "Kaba Bileği Taşı",
+     "adet": 2
+    }
+   ]
+  },
+  {
+   "ad": "5 eşya parçala ya da sat",
+   "gerekenSayi": 5,
+   "odul": [
+    {
+     "tur": "akce",
+     "ad": "Akçe",
+     "adet": 400
+    }
+   ]
+  },
+  {
+   "ad": "Bir günlük Boss ile savaş",
+   "gerekenSayi": 1,
+   "odul": [
+    {
+     "tur": "yakut",
+     "ad": "Yakut",
+     "adet": 10
+    }
+   ]
+  },
+  {
+   "ad": "Meydanda 2 kez dövüş",
+   "gerekenSayi": 2,
+   "odul": [
+    {
+     "tur": "san",
+     "ad": "Şan",
+     "adet": 40
+    }
+   ]
+  },
+  {
+   "ad": "Maden kazancını topla",
+   "gerekenSayi": 1,
+   "odul": [
+    {
+     "tur": "tas",
+     "ad": "İnce Bileği Taşı",
+     "adet": 1
+    }
+   ]
+  },
+  {
+   "ad": "Kader Çarkı’nı çevir",
+   "gerekenSayi": 1,
+   "odul": [
+    {
+     "tur": "akce",
+     "ad": "Akçe",
+     "adet": 200
+    }
+   ]
+  },
+  {
+   "ad": "Çevrimiçi sandık aç",
+   "gerekenSayi": 1,
+   "odul": [
+    {
+     "tur": "tas",
+     "ad": "Kaba Bileği Taşı",
+     "adet": 1
+    }
+   ]
+  },
+  {
+   "ad": "Bir balık tut",
+   "gerekenSayi": 1,
+   "odul": [
+    {
+     "tur": "akce",
+     "ad": "Akçe",
+     "adet": 300
+    }
+   ]
+  },
+  {
+   "ad": "Keşif ödülü al",
+   "gerekenSayi": 1,
+   "odul": [
+    {
+     "tur": "tas",
+     "ad": "Kaba Bileği Taşı",
+     "adet": 6
+    }
+   ]
+  }
+ ],
+ "gunlukBonus": {
+  "gerekenGorev": 7,
+  "odul": [
+   {
+    "tur": "yakut",
+    "ad": "Yakut",
+    "adet": 15
+   }
+  ]
+ },
+ "haftalik": [
+  {
+   "ad": "40 savaş kazan",
+   "gerekenSayi": 40,
+   "odul": [
+    {
+     "tur": "energy",
+     "ad": "Enerji",
+     "adet": 60
+    }
+   ]
+  },
+  {
+   "ad": "Örste 20 deneme yap",
+   "gerekenSayi": 20,
+   "odul": [
+    {
+     "tur": "tas",
+     "ad": "İnce Bileği Taşı",
+     "adet": 3
+    }
+   ]
+  },
+  {
+   "ad": "30 eşya parçala ya da sat",
+   "gerekenSayi": 30,
+   "odul": [
+    {
+     "tur": "akce",
+     "ad": "Akçe",
+     "adet": 2500
+    }
+   ]
+  },
+  {
+   "ad": "Günlük Boss’larla 7 kez savaş",
+   "gerekenSayi": 7,
+   "odul": [
+    {
+     "tur": "yakut",
+     "ad": "Yakut",
+     "adet": 35
+    }
+   ]
+  },
+  {
+   "ad": "Meydanda 12 kez dövüş",
+   "gerekenSayi": 12,
+   "odul": [
+    {
+     "tur": "san",
+     "ad": "Şan",
+     "adet": 250
+    }
+   ]
+  },
+  {
+   "ad": "Maden kazancını 7 kez topla",
+   "gerekenSayi": 7,
+   "odul": [
+    {
+     "tur": "tas",
+     "ad": "Usta Bileği Taşı",
+     "adet": 1
+    }
+   ]
+  },
+  {
+   "ad": "Günlük bonusu 5 gün al",
+   "gerekenSayi": 5,
+   "odul": [
+    {
+     "tur": "tas",
+     "ad": "Usta Bileği Taşı",
+     "adet": 1
+    }
+   ]
+  }
+ ],
+ "haftalikHepsi": [
+  {
+   "tur": "yakut",
+   "ad": "Yakut",
+   "adet": 50
+  },
+  {
+   "tur": "seal",
+   "ad": "Mühür Taşı",
+   "adet": 1
+  }
+ ],
+ "aylik": [
+  {
+   "ad": "150 savaş kazan",
+   "gerekenSayi": 150,
+   "odul": [
+    {
+     "tur": "energy",
+     "ad": "Enerji",
+     "adet": 150
+    }
+   ]
+  },
+  {
+   "ad": "Örste 80 deneme yap",
+   "gerekenSayi": 80,
+   "odul": [
+    {
+     "tur": "tas",
+     "ad": "Usta Bileği Taşı",
+     "adet": 3
+    }
+   ]
+  },
+  {
+   "ad": "120 eşya parçala ya da sat",
+   "gerekenSayi": 120,
+   "odul": [
+    {
+     "tur": "akce",
+     "ad": "Akçe",
+     "adet": 10000
+    }
+   ]
+  },
+  {
+   "ad": "Meydanda 50 kez dövüş",
+   "gerekenSayi": 50,
+   "odul": [
+    {
+     "tur": "san",
+     "ad": "Şan",
+     "adet": 800
+    }
+   ]
+  },
+  {
+   "ad": "Maden kazancını 25 kez topla",
+   "gerekenSayi": 25,
+   "odul": [
+    {
+     "tur": "yakut",
+     "ad": "Yakut",
+     "adet": 80
+    }
+   ]
+  },
+  {
+   "ad": "Günlük bonusu 20 gün al",
+   "gerekenSayi": 20,
+   "odul": [
+    {
+     "tur": "tas",
+     "ad": "Usta Bileği Taşı",
+     "adet": 2
+    }
+   ]
+  }
+ ],
+ "aylikHepsi": [
+  {
+   "tur": "yakut",
+   "ad": "Yakut",
+   "adet": 150
+  },
+  {
+   "tur": "seal",
+   "ad": "Mühür Taşı",
+   "adet": 2
+  }
+ ],
+ "yeniOyuncuTakvimi7Gun": [
+  [
+   {
+    "tur": "akce",
+    "ad": "Akçe",
+    "adet": 500
+   },
+   {
+    "tur": "tas",
+    "ad": "Kaba Bileği Taşı",
+    "adet": 3
+   }
+  ],
+  [
+   {
+    "tur": "energy",
+    "ad": "Enerji",
+    "adet": 40
+   },
+   {
+    "tur": "yakut",
+    "ad": "Yakut",
+    "adet": 10
+   }
+  ],
+  [
+   {
+    "tur": "akce",
+    "ad": "Akçe",
+    "adet": 800
+   },
+   {
+    "tur": "tas",
+    "ad": "İnce Bileği Taşı",
+    "adet": 2
+   }
+  ],
+  [
+   {
+    "tur": "yakut",
+    "ad": "Yakut",
+    "adet": 15
+   }
+  ],
+  [
+   {
+    "tur": "energy",
+    "ad": "Enerji",
+    "adet": 60
+   },
+   {
+    "tur": "akce",
+    "ad": "Akçe",
+    "adet": 1500
+   }
+  ],
+  [
+   {
+    "tur": "tas",
+    "ad": "Usta Bileği Taşı",
+    "adet": 1
+   },
+   {
+    "tur": "yakut",
+    "ad": "Yakut",
+    "adet": 20
+   }
+  ],
+  [
+   {
+    "tur": "esya",
+    "ad": "Ganimet havuzundan eşya",
+    "derece": "Nadir",
+    "adet": 1
+   },
+   {
+    "tur": "yakut",
+    "ad": "Yakut",
+    "adet": 50
+   },
+   {
+    "tur": "seal",
+    "ad": "Mühür Taşı",
+    "adet": 1
+   }
+  ]
+ ],
+ "aylikTakvim28Gun": [
+  [
+   {
+    "tur": "akce",
+    "ad": "Akçe",
+    "adet": 300
+   }
+  ],
+  [
+   {
+    "tur": "energy",
+    "ad": "Enerji",
+    "adet": 20
+   }
+  ],
+  [
+   {
+    "tur": "tas",
+    "ad": "Kaba Bileği Taşı",
+    "adet": 2
+   }
+  ],
+  [
+   {
+    "tur": "yakut",
+    "ad": "Yakut",
+    "adet": 5
+   }
+  ],
+  [
+   {
+    "tur": "akce",
+    "ad": "Akçe",
+    "adet": 500
+   }
+  ],
+  [
+   {
+    "tur": "energy",
+    "ad": "Enerji",
+    "adet": 30
+   }
+  ],
+  [
+   {
+    "tur": "yakut",
+    "ad": "Yakut",
+    "adet": 15
+   },
+   {
+    "tur": "tas",
+    "ad": "İnce Bileği Taşı",
+    "adet": 1
+   }
+  ],
+  [
+   {
+    "tur": "akce",
+    "ad": "Akçe",
+    "adet": 600
+   }
+  ],
+  [
+   {
+    "tur": "energy",
+    "ad": "Enerji",
+    "adet": 30
+   }
+  ],
+  [
+   {
+    "tur": "tas",
+    "ad": "İnce Bileği Taşı",
+    "adet": 1
+   }
+  ],
+  [
+   {
+    "tur": "yakut",
+    "ad": "Yakut",
+    "adet": 8
+   }
+  ],
+  [
+   {
+    "tur": "akce",
+    "ad": "Akçe",
+    "adet": 900
+   }
+  ],
+  [
+   {
+    "tur": "energy",
+    "ad": "Enerji",
+    "adet": 40
+   }
+  ],
+  [
+   {
+    "tur": "yakut",
+    "ad": "Yakut",
+    "adet": 25
+   }
+  ],
+  [
+   {
+    "tur": "akce",
+    "ad": "Akçe",
+    "adet": 1000
+   }
+  ],
+  [
+   {
+    "tur": "energy",
+    "ad": "Enerji",
+    "adet": 40
+   }
+  ],
+  [
+   {
+    "tur": "tas",
+    "ad": "İnce Bileği Taşı",
+    "adet": 2
+   }
+  ],
+  [
+   {
+    "tur": "yakut",
+    "ad": "Yakut",
+    "adet": 10
+   }
+  ],
+  [
+   {
+    "tur": "akce",
+    "ad": "Akçe",
+    "adet": 1400
+   }
+  ],
+  [
+   {
+    "tur": "energy",
+    "ad": "Enerji",
+    "adet": 50
+   }
+  ],
+  [
+   {
+    "tur": "yakut",
+    "ad": "Yakut",
+    "adet": 35
+   },
+   {
+    "tur": "tas",
+    "ad": "Usta Bileği Taşı",
+    "adet": 1
+   }
+  ],
+  [
+   {
+    "tur": "akce",
+    "ad": "Akçe",
+    "adet": 1500
+   }
+  ],
+  [
+   {
+    "tur": "energy",
+    "ad": "Enerji",
+    "adet": 50
+   }
+  ],
+  [
+   {
+    "tur": "tas",
+    "ad": "Usta Bileği Taşı",
+    "adet": 1
+   }
+  ],
+  [
+   {
+    "tur": "yakut",
+    "ad": "Yakut",
+    "adet": 15
+   }
+  ],
+  [
+   {
+    "tur": "akce",
+    "ad": "Akçe",
+    "adet": 2000
+   }
+  ],
+  [
+   {
+    "tur": "energy",
+    "ad": "Enerji",
+    "adet": 60
+   }
+  ],
+  [
+   {
+    "tur": "yakut",
+    "ad": "Yakut",
+    "adet": 80
+   },
+   {
+    "tur": "esya",
+    "ad": "Ganimet havuzundan eşya",
+    "derece": "Nadir",
+    "adet": 1
+   },
+   {
+    "tur": "seal",
+    "ad": "Mühür Taşı",
+    "adet": 1
+   }
+  ]
+ ],
+ "oyundaKalmaSandigi": [
+  {
+   "dakika": 5,
+   "odul": [
+    {
+     "tur": "akce",
+     "ad": "Akçe",
+     "adet": 300
+    },
+    {
+     "tur": "energy",
+     "ad": "Enerji",
+     "adet": 10
+    }
+   ]
+  },
+  {
+   "dakika": 10,
+   "odul": [
+    {
+     "tur": "akce",
+     "ad": "Akçe",
+     "adet": 600
+    },
+    {
+     "tur": "energy",
+     "ad": "Enerji",
+     "adet": 15
+    }
+   ]
+  },
+  {
+   "dakika": 15,
+   "odul": [
+    {
+     "tur": "tas",
+     "ad": "Kaba Bileği Taşı",
+     "adet": 3
+    },
+    {
+     "tur": "akce",
+     "ad": "Akçe",
+     "adet": 900
+    }
+   ]
+  },
+  {
+   "dakika": 30,
+   "odul": [
+    {
+     "tur": "energy",
+     "ad": "Enerji",
+     "adet": 30
+    },
+    {
+     "tur": "tas",
+     "ad": "İnce Bileği Taşı",
+     "adet": 2
+    }
+   ]
+  },
+  {
+   "dakika": 60,
+   "odul": [
+    {
+     "tur": "yakut",
+     "ad": "Yakut",
+     "adet": 15
+    }
+   ]
+  }
+ ],
+ "gunlukHediye": {
+  "akce": "200 + 30 x seviye",
+  "enerji": 20,
+  "yakut": 11
+ },
+ "hosGeldinPostasi": [
+  {
+   "tur": "energy",
+   "ad": "Enerji",
+   "adet": 30
+  },
+  {
+   "tur": "akce",
+   "ad": "Akçe",
+   "adet": 500
+  },
+  {
+   "tur": "tas",
+   "ad": "Kaba Bileği Taşı",
+   "adet": 2
+  }
+ ],
+ "ogreticiSonu": {
+  "esya": "kendi sınıfının a:<sınıf>:0:helm başlığı, Nadir",
+  "odul": [
+   {
+    "tur": "yakut",
+    "ad": "Yakut",
+    "adet": 30
+   },
+   {
+    "tur": "akce",
+    "ad": "Akçe",
+    "adet": 1000
+   },
+   {
+    "tur": "energy",
+    "ad": "Enerji",
+    "adet": 40
+   },
+   {
+    "tur": "tas",
+    "ad": "Kaba Bileği Taşı",
+    "adet": 5
+   }
+  ]
+ },
+ "baslangic": {
+  "warrior": [
+   "Kısa Kılıç (öğreticide Tüccar Halvor verir)"
+  ],
+  "rogue": [
+   "Kısa Hançer",
+   "Kısa Hançer"
+  ],
+  "priest": [
+   "Ağaç Tokmak",
+   "Ahşap Kalkan"
+  ],
+  "mage": [
+   "Meşe Asa"
+  ]
+ },
+ "koleksiyon": [
+  {
+   "sayilan": "farklı eşya",
+   "gerekenSayi": 10,
+   "odul": [
+    {
+     "tur": "akce",
+     "ad": "Akçe",
+     "adet": 500
+    },
+    {
+     "tur": "tas",
+     "ad": "Kaba Bileği Taşı",
+     "adet": 2
+    }
+   ]
+  },
+  {
+   "sayilan": "farklı eşya",
+   "gerekenSayi": 20,
+   "odul": [
+    {
+     "tur": "yakut",
+     "ad": "Yakut",
+     "adet": 10
+    },
+    {
+     "tur": "tas",
+     "ad": "İnce Bileği Taşı",
+     "adet": 2
+    }
+   ]
+  },
+  {
+   "sayilan": "farklı eşya",
+   "gerekenSayi": 40,
+   "odul": [
+    {
+     "tur": "yakut",
+     "ad": "Yakut",
+     "adet": 20
+    },
+    {
+     "tur": "tas",
+     "ad": "Kaba Bileği Taşı",
+     "adet": 10
+    }
+   ]
+  },
+  {
+   "sayilan": "farklı eşya",
+   "gerekenSayi": 75,
+   "odul": [
+    {
+     "tur": "yakut",
+     "ad": "Yakut",
+     "adet": 30
+    }
+   ]
+  },
+  {
+   "sayilan": "farklı eşya",
+   "gerekenSayi": 125,
+   "odul": [
+    {
+     "tur": "yakut",
+     "ad": "Yakut",
+     "adet": 40
+    },
+    {
+     "tur": "seal",
+     "ad": "Mühür Taşı",
+     "adet": 1
+    }
+   ]
+  },
+  {
+   "sayilan": "farklı eşya",
+   "gerekenSayi": 190,
+   "odul": [
+    {
+     "tur": "yakut",
+     "ad": "Yakut",
+     "adet": 60
+    },
+    {
+     "tur": "tas",
+     "ad": "Usta Bileği Taşı",
+     "adet": 1
+    }
+   ]
+  },
+  {
+   "sayilan": "farklı eşsiz eşya",
+   "gerekenSayi": 1,
+   "odul": [
+    {
+     "tur": "yakut",
+     "ad": "Yakut",
+     "adet": 15
+    }
+   ]
+  },
+  {
+   "sayilan": "farklı eşsiz eşya",
+   "gerekenSayi": 5,
+   "odul": [
+    {
+     "tur": "yakut",
+     "ad": "Yakut",
+     "adet": 30
+    }
+   ]
+  },
+  {
+   "sayilan": "farklı eşsiz eşya",
+   "gerekenSayi": 15,
+   "odul": [
+    {
+     "tur": "yakut",
+     "ad": "Yakut",
+     "adet": 50
+    },
+    {
+     "tur": "tas",
+     "ad": "Usta Bileği Taşı",
+     "adet": 1
+    }
+   ]
+  }
+ ],
+ "klanGorevleri": [
+  {
+   "ad": "Av Seferi",
+   "sure": "günlük",
+   "gerekenSayi": 5,
+   "birim": "Oba Avı saldırısı",
+   "klanDeneyimi": 150,
+   "obaNisani": 30,
+   "odul": []
+  },
+  {
+   "ad": "Savaş Borusu",
+   "sure": "günlük",
+   "gerekenSayi": 40,
+   "birim": "kazanılan savaş",
+   "klanDeneyimi": 150,
+   "obaNisani": 30,
+   "odul": []
+  },
+  {
+   "ad": "Ortak Kese",
+   "sure": "günlük",
+   "gerekenSayi": 20000,
+   "birim": "akçe bağış",
+   "klanDeneyimi": 100,
+   "obaNisani": 20,
+   "odul": []
+  },
+  {
+   "ad": "Büyük Av",
+   "sure": "haftalık",
+   "gerekenSayi": 2000000,
+   "birim": "Oba Avı hasarı",
+   "klanDeneyimi": 800,
+   "obaNisani": 120,
+   "odul": [
+    {
+     "tur": "tas",
+     "ad": "İnce Bileği Taşı",
+     "adet": 2
+    }
+   ]
+  },
+  {
+   "ad": "Hisar Yolu",
+   "sure": "haftalık",
+   "gerekenSayi": 6000,
+   "birim": "kuşatma puanı",
+   "klanDeneyimi": 800,
+   "obaNisani": 120,
+   "odul": []
+  },
+  {
+   "ad": "Bereketli Hafta",
+   "sure": "haftalık",
+   "gerekenSayi": 150000,
+   "birim": "akçe bağış",
+   "klanDeneyimi": 600,
+   "obaNisani": 100,
+   "odul": [
+    {
+     "tur": "tas",
+     "ad": "Kaba Bileği Taşı",
+     "adet": 5
+    }
+   ]
+  }
+ ]
+}

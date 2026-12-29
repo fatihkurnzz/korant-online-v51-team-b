@@ -1,0 +1,2772 @@
+{
+ "aciklama": "64 ana görev ve Destan ödülleri. Sayaçlar görev açılınca sıfırlanmaz: karakterin baştan beri yaptığı sayılır. Ödülü oyuncu alır, sonra bağlı görevler açılır. gorevSeti olan görev, temel ödülün yanında oyuncunun sınıfına göre o eşyaları verir.",
+ "gorevler": [
+  {
+   "kimlik": "m01",
+   "bolum": 1,
+   "bolumAdi": "Çıraklık",
+   "ad": "İlk Kan",
+   "tur": "zorunlu (ana hat)",
+   "kosul": "Bir savaş kazan.",
+   "gerekenSayi": 1,
+   "enAzSeviye": 1,
+   "onKosul": [],
+   "odul": [
+    {
+     "tur": "akce",
+     "ad": "Akçe",
+     "adet": 300
+    }
+   ]
+  },
+  {
+   "kimlik": "m02",
+   "bolum": 1,
+   "bolumAdi": "Çıraklık",
+   "ad": "Donan",
+   "tur": "yol gösteren",
+   "kosul": "Çantadan bir eşya kuşan.",
+   "gerekenSayi": 1,
+   "enAzSeviye": 1,
+   "onKosul": [
+    "m01"
+   ],
+   "odul": [
+    {
+     "tur": "energy",
+     "ad": "Enerji",
+     "adet": 20
+    }
+   ],
+   "gorevSeti": {
+    "set": 15,
+    "sinifaGore": {
+     "warrior": [
+      {
+       "kimlik": "j:roc:0",
+       "ad": "Kırık Cesaret Yüzüğü",
+       "derece": "Eşsiz",
+       "arti": 3
+      }
+     ],
+     "rogue": [
+      {
+       "kimlik": "j:rol:0",
+       "ad": "Kırık Yaşam Yüzüğü",
+       "derece": "Eşsiz",
+       "arti": 3
+      }
+     ],
+     "priest": [
+      {
+       "kimlik": "j:felankor:0",
+       "ad": "Kırık Felankor Yüzüğü",
+       "derece": "Eşsiz",
+       "arti": 3
+      }
+     ],
+     "mage": [
+      {
+       "kimlik": "j:rom:0",
+       "ad": "Kırık Büyü Yüzüğü",
+       "derece": "Eşsiz",
+       "arti": 3
+      }
+     ]
+    }
+   }
+  },
+  {
+   "kimlik": "m03",
+   "bolum": 1,
+   "bolumAdi": "Çıraklık",
+   "ad": "Yetenek Puanı",
+   "tur": "yol gösteren",
+   "kosul": "Bir nitelik puanı dağıt. Nitelik puanı 2. seviyeden itibaren gelir; 10. seviyede açılan yetenek ağacına verilen puan da sayılır.",
+   "gerekenSayi": 1,
+   "enAzSeviye": 1,
+   "onKosul": [
+    "m01"
+   ],
+   "odul": [
+    {
+     "tur": "akce",
+     "ad": "Akçe",
+     "adet": 400
+    }
+   ],
+   "gorevSeti": {
+    "set": 15,
+    "sinifaGore": {
+     "warrior": [
+      {
+       "kimlik": "a:warrior:1:boots",
+       "ad": "Deri Savaşçı Çizme",
+       "derece": "Eşsiz",
+       "arti": 5
+      }
+     ],
+     "rogue": [
+      {
+       "kimlik": "a:rogue:1:boots",
+       "ad": "Deri Gölge Çizme",
+       "derece": "Eşsiz",
+       "arti": 5
+      }
+     ],
+     "priest": [
+      {
+       "kimlik": "a:priest:1:boots",
+       "ad": "Kapitone Otacı Çizme",
+       "derece": "Eşsiz",
+       "arti": 5
+      }
+     ],
+     "mage": [
+      {
+       "kimlik": "a:mage:1:boots",
+       "ad": "İpek Kâhin Çizme",
+       "derece": "Eşsiz",
+       "arti": 5
+      }
+     ]
+    }
+   }
+  },
+  {
+   "kimlik": "m04",
+   "bolum": 1,
+   "bolumAdi": "Çıraklık",
+   "ad": "İlk Kapı",
+   "tur": "zorunlu (ana hat)",
+   "kosul": "Vahran Ovası’nın 5. aşamasındaki kapı kaptanını yen.",
+   "gerekenSayi": 1,
+   "enAzSeviye": 1,
+   "onKosul": [
+    "m01"
+   ],
+   "odul": [
+    {
+     "tur": "yakut",
+     "ad": "Yakut",
+     "adet": 10
+    }
+   ],
+   "gorevSeti": {
+    "set": 15,
+    "sinifaGore": {
+     "warrior": [
+      {
+       "kimlik": "j:sos:0",
+       "ad": "Kırık Kurukafa Dizisi",
+       "derece": "Eşsiz",
+       "arti": 3
+      }
+     ],
+     "rogue": [
+      {
+       "kimlik": "j:elfbelt:0",
+       "ad": "Kırık Elf Kemeri",
+       "derece": "Eşsiz",
+       "arti": 3
+      }
+     ],
+     "priest": [
+      {
+       "kimlik": "j:glassbelt:0",
+       "ad": "Kırık Cam Kemer",
+       "derece": "Eşsiz",
+       "arti": 3
+      }
+     ],
+     "mage": [
+      {
+       "kimlik": "j:lbol:0",
+       "ad": "Kırık Işıklı Yaşam Kemeri",
+       "derece": "Eşsiz",
+       "arti": 3
+      }
+     ]
+    }
+   }
+  },
+  {
+   "kimlik": "m05",
+   "bolum": 2,
+   "bolumAdi": "Örs ve Maden",
+   "ad": "Örs’ün Sesi",
+   "tur": "zorunlu (ana hat)",
+   "kosul": "Örs’te bir geliştirme denemesi yap; başarı gerekmez.",
+   "gerekenSayi": 1,
+   "enAzSeviye": 1,
+   "onKosul": [
+    "m04"
+   ],
+   "odul": [
+    {
+     "tur": "tas",
+     "ad": "Kaba Bileği Taşı",
+     "adet": 2
+    }
+   ],
+   "gorevSeti": {
+    "set": 15,
+    "sinifaGore": {
+     "warrior": [
+      {
+       "kimlik": "a:warrior:1:gloves",
+       "ad": "Deri Savaşçı Eldiven",
+       "derece": "Eşsiz",
+       "arti": 5
+      }
+     ],
+     "rogue": [
+      {
+       "kimlik": "a:rogue:1:gloves",
+       "ad": "Deri Gölge Eldiven",
+       "derece": "Eşsiz",
+       "arti": 5
+      }
+     ],
+     "priest": [
+      {
+       "kimlik": "a:priest:1:gloves",
+       "ad": "Kapitone Otacı Eldiven",
+       "derece": "Eşsiz",
+       "arti": 5
+      }
+     ],
+     "mage": [
+      {
+       "kimlik": "a:mage:1:gloves",
+       "ad": "İpek Kâhin Eldiven",
+       "derece": "Eşsiz",
+       "arti": 5
+      }
+     ]
+    }
+   }
+  },
+  {
+   "kimlik": "m06",
+   "bolum": 2,
+   "bolumAdi": "Örs ve Maden",
+   "ad": "Hurda Ayıkla",
+   "tur": "isteğe bağlı",
+   "kosul": "5 eşya parçala ya da sat.",
+   "gerekenSayi": 5,
+   "enAzSeviye": 1,
+   "onKosul": [
+    "m04"
+   ],
+   "odul": [
+    {
+     "tur": "akce",
+     "ad": "Akçe",
+     "adet": 500
+    }
+   ],
+   "gorevSeti": {
+    "set": 15,
+    "sinifaGore": {
+     "warrior": [
+      {
+       "kimlik": "j:warear:0",
+       "ad": "Kırık Savaşçı Küpesi",
+       "derece": "Eşsiz",
+       "arti": 3
+      }
+     ],
+     "rogue": [
+      {
+       "kimlik": "j:coc:0",
+       "ad": "Kırık Kokatris Küpesi",
+       "derece": "Eşsiz",
+       "arti": 3
+      }
+     ],
+     "priest": [
+      {
+       "kimlik": "j:clericear:0",
+       "ad": "Kırık Rahip Küpesi",
+       "derece": "Eşsiz",
+       "arti": 3
+      }
+     ],
+     "mage": [
+      {
+       "kimlik": "j:lkp:0",
+       "ad": "Kırık Ölü Kral Küpesi",
+       "derece": "Eşsiz",
+       "arti": 3
+      }
+     ]
+    }
+   }
+  },
+  {
+   "kimlik": "m07",
+   "bolum": 2,
+   "bolumAdi": "Örs ve Maden",
+   "ad": "Cevher Topla",
+   "tur": "isteğe bağlı",
+   "kosul": "Maden’de biriken cevheri topla.",
+   "gerekenSayi": 1,
+   "enAzSeviye": 1,
+   "onKosul": [
+    "m04"
+   ],
+   "odul": [
+    {
+     "tur": "energy",
+     "ad": "Enerji",
+     "adet": 25
+    }
+   ],
+   "gorevSeti": {
+    "set": 15,
+    "sinifaGore": {
+     "warrior": [
+      {
+       "kimlik": "a:warrior:1:helm",
+       "ad": "Deri Savaşçı Miğfer",
+       "derece": "Eşsiz",
+       "arti": 5
+      }
+     ],
+     "rogue": [
+      {
+       "kimlik": "a:rogue:1:helm",
+       "ad": "Deri Gölge Miğfer",
+       "derece": "Eşsiz",
+       "arti": 5
+      }
+     ],
+     "priest": [
+      {
+       "kimlik": "a:priest:1:helm",
+       "ad": "Kapitone Otacı Miğfer",
+       "derece": "Eşsiz",
+       "arti": 5
+      }
+     ],
+     "mage": [
+      {
+       "kimlik": "a:mage:1:helm",
+       "ad": "İpek Kâhin Başlık",
+       "derece": "Eşsiz",
+       "arti": 5
+      }
+     ]
+    }
+   }
+  },
+  {
+   "kimlik": "m08",
+   "bolum": 2,
+   "bolumAdi": "Örs ve Maden",
+   "ad": "Derin Damar",
+   "tur": "isteğe bağlı",
+   "kosul": "Maden’i 2. seviyeye çıkar; kazanç artar.",
+   "gerekenSayi": 2,
+   "enAzSeviye": 1,
+   "onKosul": [
+    "m04"
+   ],
+   "odul": [
+    {
+     "tur": "yakut",
+     "ad": "Yakut",
+     "adet": 10
+    }
+   ]
+  },
+  {
+   "kimlik": "m09",
+   "bolum": 3,
+   "bolumAdi": "Diyar Yolu",
+   "ad": "Yol Görmüş",
+   "tur": "zorunlu (ana hat)",
+   "kosul": "Seviyeni 10’a çıkar.",
+   "gerekenSayi": 10,
+   "enAzSeviye": 1,
+   "onKosul": [
+    "m04",
+    "m05"
+   ],
+   "odul": [
+    {
+     "tur": "akce",
+     "ad": "Akçe",
+     "adet": 800
+    }
+   ],
+   "gorevSeti": {
+    "set": 15,
+    "sinifaGore": {
+     "warrior": [
+      {
+       "kimlik": "j:warpend:0",
+       "ad": "Kırık Savaşçı Kolyesi",
+       "derece": "Eşsiz",
+       "arti": 3
+      }
+     ],
+     "rogue": [
+      {
+       "kimlik": "j:aod:0",
+       "ad": "Kırık Çeviklik Tılsımı",
+       "derece": "Eşsiz",
+       "arti": 3
+      }
+     ],
+     "priest": [
+      {
+       "kimlik": "j:priestpend:0",
+       "ad": "Kırık Rahip Kolyesi",
+       "derece": "Eşsiz",
+       "arti": 3
+      }
+     ],
+     "mage": [
+      {
+       "kimlik": "j:elepend:0",
+       "ad": "Kırık Element Kolyesi",
+       "derece": "Eşsiz",
+       "arti": 3
+      }
+     ]
+    }
+   }
+  },
+  {
+   "kimlik": "m10",
+   "bolum": 3,
+   "bolumAdi": "Diyar Yolu",
+   "ad": "Sözünü Tut",
+   "tur": "isteğe bağlı",
+   "kosul": "Günlük görevlerden birinin ödülünü al.",
+   "gerekenSayi": 1,
+   "enAzSeviye": 1,
+   "onKosul": [
+    "m09"
+   ],
+   "odul": [
+    {
+     "tur": "energy",
+     "ad": "Enerji",
+     "adet": 30
+    }
+   ],
+   "gorevSeti": {
+    "set": 15,
+    "sinifaGore": {
+     "warrior": [
+      {
+       "kimlik": "a:warrior:1:legs",
+       "ad": "Deri Savaşçı Omuzluk",
+       "derece": "Eşsiz",
+       "arti": 5
+      }
+     ],
+     "rogue": [
+      {
+       "kimlik": "a:rogue:1:legs",
+       "ad": "Deri Gölge Omuzluk",
+       "derece": "Eşsiz",
+       "arti": 5
+      }
+     ],
+     "priest": [
+      {
+       "kimlik": "a:priest:1:legs",
+       "ad": "Kapitone Otacı Omuzluk",
+       "derece": "Eşsiz",
+       "arti": 5
+      }
+     ],
+     "mage": [
+      {
+       "kimlik": "a:mage:1:legs",
+       "ad": "İpek Kâhin Omuzluk",
+       "derece": "Eşsiz",
+       "arti": 5
+      }
+     ]
+    }
+   }
+  },
+  {
+   "kimlik": "m11",
+   "bolum": 3,
+   "bolumAdi": "Diyar Yolu",
+   "ad": "Baş Avı",
+   "tur": "yol gösteren",
+   "kosul": "Bir Boss yen; kapı kaptanları ve Boss’lar günde bir kez ödül verir.",
+   "gerekenSayi": 1,
+   "enAzSeviye": 1,
+   "onKosul": [
+    "m01"
+   ],
+   "odul": [
+    {
+     "tur": "tas",
+     "ad": "Kaba Bileği Taşı",
+     "adet": 3
+    }
+   ],
+   "gorevSeti": {
+    "set": 15,
+    "sinifaGore": {
+     "warrior": [
+      {
+       "kimlik": "a:warrior:1:chest",
+       "ad": "Deri Savaşçı Gövdelik",
+       "derece": "Eşsiz",
+       "arti": 5
+      }
+     ],
+     "rogue": [
+      {
+       "kimlik": "a:rogue:1:chest",
+       "ad": "Deri Gölge Gövdelik",
+       "derece": "Eşsiz",
+       "arti": 5
+      }
+     ],
+     "priest": [
+      {
+       "kimlik": "a:priest:1:chest",
+       "ad": "Kapitone Otacı Gövdelik",
+       "derece": "Eşsiz",
+       "arti": 5
+      }
+     ],
+     "mage": [
+      {
+       "kimlik": "a:mage:1:chest",
+       "ad": "İpek Kâhin Cübbe",
+       "derece": "Eşsiz",
+       "arti": 5
+      }
+     ]
+    }
+   }
+  },
+  {
+   "kimlik": "m12",
+   "bolum": 3,
+   "bolumAdi": "Diyar Yolu",
+   "ad": "Vahran Fatihi",
+   "tur": "zorunlu (ana hat)",
+   "kosul": "Vahran Ovası’nı bitir: 25. aşamanın Boss’unu yen.",
+   "gerekenSayi": 1,
+   "enAzSeviye": 1,
+   "onKosul": [
+    "m09"
+   ],
+   "odul": [
+    {
+     "tur": "yakut",
+     "ad": "Yakut",
+     "adet": 20
+    }
+   ],
+   "gorevSeti": {
+    "set": 25,
+    "sinifaGore": {
+     "warrior": [
+      {
+       "kimlik": "a:warrior:2:boots",
+       "ad": "Zincir Savaşçı Çizme",
+       "derece": "Eşsiz",
+       "arti": 5
+      }
+     ],
+     "rogue": [
+      {
+       "kimlik": "a:rogue:2:boots",
+       "ad": "Zımbalı Gölge Çizme",
+       "derece": "Eşsiz",
+       "arti": 5
+      }
+     ],
+     "priest": [
+      {
+       "kimlik": "a:priest:2:boots",
+       "ad": "Pul Otacı Çizme",
+       "derece": "Eşsiz",
+       "arti": 5
+      }
+     ],
+     "mage": [
+      {
+       "kimlik": "a:mage:2:boots",
+       "ad": "Kadife Kâhin Çizme",
+       "derece": "Eşsiz",
+       "arti": 5
+      }
+     ]
+    }
+   }
+  },
+  {
+   "kimlik": "m13",
+   "bolum": 4,
+   "bolumAdi": "Çarşı ve Meydan",
+   "ad": "Meydana Çık",
+   "tur": "zorunlu (ana hat)",
+   "kosul": "Meydan’da bir dövüş yap (12. seviyede açılır).",
+   "gerekenSayi": 1,
+   "enAzSeviye": 12,
+   "onKosul": [
+    "m09"
+   ],
+   "odul": [
+    {
+     "tur": "san",
+     "ad": "Şan",
+     "adet": 60
+    }
+   ],
+   "gorevSeti": {
+    "set": 15,
+    "sinifaGore": {
+     "warrior": [
+      {
+       "kimlik": "j:roc:0",
+       "ad": "Kırık Cesaret Yüzüğü",
+       "derece": "Eşsiz",
+       "arti": 3
+      }
+     ],
+     "rogue": [
+      {
+       "kimlik": "j:rol:0",
+       "ad": "Kırık Yaşam Yüzüğü",
+       "derece": "Eşsiz",
+       "arti": 3
+      }
+     ],
+     "priest": [
+      {
+       "kimlik": "j:felankor:0",
+       "ad": "Kırık Felankor Yüzüğü",
+       "derece": "Eşsiz",
+       "arti": 3
+      }
+     ],
+     "mage": [
+      {
+       "kimlik": "j:rom:0",
+       "ad": "Kırık Büyü Yüzüğü",
+       "derece": "Eşsiz",
+       "arti": 3
+      }
+     ]
+    }
+   }
+  },
+  {
+   "kimlik": "m14",
+   "bolum": 4,
+   "bolumAdi": "Çarşı ve Meydan",
+   "ad": "Pazar Gezen",
+   "tur": "isteğe bağlı",
+   "kosul": "Pazar’dan bir eşya satın al.",
+   "gerekenSayi": 1,
+   "enAzSeviye": 1,
+   "onKosul": [
+    "m12"
+   ],
+   "odul": [
+    {
+     "tur": "akce",
+     "ad": "Akçe",
+     "adet": 1500
+    }
+   ]
+  },
+  {
+   "kimlik": "m15",
+   "bolum": 4,
+   "bolumAdi": "Çarşı ve Meydan",
+   "ad": "Oba Ateşi",
+   "tur": "isteğe bağlı",
+   "kosul": "Bir klana katıl ya da klan kur (20. seviyede açılır).",
+   "gerekenSayi": 1,
+   "enAzSeviye": 20,
+   "onKosul": [
+    "m12",
+    "m13"
+   ],
+   "odul": [
+    {
+     "tur": "akce",
+     "ad": "Akçe",
+     "adet": 2000
+    }
+   ]
+  },
+  {
+   "kimlik": "m16",
+   "bolum": 4,
+   "bolumAdi": "Çarşı ve Meydan",
+   "ad": "Artının Peşinde",
+   "tur": "isteğe bağlı",
+   "kosul": "Bir eşyayı +5 yap; bileği taşı ve emek ister.",
+   "gerekenSayi": 5,
+   "enAzSeviye": 1,
+   "onKosul": [
+    "m12"
+   ],
+   "odul": [
+    {
+     "tur": "tas",
+     "ad": "İnce Bileği Taşı",
+     "adet": 1
+    }
+   ]
+  },
+  {
+   "kimlik": "m17",
+   "bolum": 5,
+   "bolumAdi": "Şan ve Talih",
+   "ad": "Meydan Eri",
+   "tur": "zorunlu (ana hat)",
+   "kosul": "Meydan’da toplam 3 dövüş tamamla; zafer şart değil.",
+   "gerekenSayi": 3,
+   "enAzSeviye": 12,
+   "onKosul": [
+    "m13"
+   ],
+   "odul": [
+    {
+     "tur": "san",
+     "ad": "Şan",
+     "adet": 100
+    }
+   ],
+   "gorevSeti": {
+    "set": 15,
+    "sinifaGore": {
+     "warrior": [
+      {
+       "kimlik": "j:warear:0",
+       "ad": "Kırık Savaşçı Küpesi",
+       "derece": "Eşsiz",
+       "arti": 3
+      }
+     ],
+     "rogue": [
+      {
+       "kimlik": "j:coc:0",
+       "ad": "Kırık Kokatris Küpesi",
+       "derece": "Eşsiz",
+       "arti": 3
+      }
+     ],
+     "priest": [
+      {
+       "kimlik": "j:clericear:0",
+       "ad": "Kırık Rahip Küpesi",
+       "derece": "Eşsiz",
+       "arti": 3
+      }
+     ],
+     "mage": [
+      {
+       "kimlik": "j:lkp:0",
+       "ad": "Kırık Ölü Kral Küpesi",
+       "derece": "Eşsiz",
+       "arti": 3
+      }
+     ]
+    }
+   }
+  },
+  {
+   "kimlik": "m18",
+   "bolum": 5,
+   "bolumAdi": "Şan ve Talih",
+   "ad": "Şan Divanı",
+   "tur": "isteğe bağlı",
+   "kosul": "Şan Divanı’nda bir seviye al (25. seviyede açılır).",
+   "gerekenSayi": 1,
+   "enAzSeviye": 25,
+   "onKosul": [
+    "m13"
+   ],
+   "odul": [
+    {
+     "tur": "yakut",
+     "ad": "Yakut",
+     "adet": 20
+    }
+   ]
+  },
+  {
+   "kimlik": "m19",
+   "bolum": 5,
+   "bolumAdi": "Şan ve Talih",
+   "ad": "Avcı Seferi",
+   "tur": "isteğe bağlı",
+   "kosul": "Avcı Seferi’nde 5 adım ilerle (25. seviye).",
+   "gerekenSayi": 5,
+   "enAzSeviye": 25,
+   "onKosul": [
+    "m12"
+   ],
+   "odul": [
+    {
+     "tur": "tas",
+     "ad": "İnce Bileği Taşı",
+     "adet": 2
+    }
+   ],
+   "gorevSeti": {
+    "set": 25,
+    "sinifaGore": {
+     "warrior": [
+      {
+       "kimlik": "j:sos:1",
+       "ad": "Eski Kurukafa Dizisi",
+       "derece": "Eşsiz",
+       "arti": 3
+      }
+     ],
+     "rogue": [
+      {
+       "kimlik": "j:elfbelt:1",
+       "ad": "Eski Elf Kemeri",
+       "derece": "Eşsiz",
+       "arti": 3
+      }
+     ],
+     "priest": [
+      {
+       "kimlik": "j:glassbelt:1",
+       "ad": "Eski Cam Kemer",
+       "derece": "Eşsiz",
+       "arti": 3
+      }
+     ],
+     "mage": [
+      {
+       "kimlik": "j:lbol:1",
+       "ad": "Eski Işıklı Yaşam Kemeri",
+       "derece": "Eşsiz",
+       "arti": 3
+      }
+     ]
+    }
+   }
+  },
+  {
+   "kimlik": "m20",
+   "bolum": 5,
+   "bolumAdi": "Şan ve Talih",
+   "ad": "Kader Çeviren",
+   "tur": "isteğe bağlı",
+   "kosul": "Kader Çarkı’nı bir kez çevir.",
+   "gerekenSayi": 1,
+   "enAzSeviye": 1,
+   "onKosul": [
+    "m12"
+   ],
+   "odul": [
+    {
+     "tur": "energy",
+     "ad": "Enerji",
+     "adet": 40
+    }
+   ],
+   "gorevSeti": {
+    "set": 25,
+    "sinifaGore": {
+     "warrior": [
+      {
+       "kimlik": "j:roc:1",
+       "ad": "Eski Cesaret Yüzüğü",
+       "derece": "Eşsiz",
+       "arti": 3
+      }
+     ],
+     "rogue": [
+      {
+       "kimlik": "j:rol:1",
+       "ad": "Eski Yaşam Yüzüğü",
+       "derece": "Eşsiz",
+       "arti": 3
+      }
+     ],
+     "priest": [
+      {
+       "kimlik": "j:felankor:1",
+       "ad": "Eski Felankor Yüzüğü",
+       "derece": "Eşsiz",
+       "arti": 3
+      }
+     ],
+     "mage": [
+      {
+       "kimlik": "j:rom:1",
+       "ad": "Eski Büyü Yüzüğü",
+       "derece": "Eşsiz",
+       "arti": 3
+      }
+     ]
+    }
+   }
+  },
+  {
+   "kimlik": "m21",
+   "bolum": 6,
+   "bolumAdi": "Usta Yolu",
+   "ad": "Uzmanlık Yolu",
+   "tur": "yol gösteren",
+   "kosul": "Uzmanlık yolunu seç (10. seviyede açılır).",
+   "gerekenSayi": 1,
+   "enAzSeviye": 10,
+   "onKosul": [
+    "m09"
+   ],
+   "odul": [
+    {
+     "tur": "yakut",
+     "ad": "Yakut",
+     "adet": 30
+    }
+   ],
+   "gorevSeti": {
+    "set": 15,
+    "sinifaGore": {
+     "warrior": [
+      {
+       "kimlik": "w:axe2:2",
+       "ad": "İkiz Balta",
+       "derece": "Eşsiz",
+       "arti": 5
+      }
+     ],
+     "rogue": [
+      {
+       "kimlik": "w:xbow:1:1",
+       "ad": "Nişancı Arbaleti",
+       "derece": "Eşsiz",
+       "arti": 5
+      },
+      {
+       "kimlik": "w:dagger:2",
+       "ad": "İnce Hançer",
+       "derece": "Eşsiz",
+       "arti": 5
+      }
+     ],
+     "priest": [
+      {
+       "kimlik": "w:mace:2",
+       "ad": "Dikenli Gürz",
+       "derece": "Eşsiz",
+       "arti": 5
+      },
+      {
+       "kimlik": "w:shield:2",
+       "ad": "Yuvarlak Kalkan",
+       "derece": "Eşsiz",
+       "arti": 5
+      }
+     ],
+     "mage": [
+      {
+       "kimlik": "w:staff:3",
+       "ad": "Büyücü Asası",
+       "derece": "Eşsiz",
+       "arti": 5
+      }
+     ]
+    }
+   }
+  },
+  {
+   "kimlik": "m22",
+   "bolum": 6,
+   "bolumAdi": "Usta Yolu",
+   "ad": "Mühür Kıran",
+   "tur": "isteğe bağlı",
+   "kosul": "Mühürlü Oda’yı bir kez kazan (30. seviye).",
+   "gerekenSayi": 1,
+   "enAzSeviye": 30,
+   "onKosul": [
+    "m12"
+   ],
+   "odul": [
+    {
+     "tur": "tas",
+     "ad": "Usta Bileği Taşı",
+     "adet": 1
+    }
+   ]
+  },
+  {
+   "kimlik": "m23",
+   "bolum": 6,
+   "bolumAdi": "Usta Yolu",
+   "ad": "Sözünün Eri",
+   "tur": "isteğe bağlı",
+   "kosul": "Bir gün bütün günlük görevleri bitir ve sandığı aç.",
+   "gerekenSayi": 1,
+   "enAzSeviye": 1,
+   "onKosul": [
+    "m12"
+   ],
+   "odul": [
+    {
+     "tur": "yakut",
+     "ad": "Yakut",
+     "adet": 30
+    }
+   ]
+  },
+  {
+   "kimlik": "m24",
+   "bolum": 6,
+   "bolumAdi": "Usta Yolu",
+   "ad": "Kül Geçidi",
+   "tur": "zorunlu (ana hat)",
+   "kosul": "Kül Geçidi’ni bitir: 2. bölgenin son Boss’unu yen.",
+   "gerekenSayi": 1,
+   "enAzSeviye": 1,
+   "onKosul": [
+    "m12"
+   ],
+   "odul": [
+    {
+     "tur": "yakut",
+     "ad": "Yakut",
+     "adet": 60
+    },
+    {
+     "tur": "tas",
+     "ad": "Usta Bileği Taşı",
+     "adet": 2
+    }
+   ],
+   "gorevSeti": {
+    "set": 25,
+    "sinifaGore": {
+     "warrior": [
+      {
+       "kimlik": "a:warrior:2:chest",
+       "ad": "Zincir Savaşçı Gövdelik",
+       "derece": "Eşsiz",
+       "arti": 5
+      },
+      {
+       "kimlik": "j:warpend:1",
+       "ad": "Eski Savaşçı Kolyesi",
+       "derece": "Eşsiz",
+       "arti": 3
+      }
+     ],
+     "rogue": [
+      {
+       "kimlik": "a:rogue:2:chest",
+       "ad": "Zımbalı Gölge Gövdelik",
+       "derece": "Eşsiz",
+       "arti": 5
+      },
+      {
+       "kimlik": "j:aod:1",
+       "ad": "Eski Çeviklik Tılsımı",
+       "derece": "Eşsiz",
+       "arti": 3
+      }
+     ],
+     "priest": [
+      {
+       "kimlik": "a:priest:2:chest",
+       "ad": "Pul Otacı Gövdelik",
+       "derece": "Eşsiz",
+       "arti": 5
+      },
+      {
+       "kimlik": "j:priestpend:1",
+       "ad": "Eski Rahip Kolyesi",
+       "derece": "Eşsiz",
+       "arti": 3
+      }
+     ],
+     "mage": [
+      {
+       "kimlik": "a:mage:2:chest",
+       "ad": "Kadife Kâhin Cübbe",
+       "derece": "Eşsiz",
+       "arti": 5
+      },
+      {
+       "kimlik": "j:elepend:1",
+       "ad": "Eski Element Kolyesi",
+       "derece": "Eşsiz",
+       "arti": 3
+      }
+     ]
+    }
+   }
+  },
+  {
+   "kimlik": "m25",
+   "bolum": 7,
+   "bolumAdi": "Külün İzi",
+   "ad": "Küldeki Ayak İzleri",
+   "tur": "zorunlu (ana hat)",
+   "kosul": "Sınır karakolunun izcileri gri cübbeli gölgeler görmüş. Kül Geçidi’nin 5. aşamasına ulaş.",
+   "gerekenSayi": 1,
+   "enAzSeviye": 1,
+   "onKosul": [
+    "m12",
+    "m13"
+   ],
+   "odul": [
+    {
+     "tur": "akce",
+     "ad": "Akçe",
+     "adet": 3000
+    }
+   ],
+   "gorevSeti": {
+    "set": 25,
+    "sinifaGore": {
+     "warrior": [
+      {
+       "kimlik": "a:warrior:2:helm",
+       "ad": "Zincir Savaşçı Miğfer",
+       "derece": "Eşsiz",
+       "arti": 5
+      }
+     ],
+     "rogue": [
+      {
+       "kimlik": "a:rogue:2:helm",
+       "ad": "Zımbalı Gölge Miğfer",
+       "derece": "Eşsiz",
+       "arti": 5
+      }
+     ],
+     "priest": [
+      {
+       "kimlik": "a:priest:2:helm",
+       "ad": "Pul Otacı Miğfer",
+       "derece": "Eşsiz",
+       "arti": 5
+      }
+     ],
+     "mage": [
+      {
+       "kimlik": "a:mage:2:helm",
+       "ad": "Kadife Kâhin Başlık",
+       "derece": "Eşsiz",
+       "arti": 5
+      }
+     ]
+    }
+   }
+  },
+  {
+   "kimlik": "m26",
+   "bolum": 7,
+   "bolumAdi": "Külün İzi",
+   "ad": "Sessiz Kılıçlar",
+   "tur": "zorunlu (ana hat)",
+   "kosul": "Gölgelerin peşindeki yaratıkları sustur: toplam 100 düşman devir.",
+   "gerekenSayi": 100,
+   "enAzSeviye": 1,
+   "onKosul": [
+    "m25"
+   ],
+   "odul": [
+    {
+     "tur": "energy",
+     "ad": "Enerji",
+     "adet": 40
+    }
+   ],
+   "gorevSeti": {
+    "set": 25,
+    "sinifaGore": {
+     "warrior": [
+      {
+       "kimlik": "a:warrior:2:legs",
+       "ad": "Zincir Savaşçı Omuzluk",
+       "derece": "Eşsiz",
+       "arti": 5
+      }
+     ],
+     "rogue": [
+      {
+       "kimlik": "a:rogue:2:legs",
+       "ad": "Zımbalı Gölge Omuzluk",
+       "derece": "Eşsiz",
+       "arti": 5
+      }
+     ],
+     "priest": [
+      {
+       "kimlik": "a:priest:2:legs",
+       "ad": "Pul Otacı Omuzluk",
+       "derece": "Eşsiz",
+       "arti": 5
+      }
+     ],
+     "mage": [
+      {
+       "kimlik": "a:mage:2:legs",
+       "ad": "Kadife Kâhin Omuzluk",
+       "derece": "Eşsiz",
+       "arti": 5
+      }
+     ]
+    }
+   }
+  },
+  {
+   "kimlik": "m27",
+   "bolum": 7,
+   "bolumAdi": "Külün İzi",
+   "ad": "Demiri Bile",
+   "tur": "isteğe bağlı",
+   "kosul": "Gölgelere karşı silahın keskin olsun: bir eşyayı +6 yap.",
+   "gerekenSayi": 6,
+   "enAzSeviye": 1,
+   "onKosul": [
+    "m25"
+   ],
+   "odul": [
+    {
+     "tur": "tas",
+     "ad": "İnce Bileği Taşı",
+     "adet": 2
+    }
+   ]
+  },
+  {
+   "kimlik": "m28",
+   "bolum": 7,
+   "bolumAdi": "Külün İzi",
+   "ad": "Cübbenin Sahibi",
+   "tur": "zorunlu (ana hat)",
+   "kosul": "Kül Geçidi’nin 15. aşamasını geç; cübbelilerin izini sür.",
+   "gerekenSayi": 1,
+   "enAzSeviye": 1,
+   "onKosul": [
+    "m25",
+    "m26",
+    "m17"
+   ],
+   "odul": [
+    {
+     "tur": "yakut",
+     "ad": "Yakut",
+     "adet": 25
+    }
+   ],
+   "gorevSeti": {
+    "set": 25,
+    "sinifaGore": {
+     "warrior": [
+      {
+       "kimlik": "a:warrior:2:gloves",
+       "ad": "Zincir Savaşçı Eldiven",
+       "derece": "Eşsiz",
+       "arti": 5
+      }
+     ],
+     "rogue": [
+      {
+       "kimlik": "a:rogue:2:gloves",
+       "ad": "Zımbalı Gölge Eldiven",
+       "derece": "Eşsiz",
+       "arti": 5
+      }
+     ],
+     "priest": [
+      {
+       "kimlik": "a:priest:2:gloves",
+       "ad": "Pul Otacı Eldiven",
+       "derece": "Eşsiz",
+       "arti": 5
+      }
+     ],
+     "mage": [
+      {
+       "kimlik": "a:mage:2:gloves",
+       "ad": "Kadife Kâhin Eldiven",
+       "derece": "Eşsiz",
+       "arti": 5
+      }
+     ]
+    }
+   }
+  },
+  {
+   "kimlik": "m29",
+   "bolum": 8,
+   "bolumAdi": "Yashka’nın Kehaneti",
+   "ad": "Şamanın Çağrısı",
+   "tur": "yol gösteren",
+   "kosul": "Yashka seni bekliyor: seviyeni 25’e çıkar.",
+   "gerekenSayi": 25,
+   "enAzSeviye": 1,
+   "onKosul": [
+    "m25"
+   ],
+   "odul": [
+    {
+     "tur": "akce",
+     "ad": "Akçe",
+     "adet": 4000
+    }
+   ],
+   "gorevSeti": {
+    "set": 25,
+    "sinifaGore": {
+     "warrior": [
+      {
+       "kimlik": "w:sword:2:1",
+       "ad": "Süvari Kılıcı",
+       "derece": "Eşsiz",
+       "arti": 5
+      },
+      {
+       "kimlik": "w:sword:2:1",
+       "ad": "Süvari Kılıcı",
+       "derece": "Eşsiz",
+       "arti": 5
+      }
+     ],
+     "rogue": [
+      {
+       "kimlik": "w:xbow:3",
+       "ad": "Arbalet",
+       "derece": "Eşsiz",
+       "arti": 5
+      },
+      {
+       "kimlik": "w:dagger:3",
+       "ad": "Gölge Hançeri",
+       "derece": "Eşsiz",
+       "arti": 5
+      }
+     ],
+     "priest": [
+      {
+       "kimlik": "w:pstaff:2",
+       "ad": "Hacı Asası",
+       "derece": "Eşsiz",
+       "arti": 5
+      },
+      {
+       "kimlik": "w:shield:4",
+       "ad": "Badem Kalkan",
+       "derece": "Eşsiz",
+       "arti": 5
+      }
+     ],
+     "mage": [
+      {
+       "kimlik": "w:staff:4",
+       "ad": "Simya Asası",
+       "derece": "Eşsiz",
+       "arti": 5
+      }
+     ]
+    }
+   }
+  },
+  {
+   "kimlik": "m30",
+   "bolum": 8,
+   "bolumAdi": "Yashka’nın Kehaneti",
+   "ad": "Kemik Fal",
+   "tur": "isteğe bağlı",
+   "kosul": "Yashka’nın falı için 3 farklı Boss türü yen.",
+   "gerekenSayi": 3,
+   "enAzSeviye": 1,
+   "onKosul": [
+    "m25"
+   ],
+   "odul": [
+    {
+     "tur": "tas",
+     "ad": "İnce Bileği Taşı",
+     "adet": 2
+    }
+   ],
+   "gorevSeti": {
+    "set": 25,
+    "sinifaGore": {
+     "warrior": [
+      {
+       "kimlik": "j:warear:1",
+       "ad": "Eski Savaşçı Küpesi",
+       "derece": "Eşsiz",
+       "arti": 3
+      },
+      {
+       "kimlik": "j:warear:1",
+       "ad": "Eski Savaşçı Küpesi",
+       "derece": "Eşsiz",
+       "arti": 3
+      }
+     ],
+     "rogue": [
+      {
+       "kimlik": "j:coc:1",
+       "ad": "Eski Kokatris Küpesi",
+       "derece": "Eşsiz",
+       "arti": 3
+      },
+      {
+       "kimlik": "j:coc:1",
+       "ad": "Eski Kokatris Küpesi",
+       "derece": "Eşsiz",
+       "arti": 3
+      }
+     ],
+     "priest": [
+      {
+       "kimlik": "j:clericear:1",
+       "ad": "Eski Rahip Küpesi",
+       "derece": "Eşsiz",
+       "arti": 3
+      },
+      {
+       "kimlik": "j:clericear:1",
+       "ad": "Eski Rahip Küpesi",
+       "derece": "Eşsiz",
+       "arti": 3
+      }
+     ],
+     "mage": [
+      {
+       "kimlik": "j:lkp:1",
+       "ad": "Eski Ölü Kral Küpesi",
+       "derece": "Eşsiz",
+       "arti": 3
+      },
+      {
+       "kimlik": "j:lkp:1",
+       "ad": "Eski Ölü Kral Küpesi",
+       "derece": "Eşsiz",
+       "arti": 3
+      }
+     ]
+    }
+   }
+  },
+  {
+   "kimlik": "m31",
+   "bolum": 8,
+   "bolumAdi": "Yashka’nın Kehaneti",
+   "ad": "Derinden Gelen Ses",
+   "tur": "isteğe bağlı",
+   "kosul": "Avcı Seferi’nde 10 adımı tamamla; ses aşağıdan geliyor.",
+   "gerekenSayi": 10,
+   "enAzSeviye": 25,
+   "onKosul": [
+    "m25"
+   ],
+   "odul": [
+    {
+     "tur": "energy",
+     "ad": "Enerji",
+     "adet": 50
+    }
+   ],
+   "gorevSeti": {
+    "set": 25,
+    "sinifaGore": {
+     "warrior": [
+      {
+       "kimlik": "j:roc:1",
+       "ad": "Eski Cesaret Yüzüğü",
+       "derece": "Eşsiz",
+       "arti": 3
+      }
+     ],
+     "rogue": [
+      {
+       "kimlik": "j:rol:1",
+       "ad": "Eski Yaşam Yüzüğü",
+       "derece": "Eşsiz",
+       "arti": 3
+      }
+     ],
+     "priest": [
+      {
+       "kimlik": "j:felankor:1",
+       "ad": "Eski Felankor Yüzüğü",
+       "derece": "Eşsiz",
+       "arti": 3
+      }
+     ],
+     "mage": [
+      {
+       "kimlik": "j:rom:1",
+       "ad": "Eski Büyü Yüzüğü",
+       "derece": "Eşsiz",
+       "arti": 3
+      }
+     ]
+    }
+   }
+  },
+  {
+   "kimlik": "m32",
+   "bolum": 8,
+   "bolumAdi": "Yashka’nın Kehaneti",
+   "ad": "Kehanetin Kapısı",
+   "tur": "Destan bağlantısı",
+   "kosul": "Destan IV — Sözün Bedeli bölümünü tamamla.",
+   "gerekenSayi": 1,
+   "enAzSeviye": 25,
+   "onKosul": [
+    "m24"
+   ],
+   "odul": [
+    {
+     "tur": "yakut",
+     "ad": "Yakut",
+     "adet": 40
+    }
+   ]
+  },
+  {
+   "kimlik": "m33",
+   "bolum": 9,
+   "bolumAdi": "Kızıl Bahar",
+   "ad": "Kızıl Bahar’a Adım",
+   "tur": "zorunlu (ana hat)",
+   "kosul": "İki ordunun çarpıştığı meydana gir: Kızıl Bahar Meydanı’nın 1. aşamasını geç.",
+   "gerekenSayi": 1,
+   "enAzSeviye": 1,
+   "onKosul": [
+    "m24"
+   ],
+   "odul": [
+    {
+     "tur": "akce",
+     "ad": "Akçe",
+     "adet": 6000
+    }
+   ]
+  },
+  {
+   "kimlik": "m34",
+   "bolum": 9,
+   "bolumAdi": "Kızıl Bahar",
+   "ad": "Meydanın Tozu",
+   "tur": "isteğe bağlı",
+   "kosul": "Meydan’da 10 zafer kazan; ordunun gözü sende.",
+   "gerekenSayi": 10,
+   "enAzSeviye": 12,
+   "onKosul": [
+    "m33"
+   ],
+   "odul": [
+    {
+     "tur": "san",
+     "ad": "Şan",
+     "adet": 200
+    }
+   ],
+   "gorevSeti": {
+    "set": 45,
+    "sinifaGore": {
+     "warrior": [
+      {
+       "kimlik": "j:warpend:2",
+       "ad": "Onarılmış Savaşçı Kolyesi",
+       "derece": "Eşsiz",
+       "arti": 3
+      }
+     ],
+     "rogue": [
+      {
+       "kimlik": "j:aod:2",
+       "ad": "Onarılmış Çeviklik Tılsımı",
+       "derece": "Eşsiz",
+       "arti": 3
+      }
+     ],
+     "priest": [
+      {
+       "kimlik": "j:priestpend:2",
+       "ad": "Onarılmış Rahip Kolyesi",
+       "derece": "Eşsiz",
+       "arti": 3
+      }
+     ],
+     "mage": [
+      {
+       "kimlik": "j:elepend:2",
+       "ad": "Onarılmış Element Kolyesi",
+       "derece": "Eşsiz",
+       "arti": 3
+      }
+     ]
+    }
+   }
+  },
+  {
+   "kimlik": "m35",
+   "bolum": 9,
+   "bolumAdi": "Kızıl Bahar",
+   "ad": "Kırık Mızraklar",
+   "tur": "isteğe bağlı",
+   "kosul": "Toplam 20 eşya parçala ya da sat.",
+   "gerekenSayi": 20,
+   "enAzSeviye": 1,
+   "onKosul": [
+    "m33"
+   ],
+   "odul": [
+    {
+     "tur": "akce",
+     "ad": "Akçe",
+     "adet": 5000
+    }
+   ]
+  },
+  {
+   "kimlik": "m36",
+   "bolum": 9,
+   "bolumAdi": "Kızıl Bahar",
+   "ad": "Bahar Komutanı",
+   "tur": "zorunlu (ana hat)",
+   "kosul": "Kızıl Bahar Meydanı’nın 10. aşamasını geç.",
+   "gerekenSayi": 1,
+   "enAzSeviye": 1,
+   "onKosul": [
+    "m33"
+   ],
+   "odul": [
+    {
+     "tur": "yakut",
+     "ad": "Yakut",
+     "adet": 40
+    }
+   ],
+   "gorevSeti": {
+    "set": 45,
+    "sinifaGore": {
+     "warrior": [
+      {
+       "kimlik": "j:roc:2",
+       "ad": "Onarılmış Cesaret Yüzüğü",
+       "derece": "Eşsiz",
+       "arti": 3
+      }
+     ],
+     "rogue": [
+      {
+       "kimlik": "j:rol:2",
+       "ad": "Onarılmış Yaşam Yüzüğü",
+       "derece": "Eşsiz",
+       "arti": 3
+      }
+     ],
+     "priest": [
+      {
+       "kimlik": "j:felankor:2",
+       "ad": "Onarılmış Felankor Yüzüğü",
+       "derece": "Eşsiz",
+       "arti": 3
+      }
+     ],
+     "mage": [
+      {
+       "kimlik": "j:rom:2",
+       "ad": "Onarılmış Büyü Yüzüğü",
+       "derece": "Eşsiz",
+       "arti": 3
+      }
+     ]
+    }
+   }
+  },
+  {
+   "kimlik": "m37",
+   "bolum": 10,
+   "bolumAdi": "Taş Yemini",
+   "ad": "Çatlak Dikilitaş",
+   "tur": "yol gösteren",
+   "kosul": "Kızıl Ay gecesi yarılan Taş Yemini’nin sırrı seni bekliyor: seviyeni 40’a çıkar.",
+   "gerekenSayi": 40,
+   "enAzSeviye": 1,
+   "onKosul": [
+    "m24"
+   ],
+   "odul": [
+    {
+     "tur": "akce",
+     "ad": "Akçe",
+     "adet": 8000
+    }
+   ],
+   "gorevSeti": {
+    "set": 45,
+    "sinifaGore": {
+     "warrior": [
+      {
+       "kimlik": "a:warrior:4:chest",
+       "ad": "Tam Levha Gövdelik",
+       "derece": "Eşsiz",
+       "arti": 5
+      },
+      {
+       "kimlik": "w:axe2:6",
+       "ad": "Kemik Satırı",
+       "derece": "Eşsiz",
+       "arti": 5
+      }
+     ],
+     "rogue": [
+      {
+       "kimlik": "a:rogue:4:chest",
+       "ad": "Pul Gölge Gövdelik",
+       "derece": "Eşsiz",
+       "arti": 5
+      },
+      {
+       "kimlik": "w:bow:4",
+       "ad": "Avcı Yayı",
+       "derece": "Eşsiz",
+       "arti": 5
+      },
+      {
+       "kimlik": "w:dagger:5:1",
+       "ad": "Sürgün Hançeri",
+       "derece": "Eşsiz",
+       "arti": 5
+      }
+     ],
+     "priest": [
+      {
+       "kimlik": "a:priest:4:chest",
+       "ad": "Levha Otacı Gövdelik",
+       "derece": "Eşsiz",
+       "arti": 5
+      },
+      {
+       "kimlik": "w:pclub:5",
+       "ad": "Kemik Ezen Topuz",
+       "derece": "Eşsiz",
+       "arti": 5
+      },
+      {
+       "kimlik": "w:shield:6",
+       "ad": "Büyük Badem Kalkan",
+       "derece": "Eşsiz",
+       "arti": 5
+      }
+     ],
+     "mage": [
+      {
+       "kimlik": "a:mage:4:chest",
+       "ad": "Gümüş Kâhin Cübbe",
+       "derece": "Eşsiz",
+       "arti": 5
+      },
+      {
+       "kimlik": "w:staff:7:1",
+       "ad": "Vaha Asası",
+       "derece": "Eşsiz",
+       "arti": 5
+      }
+     ]
+    }
+   }
+  },
+  {
+   "kimlik": "m38",
+   "bolum": 10,
+   "bolumAdi": "Taş Yemini",
+   "ad": "Yemin Pazarı’nda Fısıltı",
+   "tur": "isteğe bağlı",
+   "kosul": "Pazar’da 5 eşya sat; tüccarlar söylentileri satar.",
+   "gerekenSayi": 5,
+   "enAzSeviye": 1,
+   "onKosul": [
+    "m36"
+   ],
+   "odul": [
+    {
+     "tur": "energy",
+     "ad": "Enerji",
+     "adet": 50
+    }
+   ]
+  },
+  {
+   "kimlik": "m39",
+   "bolum": 10,
+   "bolumAdi": "Taş Yemini",
+   "ad": "Mühürlerin Ardı",
+   "tur": "isteğe bağlı",
+   "kosul": "Mühürlü Oda’yı 3 kez kazan.",
+   "gerekenSayi": 3,
+   "enAzSeviye": 30,
+   "onKosul": [
+    "m36"
+   ],
+   "odul": [
+    {
+     "tur": "tas",
+     "ad": "Usta Bileği Taşı",
+     "adet": 1
+    }
+   ],
+   "gorevSeti": {
+    "set": 45,
+    "sinifaGore": {
+     "warrior": [
+      {
+       "kimlik": "j:roc:2",
+       "ad": "Onarılmış Cesaret Yüzüğü",
+       "derece": "Eşsiz",
+       "arti": 3
+      }
+     ],
+     "rogue": [
+      {
+       "kimlik": "j:rol:2",
+       "ad": "Onarılmış Yaşam Yüzüğü",
+       "derece": "Eşsiz",
+       "arti": 3
+      }
+     ],
+     "priest": [
+      {
+       "kimlik": "j:felankor:2",
+       "ad": "Onarılmış Felankor Yüzüğü",
+       "derece": "Eşsiz",
+       "arti": 3
+      }
+     ],
+     "mage": [
+      {
+       "kimlik": "j:rom:2",
+       "ad": "Onarılmış Büyü Yüzüğü",
+       "derece": "Eşsiz",
+       "arti": 3
+      }
+     ]
+    }
+   }
+  },
+  {
+   "kimlik": "m40",
+   "bolum": 10,
+   "bolumAdi": "Taş Yemini",
+   "ad": "Barışın Bekçisi",
+   "tur": "zorunlu (ana hat)",
+   "kosul": "Kızıl Bahar Meydanı’nın 20. aşamasını geç.",
+   "gerekenSayi": 1,
+   "enAzSeviye": 1,
+   "onKosul": [
+    "m36"
+   ],
+   "odul": [
+    {
+     "tur": "yakut",
+     "ad": "Yakut",
+     "adet": 50
+    }
+   ],
+   "gorevSeti": {
+    "set": 45,
+    "sinifaGore": {
+     "warrior": [
+      {
+       "kimlik": "j:sos:2",
+       "ad": "Onarılmış Kurukafa Dizisi",
+       "derece": "Eşsiz",
+       "arti": 3
+      }
+     ],
+     "rogue": [
+      {
+       "kimlik": "j:elfbelt:2",
+       "ad": "Onarılmış Elf Kemeri",
+       "derece": "Eşsiz",
+       "arti": 3
+      }
+     ],
+     "priest": [
+      {
+       "kimlik": "j:glassbelt:2",
+       "ad": "Onarılmış Cam Kemer",
+       "derece": "Eşsiz",
+       "arti": 3
+      }
+     ],
+     "mage": [
+      {
+       "kimlik": "j:lbol:2",
+       "ad": "Onarılmış Işıklı Yaşam Kemeri",
+       "derece": "Eşsiz",
+       "arti": 3
+      }
+     ]
+    }
+   }
+  },
+  {
+   "kimlik": "m41",
+   "bolum": 11,
+   "bolumAdi": "Kralın Buyruğu",
+   "ad": "Taht Salonu",
+   "tur": "zorunlu (ana hat)",
+   "kosul": "Kral seni huzuruna çağırıyor: Kızıl Bahar Meydanı’nı bitir.",
+   "gerekenSayi": 1,
+   "enAzSeviye": 1,
+   "onKosul": [
+    "m40"
+   ],
+   "odul": [
+    {
+     "tur": "yakut",
+     "ad": "Yakut",
+     "adet": 60
+    }
+   ],
+   "gorevSeti": {
+    "set": 45,
+    "sinifaGore": {
+     "warrior": [
+      {
+       "kimlik": "a:warrior:4:helm",
+       "ad": "Tam Levha Miğfer",
+       "derece": "Eşsiz",
+       "arti": 5
+      }
+     ],
+     "rogue": [
+      {
+       "kimlik": "a:rogue:4:helm",
+       "ad": "Pul Gölge Miğfer",
+       "derece": "Eşsiz",
+       "arti": 5
+      }
+     ],
+     "priest": [
+      {
+       "kimlik": "a:priest:4:helm",
+       "ad": "Levha Otacı Miğfer",
+       "derece": "Eşsiz",
+       "arti": 5
+      }
+     ],
+     "mage": [
+      {
+       "kimlik": "a:mage:4:helm",
+       "ad": "Gümüş Kâhin Başlık",
+       "derece": "Eşsiz",
+       "arti": 5
+      }
+     ]
+    }
+   }
+  },
+  {
+   "kimlik": "m42",
+   "bolum": 11,
+   "bolumAdi": "Kralın Buyruğu",
+   "ad": "Kralın Kılıcı",
+   "tur": "isteğe bağlı",
+   "kosul": "Krala layık ol: bir eşyayı +7 yap.",
+   "gerekenSayi": 7,
+   "enAzSeviye": 1,
+   "onKosul": [
+    "m41"
+   ],
+   "odul": [
+    {
+     "tur": "tas",
+     "ad": "Usta Bileği Taşı",
+     "adet": 1
+    }
+   ]
+  },
+  {
+   "kimlik": "m43",
+   "bolum": 11,
+   "bolumAdi": "Kralın Buyruğu",
+   "ad": "Kızıl Bahar’ın Ardından",
+   "tur": "Destan bağlantısı",
+   "kosul": "Destan VI — Kızıl Bahar bölümünü tamamla.",
+   "gerekenSayi": 1,
+   "enAzSeviye": 40,
+   "onKosul": [
+    "m41"
+   ],
+   "odul": [
+    {
+     "tur": "akce",
+     "ad": "Akçe",
+     "adet": 10000
+    }
+   ],
+   "gorevSeti": {
+    "set": 45,
+    "sinifaGore": {
+     "warrior": [
+      {
+       "kimlik": "j:warear:2",
+       "ad": "Onarılmış Savaşçı Küpesi",
+       "derece": "Eşsiz",
+       "arti": 3
+      },
+      {
+       "kimlik": "j:warear:2",
+       "ad": "Onarılmış Savaşçı Küpesi",
+       "derece": "Eşsiz",
+       "arti": 3
+      }
+     ],
+     "rogue": [
+      {
+       "kimlik": "j:coc:2",
+       "ad": "Onarılmış Kokatris Küpesi",
+       "derece": "Eşsiz",
+       "arti": 3
+      },
+      {
+       "kimlik": "j:coc:2",
+       "ad": "Onarılmış Kokatris Küpesi",
+       "derece": "Eşsiz",
+       "arti": 3
+      }
+     ],
+     "priest": [
+      {
+       "kimlik": "j:clericear:2",
+       "ad": "Onarılmış Rahip Küpesi",
+       "derece": "Eşsiz",
+       "arti": 3
+      },
+      {
+       "kimlik": "j:clericear:2",
+       "ad": "Onarılmış Rahip Küpesi",
+       "derece": "Eşsiz",
+       "arti": 3
+      }
+     ],
+     "mage": [
+      {
+       "kimlik": "j:lkp:2",
+       "ad": "Onarılmış Ölü Kral Küpesi",
+       "derece": "Eşsiz",
+       "arti": 3
+      },
+      {
+       "kimlik": "j:lkp:2",
+       "ad": "Onarılmış Ölü Kral Küpesi",
+       "derece": "Eşsiz",
+       "arti": 3
+      }
+     ]
+    }
+   }
+  },
+  {
+   "kimlik": "m44",
+   "bolum": 11,
+   "bolumAdi": "Kralın Buyruğu",
+   "ad": "Buyruk",
+   "tur": "yol gösteren",
+   "kosul": "Seviyeni 50’ye çıkar; buyruk seni Sisli Çukur’a yollar.",
+   "gerekenSayi": 50,
+   "enAzSeviye": 1,
+   "onKosul": [
+    "m41"
+   ],
+   "odul": [
+    {
+     "tur": "yakut",
+     "ad": "Yakut",
+     "adet": 60
+    }
+   ]
+  },
+  {
+   "kimlik": "m45",
+   "bolum": 12,
+   "bolumAdi": "Sisli Çukur",
+   "ad": "Sisin Eşiği",
+   "tur": "zorunlu (ana hat)",
+   "kosul": "Sisli Çukur’un 1. aşamasını geç.",
+   "gerekenSayi": 1,
+   "enAzSeviye": 1,
+   "onKosul": [
+    "m41"
+   ],
+   "odul": [
+    {
+     "tur": "akce",
+     "ad": "Akçe",
+     "adet": 12000
+    }
+   ],
+   "gorevSeti": {
+    "set": 45,
+    "sinifaGore": {
+     "warrior": [
+      {
+       "kimlik": "a:warrior:4:gloves",
+       "ad": "Tam Levha Eldiven",
+       "derece": "Eşsiz",
+       "arti": 5
+      }
+     ],
+     "rogue": [
+      {
+       "kimlik": "a:rogue:4:gloves",
+       "ad": "Pul Gölge Eldiven",
+       "derece": "Eşsiz",
+       "arti": 5
+      }
+     ],
+     "priest": [
+      {
+       "kimlik": "a:priest:4:gloves",
+       "ad": "Levha Otacı Eldiven",
+       "derece": "Eşsiz",
+       "arti": 5
+      }
+     ],
+     "mage": [
+      {
+       "kimlik": "a:mage:4:gloves",
+       "ad": "Gümüş Kâhin Eldiven",
+       "derece": "Eşsiz",
+       "arti": 5
+      }
+     ]
+    }
+   }
+  },
+  {
+   "kimlik": "m46",
+   "bolum": 12,
+   "bolumAdi": "Sisli Çukur",
+   "ad": "Kemik Yığını",
+   "tur": "zorunlu (ana hat)",
+   "kosul": "Toplam 250 düşman devir; çukur dolu.",
+   "gerekenSayi": 250,
+   "enAzSeviye": 1,
+   "onKosul": [
+    "m45"
+   ],
+   "odul": [
+    {
+     "tur": "energy",
+     "ad": "Enerji",
+     "adet": 60
+    }
+   ],
+   "gorevSeti": {
+    "set": 45,
+    "sinifaGore": {
+     "warrior": [
+      {
+       "kimlik": "a:warrior:4:boots",
+       "ad": "Tam Levha Çizme",
+       "derece": "Eşsiz",
+       "arti": 5
+      }
+     ],
+     "rogue": [
+      {
+       "kimlik": "a:rogue:4:boots",
+       "ad": "Pul Gölge Çizme",
+       "derece": "Eşsiz",
+       "arti": 5
+      }
+     ],
+     "priest": [
+      {
+       "kimlik": "a:priest:4:boots",
+       "ad": "Levha Otacı Çizme",
+       "derece": "Eşsiz",
+       "arti": 5
+      }
+     ],
+     "mage": [
+      {
+       "kimlik": "a:mage:4:boots",
+       "ad": "Gümüş Kâhin Çizme",
+       "derece": "Eşsiz",
+       "arti": 5
+      }
+     ]
+    }
+   }
+  },
+  {
+   "kimlik": "m47",
+   "bolum": 12,
+   "bolumAdi": "Sisli Çukur",
+   "ad": "Yerin Dibi",
+   "tur": "isteğe bağlı",
+   "kosul": "Yeraltı Ocağı’nda 25. kata in.",
+   "gerekenSayi": 25,
+   "enAzSeviye": 30,
+   "onKosul": [
+    "m45"
+   ],
+   "odul": [
+    {
+     "tur": "tas",
+     "ad": "Usta Bileği Taşı",
+     "adet": 2
+    }
+   ]
+  },
+  {
+   "kimlik": "m48",
+   "bolum": 12,
+   "bolumAdi": "Sisli Çukur",
+   "ad": "Ateşsiz Kazanın Kokusu",
+   "tur": "zorunlu (ana hat)",
+   "kosul": "Sisli Çukur’un 8. aşamasını geç.",
+   "gerekenSayi": 1,
+   "enAzSeviye": 1,
+   "onKosul": [
+    "m45",
+    "m46"
+   ],
+   "odul": [
+    {
+     "tur": "yakut",
+     "ad": "Yakut",
+     "adet": 70
+    }
+   ],
+   "gorevSeti": {
+    "set": 45,
+    "sinifaGore": {
+     "warrior": [
+      {
+       "kimlik": "a:warrior:4:legs",
+       "ad": "Tam Levha Omuzluk",
+       "derece": "Eşsiz",
+       "arti": 5
+      }
+     ],
+     "rogue": [
+      {
+       "kimlik": "a:rogue:4:legs",
+       "ad": "Pul Gölge Omuzluk",
+       "derece": "Eşsiz",
+       "arti": 5
+      }
+     ],
+     "priest": [
+      {
+       "kimlik": "a:priest:4:legs",
+       "ad": "Levha Otacı Omuzluk",
+       "derece": "Eşsiz",
+       "arti": 5
+      }
+     ],
+     "mage": [
+      {
+       "kimlik": "a:mage:4:legs",
+       "ad": "Gümüş Kâhin Omuzluk",
+       "derece": "Eşsiz",
+       "arti": 5
+      }
+     ]
+    }
+   }
+  },
+  {
+   "kimlik": "m49",
+   "bolum": 13,
+   "bolumAdi": "Ateşsiz Kazan",
+   "ad": "Tarikatın Kapısı",
+   "tur": "yol gösteren",
+   "kosul": "Seviyeni 58’e çıkar; tarikat güçlüye kapı açar.",
+   "gerekenSayi": 58,
+   "enAzSeviye": 1,
+   "onKosul": [
+    "m41"
+   ],
+   "odul": [
+    {
+     "tur": "akce",
+     "ad": "Akçe",
+     "adet": 15000
+    }
+   ]
+  },
+  {
+   "kimlik": "m50",
+   "bolum": 13,
+   "bolumAdi": "Ateşsiz Kazan",
+   "ad": "Gri Cübbeler",
+   "tur": "zorunlu (ana hat)",
+   "kosul": "Sisli Çukur’un 14. aşamasını geç.",
+   "gerekenSayi": 1,
+   "enAzSeviye": 1,
+   "onKosul": [
+    "m48"
+   ],
+   "odul": [
+    {
+     "tur": "yakut",
+     "ad": "Yakut",
+     "adet": 70
+    }
+   ]
+  },
+  {
+   "kimlik": "m51",
+   "bolum": 13,
+   "bolumAdi": "Ateşsiz Kazan",
+   "ad": "Nadide Sandık",
+   "tur": "isteğe bağlı",
+   "kosul": "Bir Eşsiz eşyaya sahip ol.",
+   "gerekenSayi": 1,
+   "enAzSeviye": 1,
+   "onKosul": [
+    "m48"
+   ],
+   "odul": [
+    {
+     "tur": "tas",
+     "ad": "Usta Bileği Taşı",
+     "adet": 2
+    }
+   ]
+  },
+  {
+   "kimlik": "m52",
+   "bolum": 13,
+   "bolumAdi": "Ateşsiz Kazan",
+   "ad": "Kazanın Bekçisi",
+   "tur": "zorunlu (ana hat)",
+   "kosul": "Sisli Çukur’un 20. aşamasını geç.",
+   "gerekenSayi": 1,
+   "enAzSeviye": 1,
+   "onKosul": [
+    "m50"
+   ],
+   "odul": [
+    {
+     "tur": "yakut",
+     "ad": "Yakut",
+     "adet": 80
+    }
+   ]
+  },
+  {
+   "kimlik": "m53",
+   "bolum": 14,
+   "bolumAdi": "Mareşalin Düşüşü",
+   "ad": "Mareşalin Gölgesi",
+   "tur": "yol gösteren",
+   "kosul": "Seviyeni 62’ye çıkar.",
+   "gerekenSayi": 62,
+   "enAzSeviye": 1,
+   "onKosul": [
+    "m52"
+   ],
+   "odul": [
+    {
+     "tur": "akce",
+     "ad": "Akçe",
+     "adet": 20000
+    }
+   ]
+  },
+  {
+   "kimlik": "m54",
+   "bolum": 14,
+   "bolumAdi": "Mareşalin Düşüşü",
+   "ad": "Usta Demirci",
+   "tur": "isteğe bağlı",
+   "kosul": "Bir eşyayı +8 yap.",
+   "gerekenSayi": 8,
+   "enAzSeviye": 1,
+   "onKosul": [
+    "m52"
+   ],
+   "odul": [
+    {
+     "tur": "tas",
+     "ad": "Usta Bileği Taşı",
+     "adet": 3
+    }
+   ]
+  },
+  {
+   "kimlik": "m55",
+   "bolum": 14,
+   "bolumAdi": "Mareşalin Düşüşü",
+   "ad": "Meydan Ustası",
+   "tur": "isteğe bağlı",
+   "kosul": "Meydan’da 50 zafer kazan.",
+   "gerekenSayi": 50,
+   "enAzSeviye": 12,
+   "onKosul": [
+    "m52"
+   ],
+   "odul": [
+    {
+     "tur": "san",
+     "ad": "Şan",
+     "adet": 400
+    }
+   ]
+  },
+  {
+   "kimlik": "m56",
+   "bolum": 14,
+   "bolumAdi": "Mareşalin Düşüşü",
+   "ad": "Adsız",
+   "tur": "zorunlu (ana hat)",
+   "kosul": "Sisli Çukur’u bitir: 25. aşamadaki Adsız karşılaşmasını kazan.",
+   "gerekenSayi": 1,
+   "enAzSeviye": 1,
+   "onKosul": [
+    "m52",
+    "m05",
+    "m13",
+    "m17",
+    "m26",
+    "m46"
+   ],
+   "odul": [
+    {
+     "tur": "yakut",
+     "ad": "Yakut",
+     "adet": 120
+    }
+   ]
+  },
+  {
+   "kimlik": "m57",
+   "bolum": 15,
+   "bolumAdi": "Külden Doğan",
+   "ad": "Külden Doğan",
+   "tur": "yol gösteren",
+   "kosul": "Azami seviyeye (65) ulaş.",
+   "gerekenSayi": 65,
+   "enAzSeviye": 1,
+   "onKosul": [
+    "m52"
+   ],
+   "odul": [
+    {
+     "tur": "yakut",
+     "ad": "Yakut",
+     "adet": 100
+    }
+   ]
+  },
+  {
+   "kimlik": "m58",
+   "bolum": 15,
+   "bolumAdi": "Külden Doğan",
+   "ad": "Mühür Efendisi",
+   "tur": "isteğe bağlı",
+   "kosul": "Mühürlü Oda’yı 10 kez kazan.",
+   "gerekenSayi": 10,
+   "enAzSeviye": 30,
+   "onKosul": [
+    "m56"
+   ],
+   "odul": [
+    {
+     "tur": "tas",
+     "ad": "Usta Bileği Taşı",
+     "adet": 3
+    }
+   ]
+  },
+  {
+   "kimlik": "m59",
+   "bolum": 15,
+   "bolumAdi": "Külden Doğan",
+   "ad": "Bilge Gezgin",
+   "tur": "isteğe bağlı",
+   "kosul": "Ansiklopedide 25 kayıt aç.",
+   "gerekenSayi": 25,
+   "enAzSeviye": 1,
+   "onKosul": [
+    "m56"
+   ],
+   "odul": [
+    {
+     "tur": "akce",
+     "ad": "Akçe",
+     "adet": 30000
+    }
+   ]
+  },
+  {
+   "kimlik": "m60",
+   "bolum": 15,
+   "bolumAdi": "Külden Doğan",
+   "ad": "Diyar Fatihi",
+   "tur": "isteğe bağlı",
+   "kosul": "Normal bölge aşamalarından toplam 150 yıldız kazan.",
+   "gerekenSayi": 150,
+   "enAzSeviye": 1,
+   "onKosul": [
+    "m56"
+   ],
+   "odul": [
+    {
+     "tur": "yakut",
+     "ad": "Yakut",
+     "adet": 120
+    }
+   ]
+  },
+  {
+   "kimlik": "m61",
+   "bolum": 16,
+   "bolumAdi": "Efsane",
+   "ad": "Beş Yüz Kesen",
+   "tur": "isteğe bağlı",
+   "kosul": "Toplam 500 düşman devir.",
+   "gerekenSayi": 500,
+   "enAzSeviye": 1,
+   "onKosul": [
+    "m56"
+   ],
+   "odul": [
+    {
+     "tur": "energy",
+     "ad": "Enerji",
+     "adet": 100
+    }
+   ]
+  },
+  {
+   "kimlik": "m62",
+   "bolum": 16,
+   "bolumAdi": "Efsane",
+   "ad": "Hazine Bekçisi",
+   "tur": "isteğe bağlı",
+   "kosul": "Aynı anda 5 farklı Eşsiz eşyaya sahip ol.",
+   "gerekenSayi": 5,
+   "enAzSeviye": 1,
+   "onKosul": [
+    "m56"
+   ],
+   "odul": [
+    {
+     "tur": "tas",
+     "ad": "Usta Bileği Taşı",
+     "adet": 4
+    }
+   ]
+  },
+  {
+   "kimlik": "m63",
+   "bolum": 16,
+   "bolumAdi": "Efsane",
+   "ad": "Derin Yürüyen",
+   "tur": "isteğe bağlı",
+   "kosul": "Yeraltı Ocağı’nda 50. kata in.",
+   "gerekenSayi": 50,
+   "enAzSeviye": 30,
+   "onKosul": [
+    "m56"
+   ],
+   "odul": [
+    {
+     "tur": "yakut",
+     "ad": "Yakut",
+     "adet": 100
+    }
+   ]
+  },
+  {
+   "kimlik": "m64",
+   "bolum": 16,
+   "bolumAdi": "Efsane",
+   "ad": "Taşa Kazınan Ad",
+   "tur": "isteğe bağlı",
+   "kosul": "Bir eşyayı +9 yap; adın Taş Yemini’ne kazınsın.",
+   "gerekenSayi": 9,
+   "enAzSeviye": 1,
+   "onKosul": [
+    "m56"
+   ],
+   "odul": [
+    {
+     "tur": "yakut",
+     "ad": "Yakut",
+     "adet": 200
+    },
+    {
+     "tur": "tas",
+     "ad": "Usta Bileği Taşı",
+     "adet": 5
+    }
+   ]
+  }
+ ],
+ "destan": [
+  {
+   "bolum": 1,
+   "ad": "İki Taht",
+   "enAzSeviye": 3,
+   "tur": "savaş",
+   "odul": [
+    {
+     "tur": "akce",
+     "ad": "Akçe",
+     "adet": 1500
+    },
+    {
+     "tur": "yakut",
+     "ad": "Yakut",
+     "adet": 10
+    }
+   ]
+  },
+  {
+   "bolum": 2,
+   "ad": "Kırılan Yemin",
+   "enAzSeviye": 10,
+   "tur": "savaş",
+   "odul": [
+    {
+     "tur": "akce",
+     "ad": "Akçe",
+     "adet": 4000
+    },
+    {
+     "tur": "tas",
+     "ad": "İnce Bileği Taşı",
+     "adet": 2
+    }
+   ]
+  },
+  {
+   "bolum": 3,
+   "ad": "Demirdiş",
+   "enAzSeviye": 18,
+   "tur": "savaş",
+   "odul": [
+    {
+     "tur": "akce",
+     "ad": "Akçe",
+     "adet": 7000
+    },
+    {
+     "tur": "yakut",
+     "ad": "Yakut",
+     "adet": 20
+    }
+   ]
+  },
+  {
+   "bolum": 4,
+   "ad": "Sözün Bedeli",
+   "enAzSeviye": 25,
+   "tur": "bulmaca",
+   "odul": [
+    {
+     "tur": "akce",
+     "ad": "Akçe",
+     "adet": 9000
+    },
+    {
+     "tur": "tas",
+     "ad": "Usta Bileği Taşı",
+     "adet": 1
+    }
+   ]
+  },
+  {
+   "bolum": 5,
+   "ad": "Üçüncü El",
+   "enAzSeviye": 32,
+   "tur": "iz sürme",
+   "odul": [
+    {
+     "tur": "akce",
+     "ad": "Akçe",
+     "adet": 12000
+    },
+    {
+     "tur": "yakut",
+     "ad": "Yakut",
+     "adet": 30
+    }
+   ]
+  },
+  {
+   "bolum": 6,
+   "ad": "Kızıl Bahar",
+   "enAzSeviye": 40,
+   "tur": "savaş",
+   "odul": [
+    {
+     "tur": "akce",
+     "ad": "Akçe",
+     "adet": 18000
+    },
+    {
+     "tur": "tas",
+     "ad": "Usta Bileği Taşı",
+     "adet": 2
+    }
+   ]
+  },
+  {
+   "bolum": 7,
+   "ad": "Taşın Sırrı",
+   "enAzSeviye": 50,
+   "tur": "rün bulmacası",
+   "odul": [
+    {
+     "tur": "akce",
+     "ad": "Akçe",
+     "adet": 25000
+    },
+    {
+     "tur": "yakut",
+     "ad": "Yakut",
+     "adet": 50
+    }
+   ]
+  },
+  {
+   "bolum": 8,
+   "ad": "Tarihin Külleri",
+   "enAzSeviye": 60,
+   "tur": "savaş",
+   "odul": [
+    {
+     "tur": "akce",
+     "ad": "Akçe",
+     "adet": 40000
+    },
+    {
+     "tur": "yakut",
+     "ad": "Yakut",
+     "adet": 100
+    }
+   ]
+  }
+ ]
+}

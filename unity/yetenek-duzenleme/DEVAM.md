@@ -58,6 +58,11 @@
     - Ölçüm (yalnız Sur Bekçisi): Sv 20-65 yenilgi 14,0 → 9,8 (kazanç Sv 30-45 arasında, Sv 20-29'da fark yok), Sv 65'e 15,2 → 13,4 saat. × 1,5, 2,0 ve 2,2 de denendi; kullanıcı "çok güçlü olmasın" dediği için 1,8. Rapor `denge-olcumu/oynanis/omuz_darbesi.md`.
     - Aynı raporda kullanıcının sorusu: günlük enerji değil, günde 100 sefer hakkı sınırlıyor. Değer değişmedi.
     - Astra paketi yenilendi: 01, 02, 04, 07, 11, yetenek verisi ve örnek hamleler.
+37. **Astra paketi "bütün ayarlar" kapsamına genişletildi (29 Aralık, kullanıcı isteği).** Kullanıcı projeyi Astra üzerinden bitirecek; paket yalnız veri ve kuraldır, görsel ya da ekran bilgisi hiç girmez.
+    - Yeni belgeler: `12_ESYA_KAYNAKLARI_VE_GOREVLER.md` (64 ana görev, sınıfa göre set parçaları, Destan, düşme zarları ve çarpanları, ganimet havuzu, dükkânlar, çarklar, bütün düzenli ve kip ödülleri) ve `13_OTEKI_BONUSLAR_VE_DENEYIM.md` (Şan Divanı, başarımlar, han, klan, halk, Premium, deneyim, enerji).
+    - Yeni tablolar: `tablolar/esyalar/HER_ESYA_NEREDEN_GELIR` (483 eşyanın hepsi), `tablolar/yaratiklar/YARATIK_OZEL_GANIMETI`, `tablolar/gorevler/ana_gorevler`; `veri/` altında 10 yeni JSON.
+    - Bulgu: 483 eşyanın 82'sinin hiçbir kaynağı yok (78 zayıf takı ve `s:asa`, `s:hancer`, `s:kalkan`, `s:tirpan`). Kendiliğinden kaynak konmaz, kullanıcıya sorulacak.
+    - Oyun kodu değişmedi. Kaynak dökümü motorun kendi işlevleriyle alındı; görev setleri, ödüller ve kaynak listesi motorla karşılaştırıldı, fark 0.
 
 ## Henüz oyuna işlenmeyenler
 `duzenlemeler.json` içindeki yetenek değişiklikleri (Taşkın Öfke, Kurt Gözü, Yıldırım Oku, Saklanma, Görünmezlik, Sıyrılma, Zihin Bulandırma ve Asa Vuruşu dışında). 26 Aralık kararları sayfa kaydında: Atik Adım (`m_k2`) ve Karşı Atış (`yay12`) artık tek düşmana vurur; Kör Etme Körlük de verir; Arınma'daki (`iz5`) işlemeyen +%15 savunma kaldırıldı. Kullanıcı "bitti" deyince sayfadan son hâli okunur, hepsi birlikte işlenir ve tek pakette çıkar. O zamana kadar ara paket yapılmaz.
