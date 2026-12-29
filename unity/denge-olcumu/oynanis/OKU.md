@@ -1,6 +1,6 @@
 # 1'den 65'e oynanış koşuları
 
-**En yeni rapor: `1den65e_biriktir.md`** (aynı metin `.html`, 29 Aralık 2026 akşamı). Oyunun bugünkü kodu, 70 yetenek kaydı dahil. Sv 50'ye kadar yükseltme ve alışveriş yok, sonra düşük riskli ve en çok +7, her arada keşif, 65'ten sonra Çetin ve Yaman. Ham veri `ham_biriktir.tar.xz` (`birik`: istenen 32 karakter, `hic`: hiç yükseltmeyen 16, `serbest`: baştan yükselten 16). Araçlar `arac/biriktir/`: `kur_b.sh` ölçüm kopyasını kurar, `kos_b.sh` karakter koşturur, `yaz_b.py` raporu üretir. Kural bekçisi Sv 50 altında yükseltmeyi ve +7 üstünü görürse koşuyu durdurur.
+**En yeni rapor: `1den65e_biriktir.md`** (aynı metin `.html`, 29 Aralık 2026 akşamı). Oyunun bugünkü kodu, 70 yetenek kaydı dahil. Sv 50'ye kadar yükseltme ve alışveriş yok, sonra düşük riskli ve en çok +7, her arada keşif, 65'ten sonra Çetin ve Yaman. Ham veri `ham_biriktir.tar.xz` (`birik`: istenen 32 karakter, `hic`: hiç yükseltmeyen 16, `serbest`: baştan yükselten 16). Araçlar `arac/biriktir/`: `kur_b.sh` ölçüm kopyasını kurar, `kos_b.sh` karakter koşturur, `yaz_b.py` raporu üretir; `oyuncu/` koşuda kullanılan yapay oyuncunun yamalanmış hâli. Kural bekçisi Sv 50 altında yükseltmeyi ve +7 üstünü görürse koşuyu durdurur.
 
 **Bir önceki rapor: `1den65e_son_hal.md`** (aynı metin `.html`, 29 Aralık 2026). Oyunun bugünkü kodu: 15 seti yayılı, 17 silah 100 kat nadir, ara mızrak yok. 32 karakter, evcil hayvansız. Ham veri `ham_son_hal.tar.xz`, araçlar `arac/oneriler/`.
 

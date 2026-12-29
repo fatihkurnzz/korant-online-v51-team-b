@@ -6,7 +6,7 @@
 
 - **8 uzmanlığın hepsi 65’e vardı.** 32 karakterin 32’si Çetin’i ve Yaman’ı da bitirdi.
 - **Sv 50’ye kadar yükseltme gerekmiyor.** Karakterler oraya 7. günde, yaklaşık 2 milyon akçe biriktirmiş hâlde varıyor.
-- **50’den sonra da zorunlu değil.** Hiç yükseltmeyen karakterler aynı günde 65 oldu, Çetin’i ve Yaman’ı da yenilmeden bitirdi. 50’den sonra yükselten, hiç yükseltmeyenden ortalama %29 daha güçlü oluyor, savaşları kısalıyor.
+- **50’den sonra da zorunlu değil.** Örs’e hiç gitmeyen 16 karakter de aynı günlerde 65 oldu, Çetin’i ve Yaman’ı yenilmeden bitirdi. 6 tanesi Pazar’dan hazır +7 bir parça almıştı; almayan 10 tanesi de aynı sonuca vardı. Yükselten, yükseltmeyenden ortalama %29 daha güçlü oluyor, savaşları kısalıyor.
 - **Para harcanacak yer bulamıyor.** 65 olduğunda elde yaklaşık 6 milyon akçe kalıyor, Örs’e giden 380 bin.
 - **100 bölüm çok erken bitiyor:** ilk üç günde, Sv 33–41 arasında. Son boss 65. seviye.
 - **Zor olan kısım Sv 21–38 arasındaki bosslar.** 108 yenilginin 104 tanesi orada. En çok zorlanan Sur Bekçisi, Otacı ve Büyübozan. Sv 38’den sonra bölüm ve boss savaşlarında kimse bir daha yenilmedi.
@@ -17,7 +17,7 @@ Her uzmanlıktan 4 karakter, toplam 32.
 
 - **Sv 50’ye kadar:** yükseltme yok, silah, zırh ve takı alışverişi yok. Yalnız düşen ve görevden gelen eşya kullanıldı. Harcanan tek para iksir ve maden geliştirmesi, karakter başına yaklaşık 148 bin akçe.
 - **Tek istisna:** ana görevlerden “Örs’ün Sesi” bir yükseltme denemesi istiyor ve sonraki görevlerin önünü kapatıyor. Bunun için bir kez, %100 şansla basıldı (30 karakterde yedek, 2 karakterde takılı bir eşyaya).
-- **Sv 50’den sonra:** yükseltme ancak güce yaradığında ve kaybı küçük olduğunda yapıldı. Pazar’dan eşya ve köz almak serbestti. +7’nin üstü hiç denenmedi.
+- **Sv 50’den sonra:** yükseltme ancak güce yaradığında yapıldı. +6’ya kadar en az %60 tutma şansı arandı, +7 için %30 yeterli sayıldı. Takılı eşya da basılabildi, yeter ki yanarsa güç kaybı küçük olsun. Pazar’dan eşya ve köz almak serbestti. +7’nin üstü hiç denenmedi.
 - **Keşif:** oyunda günlük keşif hakkı diye bir sayı yok, keşif süreyle çalışıyor. Her oyun arasına sığan en uzun keşif başlatıldı: günde 4 keşif, 20 saat.
 - Günde 4 kez oyuna giriliyor, günlük 100 bölüm hakkı her gün bitiriliyor.
 
@@ -53,10 +53,10 @@ Aynı 16 karakter (uzmanlık başına 2) üç ayrı biçimde oynadı: hiç yüks
 | Boran Bilgesi | +%39 | +%30 | 28 → 19 | %86 → %86 | %67 → %72 | 19,0 → 19,0 |
 | Hepsi | +%29 | +%35 | 36 → 28 | %89 → %92 | %87 → %91 | 19,1 → 19,1 |
 
-- **65’e varış değişmiyor.** İlerlemeyi güç değil, günlük 100 bölüm hakkı sınırlıyor. Enerji değil: gün sonunda elde ortalama 2561 enerji duruyor.
+- **65’e varış değişmiyor.** İlerlemeyi güç değil, günlük 100 bölüm hakkı sınırlıyor. Enerji 65’e kadar yetiyor.
 - **Baştan yükseltmek az şey kazandırıyor.** Sv 50’den önceki yenilgi 3,5 yerine 2,4. 65’teki güç, 50’ye kadar bekleyenle hemen hemen aynı.
 - **Yükseltmenin asıl karşılığı:** Yaman bosslarının daha kısa sürmesi ve Meydan’da biraz daha çok kazanmak.
-- Hiç yükseltmeyenler Pazar’dan hazır yükseltilmiş eşya da aldı (65’e kadar ortalama 124 bin akçe). Ne yükselten ne alan bir oyuncu denenmedi.
+- Hiç yükseltmeyenler Pazar’dan hazır eşya alabiliyordu (65’e kadar ortalama 124 bin akçe). 16 karakterin 6 tanesi 300 bin akçe civarına hazır +7 bir parça aldı. Bu Pazar’ın satıcıları yapay; gerçek oyuncuların Pazar’ında +7 daha pahalı ya da hiç olmayabilir. Yine de almayan 10 karakter, örneğin +1/+3 silahlı iki Zırh Yaran, her şeyi yenilmeden bitirdi.
 - **Büyük olasılıkla nedeni 45 görev seti.** Zırhı +5 geliyor. Koşu bittiğinde bu zırh parçalarının, hiç yükseltmeyenlerde %84’ü, 50’den sonra yükseltenlerde %66’sı hâlâ takılıydı. Asıl değişen silah ve kalkan.
 
 ## Örs’te ne oldu?
@@ -251,7 +251,7 @@ Bunlar yalnız gözlem, oyunda bir şey değiştirmedim.
 - **Bölümler seviyeden çok önde bitiyor.** Sv 33’lük bir karakter 65. seviyedeki son bossu yenebiliyor. Ondan sonraki yaklaşık 17 gün aynı bölümleri tekrarlayarak geçiyor.
 - **Paranın değeri yok.** 50’ye kadar biriken 2 milyonun çoğu hiç harcanmıyor. Para biriktirmek ya da yükseltmek oyuncu için gerçek bir karar olmuyor.
 - **Çetin ve Yaman bu karakterlere kolay geldi.** İkisi 65’ten sonra 2–3 günde bitti. Karakterler bossları ortalama %90’ın üstünde canla kesti.
-- **Enerji hiç bitmiyor.** Gün sonunda elde ortalama 2561 enerji duruyor; oyunu günlük 100 bölüm hakkı sınırlıyor.
+- **Oyunu enerji değil, günlük 100 bölüm hakkı sınırlıyor.** Gün sonunda elde kalan enerji 7. günde 3711, 14. günde 1720, 19. günde 135 (orta değer). Seviye atladıkça gelen enerji azaldığı için 65’e doğru eriyor.
 - **Yükseltmenin riski gerçek, ödülü küçük.** Karakter başına 7 eşya yandı, bunların 1,7 tanesi takılıydı.
 
 Bunları değiştirmek istersen bakılacak üç yer: bölümlere seviye şartı, 45 setinin artısı, Çetin ve Yaman’ın gücü. Etkilerini henüz ölçmedim, istersen test kopyasında ölçerim.

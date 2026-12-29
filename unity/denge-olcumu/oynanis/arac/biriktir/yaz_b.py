@@ -7,6 +7,10 @@ A,H,F=oku('birik'),oku('hic'),oku('serbest'); assert (len(A),len(H),len(F))==(32
 A2=[r for r in A if r['t'] in '12']; g=lambda Q,y:[r for r in Q if y in(r['y'],'hepsi')]
 for r in A+H:  # kurallar
     d=[x for x in r['gun'] if x['sv']<50][-1]; assert not orsay(d) and sum(v[0] for v in d['orsG'].values())<=1 and max(orsay(r['gun'][-1]),default=0)<=7
+for r in A+H:  # Sv 50'den önce alışveriş yok
+    x=[q for q in r['gun'] if q['sv']<50][-1]; assert x['oh'][1]==x['oh'][2]==x['kozAl']==x['oh'][5]==0
+y7=[r for r in H if any(v[1]>=6 for v in r['gun'][-1]['esya'].values())]; assert len(y7)==6 and all(not yen(r,50,66) for r in H) and all(r['gun'][-1]['sinir']=='bitti' for r in H)
+en=lambda g:med([r['gun'][g-1]['enerji'] for r in A if len(r['gun'])>=g])
 assert all(not orsay(r['gun'][-1]) for r in H) and all(max(orsay(r['gun'][-1]))<=7 for r in A+F)
 yz=lambda a,b:round(100*(math.exp((a-b)/2)-1)); gm=lambda R,k:mn([sv(r,k)['guc'] for r in R]); im=lambda v:('+' if v>0 else '−' if v<0 else '')+f'%{abs(v)}'
 def md(R):
@@ -92,7 +96,7 @@ m=f'''# 1’den 65’e: önce para biriktir, 50’den sonra yükselt
 
 - **8 uzmanlığın hepsi 65’e vardı.** 32 karakterin 32’si Çetin’i ve Yaman’ı da bitirdi.
 - **Sv 50’ye kadar yükseltme gerekmiyor.** Karakterler oraya 7. günde, yaklaşık 2 milyon akçe biriktirmiş hâlde varıyor.
-- **50’den sonra da zorunlu değil.** Hiç yükseltmeyen karakterler aynı günde 65 oldu, Çetin’i ve Yaman’ı da yenilmeden bitirdi. 50’den sonra yükselten, hiç yükseltmeyenden ortalama %{yz(gm(A2,65),gm(H,65))} daha güçlü oluyor, savaşları kısalıyor.
+- **50’den sonra da zorunlu değil.** Örs’e hiç gitmeyen 16 karakter de aynı günlerde 65 oldu, Çetin’i ve Yaman’ı yenilmeden bitirdi. {len(y7)} tanesi Pazar’dan hazır +7 bir parça almıştı; almayan {16-len(y7)} tanesi de aynı sonuca vardı. Yükselten, yükseltmeyenden ortalama %{yz(gm(A2,65),gm(H,65))} daha güçlü oluyor, savaşları kısalıyor.
 - **Para harcanacak yer bulamıyor.** 65 olduğunda elde yaklaşık 6 milyon akçe kalıyor, Örs’e giden {harc:.0f} bin.
 - **100 bölüm çok erken bitiyor:** ilk üç günde, Sv 33–41 arasında. Son boss 65. seviye.
 - **Zor olan kısım Sv 21–38 arasındaki bosslar.** {len(tum)} yenilginin {sum(v>20 for v in tum)} tanesi orada. En çok zorlanan Sur Bekçisi, Otacı ve Büyübozan. Sv 38’den sonra bölüm ve boss savaşlarında kimse bir daha yenilmedi.
@@ -103,7 +107,7 @@ Her uzmanlıktan 4 karakter, toplam 32.
 
 - **Sv 50’ye kadar:** yükseltme yok, silah, zırh ve takı alışverişi yok. Yalnız düşen ve görevden gelen eşya kullanıldı. Harcanan tek para iksir ve maden geliştirmesi, karakter başına yaklaşık {(HH['npc.pot']+gelir(A,g50)[1]['mine.upgrade'])/1000:.0f} bin akçe.
 - **Tek istisna:** ana görevlerden “Örs’ün Sesi” bir yükseltme denemesi istiyor ve sonraki görevlerin önünü kapatıyor. Bunun için bir kez, %100 şansla basıldı ({len(bek)-tk} karakterde yedek, {tk} karakterde takılı bir eşyaya).
-- **Sv 50’den sonra:** yükseltme ancak güce yaradığında ve kaybı küçük olduğunda yapıldı. Pazar’dan eşya ve köz almak serbestti. +7’nin üstü hiç denenmedi.
+- **Sv 50’den sonra:** yükseltme ancak güce yaradığında yapıldı. +6’ya kadar en az %60 tutma şansı arandı, +7 için %30 yeterli sayıldı. Takılı eşya da basılabildi, yeter ki yanarsa güç kaybı küçük olsun. Pazar’dan eşya ve köz almak serbestti. +7’nin üstü hiç denenmedi.
 - **Keşif:** oyunda günlük keşif hakkı diye bir sayı yok, keşif süreyle çalışıyor. Her oyun arasına sığan en uzun keşif başlatıldı: günde 4 keşif, 20 saat.
 - Günde 4 kez oyuna giriliyor, günlük 100 bölüm hakkı her gün bitiriliyor.
 
@@ -119,10 +123,10 @@ Aynı 16 karakter (uzmanlık başına 2) üç ayrı biçimde oynadı: hiç yüks
 
 {karst()}
 
-- **65’e varış değişmiyor.** İlerlemeyi güç değil, günlük 100 bölüm hakkı sınırlıyor. Enerji değil: gün sonunda elde ortalama {ene:.0f} enerji duruyor.
+- **65’e varış değişmiyor.** İlerlemeyi güç değil, günlük 100 bölüm hakkı sınırlıyor. Enerji 65’e kadar yetiyor.
 - **Baştan yükseltmek az şey kazandırıyor.** Sv 50’den önceki yenilgi {y1(A2)} yerine {y1(F)}. 65’teki güç, 50’ye kadar bekleyenle hemen hemen aynı.
 - **Yükseltmenin asıl karşılığı:** Yaman bosslarının daha kısa sürmesi ve Meydan’da biraz daha çok kazanmak.
-- Hiç yükseltmeyenler Pazar’dan hazır yükseltilmiş eşya da aldı (65’e kadar ortalama {pz(H):.0f} bin akçe). Ne yükselten ne alan bir oyuncu denenmedi.
+- Hiç yükseltmeyenler Pazar’dan hazır eşya alabiliyordu (65’e kadar ortalama {pz(H):.0f} bin akçe). 16 karakterin {len(y7)} tanesi 300 bin akçe civarına hazır +7 bir parça aldı. Bu Pazar’ın satıcıları yapay; gerçek oyuncuların Pazar’ında +7 daha pahalı ya da hiç olmayabilir. Yine de almayan {16-len(y7)} karakter, örneğin +1/+3 silahlı iki Zırh Yaran, her şeyi yenilmeden bitirdi.
 - **Büyük olasılıkla nedeni 45 görev seti.** Zırhı +5 geliyor. Koşu bittiğinde bu zırh parçalarının, hiç yükseltmeyenlerde %{z45(H)}’ü, 50’den sonra yükseltenlerde %{z45(A)}’sı hâlâ takılıydı. Asıl değişen silah ve kalkan.
 
 ## Örs’te ne oldu?
@@ -152,7 +156,7 @@ Bunlar yalnız gözlem, oyunda bir şey değiştirmedim.
 - **Bölümler seviyeden çok önde bitiyor.** Sv 33’lük bir karakter 65. seviyedeki son bossu yenebiliyor. Ondan sonraki yaklaşık 17 gün aynı bölümleri tekrarlayarak geçiyor.
 - **Paranın değeri yok.** 50’ye kadar biriken 2 milyonun çoğu hiç harcanmıyor. Para biriktirmek ya da yükseltmek oyuncu için gerçek bir karar olmuyor.
 - **Çetin ve Yaman bu karakterlere kolay geldi.** İkisi 65’ten sonra 2–3 günde bitti. Karakterler bossları ortalama %90’ın üstünde canla kesti.
-- **Enerji hiç bitmiyor.** Gün sonunda elde ortalama {ene:.0f} enerji duruyor; oyunu günlük 100 bölüm hakkı sınırlıyor.
+- **Oyunu enerji değil, günlük 100 bölüm hakkı sınırlıyor.** Gün sonunda elde kalan enerji 7. günde {en(7):.0f}, 14. günde {en(14):.0f}, 19. günde {en(19):.0f} (orta değer). Seviye atladıkça gelen enerji azaldığı için 65’e doğru eriyor.
 - **Yükseltmenin riski gerçek, ödülü küçük.** Karakter başına {f(mn([d['kay'][0]+d['kay'][1] for d in hd]),'.0f')} eşya yandı, bunların {f(mn([d['kay'][0] for d in hd]))} tanesi takılıydı.
 
 Bunları değiştirmek istersen bakılacak üç yer: bölümlere seviye şartı, 45 setinin artısı, Çetin ve Yaman’ın gücü. Etkilerini henüz ölçmedim, istersen test kopyasında ölçerim.
