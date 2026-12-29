@@ -1719,6 +1719,34 @@
  {
   "data": {
    "s": {
+    "ad": "Omuz Darbesi",
+    "anim": "melee",
+    "cd": 3,
+    "cls": "warrior",
+    "fx": [
+     {
+      "k": "dmg",
+      "m": 1.8
+     }
+    ],
+    "id": "yeni_omuzdarbesi",
+    "ik": 35,
+    "n": 1002,
+    "pve": true,
+    "req": 30,
+    "sc": "atk",
+    "target": "enemy",
+    "tree": "siper",
+    "type": "active"
+   }
+  },
+  "id": "yeni_omuzdarbesi",
+  "updatedAt": "2026-12-29T15:12:56.324551Z",
+  "version": 1
+ },
+ {
+  "data": {
+   "s": {
     "ad": "Resurrection",
     "anim": "heal",
     "cd": 8,

@@ -219,4 +219,4 @@ Güç farkı: Sv 10 −%21, Sv 15 −%5, Sv 20 %0, Sv 30 %0, Sv 40 −%10, Sv 50
 
 ### Açık kalan
 
-Sur Bekçisi Sv 30–45 arasında zorlanıyor. Araya mızrak ya da kalkan eklemek denendi; mızrağı kullanıcı istemedi, kalkan yetmedi. Yetenekleri düzenlenirken ona biraz hasar vermek bir yol olabilir, bu ölçülmedi.
+Sur Bekçisi Sv 30–45 arasında zorlanıyor. Araya mızrak ya da kalkan eklemek denendi; mızrağı kullanıcı istemedi, kalkan yetmedi. Sonra canavara özel bir saldırı (Omuz Darbesi) eklendi; sonucu omuz_darbesi.md dosyasında.

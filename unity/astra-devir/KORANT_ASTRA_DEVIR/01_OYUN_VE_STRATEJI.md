@@ -47,7 +47,7 @@ Karakter yalnız **kendi uzmanlık ağacını ve sınıfının ortak ağacını*
 ## Uzmanlıkların oynanışı
 Aşağıdaki sıralar yeteneklerin gerçek değerlerinden çıkarıldı. Kural değildir; oyuncuya ve yapay zekâya yön vermek içindir.
 
-**Sur Bekçisi (tank).** Savunma pasifleri (Engelleme %10, Mıhlama %15, Kalkan Duvarı %20) aynı gruptadır, yalnız en güçlüsü işler. Element direnci pasifleri (Direnç %6, Dayanım %12) toplanır. Taş Duruş üç tur 100 düz savunma verir. Takımda Bağlama ile düşmanı üstüne çeker, Kışkırtma ile iki düşmanı kendine kilitler, Feda ile bir yoldaşın canının %35'ini geri verir. Taşkın Öfke azami mananın yarısını yakıp canın %25'ini getirir.
+**Sur Bekçisi (tank).** Savunma pasifleri (Engelleme %10, Mıhlama %15, Kalkan Duvarı %20) aynı gruptadır, yalnız en güçlüsü işler. Element direnci pasifleri (Direnç %6, Dayanım %12) toplanır. Taş Duruş üç tur 100 düz savunma verir. Omuz Darbesi (ağaç puanı 30) canavara saldırının 1,8 katı vurur; oyuncuya kullanılamaz. Takımda Bağlama ile düşmanı üstüne çeker, Kışkırtma ile iki düşmanı kendine kilitler, Feda ile bir yoldaşın canının %35'ini geri verir. Taşkın Öfke azami mananın yarısını yakıp canın %25'ini getirir.
 
 **Zırh Yaran (saldırgan).** Neredeyse bütün ana yetenekleri savunmanın %15-50'sini yok sayar. Açılış: Güç Toplama, sonra Bacak Biçme (%50 şansla 2 tur Sersemleme), sonra Kılıç Halesi, İleri Saplama, Kılıç Dansı. Yüksek savunmalı hedefe Zırh Del, Parçalama ve Şok Dalgası; düşük savunmalı hedefe yüksek çarpanlı olanlar. Güç Toplama'nın değeri eldeki silahın saldırısıyla büyür.
 

@@ -48,7 +48,7 @@ for y in Y: m+=f"\n#### {SIN[y]} · {AD[y]}\n\n{KY[y]}\n\n{kart(y)}\n"
 m+='''
 ### Açık kalan
 
-Sur Bekçisi Sv 30–45 arasında zorlanıyor. Araya mızrak ya da kalkan eklemek denendi; mızrağı kullanıcı istemedi, kalkan yetmedi. Yetenekleri düzenlenirken ona biraz hasar vermek bir yol olabilir, bu ölçülmedi.
+Sur Bekçisi Sv 30–45 arasında zorlanıyor. Araya mızrak ya da kalkan eklemek denendi; mızrağı kullanıcı istemedi, kalkan yetmedi. Sonra canavara özel bir saldırı (Omuz Darbesi) eklendi; sonucu omuz_darbesi.md dosyasında.
 '''
 open(S+'oynanis/oneri/1den65e_son_hal.md','w',encoding='utf-8').write(m)
 if '--belge' in sys.argv:

@@ -50,7 +50,7 @@ Süre her zaman durumu **taşıyanın kendi turlarıyla** sayılır:
 
 **Hedef türleri:** tek düşman · bütün düşmanlar · tek müttefik (kendisi olabilir) · bütün takım (kendisi dahil) · kendisi · ölü müttefik · rastgele düşmanlar (her vuruşun hedefi ayrı seçilir). "Rastgele 2 düşman" iki ayrı düşman demektir. "Düşmanların %50'si" yukarı yuvarlanır.
 
-**Yalnız yaratıklara** işleyen yetenekler (Topuz Vuruşu, Ezici Vuruş, Sarsıntı Dalgası, Kara Darbe, Gölge Patlaması, Lanet Dalgası) oyuncu karakterine kullanılamaz.
+**Yalnız yaratıklara** işleyen yetenekler (Omuz Darbesi, Topuz Vuruşu, Ezici Vuruş, Sarsıntı Dalgası, Kara Darbe, Gölge Patlaması, Lanet Dalgası) oyuncu karakterine kullanılamaz.
 
 **Çok etkili yetenek:** etkiler yazıldığı sırayla işler. Örnek: Felç Etme önce Sersemleme'yi dener, sonra vurur. Can Sömürüsü önce Can Artışı'nı siler, sonra Can Kaybı verir.
 

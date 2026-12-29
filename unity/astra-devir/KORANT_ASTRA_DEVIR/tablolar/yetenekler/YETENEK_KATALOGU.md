@@ -1,4 +1,4 @@
-# Bütün oyuncu yetenekleri (154 yetenek)
+# Bütün oyuncu yetenekleri (155 yetenek)
 
 Mana sütunu seviye 1 / 20 / 40 / 65 bedelidir; bütün seviyeler CSV dosyasında ve `veri/yetenekler.json` içindedir. "Ağaç puanı", o ağaca verilmesi gereken puandır.
 
@@ -42,6 +42,7 @@ Mana sütunu seviye 1 / 20 / 40 / 65 bedelidir; bütün seviyeler CSV dosyasınd
 | Dayanım | `siper4` | ağaç puanı 20 | pasif | - | Ateş, buz ve yıldırım direnci +%12. |
 | Taş Duruş | `yeni_tasdurus` | ağaç puanı 25 | 5 | 21/39/58/81 | Kendisi: 3 tur Zırh +100 savunma (yalnız fiziksel hasara; birikmez; Kırık Zırh gelince silinir) (kendine). Bekleme 5 tur. |
 | Bağlama | `siper5` | ağaç puanı 30 | 3 | 15/28/41/58 | Tek düşman: saldırı × 0,5 hasar; 2 tur Meydan Okuma (kendine) (yalnız grup savaşında işe yarar; tek başına savaşta düşman zaten sana saldırır). Bekleme 3 tur. |
+| Omuz Darbesi | `yeni_omuzdarbesi` | ağaç puanı 30 | 3 | 15/28/41/58 | Tek düşman (yalnız yaratıklar): saldırı × 1,8 hasar. Bekleme 3 tur. |
 | Kalkan Duvarı | `siper6` | ağaç puanı 35 | pasif | - | Savunma +%20 (üst üste binmez: aynı türden yalnız en güçlüsü işler). |
 | Kışkırtma | `siper7` | ağaç puanı 45 | 4 | 23/43/63/89 | Rastgele 2 düşman: 1 tur Kışkırtılmış (yalnız grup savaşında işe yarar; tek başına savaşta düşman zaten sana saldırır); 2 tur Sağlamlık +%20 (yalnız fiziksel hasara) (kendine). Bekleme 4 tur. |
 | Feda | `siper8` | ağaç puanı 60 | 6 | 24/45/66/93 | Tek müttefik: azami canın %35'i kadar şifa. Bekleme 6 tur. |

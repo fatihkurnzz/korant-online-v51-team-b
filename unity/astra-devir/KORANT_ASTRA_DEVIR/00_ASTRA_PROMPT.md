@@ -53,7 +53,7 @@ Sonra `veri/` klasöründeki JSON dosyalarını oyununun veri kaynağı yap. De�
 ## Yapım sırası
 1. Veriyi yükle, sayıları `veri/SAYIM.json` ile karşılaştır.
 2. Karakter hesabını kur. `dogrulama/karakter_ornekleri.json` içindeki 120 karakterde can, saldırı, büyü, savunma, kritik, mana ve dirençler **aynı** çıkmalı.
-3. Hasar, durum, şifa ve hedef kurallarını kur. `dogrulama/hamle_ornekleri.json` içindeki 1.225 hamlede hasar, emilen kalkan, şifa, durum, süre ve değerler **aynı** çıkmalı. Bu örneklerde durumlar sınama için elle kurulmuştur: ör. bazı hedeflere sınıfına bakılmadan %27 ya da %54 kaçınma verilmiştir; oyunda kaçınmayı yalnız `03_ESYALAR.md` ve `veri/` içinde yazanlar verir.
+3. Hasar, durum, şifa ve hedef kurallarını kur. `dogrulama/hamle_ornekleri.json` içindeki 1.232 hamlede hasar, emilen kalkan, şifa, durum, süre ve değerler **aynı** çıkmalı. Bu örneklerde durumlar sınama için elle kurulmuştur: ör. bazı hedeflere sınıfına bakılmadan %27 ya da %54 kaçınma verilmiştir; oyunda kaçınmayı yalnız `03_ESYALAR.md` ve `veri/` içinde yazanlar verir.
 4. Sıra, tur başı, tur sonu, dalga, iksir ve yoldaşı ekle. `dogrulama/ornek_savaslar.json` içindeki üç savaşı hamle hamle izle.
 5. Eşya yükseltme, parçalama, düşme, tüccar, seviye ve puan dağıtımını ekle. Su verme ve tozdan taş yapımı **yoktur**.
 6. Yaratıkları, bölümleri ve otomatik savaşı ekle.
@@ -63,7 +63,7 @@ Sonra `veri/` klasöründeki JSON dosyalarını oyununun veri kaynağı yap. De�
 
 ## Bitti sayılması için
 - 483 eşya ve 10.528 eşya satırı, 154 oyuncu yeteneği, 33 durum, 146 yaratık, 100 bölüm yüklü.
-- 120 karakter ve 1.225 hamle örneğinde fark yok.
+- 120 karakter ve 1.232 hamle örneğinde fark yok.
 - Kapalı ve silinmiş yetenekler (`veri/yetenekler_kapali.json`) oyunda görünmüyor.
 - `07_ACIK_SORULAR.md` maddelerini bana sordun.
 

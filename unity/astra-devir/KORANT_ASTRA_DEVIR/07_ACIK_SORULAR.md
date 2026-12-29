@@ -19,6 +19,7 @@ Bunlar veride **olduğu gibi** bırakıldı. Kendiliğinden düzeltme; kullanıc
 - **Sekiz ara silah** (28 Aralık, 3.15) yalnız düşük ve orta seviye içindir. Mevcut silahların saldırısını değiştirme, yüksek seviyeye yeni eşya önerme.
 - **Kitin takımı tüccarda satılmaz** (27 Aralık). Yalnız Megantereon (3-5) ve Trol Kralı'ndan (3-10) düşer; düşme şansı değişmedi.
 - **Eşsiz sayılan 17 silah 100 kat nadir** (29 Aralık). Ayrıntı `03_ESYALAR.md` 3.11. Sur Bekçisi için ara mızrak önerildi, kullanıcı istemedi.
+- **Sur Bekçisi’ne canavara özel saldırı eklendi** (29 Aralık): Omuz Darbesi (`yeni_omuzdarbesi`), Siper ağacında 30 puan, saldırı × 1,8, bekleme 3 tur. Yalnız canavara ve hikâyenin yönettiği rakiplere işler; oyuncuya açma. Öteki yetenek düzenlemeleriyle birlikte oyuna işlenecek. Adı geçicidir, kullanıcı değiştirebilir.
 - **15 seti görevlere yayıldı** (29 Aralık). Yaklaşık Sv 16’da tamamlanır; 25 setinin görevleri de kaydı. Tablo `03_ESYALAR.md` 3.16.
 - **İlk bölge bosslarının güçlendirilmesi uygulanmadı** (29 Aralık). Değerleri aynı.
 
@@ -39,4 +40,4 @@ Bunlar veride **olduğu gibi** bırakıldı. Kendiliğinden düzeltme; kullanıc
 13. **Kristal Nöbeti'nde tek başına oynayan:** bütün savaşlarını kazansa da yapay partilerden biri payını bitiremezse Nöbet kaybedilir. 384 denemenin 244'ünde böyle oldu (`11_OYNANIS_VE_TEKRAR_OLCUM.md`). Böyle mi kalsın?
 14. **Güç kaynaklarının üst üste binmesi:** oynanmış karakterler Sv 40'tan sonra yaratık savaşlarını hiç kaybetmiyor. Sv 65'te Kule'nin 100. katını Zafer ve koleksiyon bonusları, takılar ve silahlar birlikte kolaylaştırıyor; en çok etkileyen takılar. Ölçümler evcil hayvansız yapıldı. İstenen zorluk bu mu?
 15. **Gece testinin dokuz önerisi (28 Aralık):** 11. bölümün sonundaki liste. Hiçbiri uygulanmadı ve onaylanmadı. Hangileri yapılsın? En etkilisi, Sv 19–20 ve 62–63'teki gizli çarpan sıçramalarının yumuşatılması. Yapay büyücülere Can puanı verilmesi de bu listede.
-16. **Sur Bekçisi Sv 30-45 arasında zorlanıyor.** 17 silah nadirleşince Sv 20-65 arasındaki yenilgisi karakter başına 7’den 14’e çıktı; artışın hepsi Sv 30-45 arasında. Araya bir mızrak ya da kalkan eklemek denendi, kullanıcı mızrağı istemedi (29 Aralık). **Yeni silah ya da kalkan ekleme.** Kullanıcı yetenekleri düzenlerken ona biraz hasar vermek isteyebilir; ölçülmedi. Ayrıntı 11. bölümün başında.
+16. **Sur Bekçisi Sv 20-45 arasında hâlâ en zorlanan uzmanlık.** Omuz Darbesi eklenince Sv 20-65 arasındaki yenilgisi karakter başına 14,0’dan 9,8’e indi; öteki yedi uzmanlığın ortalaması 1,7 (en yükseği Otacı, 8,2). Kullanıcı bilerek ölçülü bir güç istedi (“çok güçlü olmasın”). Sayıyı kendiliğinden artırma. **Yeni silah ya da kalkan ekleme;** mızrağı kullanıcı istemedi (29 Aralık). Ayrıntı 11. bölümün başında.
