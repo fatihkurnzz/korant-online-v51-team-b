@@ -32,223 +32,223 @@
      "kimlik": "u:set8_w_helm",
      "ad": "Kabuk Savaşçı Miğfer",
      "yuzde": 0.1,
-     "aziliYuzde": 0.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:set8_w_chest",
      "ad": "Kabuk Savaşçı Gövdelik",
      "yuzde": 0.1,
-     "aziliYuzde": 0.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:set8_w_legs",
      "ad": "Kabuk Savaşçı Omuzluk",
      "yuzde": 0.1,
-     "aziliYuzde": 0.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:set8_w_gloves",
      "ad": "Kabuk Savaşçı Eldiven",
      "yuzde": 0.1,
-     "aziliYuzde": 0.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:set8_w_boots",
      "ad": "Kabuk Savaşçı Çizme",
      "yuzde": 0.1,
-     "aziliYuzde": 0.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:set8_r_helm",
      "ad": "Kabuk Gölge Miğfer",
      "yuzde": 0.1,
-     "aziliYuzde": 0.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:set8_r_chest",
      "ad": "Kabuk Gölge Gövdelik",
      "yuzde": 0.1,
-     "aziliYuzde": 0.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:set8_r_legs",
      "ad": "Kabuk Gölge Omuzluk",
      "yuzde": 0.1,
-     "aziliYuzde": 0.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:set8_r_gloves",
      "ad": "Kabuk Gölge Eldiven",
      "yuzde": 0.1,
-     "aziliYuzde": 0.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:set8_r_boots",
      "ad": "Kabuk Gölge Çizme",
      "yuzde": 0.1,
-     "aziliYuzde": 0.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:set8_p_helm",
      "ad": "Kabuk Otacı Miğfer",
      "yuzde": 0.1,
-     "aziliYuzde": 0.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:set8_p_chest",
      "ad": "Kabuk Otacı Gövdelik",
      "yuzde": 0.1,
-     "aziliYuzde": 0.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:set8_p_legs",
      "ad": "Kabuk Otacı Omuzluk",
      "yuzde": 0.1,
-     "aziliYuzde": 0.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:set8_p_gloves",
      "ad": "Kabuk Otacı Eldiven",
      "yuzde": 0.1,
-     "aziliYuzde": 0.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:set8_p_boots",
      "ad": "Kabuk Otacı Çizme",
      "yuzde": 0.1,
-     "aziliYuzde": 0.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:set8_m_helm",
      "ad": "Kabuk Kâhin Başlık",
      "yuzde": 0.1,
-     "aziliYuzde": 0.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:set8_m_chest",
      "ad": "Kabuk Kâhin Cübbe",
      "yuzde": 0.1,
-     "aziliYuzde": 0.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:set8_m_legs",
      "ad": "Kabuk Kâhin Omuzluk",
      "yuzde": 0.1,
-     "aziliYuzde": 0.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:set8_m_gloves",
      "ad": "Kabuk Kâhin Eldiven",
      "yuzde": 0.1,
-     "aziliYuzde": 0.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:set8_m_boots",
      "ad": "Kabuk Kâhin Çizme",
      "yuzde": 0.1,
-     "aziliYuzde": 0.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:felankor",
      "ad": "Felankor Yüzüğü",
      "yuzde": 0.3,
-     "aziliYuzde": 1.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:sirtlankupesi",
      "ad": "Minotor Küpesi",
      "yuzde": 0.3,
-     "aziliYuzde": 1.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:coc",
      "ad": "Kokatris Küpesi",
      "yuzde": 0.3,
-     "aziliYuzde": 1.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:lkp",
      "ad": "Ölü Kral Küpesi",
      "yuzde": 0.3,
-     "aziliYuzde": 1.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:lillime",
      "ad": "Lillime Küpesi",
      "yuzde": 0.3,
-     "aziliYuzde": 1.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:glassbelt",
      "ad": "Cam Kemer",
      "yuzde": 0.3,
-     "aziliYuzde": 1.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:beykemeri",
      "ad": "İskelet Kemer",
      "yuzde": 0.3,
-     "aziliYuzde": 1.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:drakistr",
      "ad": "Draki Kolyesi (Güç)",
      "yuzde": 0.3,
-     "aziliYuzde": 1.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:drakidex",
      "ad": "Draki Kolyesi (Çeviklik)",
      "yuzde": 0.3,
-     "aziliYuzde": 1.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:drakimp",
      "ad": "Draki Kolyesi (Büyü)",
      "yuzde": 0.3,
-     "aziliYuzde": 1.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:tauruspend",
      "ad": "Taurus Kolyesi",
      "yuzde": 0.3,
-     "aziliYuzde": 1.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:araratpend",
      "ad": "Ararat Kolyesi",
      "yuzde": 0.3,
-     "aziliYuzde": 1.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:lobopend",
      "ad": "Lobo Kolyesi",
      "yuzde": 0.3,
-     "aziliYuzde": 1.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:lupuspend",
      "ad": "Lupus Kolyesi",
      "yuzde": 0.3,
-     "aziliYuzde": 1.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:lycaonpend",
      "ad": "Lycaon Kolyesi",
      "yuzde": 0.3,
-     "aziliYuzde": 1.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:pontusbelt",
      "ad": "Pontus Kemeri",
      "yuzde": 0.3,
-     "aziliYuzde": 1.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:pontuspend",
      "ad": "Pontus Kolyesi",
      "yuzde": 0.3,
-     "aziliYuzde": 1.5
+     "aziliYuzde": null
     }
    ],
    "beyEssizleri": [
@@ -284,223 +284,223 @@
      "kimlik": "u:set8_w_helm",
      "ad": "Kabuk Savaşçı Miğfer",
      "yuzde": 0.1,
-     "aziliYuzde": 0.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:set8_w_chest",
      "ad": "Kabuk Savaşçı Gövdelik",
      "yuzde": 0.1,
-     "aziliYuzde": 0.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:set8_w_legs",
      "ad": "Kabuk Savaşçı Omuzluk",
      "yuzde": 0.1,
-     "aziliYuzde": 0.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:set8_w_gloves",
      "ad": "Kabuk Savaşçı Eldiven",
      "yuzde": 0.1,
-     "aziliYuzde": 0.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:set8_w_boots",
      "ad": "Kabuk Savaşçı Çizme",
      "yuzde": 0.1,
-     "aziliYuzde": 0.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:set8_r_helm",
      "ad": "Kabuk Gölge Miğfer",
      "yuzde": 0.1,
-     "aziliYuzde": 0.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:set8_r_chest",
      "ad": "Kabuk Gölge Gövdelik",
      "yuzde": 0.1,
-     "aziliYuzde": 0.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:set8_r_legs",
      "ad": "Kabuk Gölge Omuzluk",
      "yuzde": 0.1,
-     "aziliYuzde": 0.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:set8_r_gloves",
      "ad": "Kabuk Gölge Eldiven",
      "yuzde": 0.1,
-     "aziliYuzde": 0.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:set8_r_boots",
      "ad": "Kabuk Gölge Çizme",
      "yuzde": 0.1,
-     "aziliYuzde": 0.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:set8_p_helm",
      "ad": "Kabuk Otacı Miğfer",
      "yuzde": 0.1,
-     "aziliYuzde": 0.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:set8_p_chest",
      "ad": "Kabuk Otacı Gövdelik",
      "yuzde": 0.1,
-     "aziliYuzde": 0.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:set8_p_legs",
      "ad": "Kabuk Otacı Omuzluk",
      "yuzde": 0.1,
-     "aziliYuzde": 0.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:set8_p_gloves",
      "ad": "Kabuk Otacı Eldiven",
      "yuzde": 0.1,
-     "aziliYuzde": 0.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:set8_p_boots",
      "ad": "Kabuk Otacı Çizme",
      "yuzde": 0.1,
-     "aziliYuzde": 0.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:set8_m_helm",
      "ad": "Kabuk Kâhin Başlık",
      "yuzde": 0.1,
-     "aziliYuzde": 0.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:set8_m_chest",
      "ad": "Kabuk Kâhin Cübbe",
      "yuzde": 0.1,
-     "aziliYuzde": 0.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:set8_m_legs",
      "ad": "Kabuk Kâhin Omuzluk",
      "yuzde": 0.1,
-     "aziliYuzde": 0.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:set8_m_gloves",
      "ad": "Kabuk Kâhin Eldiven",
      "yuzde": 0.1,
-     "aziliYuzde": 0.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:set8_m_boots",
      "ad": "Kabuk Kâhin Çizme",
      "yuzde": 0.1,
-     "aziliYuzde": 0.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:felankor",
      "ad": "Felankor Yüzüğü",
      "yuzde": 0.3,
-     "aziliYuzde": 1.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:sirtlankupesi",
      "ad": "Minotor Küpesi",
      "yuzde": 0.3,
-     "aziliYuzde": 1.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:coc",
      "ad": "Kokatris Küpesi",
      "yuzde": 0.3,
-     "aziliYuzde": 1.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:lkp",
      "ad": "Ölü Kral Küpesi",
      "yuzde": 0.3,
-     "aziliYuzde": 1.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:lillime",
      "ad": "Lillime Küpesi",
      "yuzde": 0.3,
-     "aziliYuzde": 1.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:glassbelt",
      "ad": "Cam Kemer",
      "yuzde": 0.3,
-     "aziliYuzde": 1.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:beykemeri",
      "ad": "İskelet Kemer",
      "yuzde": 0.3,
-     "aziliYuzde": 1.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:drakistr",
      "ad": "Draki Kolyesi (Güç)",
      "yuzde": 0.3,
-     "aziliYuzde": 1.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:drakidex",
      "ad": "Draki Kolyesi (Çeviklik)",
      "yuzde": 0.3,
-     "aziliYuzde": 1.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:drakimp",
      "ad": "Draki Kolyesi (Büyü)",
      "yuzde": 0.3,
-     "aziliYuzde": 1.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:tauruspend",
      "ad": "Taurus Kolyesi",
      "yuzde": 0.3,
-     "aziliYuzde": 1.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:araratpend",
      "ad": "Ararat Kolyesi",
      "yuzde": 0.3,
-     "aziliYuzde": 1.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:lobopend",
      "ad": "Lobo Kolyesi",
      "yuzde": 0.3,
-     "aziliYuzde": 1.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:lupuspend",
      "ad": "Lupus Kolyesi",
      "yuzde": 0.3,
-     "aziliYuzde": 1.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:lycaonpend",
      "ad": "Lycaon Kolyesi",
      "yuzde": 0.3,
-     "aziliYuzde": 1.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:pontusbelt",
      "ad": "Pontus Kemeri",
      "yuzde": 0.3,
-     "aziliYuzde": 1.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:pontuspend",
      "ad": "Pontus Kolyesi",
      "yuzde": 0.3,
-     "aziliYuzde": 1.5
+     "aziliYuzde": null
     }
    ],
    "beyEssizleri": [
@@ -683,7 +683,7 @@
      "kimlik": "u:kitinsiper",
      "ad": "Kabuk Siper",
      "yuzde": 1.0,
-     "aziliYuzde": 5.0
+     "aziliYuzde": null
     }
    ],
    "beyEssizleri": []
@@ -822,7 +822,7 @@
      "kimlik": "u:kitinsiper",
      "ad": "Kabuk Siper",
      "yuzde": 1.0,
-     "aziliYuzde": 5.0
+     "aziliYuzde": null
     }
    ],
    "beyEssizleri": []
@@ -982,13 +982,13 @@
      "kimlik": "u:hanguk",
      "ad": "Sancak Palası",
      "yuzde": 1.0,
-     "aziliYuzde": 5.0
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:tungakalkani",
      "ad": "Tunga Kalkanı",
      "yuzde": 1.0,
-     "aziliYuzde": 5.0
+     "aziliYuzde": null
     }
    ],
    "beyEssizleri": []
@@ -1115,19 +1115,19 @@
      "kimlik": "u:garp",
      "ad": "Fırtına Asası",
      "yuzde": 1.0,
-     "aziliYuzde": 5.0
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:kutsalasa",
      "ad": "Ak Yemin Asası",
      "yuzde": 1.0,
-     "aziliYuzde": 5.0
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:camuryaran",
      "ad": "Çamuryaran Balta",
      "yuzde": 1.0,
-     "aziliYuzde": 5.0
+     "aziliYuzde": null
     }
    ],
    "beyEssizleri": []
@@ -1247,25 +1247,25 @@
      "kimlik": "u:hanguk",
      "ad": "Sancak Palası",
      "yuzde": 1.0,
-     "aziliYuzde": 5.0
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:garp",
      "ad": "Fırtına Asası",
      "yuzde": 1.0,
-     "aziliYuzde": 5.0
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:beylersiperi",
      "ad": "Beyler Siperi",
      "yuzde": 1.0,
-     "aziliYuzde": 5.0
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:kekuri",
      "ad": "Kekuri Yüzüğü",
      "yuzde": 0.3,
-     "aziliYuzde": 1.5
+     "aziliYuzde": null
     }
    ],
    "beyEssizleri": [
@@ -1415,19 +1415,19 @@
      "kimlik": "u:kuldilimi",
      "ad": "Kül Dilimi Kılıç",
      "yuzde": 1.0,
-     "aziliYuzde": 5.0
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:karakanat",
      "ad": "Karakanat Hançer",
      "yuzde": 1.0,
-     "aziliYuzde": 5.0
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:beylersiperi",
      "ad": "Beyler Siperi",
      "yuzde": 0.6,
-     "aziliYuzde": 3.0
+     "aziliYuzde": null
     }
    ],
    "beyEssizleri": []
@@ -1566,13 +1566,13 @@
      "kimlik": "u:lycaonstaff",
      "ad": "Yalvaç Kurt Asası",
      "yuzde": 1.0,
-     "aziliYuzde": 5.0
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:kanasa",
      "ad": "Kızıl Ocak Asası",
      "yuzde": 0.6,
-     "aziliYuzde": 3.0
+     "aziliYuzde": null
     }
    ],
    "beyEssizleri": []
@@ -1694,37 +1694,37 @@
      "kimlik": "u:seraptigi",
      "ad": "Serap Tığı",
      "yuzde": 0.3,
-     "aziliYuzde": 1.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:kanasa",
      "ad": "Kızıl Ocak Asası",
      "yuzde": 0.3,
-     "aziliYuzde": 1.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:tolunyayi",
      "ad": "Tolun Yayı",
      "yuzde": 0.3,
-     "aziliYuzde": 1.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:erenion",
      "ad": "Buzul Taç Asası",
      "yuzde": 0.3,
-     "aziliYuzde": 1.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:lycaonstaff",
      "ad": "Yalvaç Kurt Asası",
      "yuzde": 0.3,
-     "aziliYuzde": 1.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:kekuri",
      "ad": "Kekuri Yüzüğü",
      "yuzde": 0.3,
-     "aziliYuzde": 1.5
+     "aziliYuzde": null
     }
    ],
    "beyEssizleri": [
@@ -1872,31 +1872,31 @@
      "kimlik": "u:kamtokmagi",
      "ad": "Kam Tokmağı",
      "yuzde": 0.3,
-     "aziliYuzde": 1.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:tolunyayi",
      "ad": "Tolun Yayı",
      "yuzde": 0.3,
-     "aziliYuzde": 1.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:lobocekici",
      "ad": "Gök Kurt Çekici",
      "yuzde": 0.3,
-     "aziliYuzde": 1.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:erenion",
      "ad": "Buzul Taç Asası",
      "yuzde": 0.3,
-     "aziliYuzde": 1.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:kekuri",
      "ad": "Kekuri Yüzüğü",
      "yuzde": 0.3,
-     "aziliYuzde": 1.5
+     "aziliYuzde": null
     }
    ],
    "beyEssizleri": [
@@ -2027,19 +2027,19 @@
      "kimlik": "u:korasa",
      "ad": "Kor Asası",
      "yuzde": 0.3,
-     "aziliYuzde": 1.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:kurtcekici",
      "ad": "Bozkurt Çekici",
      "yuzde": 0.3,
-     "aziliYuzde": 1.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:kekuri",
      "ad": "Kekuri Yüzüğü",
      "yuzde": 0.3,
-     "aziliYuzde": 1.5
+     "aziliYuzde": null
     }
    ],
    "beyEssizleri": [
@@ -2168,205 +2168,205 @@
      "kimlik": "u:lugias",
      "ad": "Vahran Mızrağı",
      "yuzde": 0.3,
-     "aziliYuzde": 1.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:kitinyayi",
      "ad": "Kabuk Yayı",
      "yuzde": 0.3,
-     "aziliYuzde": 1.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:set7_w_helm",
      "ad": "Kitin Savaşçı Miğfer",
      "yuzde": 0.2,
-     "aziliYuzde": 1.0
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:set7_w_chest",
      "ad": "Kitin Savaşçı Gövdelik",
      "yuzde": 0.2,
-     "aziliYuzde": 1.0
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:set7_w_legs",
      "ad": "Kitin Savaşçı Omuzluk",
      "yuzde": 0.2,
-     "aziliYuzde": 1.0
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:set7_w_gloves",
      "ad": "Kitin Savaşçı Eldiven",
      "yuzde": 0.2,
-     "aziliYuzde": 1.0
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:set7_w_boots",
      "ad": "Kitin Savaşçı Çizme",
      "yuzde": 0.2,
-     "aziliYuzde": 1.0
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:set7_r_helm",
      "ad": "Kitin Gölge Miğfer",
      "yuzde": 0.2,
-     "aziliYuzde": 1.0
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:set7_r_chest",
      "ad": "Kitin Gölge Gövdelik",
      "yuzde": 0.2,
-     "aziliYuzde": 1.0
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:set7_r_legs",
      "ad": "Kitin Gölge Omuzluk",
      "yuzde": 0.2,
-     "aziliYuzde": 1.0
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:set7_r_gloves",
      "ad": "Kitin Gölge Eldiven",
      "yuzde": 0.2,
-     "aziliYuzde": 1.0
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:set7_r_boots",
      "ad": "Kitin Gölge Çizme",
      "yuzde": 0.2,
-     "aziliYuzde": 1.0
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:set7_p_helm",
      "ad": "Kitin Otacı Miğfer",
      "yuzde": 0.2,
-     "aziliYuzde": 1.0
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:set7_p_chest",
      "ad": "Kitin Otacı Gövdelik",
      "yuzde": 0.2,
-     "aziliYuzde": 1.0
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:set7_p_legs",
      "ad": "Kitin Otacı Omuzluk",
      "yuzde": 0.2,
-     "aziliYuzde": 1.0
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:set7_p_gloves",
      "ad": "Kitin Otacı Eldiven",
      "yuzde": 0.2,
-     "aziliYuzde": 1.0
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:set7_p_boots",
      "ad": "Kitin Otacı Çizme",
      "yuzde": 0.2,
-     "aziliYuzde": 1.0
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:set7_m_helm",
      "ad": "Kitin Kâhin Başlık",
      "yuzde": 0.2,
-     "aziliYuzde": 1.0
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:set7_m_chest",
      "ad": "Kitin Kâhin Cübbe",
      "yuzde": 0.2,
-     "aziliYuzde": 1.0
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:set7_m_legs",
      "ad": "Kitin Kâhin Omuzluk",
      "yuzde": 0.2,
-     "aziliYuzde": 1.0
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:set7_m_gloves",
      "ad": "Kitin Kâhin Eldiven",
      "yuzde": 0.2,
-     "aziliYuzde": 1.0
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:set7_m_boots",
      "ad": "Kitin Kâhin Çizme",
      "yuzde": 0.2,
-     "aziliYuzde": 1.0
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:roc",
      "ad": "Cesaret Yüzüğü",
      "yuzde": 0.3,
-     "aziliYuzde": 1.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:rol",
      "ad": "Yaşam Yüzüğü",
      "yuzde": 0.3,
-     "aziliYuzde": 1.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:rom",
      "ad": "Büyü Yüzüğü",
      "yuzde": 0.3,
-     "aziliYuzde": 1.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:warear",
      "ad": "Savaşçı Küpesi",
      "yuzde": 0.3,
-     "aziliYuzde": 1.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:eme",
      "ad": "Elf Metali Küpe",
      "yuzde": 0.3,
-     "aziliYuzde": 1.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:clericear",
      "ad": "Rahip Küpesi",
      "yuzde": 0.3,
-     "aziliYuzde": 1.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:opalear",
      "ad": "Opal Küpe",
      "yuzde": 0.3,
-     "aziliYuzde": 1.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:elfbelt",
      "ad": "Elf Kemeri",
      "yuzde": 0.3,
-     "aziliYuzde": 1.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:warpend",
      "ad": "Savaşçı Kolyesi",
      "yuzde": 0.3,
-     "aziliYuzde": 1.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:elepend",
      "ad": "Element Kolyesi",
      "yuzde": 0.3,
-     "aziliYuzde": 1.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:rogear",
      "ad": "Suikastçı Küpesi",
      "yuzde": 0.3,
-     "aziliYuzde": 1.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:priestpend",
      "ad": "Rahip Kolyesi",
      "yuzde": 0.3,
-     "aziliYuzde": 1.5
+     "aziliYuzde": null
     }
    ],
    "beyEssizleri": [
@@ -2565,205 +2565,205 @@
      "kimlik": "u:devcekic",
      "ad": "Dev Örs Çekici",
      "yuzde": 0.3,
-     "aziliYuzde": 1.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:kamtokmagi",
      "ad": "Kam Tokmağı",
      "yuzde": 0.3,
-     "aziliYuzde": 1.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:set7_w_helm",
      "ad": "Kitin Savaşçı Miğfer",
      "yuzde": 0.2,
-     "aziliYuzde": 1.0
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:set7_w_chest",
      "ad": "Kitin Savaşçı Gövdelik",
      "yuzde": 0.2,
-     "aziliYuzde": 1.0
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:set7_w_legs",
      "ad": "Kitin Savaşçı Omuzluk",
      "yuzde": 0.2,
-     "aziliYuzde": 1.0
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:set7_w_gloves",
      "ad": "Kitin Savaşçı Eldiven",
      "yuzde": 0.2,
-     "aziliYuzde": 1.0
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:set7_w_boots",
      "ad": "Kitin Savaşçı Çizme",
      "yuzde": 0.2,
-     "aziliYuzde": 1.0
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:set7_r_helm",
      "ad": "Kitin Gölge Miğfer",
      "yuzde": 0.2,
-     "aziliYuzde": 1.0
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:set7_r_chest",
      "ad": "Kitin Gölge Gövdelik",
      "yuzde": 0.2,
-     "aziliYuzde": 1.0
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:set7_r_legs",
      "ad": "Kitin Gölge Omuzluk",
      "yuzde": 0.2,
-     "aziliYuzde": 1.0
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:set7_r_gloves",
      "ad": "Kitin Gölge Eldiven",
      "yuzde": 0.2,
-     "aziliYuzde": 1.0
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:set7_r_boots",
      "ad": "Kitin Gölge Çizme",
      "yuzde": 0.2,
-     "aziliYuzde": 1.0
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:set7_p_helm",
      "ad": "Kitin Otacı Miğfer",
      "yuzde": 0.2,
-     "aziliYuzde": 1.0
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:set7_p_chest",
      "ad": "Kitin Otacı Gövdelik",
      "yuzde": 0.2,
-     "aziliYuzde": 1.0
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:set7_p_legs",
      "ad": "Kitin Otacı Omuzluk",
      "yuzde": 0.2,
-     "aziliYuzde": 1.0
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:set7_p_gloves",
      "ad": "Kitin Otacı Eldiven",
      "yuzde": 0.2,
-     "aziliYuzde": 1.0
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:set7_p_boots",
      "ad": "Kitin Otacı Çizme",
      "yuzde": 0.2,
-     "aziliYuzde": 1.0
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:set7_m_helm",
      "ad": "Kitin Kâhin Başlık",
      "yuzde": 0.2,
-     "aziliYuzde": 1.0
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:set7_m_chest",
      "ad": "Kitin Kâhin Cübbe",
      "yuzde": 0.2,
-     "aziliYuzde": 1.0
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:set7_m_legs",
      "ad": "Kitin Kâhin Omuzluk",
      "yuzde": 0.2,
-     "aziliYuzde": 1.0
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:set7_m_gloves",
      "ad": "Kitin Kâhin Eldiven",
      "yuzde": 0.2,
-     "aziliYuzde": 1.0
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:set7_m_boots",
      "ad": "Kitin Kâhin Çizme",
      "yuzde": 0.2,
-     "aziliYuzde": 1.0
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:roc",
      "ad": "Cesaret Yüzüğü",
      "yuzde": 0.3,
-     "aziliYuzde": 1.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:rol",
      "ad": "Yaşam Yüzüğü",
      "yuzde": 0.3,
-     "aziliYuzde": 1.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:rom",
      "ad": "Büyü Yüzüğü",
      "yuzde": 0.3,
-     "aziliYuzde": 1.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:warear",
      "ad": "Savaşçı Küpesi",
      "yuzde": 0.3,
-     "aziliYuzde": 1.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:eme",
      "ad": "Elf Metali Küpe",
      "yuzde": 0.3,
-     "aziliYuzde": 1.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:clericear",
      "ad": "Rahip Küpesi",
      "yuzde": 0.3,
-     "aziliYuzde": 1.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:opalear",
      "ad": "Opal Küpe",
      "yuzde": 0.3,
-     "aziliYuzde": 1.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:elfbelt",
      "ad": "Elf Kemeri",
      "yuzde": 0.3,
-     "aziliYuzde": 1.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:warpend",
      "ad": "Savaşçı Kolyesi",
      "yuzde": 0.3,
-     "aziliYuzde": 1.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:elepend",
      "ad": "Element Kolyesi",
      "yuzde": 0.3,
-     "aziliYuzde": 1.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:rogear",
      "ad": "Suikastçı Küpesi",
      "yuzde": 0.3,
-     "aziliYuzde": 1.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:priestpend",
      "ad": "Rahip Kolyesi",
      "yuzde": 0.3,
-     "aziliYuzde": 1.5
+     "aziliYuzde": null
     }
    ],
    "beyEssizleri": [
@@ -2896,211 +2896,211 @@
      "kimlik": "u:kitinyayi",
      "ad": "Kabuk Yayı",
      "yuzde": 0.3,
-     "aziliYuzde": 1.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:cig",
      "ad": "Çığ Baltası",
      "yuzde": 0.3,
-     "aziliYuzde": 1.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:gokyaran",
      "ad": "Gökyaran Kılıç",
      "yuzde": 0.3,
-     "aziliYuzde": 1.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:set8_w_helm",
      "ad": "Kabuk Savaşçı Miğfer",
      "yuzde": 0.1,
-     "aziliYuzde": 0.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:set8_w_chest",
      "ad": "Kabuk Savaşçı Gövdelik",
      "yuzde": 0.1,
-     "aziliYuzde": 0.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:set8_w_legs",
      "ad": "Kabuk Savaşçı Omuzluk",
      "yuzde": 0.1,
-     "aziliYuzde": 0.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:set8_w_gloves",
      "ad": "Kabuk Savaşçı Eldiven",
      "yuzde": 0.1,
-     "aziliYuzde": 0.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:set8_w_boots",
      "ad": "Kabuk Savaşçı Çizme",
      "yuzde": 0.1,
-     "aziliYuzde": 0.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:set8_r_helm",
      "ad": "Kabuk Gölge Miğfer",
      "yuzde": 0.1,
-     "aziliYuzde": 0.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:set8_r_chest",
      "ad": "Kabuk Gölge Gövdelik",
      "yuzde": 0.1,
-     "aziliYuzde": 0.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:set8_r_legs",
      "ad": "Kabuk Gölge Omuzluk",
      "yuzde": 0.1,
-     "aziliYuzde": 0.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:set8_r_gloves",
      "ad": "Kabuk Gölge Eldiven",
      "yuzde": 0.1,
-     "aziliYuzde": 0.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:set8_r_boots",
      "ad": "Kabuk Gölge Çizme",
      "yuzde": 0.1,
-     "aziliYuzde": 0.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:set8_p_helm",
      "ad": "Kabuk Otacı Miğfer",
      "yuzde": 0.1,
-     "aziliYuzde": 0.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:set8_p_chest",
      "ad": "Kabuk Otacı Gövdelik",
      "yuzde": 0.1,
-     "aziliYuzde": 0.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:set8_p_legs",
      "ad": "Kabuk Otacı Omuzluk",
      "yuzde": 0.1,
-     "aziliYuzde": 0.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:set8_p_gloves",
      "ad": "Kabuk Otacı Eldiven",
      "yuzde": 0.1,
-     "aziliYuzde": 0.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:set8_p_boots",
      "ad": "Kabuk Otacı Çizme",
      "yuzde": 0.1,
-     "aziliYuzde": 0.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:set8_m_helm",
      "ad": "Kabuk Kâhin Başlık",
      "yuzde": 0.1,
-     "aziliYuzde": 0.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:set8_m_chest",
      "ad": "Kabuk Kâhin Cübbe",
      "yuzde": 0.1,
-     "aziliYuzde": 0.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:set8_m_legs",
      "ad": "Kabuk Kâhin Omuzluk",
      "yuzde": 0.1,
-     "aziliYuzde": 0.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:set8_m_gloves",
      "ad": "Kabuk Kâhin Eldiven",
      "yuzde": 0.1,
-     "aziliYuzde": 0.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:set8_m_boots",
      "ad": "Kabuk Kâhin Çizme",
      "yuzde": 0.1,
-     "aziliYuzde": 0.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:flamering",
      "ad": "Alev Yüzüğü",
      "yuzde": 0.3,
-     "aziliYuzde": 1.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:imirring",
      "ad": "Imir Yüzüğü",
      "yuzde": 0.3,
-     "aziliYuzde": 1.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:platear",
      "ad": "Platin Küpe",
      "yuzde": 0.3,
-     "aziliYuzde": 1.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:mezarkupesi",
      "ad": "Gizli Gümüş Küpe",
      "yuzde": 0.3,
-     "aziliYuzde": 1.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:ironbelt",
      "ad": "Demir Kemer",
      "yuzde": 0.3,
-     "aziliYuzde": 1.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:sos",
      "ad": "Kurukafa Dizisi",
      "yuzde": 0.3,
-     "aziliYuzde": 1.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:judbelt",
      "ad": "Adalet Kemeri",
      "yuzde": 0.3,
-     "aziliYuzde": 1.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:lbol",
      "ad": "Işıklı Yaşam Kemeri",
      "yuzde": 0.3,
-     "aziliYuzde": 1.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:ironneck",
      "ad": "Demir Kolye",
      "yuzde": 0.3,
-     "aziliYuzde": 1.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:aos",
      "ad": "Güç Tılsımı",
      "yuzde": 0.3,
-     "aziliYuzde": 1.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:aod",
      "ad": "Çeviklik Tılsımı",
      "yuzde": 0.3,
-     "aziliYuzde": 1.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:agate",
      "ad": "Akik Küpe",
      "yuzde": 0.3,
-     "aziliYuzde": 1.5
+     "aziliYuzde": null
     }
    ],
    "beyEssizleri": [
@@ -3265,205 +3265,205 @@
      "kimlik": "u:tolunyayi",
      "ad": "Tolun Yayı",
      "yuzde": 0.3,
-     "aziliYuzde": 1.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:helenid",
      "ad": "Kartal Arbaleti",
      "yuzde": 0.3,
-     "aziliYuzde": 1.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:set8_w_helm",
      "ad": "Kabuk Savaşçı Miğfer",
      "yuzde": 0.1,
-     "aziliYuzde": 0.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:set8_w_chest",
      "ad": "Kabuk Savaşçı Gövdelik",
      "yuzde": 0.1,
-     "aziliYuzde": 0.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:set8_w_legs",
      "ad": "Kabuk Savaşçı Omuzluk",
      "yuzde": 0.1,
-     "aziliYuzde": 0.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:set8_w_gloves",
      "ad": "Kabuk Savaşçı Eldiven",
      "yuzde": 0.1,
-     "aziliYuzde": 0.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:set8_w_boots",
      "ad": "Kabuk Savaşçı Çizme",
      "yuzde": 0.1,
-     "aziliYuzde": 0.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:set8_r_helm",
      "ad": "Kabuk Gölge Miğfer",
      "yuzde": 0.1,
-     "aziliYuzde": 0.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:set8_r_chest",
      "ad": "Kabuk Gölge Gövdelik",
      "yuzde": 0.1,
-     "aziliYuzde": 0.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:set8_r_legs",
      "ad": "Kabuk Gölge Omuzluk",
      "yuzde": 0.1,
-     "aziliYuzde": 0.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:set8_r_gloves",
      "ad": "Kabuk Gölge Eldiven",
      "yuzde": 0.1,
-     "aziliYuzde": 0.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:set8_r_boots",
      "ad": "Kabuk Gölge Çizme",
      "yuzde": 0.1,
-     "aziliYuzde": 0.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:set8_p_helm",
      "ad": "Kabuk Otacı Miğfer",
      "yuzde": 0.1,
-     "aziliYuzde": 0.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:set8_p_chest",
      "ad": "Kabuk Otacı Gövdelik",
      "yuzde": 0.1,
-     "aziliYuzde": 0.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:set8_p_legs",
      "ad": "Kabuk Otacı Omuzluk",
      "yuzde": 0.1,
-     "aziliYuzde": 0.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:set8_p_gloves",
      "ad": "Kabuk Otacı Eldiven",
      "yuzde": 0.1,
-     "aziliYuzde": 0.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:set8_p_boots",
      "ad": "Kabuk Otacı Çizme",
      "yuzde": 0.1,
-     "aziliYuzde": 0.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:set8_m_helm",
      "ad": "Kabuk Kâhin Başlık",
      "yuzde": 0.1,
-     "aziliYuzde": 0.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:set8_m_chest",
      "ad": "Kabuk Kâhin Cübbe",
      "yuzde": 0.1,
-     "aziliYuzde": 0.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:set8_m_legs",
      "ad": "Kabuk Kâhin Omuzluk",
      "yuzde": 0.1,
-     "aziliYuzde": 0.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:set8_m_gloves",
      "ad": "Kabuk Kâhin Eldiven",
      "yuzde": 0.1,
-     "aziliYuzde": 0.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:set8_m_boots",
      "ad": "Kabuk Kâhin Çizme",
      "yuzde": 0.1,
-     "aziliYuzde": 0.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:flamering",
      "ad": "Alev Yüzüğü",
      "yuzde": 0.3,
-     "aziliYuzde": 1.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:imirring",
      "ad": "Imir Yüzüğü",
      "yuzde": 0.3,
-     "aziliYuzde": 1.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:platear",
      "ad": "Platin Küpe",
      "yuzde": 0.3,
-     "aziliYuzde": 1.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:mezarkupesi",
      "ad": "Gizli Gümüş Küpe",
      "yuzde": 0.3,
-     "aziliYuzde": 1.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:ironbelt",
      "ad": "Demir Kemer",
      "yuzde": 0.3,
-     "aziliYuzde": 1.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:sos",
      "ad": "Kurukafa Dizisi",
      "yuzde": 0.3,
-     "aziliYuzde": 1.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:judbelt",
      "ad": "Adalet Kemeri",
      "yuzde": 0.3,
-     "aziliYuzde": 1.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:lbol",
      "ad": "Işıklı Yaşam Kemeri",
      "yuzde": 0.3,
-     "aziliYuzde": 1.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:ironneck",
      "ad": "Demir Kolye",
      "yuzde": 0.3,
-     "aziliYuzde": 1.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:aos",
      "ad": "Güç Tılsımı",
      "yuzde": 0.3,
-     "aziliYuzde": 1.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:aod",
      "ad": "Çeviklik Tılsımı",
      "yuzde": 0.3,
-     "aziliYuzde": 1.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:agate",
      "ad": "Akik Küpe",
      "yuzde": 0.3,
-     "aziliYuzde": 1.5
+     "aziliYuzde": null
     }
    ],
    "beyEssizleri": [
@@ -3668,235 +3668,235 @@
      "kimlik": "u:seraptigi",
      "ad": "Serap Tığı",
      "yuzde": 0.3,
-     "aziliYuzde": 1.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:capulcudisi",
      "ad": "Çapulcu Dişi",
      "yuzde": 0.3,
-     "aziliYuzde": 1.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:set8_w_helm",
      "ad": "Kabuk Savaşçı Miğfer",
      "yuzde": 0.1,
-     "aziliYuzde": 0.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:set8_w_chest",
      "ad": "Kabuk Savaşçı Gövdelik",
      "yuzde": 0.1,
-     "aziliYuzde": 0.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:set8_w_legs",
      "ad": "Kabuk Savaşçı Omuzluk",
      "yuzde": 0.1,
-     "aziliYuzde": 0.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:set8_w_gloves",
      "ad": "Kabuk Savaşçı Eldiven",
      "yuzde": 0.1,
-     "aziliYuzde": 0.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:set8_w_boots",
      "ad": "Kabuk Savaşçı Çizme",
      "yuzde": 0.1,
-     "aziliYuzde": 0.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:set8_r_helm",
      "ad": "Kabuk Gölge Miğfer",
      "yuzde": 0.1,
-     "aziliYuzde": 0.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:set8_r_chest",
      "ad": "Kabuk Gölge Gövdelik",
      "yuzde": 0.1,
-     "aziliYuzde": 0.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:set8_r_legs",
      "ad": "Kabuk Gölge Omuzluk",
      "yuzde": 0.1,
-     "aziliYuzde": 0.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:set8_r_gloves",
      "ad": "Kabuk Gölge Eldiven",
      "yuzde": 0.1,
-     "aziliYuzde": 0.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:set8_r_boots",
      "ad": "Kabuk Gölge Çizme",
      "yuzde": 0.1,
-     "aziliYuzde": 0.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:set8_p_helm",
      "ad": "Kabuk Otacı Miğfer",
      "yuzde": 0.1,
-     "aziliYuzde": 0.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:set8_p_chest",
      "ad": "Kabuk Otacı Gövdelik",
      "yuzde": 0.1,
-     "aziliYuzde": 0.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:set8_p_legs",
      "ad": "Kabuk Otacı Omuzluk",
      "yuzde": 0.1,
-     "aziliYuzde": 0.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:set8_p_gloves",
      "ad": "Kabuk Otacı Eldiven",
      "yuzde": 0.1,
-     "aziliYuzde": 0.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:set8_p_boots",
      "ad": "Kabuk Otacı Çizme",
      "yuzde": 0.1,
-     "aziliYuzde": 0.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:set8_m_helm",
      "ad": "Kabuk Kâhin Başlık",
      "yuzde": 0.1,
-     "aziliYuzde": 0.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:set8_m_chest",
      "ad": "Kabuk Kâhin Cübbe",
      "yuzde": 0.1,
-     "aziliYuzde": 0.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:set8_m_legs",
      "ad": "Kabuk Kâhin Omuzluk",
      "yuzde": 0.1,
-     "aziliYuzde": 0.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:set8_m_gloves",
      "ad": "Kabuk Kâhin Eldiven",
      "yuzde": 0.1,
-     "aziliYuzde": 0.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:set8_m_boots",
      "ad": "Kabuk Kâhin Çizme",
      "yuzde": 0.1,
-     "aziliYuzde": 0.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:felankor",
      "ad": "Felankor Yüzüğü",
      "yuzde": 0.3,
-     "aziliYuzde": 1.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:sirtlankupesi",
      "ad": "Minotor Küpesi",
      "yuzde": 0.3,
-     "aziliYuzde": 1.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:coc",
      "ad": "Kokatris Küpesi",
      "yuzde": 0.3,
-     "aziliYuzde": 1.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:lkp",
      "ad": "Ölü Kral Küpesi",
      "yuzde": 0.3,
-     "aziliYuzde": 1.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:lillime",
      "ad": "Lillime Küpesi",
      "yuzde": 0.3,
-     "aziliYuzde": 1.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:glassbelt",
      "ad": "Cam Kemer",
      "yuzde": 0.3,
-     "aziliYuzde": 1.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:beykemeri",
      "ad": "İskelet Kemer",
      "yuzde": 0.3,
-     "aziliYuzde": 1.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:drakistr",
      "ad": "Draki Kolyesi (Güç)",
      "yuzde": 0.3,
-     "aziliYuzde": 1.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:drakidex",
      "ad": "Draki Kolyesi (Çeviklik)",
      "yuzde": 0.3,
-     "aziliYuzde": 1.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:drakimp",
      "ad": "Draki Kolyesi (Büyü)",
      "yuzde": 0.3,
-     "aziliYuzde": 1.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:tauruspend",
      "ad": "Taurus Kolyesi",
      "yuzde": 0.3,
-     "aziliYuzde": 1.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:araratpend",
      "ad": "Ararat Kolyesi",
      "yuzde": 0.3,
-     "aziliYuzde": 1.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:lobopend",
      "ad": "Lobo Kolyesi",
      "yuzde": 0.3,
-     "aziliYuzde": 1.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:lupuspend",
      "ad": "Lupus Kolyesi",
      "yuzde": 0.3,
-     "aziliYuzde": 1.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:lycaonpend",
      "ad": "Lycaon Kolyesi",
      "yuzde": 0.3,
-     "aziliYuzde": 1.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:pontusbelt",
      "ad": "Pontus Kemeri",
      "yuzde": 0.3,
-     "aziliYuzde": 1.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:pontuspend",
      "ad": "Pontus Kolyesi",
      "yuzde": 0.3,
-     "aziliYuzde": 1.5
+     "aziliYuzde": null
     }
    ],
    "beyEssizleri": [
@@ -4132,247 +4132,247 @@
      "kimlik": "u:lobocekici",
      "ad": "Gök Kurt Çekici",
      "yuzde": 0.3,
-     "aziliYuzde": 1.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:kurtcekici",
      "ad": "Bozkurt Çekici",
      "yuzde": 0.3,
-     "aziliYuzde": 1.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:korasa",
      "ad": "Kor Asası",
      "yuzde": 0.3,
-     "aziliYuzde": 1.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:hanguk",
      "ad": "Sancak Palası",
      "yuzde": 0.3,
-     "aziliYuzde": 1.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:set8_w_helm",
      "ad": "Kabuk Savaşçı Miğfer",
      "yuzde": 0.1,
-     "aziliYuzde": 0.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:set8_w_chest",
      "ad": "Kabuk Savaşçı Gövdelik",
      "yuzde": 0.1,
-     "aziliYuzde": 0.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:set8_w_legs",
      "ad": "Kabuk Savaşçı Omuzluk",
      "yuzde": 0.1,
-     "aziliYuzde": 0.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:set8_w_gloves",
      "ad": "Kabuk Savaşçı Eldiven",
      "yuzde": 0.1,
-     "aziliYuzde": 0.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:set8_w_boots",
      "ad": "Kabuk Savaşçı Çizme",
      "yuzde": 0.1,
-     "aziliYuzde": 0.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:set8_r_helm",
      "ad": "Kabuk Gölge Miğfer",
      "yuzde": 0.1,
-     "aziliYuzde": 0.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:set8_r_chest",
      "ad": "Kabuk Gölge Gövdelik",
      "yuzde": 0.1,
-     "aziliYuzde": 0.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:set8_r_legs",
      "ad": "Kabuk Gölge Omuzluk",
      "yuzde": 0.1,
-     "aziliYuzde": 0.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:set8_r_gloves",
      "ad": "Kabuk Gölge Eldiven",
      "yuzde": 0.1,
-     "aziliYuzde": 0.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:set8_r_boots",
      "ad": "Kabuk Gölge Çizme",
      "yuzde": 0.1,
-     "aziliYuzde": 0.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:set8_p_helm",
      "ad": "Kabuk Otacı Miğfer",
      "yuzde": 0.1,
-     "aziliYuzde": 0.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:set8_p_chest",
      "ad": "Kabuk Otacı Gövdelik",
      "yuzde": 0.1,
-     "aziliYuzde": 0.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:set8_p_legs",
      "ad": "Kabuk Otacı Omuzluk",
      "yuzde": 0.1,
-     "aziliYuzde": 0.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:set8_p_gloves",
      "ad": "Kabuk Otacı Eldiven",
      "yuzde": 0.1,
-     "aziliYuzde": 0.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:set8_p_boots",
      "ad": "Kabuk Otacı Çizme",
      "yuzde": 0.1,
-     "aziliYuzde": 0.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:set8_m_helm",
      "ad": "Kabuk Kâhin Başlık",
      "yuzde": 0.1,
-     "aziliYuzde": 0.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:set8_m_chest",
      "ad": "Kabuk Kâhin Cübbe",
      "yuzde": 0.1,
-     "aziliYuzde": 0.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:set8_m_legs",
      "ad": "Kabuk Kâhin Omuzluk",
      "yuzde": 0.1,
-     "aziliYuzde": 0.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:set8_m_gloves",
      "ad": "Kabuk Kâhin Eldiven",
      "yuzde": 0.1,
-     "aziliYuzde": 0.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:set8_m_boots",
      "ad": "Kabuk Kâhin Çizme",
      "yuzde": 0.1,
-     "aziliYuzde": 0.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:felankor",
      "ad": "Felankor Yüzüğü",
      "yuzde": 0.3,
-     "aziliYuzde": 1.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:sirtlankupesi",
      "ad": "Minotor Küpesi",
      "yuzde": 0.3,
-     "aziliYuzde": 1.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:coc",
      "ad": "Kokatris Küpesi",
      "yuzde": 0.3,
-     "aziliYuzde": 1.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:lkp",
      "ad": "Ölü Kral Küpesi",
      "yuzde": 0.3,
-     "aziliYuzde": 1.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:lillime",
      "ad": "Lillime Küpesi",
      "yuzde": 0.3,
-     "aziliYuzde": 1.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:glassbelt",
      "ad": "Cam Kemer",
      "yuzde": 0.3,
-     "aziliYuzde": 1.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:beykemeri",
      "ad": "İskelet Kemer",
      "yuzde": 0.3,
-     "aziliYuzde": 1.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:drakistr",
      "ad": "Draki Kolyesi (Güç)",
      "yuzde": 0.3,
-     "aziliYuzde": 1.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:drakidex",
      "ad": "Draki Kolyesi (Çeviklik)",
      "yuzde": 0.3,
-     "aziliYuzde": 1.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:drakimp",
      "ad": "Draki Kolyesi (Büyü)",
      "yuzde": 0.3,
-     "aziliYuzde": 1.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:tauruspend",
      "ad": "Taurus Kolyesi",
      "yuzde": 0.3,
-     "aziliYuzde": 1.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:araratpend",
      "ad": "Ararat Kolyesi",
      "yuzde": 0.3,
-     "aziliYuzde": 1.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:lobopend",
      "ad": "Lobo Kolyesi",
      "yuzde": 0.3,
-     "aziliYuzde": 1.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:lupuspend",
      "ad": "Lupus Kolyesi",
      "yuzde": 0.3,
-     "aziliYuzde": 1.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:lycaonpend",
      "ad": "Lycaon Kolyesi",
      "yuzde": 0.3,
-     "aziliYuzde": 1.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:pontusbelt",
      "ad": "Pontus Kemeri",
      "yuzde": 0.3,
-     "aziliYuzde": 1.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:pontuspend",
      "ad": "Pontus Kolyesi",
      "yuzde": 0.3,
-     "aziliYuzde": 1.5
+     "aziliYuzde": null
     }
    ],
    "beyEssizleri": [
@@ -4582,247 +4582,247 @@
      "kimlik": "u:lugias",
      "ad": "Vahran Mızrağı",
      "yuzde": 0.3,
-     "aziliYuzde": 1.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:helenid",
      "ad": "Kartal Arbaleti",
      "yuzde": 0.3,
-     "aziliYuzde": 1.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:kitinyayi",
      "ad": "Kabuk Yayı",
      "yuzde": 0.3,
-     "aziliYuzde": 1.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:kitinsiper",
      "ad": "Kabuk Siper",
      "yuzde": 0.3,
-     "aziliYuzde": 1.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:set8_w_helm",
      "ad": "Kabuk Savaşçı Miğfer",
      "yuzde": 0.1,
-     "aziliYuzde": 0.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:set8_w_chest",
      "ad": "Kabuk Savaşçı Gövdelik",
      "yuzde": 0.1,
-     "aziliYuzde": 0.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:set8_w_legs",
      "ad": "Kabuk Savaşçı Omuzluk",
      "yuzde": 0.1,
-     "aziliYuzde": 0.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:set8_w_gloves",
      "ad": "Kabuk Savaşçı Eldiven",
      "yuzde": 0.1,
-     "aziliYuzde": 0.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:set8_w_boots",
      "ad": "Kabuk Savaşçı Çizme",
      "yuzde": 0.1,
-     "aziliYuzde": 0.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:set8_r_helm",
      "ad": "Kabuk Gölge Miğfer",
      "yuzde": 0.1,
-     "aziliYuzde": 0.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:set8_r_chest",
      "ad": "Kabuk Gölge Gövdelik",
      "yuzde": 0.1,
-     "aziliYuzde": 0.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:set8_r_legs",
      "ad": "Kabuk Gölge Omuzluk",
      "yuzde": 0.1,
-     "aziliYuzde": 0.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:set8_r_gloves",
      "ad": "Kabuk Gölge Eldiven",
      "yuzde": 0.1,
-     "aziliYuzde": 0.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:set8_r_boots",
      "ad": "Kabuk Gölge Çizme",
      "yuzde": 0.1,
-     "aziliYuzde": 0.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:set8_p_helm",
      "ad": "Kabuk Otacı Miğfer",
      "yuzde": 0.1,
-     "aziliYuzde": 0.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:set8_p_chest",
      "ad": "Kabuk Otacı Gövdelik",
      "yuzde": 0.1,
-     "aziliYuzde": 0.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:set8_p_legs",
      "ad": "Kabuk Otacı Omuzluk",
      "yuzde": 0.1,
-     "aziliYuzde": 0.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:set8_p_gloves",
      "ad": "Kabuk Otacı Eldiven",
      "yuzde": 0.1,
-     "aziliYuzde": 0.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:set8_p_boots",
      "ad": "Kabuk Otacı Çizme",
      "yuzde": 0.1,
-     "aziliYuzde": 0.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:set8_m_helm",
      "ad": "Kabuk Kâhin Başlık",
      "yuzde": 0.1,
-     "aziliYuzde": 0.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:set8_m_chest",
      "ad": "Kabuk Kâhin Cübbe",
      "yuzde": 0.1,
-     "aziliYuzde": 0.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:set8_m_legs",
      "ad": "Kabuk Kâhin Omuzluk",
      "yuzde": 0.1,
-     "aziliYuzde": 0.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:set8_m_gloves",
      "ad": "Kabuk Kâhin Eldiven",
      "yuzde": 0.1,
-     "aziliYuzde": 0.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:set8_m_boots",
      "ad": "Kabuk Kâhin Çizme",
      "yuzde": 0.1,
-     "aziliYuzde": 0.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:felankor",
      "ad": "Felankor Yüzüğü",
      "yuzde": 0.3,
-     "aziliYuzde": 1.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:sirtlankupesi",
      "ad": "Minotor Küpesi",
      "yuzde": 0.3,
-     "aziliYuzde": 1.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:coc",
      "ad": "Kokatris Küpesi",
      "yuzde": 0.3,
-     "aziliYuzde": 1.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:lkp",
      "ad": "Ölü Kral Küpesi",
      "yuzde": 0.3,
-     "aziliYuzde": 1.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:lillime",
      "ad": "Lillime Küpesi",
      "yuzde": 0.3,
-     "aziliYuzde": 1.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:glassbelt",
      "ad": "Cam Kemer",
      "yuzde": 0.3,
-     "aziliYuzde": 1.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:beykemeri",
      "ad": "İskelet Kemer",
      "yuzde": 0.3,
-     "aziliYuzde": 1.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:drakistr",
      "ad": "Draki Kolyesi (Güç)",
      "yuzde": 0.3,
-     "aziliYuzde": 1.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:drakidex",
      "ad": "Draki Kolyesi (Çeviklik)",
      "yuzde": 0.3,
-     "aziliYuzde": 1.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:drakimp",
      "ad": "Draki Kolyesi (Büyü)",
      "yuzde": 0.3,
-     "aziliYuzde": 1.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:tauruspend",
      "ad": "Taurus Kolyesi",
      "yuzde": 0.3,
-     "aziliYuzde": 1.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:araratpend",
      "ad": "Ararat Kolyesi",
      "yuzde": 0.3,
-     "aziliYuzde": 1.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:lobopend",
      "ad": "Lobo Kolyesi",
      "yuzde": 0.3,
-     "aziliYuzde": 1.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:lupuspend",
      "ad": "Lupus Kolyesi",
      "yuzde": 0.3,
-     "aziliYuzde": 1.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:lycaonpend",
      "ad": "Lycaon Kolyesi",
      "yuzde": 0.3,
-     "aziliYuzde": 1.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:pontusbelt",
      "ad": "Pontus Kemeri",
      "yuzde": 0.3,
-     "aziliYuzde": 1.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:pontuspend",
      "ad": "Pontus Kolyesi",
      "yuzde": 0.3,
-     "aziliYuzde": 1.5
+     "aziliYuzde": null
     }
    ],
    "beyEssizleri": [
@@ -4998,253 +4998,253 @@
      "kimlik": "u:capulcudisi",
      "ad": "Çapulcu Dişi",
      "yuzde": 0.3,
-     "aziliYuzde": 1.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:kurtcekici",
      "ad": "Bozkurt Çekici",
      "yuzde": 0.3,
-     "aziliYuzde": 1.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:kutsalasa",
      "ad": "Ak Yemin Asası",
      "yuzde": 0.3,
-     "aziliYuzde": 1.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:garp",
      "ad": "Fırtına Asası",
      "yuzde": 0.3,
-     "aziliYuzde": 1.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:set8_w_helm",
      "ad": "Kabuk Savaşçı Miğfer",
      "yuzde": 0.1,
-     "aziliYuzde": 0.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:set8_w_chest",
      "ad": "Kabuk Savaşçı Gövdelik",
      "yuzde": 0.1,
-     "aziliYuzde": 0.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:set8_w_legs",
      "ad": "Kabuk Savaşçı Omuzluk",
      "yuzde": 0.1,
-     "aziliYuzde": 0.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:set8_w_gloves",
      "ad": "Kabuk Savaşçı Eldiven",
      "yuzde": 0.1,
-     "aziliYuzde": 0.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:set8_w_boots",
      "ad": "Kabuk Savaşçı Çizme",
      "yuzde": 0.1,
-     "aziliYuzde": 0.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:set8_r_helm",
      "ad": "Kabuk Gölge Miğfer",
      "yuzde": 0.1,
-     "aziliYuzde": 0.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:set8_r_chest",
      "ad": "Kabuk Gölge Gövdelik",
      "yuzde": 0.1,
-     "aziliYuzde": 0.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:set8_r_legs",
      "ad": "Kabuk Gölge Omuzluk",
      "yuzde": 0.1,
-     "aziliYuzde": 0.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:set8_r_gloves",
      "ad": "Kabuk Gölge Eldiven",
      "yuzde": 0.1,
-     "aziliYuzde": 0.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:set8_r_boots",
      "ad": "Kabuk Gölge Çizme",
      "yuzde": 0.1,
-     "aziliYuzde": 0.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:set8_p_helm",
      "ad": "Kabuk Otacı Miğfer",
      "yuzde": 0.1,
-     "aziliYuzde": 0.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:set8_p_chest",
      "ad": "Kabuk Otacı Gövdelik",
      "yuzde": 0.1,
-     "aziliYuzde": 0.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:set8_p_legs",
      "ad": "Kabuk Otacı Omuzluk",
      "yuzde": 0.1,
-     "aziliYuzde": 0.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:set8_p_gloves",
      "ad": "Kabuk Otacı Eldiven",
      "yuzde": 0.1,
-     "aziliYuzde": 0.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:set8_p_boots",
      "ad": "Kabuk Otacı Çizme",
      "yuzde": 0.1,
-     "aziliYuzde": 0.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:set8_m_helm",
      "ad": "Kabuk Kâhin Başlık",
      "yuzde": 0.1,
-     "aziliYuzde": 0.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:set8_m_chest",
      "ad": "Kabuk Kâhin Cübbe",
      "yuzde": 0.1,
-     "aziliYuzde": 0.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:set8_m_legs",
      "ad": "Kabuk Kâhin Omuzluk",
      "yuzde": 0.1,
-     "aziliYuzde": 0.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:set8_m_gloves",
      "ad": "Kabuk Kâhin Eldiven",
      "yuzde": 0.1,
-     "aziliYuzde": 0.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:set8_m_boots",
      "ad": "Kabuk Kâhin Çizme",
      "yuzde": 0.1,
-     "aziliYuzde": 0.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:kanasa",
      "ad": "Kızıl Ocak Asası",
      "yuzde": 0.3,
-     "aziliYuzde": 1.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:felankor",
      "ad": "Felankor Yüzüğü",
      "yuzde": 0.3,
-     "aziliYuzde": 1.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:sirtlankupesi",
      "ad": "Minotor Küpesi",
      "yuzde": 0.3,
-     "aziliYuzde": 1.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:coc",
      "ad": "Kokatris Küpesi",
      "yuzde": 0.3,
-     "aziliYuzde": 1.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:lkp",
      "ad": "Ölü Kral Küpesi",
      "yuzde": 0.3,
-     "aziliYuzde": 1.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:lillime",
      "ad": "Lillime Küpesi",
      "yuzde": 0.3,
-     "aziliYuzde": 1.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:glassbelt",
      "ad": "Cam Kemer",
      "yuzde": 0.3,
-     "aziliYuzde": 1.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:beykemeri",
      "ad": "İskelet Kemer",
      "yuzde": 0.3,
-     "aziliYuzde": 1.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:drakistr",
      "ad": "Draki Kolyesi (Güç)",
      "yuzde": 0.3,
-     "aziliYuzde": 1.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:drakidex",
      "ad": "Draki Kolyesi (Çeviklik)",
      "yuzde": 0.3,
-     "aziliYuzde": 1.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:drakimp",
      "ad": "Draki Kolyesi (Büyü)",
      "yuzde": 0.3,
-     "aziliYuzde": 1.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:tauruspend",
      "ad": "Taurus Kolyesi",
      "yuzde": 0.3,
-     "aziliYuzde": 1.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:araratpend",
      "ad": "Ararat Kolyesi",
      "yuzde": 0.3,
-     "aziliYuzde": 1.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:lobopend",
      "ad": "Lobo Kolyesi",
      "yuzde": 0.3,
-     "aziliYuzde": 1.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:lupuspend",
      "ad": "Lupus Kolyesi",
      "yuzde": 0.3,
-     "aziliYuzde": 1.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:lycaonpend",
      "ad": "Lycaon Kolyesi",
      "yuzde": 0.3,
-     "aziliYuzde": 1.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:pontusbelt",
      "ad": "Pontus Kemeri",
      "yuzde": 0.3,
-     "aziliYuzde": 1.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:pontuspend",
      "ad": "Pontus Kolyesi",
      "yuzde": 0.3,
-     "aziliYuzde": 1.5
+     "aziliYuzde": null
     }
    ],
    "beyEssizleri": [
@@ -5486,7 +5486,7 @@
      "kimlik": "u:seraptigi",
      "ad": "Serap Tığı",
      "yuzde": 0.3,
-     "aziliYuzde": 1.5
+     "aziliYuzde": null
     }
    ],
    "beyEssizleri": [
@@ -5515,13 +5515,13 @@
      "kimlik": "u:beylersiperi",
      "ad": "Beyler Siperi",
      "yuzde": 0.3,
-     "aziliYuzde": 1.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:kanasa",
      "ad": "Kızıl Ocak Asası",
      "yuzde": 0.3,
-     "aziliYuzde": 1.5
+     "aziliYuzde": null
     }
    ],
    "beyEssizleri": [
@@ -5550,13 +5550,13 @@
      "kimlik": "u:capulcudisi",
      "ad": "Çapulcu Dişi",
      "yuzde": 0.3,
-     "aziliYuzde": 1.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:seraptigi",
      "ad": "Serap Tığı",
      "yuzde": 0.3,
-     "aziliYuzde": 1.5
+     "aziliYuzde": null
     }
    ],
    "beyEssizleri": [
@@ -5585,13 +5585,13 @@
      "kimlik": "u:beylersiperi",
      "ad": "Beyler Siperi",
      "yuzde": 0.3,
-     "aziliYuzde": 1.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:kamtokmagi",
      "ad": "Kam Tokmağı",
      "yuzde": 0.3,
-     "aziliYuzde": 1.5
+     "aziliYuzde": null
     }
    ],
    "beyEssizleri": [
@@ -5620,19 +5620,19 @@
      "kimlik": "u:cig",
      "ad": "Çığ Baltası",
      "yuzde": 0.3,
-     "aziliYuzde": 1.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:helenid",
      "ad": "Kartal Arbaleti",
      "yuzde": 0.3,
-     "aziliYuzde": 1.5
+     "aziliYuzde": null
     },
     {
      "kimlik": "u:lobocekici",
      "ad": "Gök Kurt Çekici",
      "yuzde": 0.3,
-     "aziliYuzde": 1.5
+     "aziliYuzde": null
     }
    ],
    "beyEssizleri": [

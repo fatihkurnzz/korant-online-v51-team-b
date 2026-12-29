@@ -254,8 +254,11 @@ Kesilen her yaratık için, birbirinden bağımsız olarak şunlar atılır:
 - Üstün Irk x1,2: haftalık halk savaşını kazanan halka 3 gün.
 - Premium: seviyesine göre x1,05 ile x1,2 arası (`13_OTEKI_BONUSLAR_VE_DENEYIM.md`).
 - Zorluk: Çetin x1,5, Yaman x2.
+- Dalga payı: dalgada 3'ten çok yaratık varsa 3'ü kalır, çıkarılanların eşya şansı (deneyimi ve akçesi de) kalanlara dağıtılır (`05_YARATIKLAR_BOLGELER.md` 5.3).
 
 Çetin ve Yaman bunun dışında Nadir olma, taş, özel düşme, eşsiz ve nişan paylarını da büyütür; hepsi `veri/dusme_kurallari.json` içindedir. **Mühürlü Oda**'da bey eşsizi 3 kattır, nişan gelmez.
+
+Bey sınırı: geçilmiş bey bölümüne her zorlukta günde 1 kez girilir; geçilene kadar sınır yoktur. Beye özel eşyanın ve nişanın birikme hızını bu belirler.
 
 Yaratık yaratık özel eşyalar: `tablolar/yaratiklar/YARATIK_OZEL_GANIMETI.md`. Her eşyanın her yaratıktaki kesin şansı: `tablolar/esyalar/esya_kaynaklari.csv`.
 
@@ -476,6 +479,9 @@ Günde 1 kez. Çıkan eşya Standart'tır ve takas edilemez.
 | Mühür Taşı (klan Sv 7) | 1 Mühür Taşı | 150 Oba Nişanı | 2 |
 | Usta Bileği Taşı (klan Sv 9) | 1 Usta Bileği Taşı | 250 Oba Nişanı | 2 |
 
+### Maden takası
+Madende biriken cevher akçeye ya da taşa çevrilir: 1 cevher = 3 Akçe, 60 cevher = 1 Kaba Bileği Taşı, 200 cevher = 1 İnce Bileği Taşı. Üretimi `13_OTEKI_BONUSLAR_VE_DENEYIM.md` 13.10'dadır.
+
 ### Pazar
 - Oyuncular takas edilebilir eşyayı akçeyle satar: aynı anda 8 ilan, 48 saat, ilan ücreti %1, vergi %5 (Elentha %4). İlanın 50.000 akçe üstündeki dilimine %2, 500.000 üstüne %5 ek vergi. Günde 20 işlem, hesap en az 3 günlük olmalı.
 - Yapay satıcılar 24 ilan koyar: bakan oyuncunun kademesindeki havuzdan (%30 bir alt kademe), yarı yarıya Standart ve Nadir. Artı: %50 +0, %25 +3, %15 +5, %10 +7 (eşyanın sınırına çekilir). Eşsiz satmazlar.
@@ -486,6 +492,7 @@ Buradaki ödüller taş, akçe, enerji, yakut, parça ve mühür verir. **Görev
 
 ### Başlangıç
 - Savaşçı Kısa Kılıç'ı öğreticide armağan alır. Suikastçı 2 başlangıç hançeriyle, Şifacı topuz ve kalkanla, Büyücü asayla başlar.
+- Öğreticideki Dev Solucan savaşı kazanılınca 600 akçe, 3 Kaba Bileği Taşı ve 120 deneyim gelir (bir kez).
 - Öğretici bitince kendi sınıfının ilk kademe başlığı (Nadir) ve 30 Yakut, 1.000 Akçe, 40 Enerji, 5 Kaba Bileği Taşı gelir. Karşılama postası: 30 Enerji, 500 Akçe, 2 Kaba Bileği Taşı.
 
 ### Günlük görevler
@@ -502,7 +509,7 @@ Buradaki ödüller taş, akçe, enerji, yakut, parça ve mühür verir. **Görev
 | Bir balık tut | 300 Akçe |
 | Keşif ödülü al | 6 Kaba Bileği Taşı |
 
-Günde 7 tanesini bitirene ek olarak: 15 Yakut. Günlük hediye ayrıca 200 + 30 x seviye akçe, 20 enerji ve 11 yakuttur.
+Günde 7 tanesini bitirene ek olarak: 15 Yakut ve 1 Hızlı Av jetonu (`13_OTEKI_BONUSLAR_VE_DENEYIM.md` 13.11). Günlük hediye ayrıca 200 + 30 x seviye akçe, 20 enerji ve 11 yakuttur.
 
 ### Haftalık görevler
 | Görev | Ödül |
@@ -610,7 +617,7 @@ Bir kez elde edilen her farklı eşya sayılır. Görev setinden gelen parçalar
 `05_YARATIKLAR_BOLGELER.md`, "Bölüm sonucu" başlığı.
 
 ### Yeraltı Ocağı (30. seviye, 60 kat, 8 enerji)
-Her kat 1 İnce Bileği Taşı ve 1 rastgele Nadir eşya verir; her 5. katta 5 yakut ve 1 Usta taş eklenir. Bütün katlar `veri/kip_odulleri.json` içindedir; örnekler:
+Her kat 1 İnce Bileği Taşı ve 1 rastgele Nadir eşya verir; her 5. katta 5 yakut ve 1 Usta taş eklenir. 50. kattan sonra her kat 1 Usta taş ve sırayla kor, ayaz ya da şimşekten 3 parça daha verir; 60. katta 30 yakut daha gelir. Her kat sezonda bir kez geçilir, sezon başında 1. kattan yeniden başlanır. Bütün katlar `veri/kip_odulleri.json` içindedir; örnekler:
 
 | Kat | Ödül |
 |---|---|

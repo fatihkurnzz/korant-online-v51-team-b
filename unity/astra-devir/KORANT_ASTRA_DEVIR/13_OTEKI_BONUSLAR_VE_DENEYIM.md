@@ -85,7 +85,7 @@ Sınıf adları halka göre değişir, değerleri değişmez: Elentha'da Şifac�
 Sürekli olmayan halk bonusları: Bölge Hâkimiyeti %15 (1. ve 3. bölgede akçe, 2. ve 4. bölgede eşya düşme şansı), Üstün Irk %20 eşya düşme şansı (3 gün), Zafer Lütfu %5 deneyim ve %5 akçe (24 saat), Bereket az kalabalık halka %15 aşama deneyimi ve %10 akçe.
 
 ## 13.6 Premium
-Güç vermez, kazancı artırır. Gerçek parayla alınır; fiyatlarına kullanıcı karar verir.
+Güç vermez, kazancı artırır. Paketler: **Premium** 500 yakut, 30 gün; **Premium, 5. seviyeden** 149 TL, 30 gün; **Premium, 9. seviyeden** 299 TL, 30 gün. TL fiyatlarına kullanıcı karar verir. Premium seviyesi, Premium'un açık kaldığı **toplam** günle artar; paket kendi başlangıç seviyesinin altına düşürmez.
 
 | Seviye | Açılma (toplam gün) | Deneyim | Akçe | Eşya düşme | Maden | Ek ilan yuvası | Ek Meydan hakkı |
 |---|---|---|---|---|---|---|---|
@@ -98,6 +98,8 @@ Güç vermez, kazancı artırır. Gerçek parayla alınır; fiyatlarına kullan�
 | 7 | 120 | +%37 | +%25 | +%15 | x1,12 | 5 | 5 |
 | 8 | 180 | +%42 | +%28 | +%18 | x1,14 | 5 | 5 |
 | 9 | 270 | +%47 | +%30 | +%20 | x1,15 | 6 | 6 |
+
+**Premium Market:** yakut dükkânındaki fiyatla, ürün başına günde 1 ek alım: Enerji Erzağı (1. seviye, 30 yakut), Meydan Bileti (2. seviye, 20 yakut), Mühür Taşı (6. seviye, 50 yakut), Usta Bileği Taşı (8. seviye, 60 yakut).
 
 ## 13.7 Seviye ve deneyim
 - En yüksek seviye 65. 1'den 65'e toplam 6.876.043 deneyim gerekir.
@@ -145,3 +147,21 @@ Kaybedilen savaşta deneyim yoktur, akçenin dörtte biri kalır.
 
 ## 13.8 Enerji
 Sınır 120. 1 enerji 205,714 saniyede dolar, boştan doluya 6 saat 51 dakika. Günde en çok 100 savaş. Savaşların enerji bedeli `veri/bolumler.json` ve `05_YARATIKLAR_BOLGELER.md` içindedir.
+
+## 13.9 Hava durumu
+6 saatte bir değişir (00, 06, 12, 18 TSİ) ve herkes için aynıdır. Deneyim ve akçe etkisi yalnız bölge aşamalarındadır.
+
+| Hava | Gelme payı | Aşama deneyimi | Aşama akçesi | Maden | Örs |
+|---|---|---|---|---|---|
+| Açık | %40 | - | - | - | - |
+| Yağmur | %22 | - | -%5 | +%10 | - |
+| Sis | %19 | -%5 | - | - | şansın %5'i kadar artar, en çok 3 puan |
+| Poyraz | %19 | +%5 | - | -%5 | - |
+
+## 13.10 Maden
+1. seviyede açılır, en çok 10. seviyeye çıkar. Saatte 30 x maden seviyesi cevher üretir; halk ve Ambar payı toplanıp eklenir, Premium çarpanı ayrıca çarpılır. En çok 8 saatlik cevher birikir.
+- Yükseltme bedeli (akçe): 2. seviye 650 (oyuncu Sv 6) · 3. seviye 2.600 (oyuncu Sv 12) · 4. seviye 5.850 (oyuncu Sv 18) · 5. seviye 10.400 (oyuncu Sv 24) · 6. seviye 16.250 (oyuncu Sv 30) · 7. seviye 23.400 (oyuncu Sv 36) · 8. seviye 31.850 (oyuncu Sv 42) · 9. seviye 41.600 (oyuncu Sv 48) · 10. seviye 52.650 (oyuncu Sv 54).
+- Takas: 1 cevher = 3 Akçe, 60 cevher = 1 Kaba Bileği Taşı, 200 cevher = 1 İnce Bileği Taşı.
+
+## 13.11 Hızlı Av
+Öğretici bitince açılır. Yalnız açık olan son olağan aşamada (Olağan tur) savaşı kendiliğinden oynar; enerjisi ve ödülü o aşamanınkidir. Önce 5 deneme savaşı yapılır, biri bile kazanılamazsa kullanılamaz. Zaferden sonra 5 dakika beklenir ve bu sürede bölge aşamasına girilemez. Beklemeyi 1 jeton ya da Premium'un günde 3 ücretsiz hakkı kaldırır. Jeton günlük görev bonusuyla gelir (1 tane, en çok 5 birikir).

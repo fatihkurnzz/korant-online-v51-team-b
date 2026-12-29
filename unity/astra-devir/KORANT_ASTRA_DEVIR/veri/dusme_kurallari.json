@@ -1,5 +1,5 @@
 {
- "aciklama": "Kesilen her yaratık için ayrı ayrı zar atılır. Çarpanlar yalnız \"esya\" satırına uygulanır; taş, mühür, özel düşme ve bey eşsizi şanslarını değiştirmez.",
+ "aciklama": "Kesilen her yaratık için ayrı ayrı zar atılır. Çarpanlar yalnız \"esya\" satırına uygulanır; taş, mühür, özel düşme ve bey eşsizi şanslarını değiştirmez. Zorluk çarpanları (\"zorluk\") ayrıdır ve adı geçen her zara uygulanır.",
  "esya": {
   "olagan": 0.03,
   "azili": 0.25,
@@ -67,7 +67,7 @@
    },
    "inceTas": 2,
    "ustaTas": 3,
-   "essiz": 2,
+   "ozelDusmeVeBeyEssizi": 2,
    "beyNisani": 2
   },
   "Yaman": {
@@ -79,7 +79,7 @@
    },
    "inceTas": 3,
    "ustaTas": 6,
-   "essiz": 4,
+   "ozelDusmeVeBeyEssizi": 4,
    "beyNisani": 3
   }
  },

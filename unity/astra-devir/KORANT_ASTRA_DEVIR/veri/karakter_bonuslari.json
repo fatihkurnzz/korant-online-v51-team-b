@@ -1006,5 +1006,112 @@
   "2. ve 4. bölge": "eşya düşme şansı"
  },
  "zaferLutfu": "24 saat +%5 deneyim ve +%5 akçe",
- "nufusBereketi": "az kalabalık halka +%15 aşama deneyimi ve +%10 akçe"
+ "nufusBereketi": "az kalabalık halka +%15 aşama deneyimi ve +%10 akçe",
+ "havaDurumu": {
+  "suresiSaat": 6,
+  "baslangicSaatleriTSI": [
+   0,
+   6,
+   12,
+   18
+  ],
+  "kapsam": "bölge aşamaları, maden ve Örs; herkes için aynıdır",
+  "havalar": [
+   {
+    "ad": "Açık",
+    "yuzde": 40,
+    "asamaDeneyimiYuzde": 0,
+    "asamaAkcesiYuzde": 0,
+    "madenYuzde": 0
+   },
+   {
+    "ad": "Yağmur",
+    "yuzde": 22,
+    "asamaDeneyimiYuzde": 0,
+    "asamaAkcesiYuzde": -5,
+    "madenYuzde": 10
+   },
+   {
+    "ad": "Sis",
+    "yuzde": 19,
+    "asamaDeneyimiYuzde": -5,
+    "asamaAkcesiYuzde": 0,
+    "madenYuzde": 0,
+    "orsSansi": "şansın %5'i kadar artar, en çok 3 puan"
+   },
+   {
+    "ad": "Poyraz",
+    "yuzde": 19,
+    "asamaDeneyimiYuzde": 5,
+    "asamaAkcesiYuzde": 0,
+    "madenYuzde": -5
+   }
+  ]
+ },
+ "maden": {
+  "acilma": 1,
+  "enYuksekSeviye": 10,
+  "saatlikCevher": "30 x maden seviyesi x (1 + halk payı + Ambar payı) x Premium maden çarpanı",
+  "birikmeSaat": 8,
+  "yukseltme": [
+   {
+    "seviye": 2,
+    "akce": 650,
+    "gerekenOyuncuSeviyesi": 6
+   },
+   {
+    "seviye": 3,
+    "akce": 2600,
+    "gerekenOyuncuSeviyesi": 12
+   },
+   {
+    "seviye": 4,
+    "akce": 5850,
+    "gerekenOyuncuSeviyesi": 18
+   },
+   {
+    "seviye": 5,
+    "akce": 10400,
+    "gerekenOyuncuSeviyesi": 24
+   },
+   {
+    "seviye": 6,
+    "akce": 16250,
+    "gerekenOyuncuSeviyesi": 30
+   },
+   {
+    "seviye": 7,
+    "akce": 23400,
+    "gerekenOyuncuSeviyesi": 36
+   },
+   {
+    "seviye": 8,
+    "akce": 31850,
+    "gerekenOyuncuSeviyesi": 42
+   },
+   {
+    "seviye": 9,
+    "akce": 41600,
+    "gerekenOyuncuSeviyesi": 48
+   },
+   {
+    "seviye": 10,
+    "akce": 52650,
+    "gerekenOyuncuSeviyesi": 54
+   }
+  ]
+ },
+ "hizliAv": {
+  "kosul": "öğretici bitmiş olmalı",
+  "yer": "yalnız açık olan son olağan aşama, Olağan tur",
+  "kural": "savaş kendiliğinden oynanır, enerjisi ve ödülü o aşamanınkidir; önce 5 deneme savaşı yapılır, biri bile kazanılamazsa kullanılamaz",
+  "zaferSonrasiBeklemeDakika": 5.0,
+  "beklemeyiGecme": {
+   "jeton": 1,
+   "premiumGundeUcretsiz": 3
+  },
+  "jetonKaynagi": "günlük görev bonusu",
+  "jetonAdet": 1,
+  "jetonTavani": 5
+ }
 }

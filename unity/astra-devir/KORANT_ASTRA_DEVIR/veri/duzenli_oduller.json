@@ -693,6 +693,21 @@
    "adet": 2
   }
  ],
+ "ogreticiDevSolucan": {
+  "odul": [
+   {
+    "tur": "akce",
+    "ad": "Akçe",
+    "adet": 600
+   },
+   {
+    "tur": "tas",
+    "ad": "Kaba Bileği Taşı",
+    "adet": 3
+   }
+  ],
+  "deneyim": 120
+ },
  "ogreticiSonu": {
   "esya": "kendi sınıfının a:<sınıf>:0:helm başlığı, Nadir",
   "odul": [

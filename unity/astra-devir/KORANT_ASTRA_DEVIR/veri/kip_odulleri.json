@@ -8,12 +8,12 @@
     "bey": 20
    },
    "Çetin": {
-    "gate": 10,
-    "boss": 30
+    "kapi": 10,
+    "bey": 30
    },
    "Yaman": {
-    "gate": 15,
-    "boss": 50
+    "kapi": 15,
+    "bey": 50
    }
   },
   "ilkGecisTas": {

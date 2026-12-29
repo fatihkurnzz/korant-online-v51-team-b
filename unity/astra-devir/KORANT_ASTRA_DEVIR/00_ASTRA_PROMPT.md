@@ -8,7 +8,7 @@ Aşağıdaki çizginin altını kopyalayıp ZIP dosyasıyla birlikte Astra'ya g�
 
 ## Görev paylaşımı
 - Bu pakette **görsel yoktur**: resim, 2D, 3D, model, ikon, animasyon, efekt, ekran düzeni ya da renk bilgisi bulamazsın. Bu paket görseller hakkında hiçbir şey söylemez; görsel işlerini seninle ayrıca konuşacağım.
-- Pakette şunlar da **yoktur**: hikâye metinleri, sohbet, klan yönetimi, ödeme altyapısı ve etkinliklerin takvimi ile eşleştirmesi. Bu işlerin yalnız **ödülleri ve bonusları** vardır. Gerisi gerekirse bana sor.
+- Pakette şunlar da **yoktur**: hikâye metinleri, sohbet, klan yönetimi, ödeme altyapısı, yakut satış paketleri ve etkinliklerin takvimi ile eşleştirmesi. Bu işlerin yalnız **ödülleri ve bonusları** vardır. Gerisi gerekirse bana sor.
 - Buradaki sayılar, kurallar, adlar ve kimlikler ise **değişmeyecek**. Kendi yorumunla denge ayarı yapma, yetenek ekleme ya da çıkarma, sayı yuvarlama.
 - Pakette olmayan ya da çelişen bir şey görürsen uydurma. Not al ve bana sor.
 

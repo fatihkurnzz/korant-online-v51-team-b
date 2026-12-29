@@ -151,7 +151,7 @@ En çok artı: silah, kalkan ve zırhta **+9**, takıda **+3**. Silah, kalkan ve
 - Tek eşyayı arka arkaya basarak sağ çıkarma ihtimali (+1'den, közsüz / her adımda közlü): +5 %56 / %100, +6 %34 / %70, +7 %10 / %28, +8 %0,5 / %4,2, +9 %0,01 / %0,21.
 - **Sis havasında** (dünyanın hava durumu; savaş durumu değildir) şans, kendisinin %5'i kadar artar; artış en çok 3 puandır.
 - Ücret = yuvarla(40 x (kademe + 1) x (şimdiki artı + 1)² x derece payı (1 / 2 / 6)). Ork halkında (Kragmir) %10 indirim vardır. Her satırın ücreti `sonrakiArti.ucretAkce` alanındadır.
-- Taş türü eşyanın **derecesine** göredir: Standart Kaba, Nadir İnce, Eşsiz Usta bileği taşı ister. Taş yalnız parçalamadan, ganimetten, ödülden ve tüccardan gelir; **tozdan taş yapımı kaldırıldı**, oyunda toz diye bir malzeme yoktur.
+- Taş türü eşyanın **derecesine** göredir: Standart Kaba, Nadir İnce, Eşsiz Usta bileği taşı ister. Taş parçalamadan, ganimetten, ödüllerden, tüccardan, maden takasından, Karaborsa'dan, yakut ve öteki dükkânlardan gelir (12. belge); **tozdan taş yapımı kaldırıldı**, oyunda toz diye bir malzeme yoktur.
 - `a:` zırhında ana değerlerin artı çarpanı: +0'dan +9'a 1 · 1,06 · 1,12 · 1,18 · 1,26 · 1,34 · 1,44 · 1,58 · 1,78 · 2,05. Öbür eşyalarda her artının değeri tabloda ayrı yazar.
 
 **Su verme kaldırıldı.** Oyuncu artık hiçbir eşyaya su veremez; bu işlemi **kurma**. Eskiden su verilmiş eşyalar değerlerini korur, bu yüzden veride `suVerilmis: true` satırları durur (ana değerleri x1,6; tablo değerli eşyalarda yalnız saldırı ya da büyü, savunma, zekâ ve element gücü, `a:` zırhında savunma ve büyü). Yeni oyuncuda böyle bir satır hiç kullanılmaz.

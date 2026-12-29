@@ -1,6 +1,6 @@
 # Yaratık yaratık özel ganimet
 
-Her yaratık seviyesinin ganimet havuzundan da eşya düşürür (`12_ESYA_KAYNAKLARI_VE_GOREVLER.md` 12.4). Bu listede yalnız o yaratığa özel eşyalar vardır. Azılı yaratıkta özel şans 5 kattır. Çetin ve Yaman çarpanları 12.4’tedir.
+Her yaratık seviyesinin ganimet havuzundan da eşya düşürür (`12_ESYA_KAYNAKLARI_VE_GOREVLER.md` 12.4). Bu listede yalnız o yaratığa özel eşyalar vardır. Olağan yaratığın **azılısında** özel şans 5 kattır; yüzbaşı ve beyin azılısı yoktur, listedeki şans geçerlidir. Çetin ve Yaman çarpanları 12.4’tedir.
 
 | Yaratık | Kimlik | Rütbe | Bölüm | Sv | Özel ganimet |
 |---|---|---|---|---|---|

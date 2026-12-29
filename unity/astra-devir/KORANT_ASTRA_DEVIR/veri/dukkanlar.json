@@ -2444,5 +2444,57 @@
    "enAzAkce": 125000,
    "enCokAkce": 750000
   }
- }
+ },
+ "premiumMarket": {
+  "aciklama": "Premium açıkken yakut dükkânındaki fiyatla, ürün başına günde 1 ek alım.",
+  "urunler": [
+   {
+    "ad": "Enerji Erzağı",
+    "premiumSeviyesi": 1,
+    "fiyat": 30,
+    "para": "Yakut"
+   },
+   {
+    "ad": "Meydan Bileti",
+    "premiumSeviyesi": 2,
+    "fiyat": 20,
+    "para": "Yakut"
+   },
+   {
+    "ad": "Mühür Taşı",
+    "premiumSeviyesi": 6,
+    "fiyat": 50,
+    "para": "Yakut"
+   },
+   {
+    "ad": "Usta Bileği Taşı",
+    "premiumSeviyesi": 8,
+    "fiyat": 60,
+    "para": "Yakut"
+   }
+  ]
+ },
+ "premiumPaketleri": [
+  {
+   "ad": "Premium",
+   "baslangicSeviyesi": 1,
+   "gun": 30,
+   "fiyat": 500,
+   "para": "Yakut"
+  },
+  {
+   "ad": "Premium, 5. seviyeden",
+   "baslangicSeviyesi": 5,
+   "gun": 30,
+   "fiyatTL": 149.0,
+   "not": "fiyatı kesinleşmedi"
+  },
+  {
+   "ad": "Premium, 9. seviyeden",
+   "baslangicSeviyesi": 9,
+   "gun": 30,
+   "fiyatTL": 299.0,
+   "not": "fiyatı kesinleşmedi"
+  }
+ ]
 }
