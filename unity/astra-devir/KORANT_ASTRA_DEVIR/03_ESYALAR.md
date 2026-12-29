@@ -174,7 +174,7 @@ En çok artı: silah, kalkan ve zırhta **+9**, takıda **+3**. Silah, kalkan ve
 
 - Ek Kaba taş üstteki "Kaba taş" satırından ayrı atılır, ikisi birden gelebilir. Yüzbaşı ve beyde yaklaşık %10 şansla bir taş daha gelir.
 - Beyden ayrıca eşsiz %1 (beyin birden çok eşsizi varsa pay aralarında bölünür) ve bir bey nişanı. Belirli eşsizler belirli yaratıklardan ayrıca düşer; azılısında şans 5 kattır. Tam liste `esya_kaynaklari.csv`.
-- **Hangi eşya:** önce yaratığın seviyesinden kademe bulunur (3.13). Sonra eşit şansla bir grup seçilir: 7 silah ve kalkan ailesi, her sınıfın her zırh parçası (4 x 5) ve her takı türü ayrı birer gruptur. Grubun içinden de eşit şansla bir eşya seçilir. Hazır şanslar `esya_kaynaklari.csv` içindedir.
+- **Hangi eşya:** önce yaratığın seviyesinden kademe bulunur (3.13). Sonra eşit şansla bir grup seçilir: 7 silah ve kalkan ailesi, her sınıfın her zırh parçası (4 x 5) ve her takı türü ayrı birer gruptur. Grubun içinden de eşit şansla bir eşya seçilir; yalnız 3.11’deki 17 silah 100 kat az gelir. Hazır şanslar `esya_kaynaklari.csv` içindedir.
 - **Çetin** turda eşya x1,5, ince taş x2, usta taş x3, eşsiz x2, bey nişanı 2. **Yaman** turda x2, x3, x6, x4, bey nişanı 3. Kaba taş ve mühür şansı değişmez.
 - Düşen eşyanın Nadir olma şansı da artar: Çetin'de olağan %45, azılı %65, yüzbaşı ve bey %100; Yaman'da olağan %65, öbürleri %100.
 - 60 bey nişanı biriktiren, o beyin eşsizlerinden birini **seçerek** alır; nişanlar harcanır.
@@ -188,10 +188,12 @@ Kullanıcının sözüyle kural şudur:
 3. **Yükseltmesi zordur**, bu yüzden artısı düşük kalır. Ölçü: bir oyuncu normal silahını +7 yapmışken eşsizini **+5** yapabilmiş olmalıdır (örnek: Sancak Palası +5, 43. seviye normal kılıç +7).
 4. Seviyesi düşük ama gücü yüksek eşyalar **eşsiz sayılır**.
 
-**Bugünkü veri bu kuralı henüz sağlamıyor:** eşsizin yükseltme şansları normal eşyayla aynıdır (3.9), yalnız taşı pahalıdır; erken eşsizlerin düşme şansı da %1'dir. Yeni şansları kullanıcı belirleyecek (`07_ACIK_SORULAR.md`). O zamana kadar tablodaki sayıları kullan.
+**Düşme (kullanıcı kararı, 29 Aralık):** aşağıdaki 17 silah olağan silahtan **100 kat az** gelir. Havuzdan çekilen eşya bu 17’den biriyse yalnız %1 şansla verilir; tutmazsa yerine aynı gruptan, orada yoksa başka gruptan sıradan bir eşya gelir. Düşen eşyanın toplam sayısı azalmaz. Kural eşya havuzunu kullanan her yerde geçerlidir: yaratık ganimeti, günlük ve kip ödülleri, karaborsa, Pazar’ın yapay satıcıları. Kod: `Kurallar_silah.cs`, `NadirOran`, `NadirSilah`, `GanimetSec`. `esya_kaynaklari.csv` içindeki şanslar bu kurala göredir.
+
+**Yükseltme:** 3. madde için ayrı bir şans yoktur; eşsizin yükseltme şansları normal eşyayla aynıdır (3.9), yalnız taşı pahalıdır. Yeni şansları kullanıcı belirleyecek (`07_ACIK_SORULAR.md` madde 8). O zamana kadar tablodaki sayıları kullan.
 
 ### Kural 4'e göre eşsiz sayılanlar
-Bu 17 silahın kaydında `essiz: false` yazar; `essizKarari` alanı "eşsiz sayılır" der. Statları, dereceleri ve fiyatları **değişmedi**. Sayılar Nadir +7 değeridir; ikinci sayı vuruş başına ek element hasarı ya da büyünün element gücüdür.
+Bu 17 silahın kaydında `essiz: false` yazar; `essizKarari` alanı "eşsiz sayılır" der. Statları, dereceleri ve fiyatları **değişmedi**; yalnız düşme şansları azaldı. Sayılar Nadir +7 değeridir; ikinci sayı vuruş başına ek element hasarı ya da büyünün element gücüdür.
 
 | Eşya | Kimlik | Sınıf | Tür | Kuşanma Sv | Ana değer (+7) | Ek (+7) |
 |---|---|---|---|---|---|---|
@@ -297,14 +299,14 @@ Ana görevler her karaktere 15, 25 ve 45. seviye için birer tam takım verir. K
 
 | Takım | Sınıf | Zırh (5 parça) | Silah | Takı |
 |---|---|---|---|---|
-| 15 | Savaşçı | Deri Savaşçı +5 | İkiz Balta +5 | 2 × Kırık Cesaret Yüzüğü +3, 2 × Kırık Savaşçı Küpesi +3, Kırık Kurukafa Dizisi +3, Kırık Savaşçı Kolyesi +3 |
-| 15 | Suikastçı | Deri Gölge +5 | Nişancı Arbaleti +5 + İnce Hançer +5 | 2 × Kırık Yaşam Yüzüğü +3, 2 × Kırık Kokatris Küpesi +3, Kırık Elf Kemeri +3, Kırık Çeviklik Tılsımı +3 |
-| 15 | Şifacı | Kapitone Otacı +5 | Dikenli Gürz +5 + Yuvarlak Kalkan +5 | 2 × Kırık Felankor Yüzüğü +3, 2 × Kırık Rahip Küpesi +3, Kırık Cam Kemer +3, Kırık Rahip Kolyesi +3 |
-| 15 | Büyücü | İpek Kâhin +5 | Büyücü Asası +5 | 2 × Kırık Büyü Yüzüğü +3, 2 × Kırık Ölü Kral Küpesi +3, Kırık Işıklı Yaşam Kemeri +3, Kırık Element Kolyesi +3 |
-| 25 | Savaşçı | Zincir Savaşçı +5 | 2 × Süvari Kılıcı +5 | Eski Savaşçı Kolyesi +3, 2 × Eski Cesaret Yüzüğü +3, Eski Kurukafa Dizisi +3, 2 × Eski Savaşçı Küpesi +3 |
-| 25 | Suikastçı | Zımbalı Gölge +5 | Arbalet +5 + Gölge Hançeri +5 | Eski Çeviklik Tılsımı +3, 2 × Eski Yaşam Yüzüğü +3, Eski Elf Kemeri +3, 2 × Eski Kokatris Küpesi +3 |
-| 25 | Şifacı | Pul Otacı +5 | Hacı Asası +5 + Badem Kalkan +5 | Eski Rahip Kolyesi +3, 2 × Eski Felankor Yüzüğü +3, Eski Cam Kemer +3, 2 × Eski Rahip Küpesi +3 |
-| 25 | Büyücü | Kadife Kâhin +5 | Simya Asası +5 | Eski Element Kolyesi +3, 2 × Eski Büyü Yüzüğü +3, Eski Işıklı Yaşam Kemeri +3, 2 × Eski Ölü Kral Küpesi +3 |
+| 15 | Savaşçı | Deri Savaşçı +5 | İkiz Balta +5 | 2 × Kırık Cesaret Yüzüğü +3, Kırık Kurukafa Dizisi +3, 2 × Kırık Savaşçı Küpesi +3, Kırık Savaşçı Kolyesi +3 |
+| 15 | Suikastçı | Deri Gölge +5 | Nişancı Arbaleti +5 + İnce Hançer +5 | 2 × Kırık Yaşam Yüzüğü +3, Kırık Elf Kemeri +3, 2 × Kırık Kokatris Küpesi +3, Kırık Çeviklik Tılsımı +3 |
+| 15 | Şifacı | Kapitone Otacı +5 | Dikenli Gürz +5 + Yuvarlak Kalkan +5 | 2 × Kırık Felankor Yüzüğü +3, Kırık Cam Kemer +3, 2 × Kırık Rahip Küpesi +3, Kırık Rahip Kolyesi +3 |
+| 15 | Büyücü | İpek Kâhin +5 | Büyücü Asası +5 | 2 × Kırık Büyü Yüzüğü +3, Kırık Işıklı Yaşam Kemeri +3, 2 × Kırık Ölü Kral Küpesi +3, Kırık Element Kolyesi +3 |
+| 25 | Savaşçı | Zincir Savaşçı +5 | 2 × Süvari Kılıcı +5 | 2 × Eski Cesaret Yüzüğü +3, 2 × Eski Savaşçı Küpesi +3, Eski Savaşçı Kolyesi +3, Eski Kurukafa Dizisi +3 |
+| 25 | Suikastçı | Zımbalı Gölge +5 | Arbalet +5 + Gölge Hançeri +5 | 2 × Eski Yaşam Yüzüğü +3, 2 × Eski Kokatris Küpesi +3, Eski Çeviklik Tılsımı +3, Eski Elf Kemeri +3 |
+| 25 | Şifacı | Pul Otacı +5 | Hacı Asası +5 + Badem Kalkan +5 | 2 × Eski Felankor Yüzüğü +3, 2 × Eski Rahip Küpesi +3, Eski Rahip Kolyesi +3, Eski Cam Kemer +3 |
+| 25 | Büyücü | Kadife Kâhin +5 | Simya Asası +5 | 2 × Eski Büyü Yüzüğü +3, 2 × Eski Ölü Kral Küpesi +3, Eski Element Kolyesi +3, Eski Işıklı Yaşam Kemeri +3 |
 | 45 | Savaşçı | Tam Levha +5 | Kemik Satırı +5 | 2 × Onarılmış Cesaret Yüzüğü +3, Onarılmış Kurukafa Dizisi +3, Onarılmış Savaşçı Kolyesi +3, 2 × Onarılmış Savaşçı Küpesi +3 |
 | 45 | Suikastçı | Pul Gölge +5 | Avcı Yayı +5 + Sürgün Hançeri +5 | 2 × Onarılmış Yaşam Yüzüğü +3, Onarılmış Elf Kemeri +3, Onarılmış Çeviklik Tılsımı +3, 2 × Onarılmış Kokatris Küpesi +3 |
 | 45 | Şifacı | Levha Otacı +5 | Kemik Ezen Topuz +5 + Büyük Badem Kalkan +5 | 2 × Onarılmış Felankor Yüzüğü +3, Onarılmış Cam Kemer +3, Onarılmış Rahip Kolyesi +3, 2 × Onarılmış Rahip Küpesi +3 |
@@ -313,24 +315,27 @@ Ana görevler her karaktere 15, 25 ve 45. seviye için birer tam takım verir. K
 | Görev | Koşul | Takım | Verdiği |
 |---|---|---|---|
 | `m02` Donan | Çanta’dan bir eşya kuşan; eşya gücü artırır. | 15 | Yüzük |
-| `m03` Yetenek Puanı | Karakter ekranında bir stat puanı dağıt; stat puanı 2. seviyeden itibaren gelir. 10. seviyede açılan yetenek ağacına verilen puan da sayılır. | 15 | Küpe |
+| `m03` Yetenek Puanı | Karakter ekranında bir stat puanı dağıt; stat puanı 2. seviyeden itibaren gelir. 10. seviyede açılan yetenek ağacına verilen puan da sayılır. | 15 | Çizme |
 | `m04` İlk Kapı | Vahran Ovası’nın 5. aşamasındaki kapı kaptanını yen. | 15 | Kemer |
-| `m05` Örs’ün Sesi | Örs’te bir geliştirme denemesi yap; başarı gerekmez. | 15 | Yüzük |
+| `m05` Örs’ün Sesi | Örs’te bir geliştirme denemesi yap; başarı gerekmez. | 15 | Eldiven |
 | `m06` Hurda Ayıkla | Çanta’da ya da Parçala ekranında 5 eşya parçala ya da sat; akçe ve bazen Bileği Taşı kazan. | 15 | Küpe |
-| `m07` Cevher Topla | Maden’de biriken cevheri topla. | 15 | Kolye |
-| `m09` Yol Görmüş | Seviyeni 10’a çıkar. | 15 | Gövdelik, Eldiven, Çizme |
-| `m10` Sözünü Tut | Günlük görevlerden birinin ödülünü al. | 15 | Miğfer, Omuzluk |
+| `m07` Cevher Topla | Maden’de biriken cevheri topla. | 15 | Miğfer |
+| `m09` Yol Görmüş | Seviyeni 10’a çıkar. | 15 | Kolye |
+| `m10` Sözünü Tut | Günlük görevlerden birinin ödülünü al. | 15 | Omuzluk |
 | `m21` Uzmanlık Yolu | Uzmanlık yolunu seç (10. seviyede açılır). | 15 | **Silah** |
-| `m12` Vahran Fatihi | Vahran Ovası’nı bitir: 25. aşamanın Boss’unu yen. | 25 | Gövdelik, Kolye |
-| `m20` Kader Çeviren | Kader Çarkı’nı bir kez çevir. | 25 | Çizme |
-| `m17` Meydan Eri | Meydan’da toplam 3 dövüş tamamla; zafer şart değil. | 25 | Yüzük |
+| `m13` Meydana Çık | Meydan’da bir dövüş yap (12. seviyede açılır). | 15 | Yüzük |
+| `m17` Meydan Eri | Meydan’da toplam 3 dövüş tamamla; zafer şart değil. | 15 | Küpe |
+| `m11` Baş Avı | Bir Boss yen; kapı kaptanları ve Boss’lar günde bir kez ödül verir. | 15 | Gövdelik |
+| `m12` Vahran Fatihi | Vahran Ovası’nı bitir: 25. aşamanın Boss’unu yen. | 25 | Çizme |
+| `m20` Kader Çeviren | Kader Çarkı’nı bir kez çevir. | 25 | Yüzük |
 | `m25` Küldeki Ayak İzleri | Sınır karakolunun izcileri gri cübbeli gölgeler görmüş. Kül Geçidi’nin 5. aşamasına ulaş. | 25 | Miğfer |
 | `m26` Sessiz Kılıçlar | Gölgelerin peşindeki yaratıkları sustur: toplam 100 düşman devir. | 25 | Omuzluk |
 | `m28` Cübbenin Sahibi | Kül Geçidi’nin 15. aşamasını geç; cübbelilerin izini sür. | 25 | Eldiven |
-| `m19` Avcı Seferi | Avcı Seferi’nde 5 adım ilerle (25. seviye, Kapı → Zindanlar). | 25 | Kemer |
-| `m29` Şamanın Çağrısı | Yashka seni bekliyor: seviyeni 25’e çıkar. | 25 | **Silah** |
 | `m30` Kemik Fal | Yashka’nın falı için 3 farklı Boss türü yen. | 25 | 2 Küpe |
+| `m24` Kül Geçidi | Kül Geçidi’ni bitir: 2. bölgenin son Boss’unu yen. | 25 | Gövdelik, Kolye |
+| `m29` Şamanın Çağrısı | Yashka seni bekliyor: seviyeni 25’e çıkar. | 25 | **Silah** |
 | `m31` Derinden Gelen Ses | Avcı Seferi’nde 10 adımı tamamla; ses aşağıdan geliyor. | 25 | Yüzük |
+| `m19` Avcı Seferi | Avcı Seferi’nde 5 adım ilerle (25. seviye, Kapı → Zindanlar). | 25 | Kemer |
 | `m36` Bahar Komutanı | Kızıl Bahar Meydanı’nın 10. aşamasını geç. | 45 | Yüzük |
 | `m39` Mühürlerin Ardı | Mühürlü Oda’yı 3 kez kazan. | 45 | Yüzük |
 | `m40` Barışın Bekçisi | Kızıl Bahar Meydanı’nın 20. aşamasını geç. | 45 | Kemer |
@@ -344,4 +349,6 @@ Ana görevler her karaktere 15, 25 ve 45. seviye için birer tam takım verir. K
 
 Her parçanın gerçek değerleri: `veri/gorev_setleri.json` ve `tablolar/esyalar/gorev_setleri.csv`. Eşsiz derece silahın saldırısını ve takının ana değerlerini büyütmez, yalnız 3 yan stat ekler; yalnız zırhın savunması büyür.
 
-**Ölçüm (28 Aralık, 32 setli ve 32 setsiz karakter, evcil hayvansız):** takımın son parçası ortanca olarak 15’te Sv 10, 25’te Sv 25, 45’te Sv 42’de geldi. Setli karakter setsizden Sv 15’te %119, Sv 30’da %76, Sv 45’te %30, Sv 50’de %16 güçlüydü; Sv 60’tan sonra fark kalmadı. 45 silahını deneyen 28 karakterin 6’sı taktı; takmayan 22’sinin elinde 3.11’deki eşsiz sayılan 17 silahtan biri vardı. Ayrıntı: `11_OYNANIS_VE_TEKRAR_OLCUM.md`.
+**15 seti yayıldı (kullanıcı kararı, 29 Aralık):** parçalar takı ve zırh dönüşümlü gelir. Ölçümde son parça Sv 10 yerine Sv 16’da, 13. dakika yerine yaklaşık 27. dakikada geldi. Setin parçaları değişmedi, yalnız verildikleri görevler değişti. 25 setinin dağılımı da buna göre kaydı.
+
+**Ölçüm (28 Aralık, bu iki karardan önce; 32 setli ve 32 setsiz karakter, evcil hayvansız):** takımın son parçası ortanca olarak 25’te Sv 25, 45’te Sv 42’de geldi. Setli karakter setsizden Sv 15’te %119, Sv 30’da %76, Sv 45’te %30, Sv 50’de %16 güçlüydü; Sv 60’tan sonra fark kalmadı. Ayrıntı: `11_OYNANIS_VE_TEKRAR_OLCUM.md`.

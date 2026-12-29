@@ -29,23 +29,19 @@
    "sinif": "warrior",
    "sinifAdi": "Savaşçı",
    "gorev": "m03",
-   "parca": "Küpe",
-   "kimlik": "j:warear:0",
-   "ad": "Kırık Savaşçı Küpesi +3",
+   "parca": "Çizme",
+   "kimlik": "a:warrior:1:boots",
+   "ad": "Deri Savaşçı Çizme +5",
    "kusanmaSeviyesi": 0,
-   "esyaninOlaganSeviyesi": 1,
+   "esyaninOlaganSeviyesi": 10,
    "derece": "Eşsiz",
-   "arti": 3,
+   "arti": 5,
    "yanStatAdedi": 3,
    "degerler": {
-    "def": 6,
-    "hp": 48,
-    "str": 4,
-    "rFire": 0.06,
-    "rBolt": 0.06,
-    "rPoison": 0.12
+    "def": 15,
+    "spd": 3
    },
-   "satisAkce": 10
+   "satisAkce": 20
   },
   {
    "set": 15,
@@ -77,23 +73,18 @@
    "sinif": "warrior",
    "sinifAdi": "Savaşçı",
    "gorev": "m05",
-   "parca": "Yüzük",
-   "kimlik": "j:roc:0",
-   "ad": "Kırık Cesaret Yüzüğü +3",
+   "parca": "Eldiven",
+   "kimlik": "a:warrior:1:gloves",
+   "ad": "Deri Savaşçı Eldiven +5",
    "kusanmaSeviyesi": 0,
-   "esyaninOlaganSeviyesi": 1,
+   "esyaninOlaganSeviyesi": 10,
    "derece": "Eşsiz",
-   "arti": 3,
+   "arti": 5,
    "yanStatAdedi": 3,
    "degerler": {
-    "def": 14,
-    "hp": 38,
-    "str": 5,
-    "vit": 5,
-    "rFire": 0.09,
-    "ccRes": 0.12
+    "def": 15
    },
-   "satisAkce": 10
+   "satisAkce": 20
   },
   {
    "set": 15,
@@ -123,6 +114,24 @@
    "sinif": "warrior",
    "sinifAdi": "Savaşçı",
    "gorev": "m07",
+   "parca": "Miğfer",
+   "kimlik": "a:warrior:1:helm",
+   "ad": "Deri Savaşçı Miğfer +5",
+   "kusanmaSeviyesi": 0,
+   "esyaninOlaganSeviyesi": 10,
+   "derece": "Eşsiz",
+   "arti": 5,
+   "yanStatAdedi": 3,
+   "degerler": {
+    "def": 19
+   },
+   "satisAkce": 20
+  },
+  {
+   "set": 15,
+   "sinif": "warrior",
+   "sinifAdi": "Savaşçı",
+   "gorev": "m09",
    "parca": "Kolye",
    "kimlik": "j:warpend:0",
    "ad": "Kırık Savaşçı Kolyesi +3",
@@ -142,79 +151,6 @@
     "rBolt": 0.06
    },
    "satisAkce": 10
-  },
-  {
-   "set": 15,
-   "sinif": "warrior",
-   "sinifAdi": "Savaşçı",
-   "gorev": "m09",
-   "parca": "Gövdelik",
-   "kimlik": "a:warrior:1:chest",
-   "ad": "Deri Savaşçı Gövdelik +5",
-   "kusanmaSeviyesi": 0,
-   "esyaninOlaganSeviyesi": 10,
-   "derece": "Eşsiz",
-   "arti": 5,
-   "yanStatAdedi": 3,
-   "degerler": {
-    "def": 31
-   },
-   "satisAkce": 20
-  },
-  {
-   "set": 15,
-   "sinif": "warrior",
-   "sinifAdi": "Savaşçı",
-   "gorev": "m09",
-   "parca": "Eldiven",
-   "kimlik": "a:warrior:1:gloves",
-   "ad": "Deri Savaşçı Eldiven +5",
-   "kusanmaSeviyesi": 0,
-   "esyaninOlaganSeviyesi": 10,
-   "derece": "Eşsiz",
-   "arti": 5,
-   "yanStatAdedi": 3,
-   "degerler": {
-    "def": 15
-   },
-   "satisAkce": 20
-  },
-  {
-   "set": 15,
-   "sinif": "warrior",
-   "sinifAdi": "Savaşçı",
-   "gorev": "m09",
-   "parca": "Çizme",
-   "kimlik": "a:warrior:1:boots",
-   "ad": "Deri Savaşçı Çizme +5",
-   "kusanmaSeviyesi": 0,
-   "esyaninOlaganSeviyesi": 10,
-   "derece": "Eşsiz",
-   "arti": 5,
-   "yanStatAdedi": 3,
-   "degerler": {
-    "def": 15,
-    "spd": 3
-   },
-   "satisAkce": 20
-  },
-  {
-   "set": 15,
-   "sinif": "warrior",
-   "sinifAdi": "Savaşçı",
-   "gorev": "m10",
-   "parca": "Miğfer",
-   "kimlik": "a:warrior:1:helm",
-   "ad": "Deri Savaşçı Miğfer +5",
-   "kusanmaSeviyesi": 0,
-   "esyaninOlaganSeviyesi": 10,
-   "derece": "Eşsiz",
-   "arti": 5,
-   "yanStatAdedi": 3,
-   "degerler": {
-    "def": 19
-   },
-   "satisAkce": 20
   },
   {
    "set": 15,
@@ -253,31 +189,13 @@
    "satisAkce": 20
   },
   {
-   "set": 25,
+   "set": 15,
    "sinif": "warrior",
    "sinifAdi": "Savaşçı",
-   "gorev": "m12",
-   "parca": "Gövdelik",
-   "kimlik": "a:warrior:2:chest",
-   "ad": "Zincir Savaşçı Gövdelik +5",
-   "kusanmaSeviyesi": 0,
-   "esyaninOlaganSeviyesi": 20,
-   "derece": "Eşsiz",
-   "arti": 5,
-   "yanStatAdedi": 3,
-   "degerler": {
-    "def": 45
-   },
-   "satisAkce": 30
-  },
-  {
-   "set": 25,
-   "sinif": "warrior",
-   "sinifAdi": "Savaşçı",
-   "gorev": "m12",
-   "parca": "Kolye",
-   "kimlik": "j:warpend:1",
-   "ad": "Eski Savaşçı Kolyesi +3",
+   "gorev": "m13",
+   "parca": "Yüzük",
+   "kimlik": "j:roc:0",
+   "ad": "Kırık Cesaret Yüzüğü +3",
    "kusanmaSeviyesi": 0,
    "esyaninOlaganSeviyesi": 1,
    "derece": "Eşsiz",
@@ -285,21 +203,60 @@
    "yanStatAdedi": 3,
    "degerler": {
     "def": 14,
-    "hp": 100,
-    "mana": 150,
+    "hp": 38,
     "str": 5,
     "vit": 5,
-    "dex": 5,
-    "rFire": 0.16,
-    "rBolt": 0.08
+    "rFire": 0.09,
+    "ccRes": 0.12
    },
-   "satisAkce": 30
+   "satisAkce": 10
+  },
+  {
+   "set": 15,
+   "sinif": "warrior",
+   "sinifAdi": "Savaşçı",
+   "gorev": "m17",
+   "parca": "Küpe",
+   "kimlik": "j:warear:0",
+   "ad": "Kırık Savaşçı Küpesi +3",
+   "kusanmaSeviyesi": 0,
+   "esyaninOlaganSeviyesi": 1,
+   "derece": "Eşsiz",
+   "arti": 3,
+   "yanStatAdedi": 3,
+   "degerler": {
+    "def": 6,
+    "hp": 48,
+    "str": 4,
+    "rFire": 0.06,
+    "rBolt": 0.06,
+    "rPoison": 0.12
+   },
+   "satisAkce": 10
+  },
+  {
+   "set": 15,
+   "sinif": "warrior",
+   "sinifAdi": "Savaşçı",
+   "gorev": "m11",
+   "parca": "Gövdelik",
+   "kimlik": "a:warrior:1:chest",
+   "ad": "Deri Savaşçı Gövdelik +5",
+   "kusanmaSeviyesi": 0,
+   "esyaninOlaganSeviyesi": 10,
+   "derece": "Eşsiz",
+   "arti": 5,
+   "yanStatAdedi": 3,
+   "degerler": {
+    "def": 31
+   },
+   "satisAkce": 20
   },
   {
    "set": 25,
    "sinif": "warrior",
    "sinifAdi": "Savaşçı",
-   "gorev": "m20",
+   "gorev": "m12",
    "parca": "Çizme",
    "kimlik": "a:warrior:2:boots",
    "ad": "Zincir Savaşçı Çizme +5",
@@ -318,7 +275,7 @@
    "set": 25,
    "sinif": "warrior",
    "sinifAdi": "Savaşçı",
-   "gorev": "m17",
+   "gorev": "m20",
    "parca": "Yüzük",
    "kimlik": "j:roc:1",
    "ad": "Eski Cesaret Yüzüğü +3",
@@ -395,67 +352,6 @@
    "set": 25,
    "sinif": "warrior",
    "sinifAdi": "Savaşçı",
-   "gorev": "m19",
-   "parca": "Kemer",
-   "kimlik": "j:sos:1",
-   "ad": "Eski Kurukafa Dizisi +3",
-   "kusanmaSeviyesi": 0,
-   "esyaninOlaganSeviyesi": 1,
-   "derece": "Eşsiz",
-   "arti": 3,
-   "yanStatAdedi": 3,
-   "degerler": {
-    "def": 6,
-    "str": 7,
-    "vit": 7,
-    "rSpear": 0.04,
-    "rDagger": 0.04,
-    "rMace": 0.04,
-    "rBolt": 0.16,
-    "acc": 0.2
-   },
-   "satisAkce": 30
-  },
-  {
-   "set": 25,
-   "sinif": "warrior",
-   "sinifAdi": "Savaşçı",
-   "gorev": "m29",
-   "parca": "Silah",
-   "kimlik": "w:sword:2:1",
-   "ad": "Süvari Kılıcı +5",
-   "kusanmaSeviyesi": 0,
-   "esyaninOlaganSeviyesi": 21,
-   "derece": "Eşsiz",
-   "arti": 5,
-   "yanStatAdedi": 3,
-   "degerler": {
-    "atk": 62
-   },
-   "satisAkce": 30
-  },
-  {
-   "set": 25,
-   "sinif": "warrior",
-   "sinifAdi": "Savaşçı",
-   "gorev": "m29",
-   "parca": "Silah",
-   "kimlik": "w:sword:2:1",
-   "ad": "Süvari Kılıcı +5",
-   "kusanmaSeviyesi": 0,
-   "esyaninOlaganSeviyesi": 21,
-   "derece": "Eşsiz",
-   "arti": 5,
-   "yanStatAdedi": 3,
-   "degerler": {
-    "atk": 62
-   },
-   "satisAkce": 30
-  },
-  {
-   "set": 25,
-   "sinif": "warrior",
-   "sinifAdi": "Savaşçı",
    "gorev": "m30",
    "parca": "Küpe",
    "kimlik": "j:warear:1",
@@ -495,6 +391,85 @@
     "rFire": 0.08,
     "rBolt": 0.08,
     "rPoison": 0.16
+   },
+   "satisAkce": 30
+  },
+  {
+   "set": 25,
+   "sinif": "warrior",
+   "sinifAdi": "Savaşçı",
+   "gorev": "m24",
+   "parca": "Gövdelik",
+   "kimlik": "a:warrior:2:chest",
+   "ad": "Zincir Savaşçı Gövdelik +5",
+   "kusanmaSeviyesi": 0,
+   "esyaninOlaganSeviyesi": 20,
+   "derece": "Eşsiz",
+   "arti": 5,
+   "yanStatAdedi": 3,
+   "degerler": {
+    "def": 45
+   },
+   "satisAkce": 30
+  },
+  {
+   "set": 25,
+   "sinif": "warrior",
+   "sinifAdi": "Savaşçı",
+   "gorev": "m24",
+   "parca": "Kolye",
+   "kimlik": "j:warpend:1",
+   "ad": "Eski Savaşçı Kolyesi +3",
+   "kusanmaSeviyesi": 0,
+   "esyaninOlaganSeviyesi": 1,
+   "derece": "Eşsiz",
+   "arti": 3,
+   "yanStatAdedi": 3,
+   "degerler": {
+    "def": 14,
+    "hp": 100,
+    "mana": 150,
+    "str": 5,
+    "vit": 5,
+    "dex": 5,
+    "rFire": 0.16,
+    "rBolt": 0.08
+   },
+   "satisAkce": 30
+  },
+  {
+   "set": 25,
+   "sinif": "warrior",
+   "sinifAdi": "Savaşçı",
+   "gorev": "m29",
+   "parca": "Silah",
+   "kimlik": "w:sword:2:1",
+   "ad": "Süvari Kılıcı +5",
+   "kusanmaSeviyesi": 0,
+   "esyaninOlaganSeviyesi": 21,
+   "derece": "Eşsiz",
+   "arti": 5,
+   "yanStatAdedi": 3,
+   "degerler": {
+    "atk": 62
+   },
+   "satisAkce": 30
+  },
+  {
+   "set": 25,
+   "sinif": "warrior",
+   "sinifAdi": "Savaşçı",
+   "gorev": "m29",
+   "parca": "Silah",
+   "kimlik": "w:sword:2:1",
+   "ad": "Süvari Kılıcı +5",
+   "kusanmaSeviyesi": 0,
+   "esyaninOlaganSeviyesi": 21,
+   "derece": "Eşsiz",
+   "arti": 5,
+   "yanStatAdedi": 3,
+   "degerler": {
+    "atk": 62
    },
    "satisAkce": 30
   },
@@ -518,6 +493,31 @@
     "vit": 7,
     "rFire": 0.12,
     "ccRes": 0.16
+   },
+   "satisAkce": 30
+  },
+  {
+   "set": 25,
+   "sinif": "warrior",
+   "sinifAdi": "Savaşçı",
+   "gorev": "m19",
+   "parca": "Kemer",
+   "kimlik": "j:sos:1",
+   "ad": "Eski Kurukafa Dizisi +3",
+   "kusanmaSeviyesi": 0,
+   "esyaninOlaganSeviyesi": 1,
+   "derece": "Eşsiz",
+   "arti": 3,
+   "yanStatAdedi": 3,
+   "degerler": {
+    "def": 6,
+    "str": 7,
+    "vit": 7,
+    "rSpear": 0.04,
+    "rDagger": 0.04,
+    "rMace": 0.04,
+    "rBolt": 0.16,
+    "acc": 0.2
    },
    "satisAkce": 30
   },
@@ -806,22 +806,19 @@
    "sinif": "rogue",
    "sinifAdi": "Suikastçı",
    "gorev": "m03",
-   "parca": "Küpe",
-   "kimlik": "j:coc:0",
-   "ad": "Kırık Kokatris Küpesi +3",
+   "parca": "Çizme",
+   "kimlik": "a:rogue:1:boots",
+   "ad": "Deri Gölge Çizme +5",
    "kusanmaSeviyesi": 0,
-   "esyaninOlaganSeviyesi": 1,
+   "esyaninOlaganSeviyesi": 10,
    "derece": "Eşsiz",
-   "arti": 3,
+   "arti": 5,
    "yanStatAdedi": 3,
    "degerler": {
-    "def": 6,
-    "hp": 42,
-    "dex": 5,
-    "rFire": 0.06,
-    "rBolt": 0.06
+    "def": 12,
+    "spd": 3
    },
-   "satisAkce": 10
+   "satisAkce": 20
   },
   {
    "set": 15,
@@ -848,24 +845,19 @@
    "sinif": "rogue",
    "sinifAdi": "Suikastçı",
    "gorev": "m05",
-   "parca": "Yüzük",
-   "kimlik": "j:rol:0",
-   "ad": "Kırık Yaşam Yüzüğü +3",
+   "parca": "Eldiven",
+   "kimlik": "a:rogue:1:gloves",
+   "ad": "Deri Gölge Eldiven +5",
    "kusanmaSeviyesi": 0,
-   "esyaninOlaganSeviyesi": 1,
+   "esyaninOlaganSeviyesi": 10,
    "derece": "Eşsiz",
-   "arti": 3,
+   "arti": 5,
    "yanStatAdedi": 3,
    "degerler": {
-    "def": 19,
-    "hp": 38,
-    "mana": 38,
-    "vit": 5,
-    "dex": 5,
-    "rBolt": 0.08,
-    "ccRes": 0.11
+    "def": 12,
+    "crit": 0.012
    },
-   "satisAkce": 10
+   "satisAkce": 20
   },
   {
    "set": 15,
@@ -894,6 +886,24 @@
    "sinif": "rogue",
    "sinifAdi": "Suikastçı",
    "gorev": "m07",
+   "parca": "Miğfer",
+   "kimlik": "a:rogue:1:helm",
+   "ad": "Deri Gölge Miğfer +5",
+   "kusanmaSeviyesi": 0,
+   "esyaninOlaganSeviyesi": 10,
+   "derece": "Eşsiz",
+   "arti": 5,
+   "yanStatAdedi": 3,
+   "degerler": {
+    "def": 14
+   },
+   "satisAkce": 20
+  },
+  {
+   "set": 15,
+   "sinif": "rogue",
+   "sinifAdi": "Suikastçı",
+   "gorev": "m09",
    "parca": "Kolye",
    "kimlik": "j:aod:0",
    "ad": "Kırık Çeviklik Tılsımı +3",
@@ -908,80 +918,6 @@
     "dex": 9
    },
    "satisAkce": 10
-  },
-  {
-   "set": 15,
-   "sinif": "rogue",
-   "sinifAdi": "Suikastçı",
-   "gorev": "m09",
-   "parca": "Gövdelik",
-   "kimlik": "a:rogue:1:chest",
-   "ad": "Deri Gölge Gövdelik +5",
-   "kusanmaSeviyesi": 0,
-   "esyaninOlaganSeviyesi": 10,
-   "derece": "Eşsiz",
-   "arti": 5,
-   "yanStatAdedi": 3,
-   "degerler": {
-    "def": 23
-   },
-   "satisAkce": 20
-  },
-  {
-   "set": 15,
-   "sinif": "rogue",
-   "sinifAdi": "Suikastçı",
-   "gorev": "m09",
-   "parca": "Eldiven",
-   "kimlik": "a:rogue:1:gloves",
-   "ad": "Deri Gölge Eldiven +5",
-   "kusanmaSeviyesi": 0,
-   "esyaninOlaganSeviyesi": 10,
-   "derece": "Eşsiz",
-   "arti": 5,
-   "yanStatAdedi": 3,
-   "degerler": {
-    "def": 12,
-    "crit": 0.012
-   },
-   "satisAkce": 20
-  },
-  {
-   "set": 15,
-   "sinif": "rogue",
-   "sinifAdi": "Suikastçı",
-   "gorev": "m09",
-   "parca": "Çizme",
-   "kimlik": "a:rogue:1:boots",
-   "ad": "Deri Gölge Çizme +5",
-   "kusanmaSeviyesi": 0,
-   "esyaninOlaganSeviyesi": 10,
-   "derece": "Eşsiz",
-   "arti": 5,
-   "yanStatAdedi": 3,
-   "degerler": {
-    "def": 12,
-    "spd": 3
-   },
-   "satisAkce": 20
-  },
-  {
-   "set": 15,
-   "sinif": "rogue",
-   "sinifAdi": "Suikastçı",
-   "gorev": "m10",
-   "parca": "Miğfer",
-   "kimlik": "a:rogue:1:helm",
-   "ad": "Deri Gölge Miğfer +5",
-   "kusanmaSeviyesi": 0,
-   "esyaninOlaganSeviyesi": 10,
-   "derece": "Eşsiz",
-   "arti": 5,
-   "yanStatAdedi": 3,
-   "degerler": {
-    "def": 14
-   },
-   "satisAkce": 20
   },
   {
    "set": 15,
@@ -1038,48 +974,74 @@
    "satisAkce": 20
   },
   {
-   "set": 25,
+   "set": 15,
    "sinif": "rogue",
    "sinifAdi": "Suikastçı",
-   "gorev": "m12",
-   "parca": "Gövdelik",
-   "kimlik": "a:rogue:2:chest",
-   "ad": "Zımbalı Gölge Gövdelik +5",
-   "kusanmaSeviyesi": 0,
-   "esyaninOlaganSeviyesi": 20,
-   "derece": "Eşsiz",
-   "arti": 5,
-   "yanStatAdedi": 3,
-   "degerler": {
-    "def": 33
-   },
-   "satisAkce": 30
-  },
-  {
-   "set": 25,
-   "sinif": "rogue",
-   "sinifAdi": "Suikastçı",
-   "gorev": "m12",
-   "parca": "Kolye",
-   "kimlik": "j:aod:1",
-   "ad": "Eski Çeviklik Tılsımı +3",
+   "gorev": "m13",
+   "parca": "Yüzük",
+   "kimlik": "j:rol:0",
+   "ad": "Kırık Yaşam Yüzüğü +3",
    "kusanmaSeviyesi": 0,
    "esyaninOlaganSeviyesi": 1,
    "derece": "Eşsiz",
    "arti": 3,
    "yanStatAdedi": 3,
    "degerler": {
-    "def": 2,
-    "mana": 50,
-    "dex": 12
+    "def": 19,
+    "hp": 38,
+    "mana": 38,
+    "vit": 5,
+    "dex": 5,
+    "rBolt": 0.08,
+    "ccRes": 0.11
    },
-   "satisAkce": 30
+   "satisAkce": 10
+  },
+  {
+   "set": 15,
+   "sinif": "rogue",
+   "sinifAdi": "Suikastçı",
+   "gorev": "m17",
+   "parca": "Küpe",
+   "kimlik": "j:coc:0",
+   "ad": "Kırık Kokatris Küpesi +3",
+   "kusanmaSeviyesi": 0,
+   "esyaninOlaganSeviyesi": 1,
+   "derece": "Eşsiz",
+   "arti": 3,
+   "yanStatAdedi": 3,
+   "degerler": {
+    "def": 6,
+    "hp": 42,
+    "dex": 5,
+    "rFire": 0.06,
+    "rBolt": 0.06
+   },
+   "satisAkce": 10
+  },
+  {
+   "set": 15,
+   "sinif": "rogue",
+   "sinifAdi": "Suikastçı",
+   "gorev": "m11",
+   "parca": "Gövdelik",
+   "kimlik": "a:rogue:1:chest",
+   "ad": "Deri Gölge Gövdelik +5",
+   "kusanmaSeviyesi": 0,
+   "esyaninOlaganSeviyesi": 10,
+   "derece": "Eşsiz",
+   "arti": 5,
+   "yanStatAdedi": 3,
+   "degerler": {
+    "def": 23
+   },
+   "satisAkce": 20
   },
   {
    "set": 25,
    "sinif": "rogue",
    "sinifAdi": "Suikastçı",
-   "gorev": "m20",
+   "gorev": "m12",
    "parca": "Çizme",
    "kimlik": "a:rogue:2:boots",
    "ad": "Zımbalı Gölge Çizme +5",
@@ -1098,7 +1060,7 @@
    "set": 25,
    "sinif": "rogue",
    "sinifAdi": "Suikastçı",
-   "gorev": "m17",
+   "gorev": "m20",
    "parca": "Yüzük",
    "kimlik": "j:rol:1",
    "ad": "Eski Yaşam Yüzüğü +3",
@@ -1177,19 +1139,81 @@
    "set": 25,
    "sinif": "rogue",
    "sinifAdi": "Suikastçı",
-   "gorev": "m19",
-   "parca": "Kemer",
-   "kimlik": "j:elfbelt:1",
-   "ad": "Eski Elf Kemeri +3",
+   "gorev": "m30",
+   "parca": "Küpe",
+   "kimlik": "j:coc:1",
+   "ad": "Eski Kokatris Küpesi +3",
    "kusanmaSeviyesi": 0,
    "esyaninOlaganSeviyesi": 1,
    "derece": "Eşsiz",
    "arti": 3,
    "yanStatAdedi": 3,
    "degerler": {
-    "def": 14,
-    "dex": 10,
-    "acc": 0.1
+    "def": 8,
+    "hp": 56,
+    "dex": 6,
+    "rFire": 0.08,
+    "rBolt": 0.08
+   },
+   "satisAkce": 30
+  },
+  {
+   "set": 25,
+   "sinif": "rogue",
+   "sinifAdi": "Suikastçı",
+   "gorev": "m30",
+   "parca": "Küpe",
+   "kimlik": "j:coc:1",
+   "ad": "Eski Kokatris Küpesi +3",
+   "kusanmaSeviyesi": 0,
+   "esyaninOlaganSeviyesi": 1,
+   "derece": "Eşsiz",
+   "arti": 3,
+   "yanStatAdedi": 3,
+   "degerler": {
+    "def": 8,
+    "hp": 56,
+    "dex": 6,
+    "rFire": 0.08,
+    "rBolt": 0.08
+   },
+   "satisAkce": 30
+  },
+  {
+   "set": 25,
+   "sinif": "rogue",
+   "sinifAdi": "Suikastçı",
+   "gorev": "m24",
+   "parca": "Gövdelik",
+   "kimlik": "a:rogue:2:chest",
+   "ad": "Zımbalı Gölge Gövdelik +5",
+   "kusanmaSeviyesi": 0,
+   "esyaninOlaganSeviyesi": 20,
+   "derece": "Eşsiz",
+   "arti": 5,
+   "yanStatAdedi": 3,
+   "degerler": {
+    "def": 33
+   },
+   "satisAkce": 30
+  },
+  {
+   "set": 25,
+   "sinif": "rogue",
+   "sinifAdi": "Suikastçı",
+   "gorev": "m24",
+   "parca": "Kolye",
+   "kimlik": "j:aod:1",
+   "ad": "Eski Çeviklik Tılsımı +3",
+   "kusanmaSeviyesi": 0,
+   "esyaninOlaganSeviyesi": 1,
+   "derece": "Eşsiz",
+   "arti": 3,
+   "yanStatAdedi": 3,
+   "degerler": {
+    "def": 2,
+    "mana": 50,
+    "dex": 12
    },
    "satisAkce": 30
   },
@@ -1233,50 +1257,6 @@
    "set": 25,
    "sinif": "rogue",
    "sinifAdi": "Suikastçı",
-   "gorev": "m30",
-   "parca": "Küpe",
-   "kimlik": "j:coc:1",
-   "ad": "Eski Kokatris Küpesi +3",
-   "kusanmaSeviyesi": 0,
-   "esyaninOlaganSeviyesi": 1,
-   "derece": "Eşsiz",
-   "arti": 3,
-   "yanStatAdedi": 3,
-   "degerler": {
-    "def": 8,
-    "hp": 56,
-    "dex": 6,
-    "rFire": 0.08,
-    "rBolt": 0.08
-   },
-   "satisAkce": 30
-  },
-  {
-   "set": 25,
-   "sinif": "rogue",
-   "sinifAdi": "Suikastçı",
-   "gorev": "m30",
-   "parca": "Küpe",
-   "kimlik": "j:coc:1",
-   "ad": "Eski Kokatris Küpesi +3",
-   "kusanmaSeviyesi": 0,
-   "esyaninOlaganSeviyesi": 1,
-   "derece": "Eşsiz",
-   "arti": 3,
-   "yanStatAdedi": 3,
-   "degerler": {
-    "def": 8,
-    "hp": 56,
-    "dex": 6,
-    "rFire": 0.08,
-    "rBolt": 0.08
-   },
-   "satisAkce": 30
-  },
-  {
-   "set": 25,
-   "sinif": "rogue",
-   "sinifAdi": "Suikastçı",
    "gorev": "m31",
    "parca": "Yüzük",
    "kimlik": "j:rol:1",
@@ -1294,6 +1274,26 @@
     "dex": 6,
     "rBolt": 0.1,
     "ccRes": 0.14
+   },
+   "satisAkce": 30
+  },
+  {
+   "set": 25,
+   "sinif": "rogue",
+   "sinifAdi": "Suikastçı",
+   "gorev": "m19",
+   "parca": "Kemer",
+   "kimlik": "j:elfbelt:1",
+   "ad": "Eski Elf Kemeri +3",
+   "kusanmaSeviyesi": 0,
+   "esyaninOlaganSeviyesi": 1,
+   "derece": "Eşsiz",
+   "arti": 3,
+   "yanStatAdedi": 3,
+   "degerler": {
+    "def": 14,
+    "dex": 10,
+    "acc": 0.1
    },
    "satisAkce": 30
   },
@@ -1594,25 +1594,19 @@
    "sinif": "priest",
    "sinifAdi": "Şifacı / Şaman",
    "gorev": "m03",
-   "parca": "Küpe",
-   "kimlik": "j:clericear:0",
-   "ad": "Kırık Rahip Küpesi +3",
+   "parca": "Çizme",
+   "kimlik": "a:priest:1:boots",
+   "ad": "Kapitone Otacı Çizme +5",
    "kusanmaSeviyesi": 0,
-   "esyaninOlaganSeviyesi": 1,
+   "esyaninOlaganSeviyesi": 10,
    "derece": "Eşsiz",
-   "arti": 3,
+   "arti": 5,
    "yanStatAdedi": 3,
    "degerler": {
-    "def": 6,
-    "hp": 38,
-    "mana": 30,
-    "int": 4,
-    "rFire": 0.06,
-    "rBolt": 0.06,
-    "rPoison": 0.06,
-    "rMagic": 0.06
+    "def": 13,
+    "spd": 3
    },
-   "satisAkce": 10
+   "satisAkce": 20
   },
   {
    "set": 15,
@@ -1645,27 +1639,18 @@
    "sinif": "priest",
    "sinifAdi": "Şifacı / Şaman",
    "gorev": "m05",
-   "parca": "Yüzük",
-   "kimlik": "j:felankor:0",
-   "ad": "Kırık Felankor Yüzüğü +3",
+   "parca": "Eldiven",
+   "kimlik": "a:priest:1:gloves",
+   "ad": "Kapitone Otacı Eldiven +5",
    "kusanmaSeviyesi": 0,
-   "esyaninOlaganSeviyesi": 1,
+   "esyaninOlaganSeviyesi": 10,
    "derece": "Eşsiz",
-   "arti": 3,
+   "arti": 5,
    "yanStatAdedi": 3,
    "degerler": {
-    "def": 20,
-    "hp": 38,
-    "mana": 38,
-    "str": 6,
-    "vit": 6,
-    "dex": 6,
-    "int": 6,
-    "mp": 6,
-    "fire": 12,
-    "rFire": 0.12
+    "def": 13
    },
-   "satisAkce": 10
+   "satisAkce": 20
   },
   {
    "set": 15,
@@ -1697,6 +1682,24 @@
    "sinif": "priest",
    "sinifAdi": "Şifacı / Şaman",
    "gorev": "m07",
+   "parca": "Miğfer",
+   "kimlik": "a:priest:1:helm",
+   "ad": "Kapitone Otacı Miğfer +5",
+   "kusanmaSeviyesi": 0,
+   "esyaninOlaganSeviyesi": 10,
+   "derece": "Eşsiz",
+   "arti": 5,
+   "yanStatAdedi": 3,
+   "degerler": {
+    "def": 16
+   },
+   "satisAkce": 20
+  },
+  {
+   "set": 15,
+   "sinif": "priest",
+   "sinifAdi": "Şifacı / Şaman",
+   "gorev": "m09",
    "parca": "Kolye",
    "kimlik": "j:priestpend:0",
    "ad": "Kırık Rahip Kolyesi +3",
@@ -1716,79 +1719,6 @@
     "ccRes": 0.08
    },
    "satisAkce": 10
-  },
-  {
-   "set": 15,
-   "sinif": "priest",
-   "sinifAdi": "Şifacı / Şaman",
-   "gorev": "m09",
-   "parca": "Gövdelik",
-   "kimlik": "a:priest:1:chest",
-   "ad": "Kapitone Otacı Gövdelik +5",
-   "kusanmaSeviyesi": 0,
-   "esyaninOlaganSeviyesi": 10,
-   "derece": "Eşsiz",
-   "arti": 5,
-   "yanStatAdedi": 3,
-   "degerler": {
-    "def": 26
-   },
-   "satisAkce": 20
-  },
-  {
-   "set": 15,
-   "sinif": "priest",
-   "sinifAdi": "Şifacı / Şaman",
-   "gorev": "m09",
-   "parca": "Eldiven",
-   "kimlik": "a:priest:1:gloves",
-   "ad": "Kapitone Otacı Eldiven +5",
-   "kusanmaSeviyesi": 0,
-   "esyaninOlaganSeviyesi": 10,
-   "derece": "Eşsiz",
-   "arti": 5,
-   "yanStatAdedi": 3,
-   "degerler": {
-    "def": 13
-   },
-   "satisAkce": 20
-  },
-  {
-   "set": 15,
-   "sinif": "priest",
-   "sinifAdi": "Şifacı / Şaman",
-   "gorev": "m09",
-   "parca": "Çizme",
-   "kimlik": "a:priest:1:boots",
-   "ad": "Kapitone Otacı Çizme +5",
-   "kusanmaSeviyesi": 0,
-   "esyaninOlaganSeviyesi": 10,
-   "derece": "Eşsiz",
-   "arti": 5,
-   "yanStatAdedi": 3,
-   "degerler": {
-    "def": 13,
-    "spd": 3
-   },
-   "satisAkce": 20
-  },
-  {
-   "set": 15,
-   "sinif": "priest",
-   "sinifAdi": "Şifacı / Şaman",
-   "gorev": "m10",
-   "parca": "Miğfer",
-   "kimlik": "a:priest:1:helm",
-   "ad": "Kapitone Otacı Miğfer +5",
-   "kusanmaSeviyesi": 0,
-   "esyaninOlaganSeviyesi": 10,
-   "derece": "Eşsiz",
-   "arti": 5,
-   "yanStatAdedi": 3,
-   "degerler": {
-    "def": 16
-   },
-   "satisAkce": 20
   },
   {
    "set": 15,
@@ -1845,53 +1775,80 @@
    "satisAkce": 20
   },
   {
-   "set": 25,
+   "set": 15,
    "sinif": "priest",
    "sinifAdi": "Şifacı / Şaman",
-   "gorev": "m12",
-   "parca": "Gövdelik",
-   "kimlik": "a:priest:2:chest",
-   "ad": "Pul Otacı Gövdelik +5",
-   "kusanmaSeviyesi": 0,
-   "esyaninOlaganSeviyesi": 20,
-   "derece": "Eşsiz",
-   "arti": 5,
-   "yanStatAdedi": 3,
-   "degerler": {
-    "def": 38
-   },
-   "satisAkce": 30
-  },
-  {
-   "set": 25,
-   "sinif": "priest",
-   "sinifAdi": "Şifacı / Şaman",
-   "gorev": "m12",
-   "parca": "Kolye",
-   "kimlik": "j:priestpend:1",
-   "ad": "Eski Rahip Kolyesi +3",
+   "gorev": "m13",
+   "parca": "Yüzük",
+   "kimlik": "j:felankor:0",
+   "ad": "Kırık Felankor Yüzüğü +3",
    "kusanmaSeviyesi": 0,
    "esyaninOlaganSeviyesi": 1,
    "derece": "Eşsiz",
    "arti": 3,
    "yanStatAdedi": 3,
    "degerler": {
-    "def": 14,
-    "mana": 100,
-    "str": 5,
-    "dex": 10,
-    "int": 10,
-    "rPoison": 0.1,
-    "rMagic": 0.1,
-    "ccRes": 0.1
+    "def": 20,
+    "hp": 38,
+    "mana": 38,
+    "str": 6,
+    "vit": 6,
+    "dex": 6,
+    "int": 6,
+    "mp": 6,
+    "fire": 12,
+    "rFire": 0.12
    },
-   "satisAkce": 30
+   "satisAkce": 10
+  },
+  {
+   "set": 15,
+   "sinif": "priest",
+   "sinifAdi": "Şifacı / Şaman",
+   "gorev": "m17",
+   "parca": "Küpe",
+   "kimlik": "j:clericear:0",
+   "ad": "Kırık Rahip Küpesi +3",
+   "kusanmaSeviyesi": 0,
+   "esyaninOlaganSeviyesi": 1,
+   "derece": "Eşsiz",
+   "arti": 3,
+   "yanStatAdedi": 3,
+   "degerler": {
+    "def": 6,
+    "hp": 38,
+    "mana": 30,
+    "int": 4,
+    "rFire": 0.06,
+    "rBolt": 0.06,
+    "rPoison": 0.06,
+    "rMagic": 0.06
+   },
+   "satisAkce": 10
+  },
+  {
+   "set": 15,
+   "sinif": "priest",
+   "sinifAdi": "Şifacı / Şaman",
+   "gorev": "m11",
+   "parca": "Gövdelik",
+   "kimlik": "a:priest:1:chest",
+   "ad": "Kapitone Otacı Gövdelik +5",
+   "kusanmaSeviyesi": 0,
+   "esyaninOlaganSeviyesi": 10,
+   "derece": "Eşsiz",
+   "arti": 5,
+   "yanStatAdedi": 3,
+   "degerler": {
+    "def": 26
+   },
+   "satisAkce": 20
   },
   {
    "set": 25,
    "sinif": "priest",
    "sinifAdi": "Şifacı / Şaman",
-   "gorev": "m20",
+   "gorev": "m12",
    "parca": "Çizme",
    "kimlik": "a:priest:2:boots",
    "ad": "Pul Otacı Çizme +5",
@@ -1910,7 +1867,7 @@
    "set": 25,
    "sinif": "priest",
    "sinifAdi": "Şifacı / Şaman",
-   "gorev": "m17",
+   "gorev": "m20",
    "parca": "Yüzük",
    "kimlik": "j:felankor:1",
    "ad": "Eski Felankor Yüzüğü +3",
@@ -1991,10 +1948,78 @@
    "set": 25,
    "sinif": "priest",
    "sinifAdi": "Şifacı / Şaman",
-   "gorev": "m19",
-   "parca": "Kemer",
-   "kimlik": "j:glassbelt:1",
-   "ad": "Eski Cam Kemer +3",
+   "gorev": "m30",
+   "parca": "Küpe",
+   "kimlik": "j:clericear:1",
+   "ad": "Eski Rahip Küpesi +3",
+   "kusanmaSeviyesi": 0,
+   "esyaninOlaganSeviyesi": 1,
+   "derece": "Eşsiz",
+   "arti": 3,
+   "yanStatAdedi": 3,
+   "degerler": {
+    "def": 8,
+    "hp": 50,
+    "mana": 40,
+    "int": 5,
+    "rFire": 0.08,
+    "rBolt": 0.08,
+    "rPoison": 0.08,
+    "rMagic": 0.08
+   },
+   "satisAkce": 30
+  },
+  {
+   "set": 25,
+   "sinif": "priest",
+   "sinifAdi": "Şifacı / Şaman",
+   "gorev": "m30",
+   "parca": "Küpe",
+   "kimlik": "j:clericear:1",
+   "ad": "Eski Rahip Küpesi +3",
+   "kusanmaSeviyesi": 0,
+   "esyaninOlaganSeviyesi": 1,
+   "derece": "Eşsiz",
+   "arti": 3,
+   "yanStatAdedi": 3,
+   "degerler": {
+    "def": 8,
+    "hp": 50,
+    "mana": 40,
+    "int": 5,
+    "rFire": 0.08,
+    "rBolt": 0.08,
+    "rPoison": 0.08,
+    "rMagic": 0.08
+   },
+   "satisAkce": 30
+  },
+  {
+   "set": 25,
+   "sinif": "priest",
+   "sinifAdi": "Şifacı / Şaman",
+   "gorev": "m24",
+   "parca": "Gövdelik",
+   "kimlik": "a:priest:2:chest",
+   "ad": "Pul Otacı Gövdelik +5",
+   "kusanmaSeviyesi": 0,
+   "esyaninOlaganSeviyesi": 20,
+   "derece": "Eşsiz",
+   "arti": 5,
+   "yanStatAdedi": 3,
+   "degerler": {
+    "def": 38
+   },
+   "satisAkce": 30
+  },
+  {
+   "set": 25,
+   "sinif": "priest",
+   "sinifAdi": "Şifacı / Şaman",
+   "gorev": "m24",
+   "parca": "Kolye",
+   "kimlik": "j:priestpend:1",
+   "ad": "Eski Rahip Kolyesi +3",
    "kusanmaSeviyesi": 0,
    "esyaninOlaganSeviyesi": 1,
    "derece": "Eşsiz",
@@ -2002,14 +2027,13 @@
    "yanStatAdedi": 3,
    "degerler": {
     "def": 14,
-    "hp": 50,
+    "mana": 100,
+    "str": 5,
+    "dex": 10,
     "int": 10,
-    "rSword": 0.05,
-    "rAxe": 0.05,
-    "rSpear": 0.05,
-    "rDagger": 0.05,
-    "rBow": 0.05,
-    "rMace": 0.05
+    "rPoison": 0.1,
+    "rMagic": 0.1,
+    "ccRes": 0.1
    },
    "satisAkce": 30
   },
@@ -2053,56 +2077,6 @@
    "set": 25,
    "sinif": "priest",
    "sinifAdi": "Şifacı / Şaman",
-   "gorev": "m30",
-   "parca": "Küpe",
-   "kimlik": "j:clericear:1",
-   "ad": "Eski Rahip Küpesi +3",
-   "kusanmaSeviyesi": 0,
-   "esyaninOlaganSeviyesi": 1,
-   "derece": "Eşsiz",
-   "arti": 3,
-   "yanStatAdedi": 3,
-   "degerler": {
-    "def": 8,
-    "hp": 50,
-    "mana": 40,
-    "int": 5,
-    "rFire": 0.08,
-    "rBolt": 0.08,
-    "rPoison": 0.08,
-    "rMagic": 0.08
-   },
-   "satisAkce": 30
-  },
-  {
-   "set": 25,
-   "sinif": "priest",
-   "sinifAdi": "Şifacı / Şaman",
-   "gorev": "m30",
-   "parca": "Küpe",
-   "kimlik": "j:clericear:1",
-   "ad": "Eski Rahip Küpesi +3",
-   "kusanmaSeviyesi": 0,
-   "esyaninOlaganSeviyesi": 1,
-   "derece": "Eşsiz",
-   "arti": 3,
-   "yanStatAdedi": 3,
-   "degerler": {
-    "def": 8,
-    "hp": 50,
-    "mana": 40,
-    "int": 5,
-    "rFire": 0.08,
-    "rBolt": 0.08,
-    "rPoison": 0.08,
-    "rMagic": 0.08
-   },
-   "satisAkce": 30
-  },
-  {
-   "set": 25,
-   "sinif": "priest",
-   "sinifAdi": "Şifacı / Şaman",
    "gorev": "m31",
    "parca": "Yüzük",
    "kimlik": "j:felankor:1",
@@ -2123,6 +2097,32 @@
     "mp": 8,
     "fire": 16,
     "rFire": 0.16
+   },
+   "satisAkce": 30
+  },
+  {
+   "set": 25,
+   "sinif": "priest",
+   "sinifAdi": "Şifacı / Şaman",
+   "gorev": "m19",
+   "parca": "Kemer",
+   "kimlik": "j:glassbelt:1",
+   "ad": "Eski Cam Kemer +3",
+   "kusanmaSeviyesi": 0,
+   "esyaninOlaganSeviyesi": 1,
+   "derece": "Eşsiz",
+   "arti": 3,
+   "yanStatAdedi": 3,
+   "degerler": {
+    "def": 14,
+    "hp": 50,
+    "int": 10,
+    "rSword": 0.05,
+    "rAxe": 0.05,
+    "rSpear": 0.05,
+    "rDagger": 0.05,
+    "rBow": 0.05,
+    "rMace": 0.05
    },
    "satisAkce": 30
   },
@@ -2441,26 +2441,19 @@
    "sinif": "mage",
    "sinifAdi": "Büyücü",
    "gorev": "m03",
-   "parca": "Küpe",
-   "kimlik": "j:lkp:0",
-   "ad": "Kırık Ölü Kral Küpesi +3",
+   "parca": "Çizme",
+   "kimlik": "a:mage:1:boots",
+   "ad": "İpek Kâhin Çizme +5",
    "kusanmaSeviyesi": 0,
-   "esyaninOlaganSeviyesi": 1,
+   "esyaninOlaganSeviyesi": 10,
    "derece": "Eşsiz",
-   "arti": 3,
+   "arti": 5,
    "yanStatAdedi": 3,
    "degerler": {
-    "def": 5,
-    "hp": 42,
-    "mana": 30,
-    "vit": 3,
-    "mp": 3,
-    "rFire": 0.06,
-    "rBolt": 0.06,
-    "rPoison": 0.06,
-    "rMagic": 0.06
+    "def": 9,
+    "spd": 3
    },
-   "satisAkce": 10
+   "satisAkce": 20
   },
   {
    "set": 15,
@@ -2490,23 +2483,18 @@
    "sinif": "mage",
    "sinifAdi": "Büyücü",
    "gorev": "m05",
-   "parca": "Yüzük",
-   "kimlik": "j:rom:0",
-   "ad": "Kırık Büyü Yüzüğü +3",
+   "parca": "Eldiven",
+   "kimlik": "a:mage:1:gloves",
+   "ad": "İpek Kâhin Eldiven +5",
    "kusanmaSeviyesi": 0,
-   "esyaninOlaganSeviyesi": 1,
+   "esyaninOlaganSeviyesi": 10,
    "derece": "Eşsiz",
-   "arti": 3,
+   "arti": 5,
    "yanStatAdedi": 3,
    "degerler": {
-    "def": 16,
-    "mana": 38,
-    "vit": 5,
-    "mp": 5,
-    "rBolt": 0.08,
-    "ccRes": 0.11
+    "def": 9
    },
-   "satisAkce": 10
+   "satisAkce": 20
   },
   {
    "set": 15,
@@ -2539,6 +2527,24 @@
    "sinif": "mage",
    "sinifAdi": "Büyücü",
    "gorev": "m07",
+   "parca": "Miğfer",
+   "kimlik": "a:mage:1:helm",
+   "ad": "İpek Kâhin Başlık +5",
+   "kusanmaSeviyesi": 0,
+   "esyaninOlaganSeviyesi": 10,
+   "derece": "Eşsiz",
+   "arti": 5,
+   "yanStatAdedi": 3,
+   "degerler": {
+    "def": 11
+   },
+   "satisAkce": 20
+  },
+  {
+   "set": 15,
+   "sinif": "mage",
+   "sinifAdi": "Büyücü",
+   "gorev": "m09",
    "parca": "Kolye",
    "kimlik": "j:elepend:0",
    "ad": "Kırık Element Kolyesi +3",
@@ -2558,80 +2564,6 @@
     "ccRes": 0.09
    },
    "satisAkce": 10
-  },
-  {
-   "set": 15,
-   "sinif": "mage",
-   "sinifAdi": "Büyücü",
-   "gorev": "m09",
-   "parca": "Gövdelik",
-   "kimlik": "a:mage:1:chest",
-   "ad": "İpek Kâhin Cübbe +5",
-   "kusanmaSeviyesi": 0,
-   "esyaninOlaganSeviyesi": 10,
-   "derece": "Eşsiz",
-   "arti": 5,
-   "yanStatAdedi": 3,
-   "degerler": {
-    "mag": 8,
-    "def": 19
-   },
-   "satisAkce": 20
-  },
-  {
-   "set": 15,
-   "sinif": "mage",
-   "sinifAdi": "Büyücü",
-   "gorev": "m09",
-   "parca": "Eldiven",
-   "kimlik": "a:mage:1:gloves",
-   "ad": "İpek Kâhin Eldiven +5",
-   "kusanmaSeviyesi": 0,
-   "esyaninOlaganSeviyesi": 10,
-   "derece": "Eşsiz",
-   "arti": 5,
-   "yanStatAdedi": 3,
-   "degerler": {
-    "def": 9
-   },
-   "satisAkce": 20
-  },
-  {
-   "set": 15,
-   "sinif": "mage",
-   "sinifAdi": "Büyücü",
-   "gorev": "m09",
-   "parca": "Çizme",
-   "kimlik": "a:mage:1:boots",
-   "ad": "İpek Kâhin Çizme +5",
-   "kusanmaSeviyesi": 0,
-   "esyaninOlaganSeviyesi": 10,
-   "derece": "Eşsiz",
-   "arti": 5,
-   "yanStatAdedi": 3,
-   "degerler": {
-    "def": 9,
-    "spd": 3
-   },
-   "satisAkce": 20
-  },
-  {
-   "set": 15,
-   "sinif": "mage",
-   "sinifAdi": "Büyücü",
-   "gorev": "m10",
-   "parca": "Miğfer",
-   "kimlik": "a:mage:1:helm",
-   "ad": "İpek Kâhin Başlık +5",
-   "kusanmaSeviyesi": 0,
-   "esyaninOlaganSeviyesi": 10,
-   "derece": "Eşsiz",
-   "arti": 5,
-   "yanStatAdedi": 3,
-   "degerler": {
-    "def": 11
-   },
-   "satisAkce": 20
   },
   {
    "set": 15,
@@ -2670,54 +2602,78 @@
    "satisAkce": 20
   },
   {
-   "set": 25,
+   "set": 15,
    "sinif": "mage",
    "sinifAdi": "Büyücü",
-   "gorev": "m12",
-   "parca": "Gövdelik",
-   "kimlik": "a:mage:2:chest",
-   "ad": "Kadife Kâhin Cübbe +5",
-   "kusanmaSeviyesi": 0,
-   "esyaninOlaganSeviyesi": 20,
-   "derece": "Eşsiz",
-   "arti": 5,
-   "yanStatAdedi": 3,
-   "degerler": {
-    "mag": 12,
-    "def": 27
-   },
-   "satisAkce": 30
-  },
-  {
-   "set": 25,
-   "sinif": "mage",
-   "sinifAdi": "Büyücü",
-   "gorev": "m12",
-   "parca": "Kolye",
-   "kimlik": "j:elepend:1",
-   "ad": "Eski Element Kolyesi +3",
+   "gorev": "m13",
+   "parca": "Yüzük",
+   "kimlik": "j:rom:0",
+   "ad": "Kırık Büyü Yüzüğü +3",
    "kusanmaSeviyesi": 0,
    "esyaninOlaganSeviyesi": 1,
    "derece": "Eşsiz",
    "arti": 3,
    "yanStatAdedi": 3,
    "degerler": {
-    "def": 14,
-    "hp": 150,
-    "mana": 100,
-    "vit": 10,
-    "int": 5,
+    "def": 16,
+    "mana": 38,
+    "vit": 5,
     "mp": 5,
-    "rPoison": 0.12,
-    "ccRes": 0.12
+    "rBolt": 0.08,
+    "ccRes": 0.11
    },
-   "satisAkce": 30
+   "satisAkce": 10
+  },
+  {
+   "set": 15,
+   "sinif": "mage",
+   "sinifAdi": "Büyücü",
+   "gorev": "m17",
+   "parca": "Küpe",
+   "kimlik": "j:lkp:0",
+   "ad": "Kırık Ölü Kral Küpesi +3",
+   "kusanmaSeviyesi": 0,
+   "esyaninOlaganSeviyesi": 1,
+   "derece": "Eşsiz",
+   "arti": 3,
+   "yanStatAdedi": 3,
+   "degerler": {
+    "def": 5,
+    "hp": 42,
+    "mana": 30,
+    "vit": 3,
+    "mp": 3,
+    "rFire": 0.06,
+    "rBolt": 0.06,
+    "rPoison": 0.06,
+    "rMagic": 0.06
+   },
+   "satisAkce": 10
+  },
+  {
+   "set": 15,
+   "sinif": "mage",
+   "sinifAdi": "Büyücü",
+   "gorev": "m11",
+   "parca": "Gövdelik",
+   "kimlik": "a:mage:1:chest",
+   "ad": "İpek Kâhin Cübbe +5",
+   "kusanmaSeviyesi": 0,
+   "esyaninOlaganSeviyesi": 10,
+   "derece": "Eşsiz",
+   "arti": 5,
+   "yanStatAdedi": 3,
+   "degerler": {
+    "mag": 8,
+    "def": 19
+   },
+   "satisAkce": 20
   },
   {
    "set": 25,
    "sinif": "mage",
    "sinifAdi": "Büyücü",
-   "gorev": "m20",
+   "gorev": "m12",
    "parca": "Çizme",
    "kimlik": "a:mage:2:boots",
    "ad": "Kadife Kâhin Çizme +5",
@@ -2736,7 +2692,7 @@
    "set": 25,
    "sinif": "mage",
    "sinifAdi": "Büyücü",
-   "gorev": "m17",
+   "gorev": "m20",
    "parca": "Yüzük",
    "kimlik": "j:rom:1",
    "ad": "Eski Büyü Yüzüğü +3",
@@ -2813,22 +2769,95 @@
    "set": 25,
    "sinif": "mage",
    "sinifAdi": "Büyücü",
-   "gorev": "m19",
-   "parca": "Kemer",
-   "kimlik": "j:lbol:1",
-   "ad": "Eski Işıklı Yaşam Kemeri +3",
+   "gorev": "m30",
+   "parca": "Küpe",
+   "kimlik": "j:lkp:1",
+   "ad": "Eski Ölü Kral Küpesi +3",
    "kusanmaSeviyesi": 0,
    "esyaninOlaganSeviyesi": 1,
    "derece": "Eşsiz",
    "arti": 3,
    "yanStatAdedi": 3,
    "degerler": {
-    "def": 2,
-    "hp": 50,
-    "mana": 50,
-    "vit": 9,
-    "rFire": 0.14,
-    "rBolt": 0.18
+    "def": 6,
+    "hp": 56,
+    "mana": 40,
+    "vit": 4,
+    "mp": 4,
+    "rFire": 0.08,
+    "rBolt": 0.08,
+    "rPoison": 0.08,
+    "rMagic": 0.08
+   },
+   "satisAkce": 30
+  },
+  {
+   "set": 25,
+   "sinif": "mage",
+   "sinifAdi": "Büyücü",
+   "gorev": "m30",
+   "parca": "Küpe",
+   "kimlik": "j:lkp:1",
+   "ad": "Eski Ölü Kral Küpesi +3",
+   "kusanmaSeviyesi": 0,
+   "esyaninOlaganSeviyesi": 1,
+   "derece": "Eşsiz",
+   "arti": 3,
+   "yanStatAdedi": 3,
+   "degerler": {
+    "def": 6,
+    "hp": 56,
+    "mana": 40,
+    "vit": 4,
+    "mp": 4,
+    "rFire": 0.08,
+    "rBolt": 0.08,
+    "rPoison": 0.08,
+    "rMagic": 0.08
+   },
+   "satisAkce": 30
+  },
+  {
+   "set": 25,
+   "sinif": "mage",
+   "sinifAdi": "Büyücü",
+   "gorev": "m24",
+   "parca": "Gövdelik",
+   "kimlik": "a:mage:2:chest",
+   "ad": "Kadife Kâhin Cübbe +5",
+   "kusanmaSeviyesi": 0,
+   "esyaninOlaganSeviyesi": 20,
+   "derece": "Eşsiz",
+   "arti": 5,
+   "yanStatAdedi": 3,
+   "degerler": {
+    "mag": 12,
+    "def": 27
+   },
+   "satisAkce": 30
+  },
+  {
+   "set": 25,
+   "sinif": "mage",
+   "sinifAdi": "Büyücü",
+   "gorev": "m24",
+   "parca": "Kolye",
+   "kimlik": "j:elepend:1",
+   "ad": "Eski Element Kolyesi +3",
+   "kusanmaSeviyesi": 0,
+   "esyaninOlaganSeviyesi": 1,
+   "derece": "Eşsiz",
+   "arti": 3,
+   "yanStatAdedi": 3,
+   "degerler": {
+    "def": 14,
+    "hp": 150,
+    "mana": 100,
+    "vit": 10,
+    "int": 5,
+    "mp": 5,
+    "rPoison": 0.12,
+    "ccRes": 0.12
    },
    "satisAkce": 30
   },
@@ -2854,58 +2883,6 @@
    "set": 25,
    "sinif": "mage",
    "sinifAdi": "Büyücü",
-   "gorev": "m30",
-   "parca": "Küpe",
-   "kimlik": "j:lkp:1",
-   "ad": "Eski Ölü Kral Küpesi +3",
-   "kusanmaSeviyesi": 0,
-   "esyaninOlaganSeviyesi": 1,
-   "derece": "Eşsiz",
-   "arti": 3,
-   "yanStatAdedi": 3,
-   "degerler": {
-    "def": 6,
-    "hp": 56,
-    "mana": 40,
-    "vit": 4,
-    "mp": 4,
-    "rFire": 0.08,
-    "rBolt": 0.08,
-    "rPoison": 0.08,
-    "rMagic": 0.08
-   },
-   "satisAkce": 30
-  },
-  {
-   "set": 25,
-   "sinif": "mage",
-   "sinifAdi": "Büyücü",
-   "gorev": "m30",
-   "parca": "Küpe",
-   "kimlik": "j:lkp:1",
-   "ad": "Eski Ölü Kral Küpesi +3",
-   "kusanmaSeviyesi": 0,
-   "esyaninOlaganSeviyesi": 1,
-   "derece": "Eşsiz",
-   "arti": 3,
-   "yanStatAdedi": 3,
-   "degerler": {
-    "def": 6,
-    "hp": 56,
-    "mana": 40,
-    "vit": 4,
-    "mp": 4,
-    "rFire": 0.08,
-    "rBolt": 0.08,
-    "rPoison": 0.08,
-    "rMagic": 0.08
-   },
-   "satisAkce": 30
-  },
-  {
-   "set": 25,
-   "sinif": "mage",
-   "sinifAdi": "Büyücü",
    "gorev": "m31",
    "parca": "Yüzük",
    "kimlik": "j:rom:1",
@@ -2922,6 +2899,29 @@
     "mp": 6,
     "rBolt": 0.1,
     "ccRes": 0.14
+   },
+   "satisAkce": 30
+  },
+  {
+   "set": 25,
+   "sinif": "mage",
+   "sinifAdi": "Büyücü",
+   "gorev": "m19",
+   "parca": "Kemer",
+   "kimlik": "j:lbol:1",
+   "ad": "Eski Işıklı Yaşam Kemeri +3",
+   "kusanmaSeviyesi": 0,
+   "esyaninOlaganSeviyesi": 1,
+   "derece": "Eşsiz",
+   "arti": 3,
+   "yanStatAdedi": 3,
+   "degerler": {
+    "def": 2,
+    "hp": 50,
+    "mana": 50,
+    "vit": 9,
+    "rFire": 0.14,
+    "rBolt": 0.18
    },
    "satisAkce": 30
   },

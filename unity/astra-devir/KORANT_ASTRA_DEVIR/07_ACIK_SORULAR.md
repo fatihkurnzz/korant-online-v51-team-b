@@ -2,7 +2,7 @@
 
 Bunlar veride **olduğu gibi** bırakıldı. Kendiliğinden düzeltme; kullanıcıya sor.
 
-## Karara bağlananlar (26 ve 27 Aralık 2026, veriye işlendi; yeniden sorma)
+## Karara bağlananlar (26-29 Aralık 2026, veriye işlendi; yeniden sorma)
 
 - **Atik Adım (`m_k2`)** ve **Karşı Atış (`yay12`)** artık kullanana değil **tek düşmana** vurur. Sayıları değişmedi.
 - **Körlük**, Suikastçı'nın 60 puanlık **Kör Etme (`hancer11`)** yeteneğine bağlandı: %80 şansla, 1 yetenek boyunca. Yetenekteki Zayıflık (%80, 2 tur) duruyor.
@@ -18,6 +18,9 @@ Bunlar veride **olduğu gibi** bırakıldı. Kendiliğinden düzeltme; kullanıc
 - **Görev setleri** (28 Aralık, 3.16): ana görevler Sv 15, 25 ve 45 için tam takım verir. +5 (takıda +3) kalır, yükseltilmez, takas edilmez. Suikastçı yay ya da arbalet ile hançeri, Şifacı kalkan ile tek el silahı birlikte alır; Savaşçı 25’te iki tek el, 15 ve 45’te çift el silah alır. Bu düzeni değiştirme.
 - **Sekiz ara silah** (28 Aralık, 3.15) yalnız düşük ve orta seviye içindir. Mevcut silahların saldırısını değiştirme, yüksek seviyeye yeni eşya önerme.
 - **Kitin takımı tüccarda satılmaz** (27 Aralık). Yalnız Megantereon (3-5) ve Trol Kralı'ndan (3-10) düşer; düşme şansı değişmedi.
+- **Eşsiz sayılan 17 silah 100 kat nadir** (29 Aralık). Ayrıntı `03_ESYALAR.md` 3.11. Sur Bekçisi için ara mızrak önerildi, kullanıcı istemedi.
+- **15 seti görevlere yayıldı** (29 Aralık). Yaklaşık Sv 16’da tamamlanır; 25 setinin görevleri de kaydı. Tablo `03_ESYALAR.md` 3.16.
+- **İlk bölge bosslarının güçlendirilmesi uygulanmadı** (29 Aralık). Değerleri aynı.
 
 ## Sorulacaklar
 
@@ -29,11 +32,11 @@ Bunlar veride **olduğu gibi** bırakıldı. Kendiliğinden düzeltme; kullanıc
 6. **Geçici ya da Türkçe olmayan adlar:** Party Buff (`yeni_my3plfjh5h8`), Resurrection (`yeni_resurrection`), Minor healing (`p_k2`), "korunma 1" (`iz2`). Kalıcı adları ne olsun?
 7. **Şu an kullanılmayan durumlar:** Himaye ve Çürüme'yi hiçbir oyuncu yeteneği vermiyor. Nişan'ı yalnız bir yaratık yeteneği veriyor. Dursun mu?
 8. **Eşsizlerin yükseltme şansı:** 3.11'deki "eşsiz +5, normal +7" kuralı için ayrı bir şans tablosu gerekiyor. Öneri (yalnız hesap, oyunda denenmedi): +2 %70, +3 %50, +4 %35, +5 %25, +6 %15, +7 %10.
-9. **Eşsizlerin düşme şansı:** erken eşsizlerde %1. "Çok nadir" için ne olsun? Eşsiz takıda tek bir parçanın şansı %0,3-0,5, ama 45. seviye ve üstü beylerin her birinden 12-17 ayrı eşsiz takı düşer; herhangi birinin gelme şansı bey başına yaklaşık %4-6 (Yaman'da x4, yaklaşık %16-22). Ayrıca 60 bey nişanı o beyin eşsizini kesin verir (olağan turda 60, Çetin'de 30, Yaman'da 20 bey).
-10. **Eşsiz sayılan 17 silah ve 8 aday (3.11):** gerçekten eşsiz dereceye mi geçecek (3 yan stat, Usta taşı, daha az düşme yeri), yoksa yalnız adı mı değişecek? 8 aday da katılsın mı?
+9. **Eşsizlerin düşme şansı:** eşsiz sayılan 17 silah için karar verildi, 100 kat az geliyorlar (3.11). Geri kalan soru gerçek eşsizler ve eşsiz takı için: şansları değişsin mi? Beyden eşsiz gelme şansı bugün %1. Eşsiz takıda tek bir parçanın şansı %0,3-0,5, ama 45. seviye ve üstü beylerin her birinden 12-17 ayrı eşsiz takı düşer; herhangi birinin gelme şansı bey başına yaklaşık %4-6 (Yaman'da x4, yaklaşık %16-22). Ayrıca 60 bey nişanı o beyin eşsizini kesin verir (olağan turda 60, Çetin'de 30, Yaman'da 20 bey).
+10. **Eşsiz sayılan 17 silah ve 8 aday (3.11):** 17 silahın düşmesi azaldı, dereceleri değişmedi. Gerçekten eşsiz dereceye geçsinler mi (3 yan stat, Usta taşı)? 8 aday da onlar gibi nadir olsun mu?
 11. **Denge:** `yaratik_kurallari.json` içindeki tek oyunculu çarpanlar ve `06_DUELLO_EKI.md`, yetenek değişikliklerinden önce ayarlandı. Ölçüm sonuçları `08_DENGE_OLCUMU.md`, en yeni öneriler `10_YENI_OLCUM_VE_ONERI.md` içinde. Hangi öneriler uygulansın? En acil görünen: uzmanlık çifti çarpanı iki yerde tek seviyede sıçrıyor. İyi normal donanımda Sv 19'dan 20'ye geçen Nişancı düelloda %33'ten %81'e, Sv 62'den 63'e geçen Alazcı %21'den %93'e çıkıyor. Sebep yeni açılan yetenek değil, çarpan (sınandı, `08_DENGE_OLCUMU.md`). Bu tablo kaldırılsın mı, yumuşatılsın mı? Sv 20 altında hançer ve yayı yarıya indiren ayrı kural kullanıcı kararıyla kaldırıldı; geri koyma.
 12. **Boss takılarının zayıf benzerleri (3.14) nereden düşsün?** 126 takının 48’i ana görevlerde ödül olarak geliyor (3.16), yaratıklardan hiçbiri düşmüyor. Hangi seviyelerde, hangi yaratıklardan ve ne şansla gelecekleri belirlenmeli.
 13. **Kristal Nöbeti'nde tek başına oynayan:** bütün savaşlarını kazansa da yapay partilerden biri payını bitiremezse Nöbet kaybedilir. 384 denemenin 244'ünde böyle oldu (`11_OYNANIS_VE_TEKRAR_OLCUM.md`). Böyle mi kalsın?
 14. **Güç kaynaklarının üst üste binmesi:** oynanmış karakterler Sv 40'tan sonra yaratık savaşlarını hiç kaybetmiyor. Sv 65'te Kule'nin 100. katını Zafer ve koleksiyon bonusları, takılar ve silahlar birlikte kolaylaştırıyor; en çok etkileyen takılar. Ölçümler evcil hayvansız yapıldı. İstenen zorluk bu mu?
 15. **Gece testinin dokuz önerisi (28 Aralık):** 11. bölümün sonundaki liste. Hiçbiri uygulanmadı ve onaylanmadı. Hangileri yapılsın? En etkilisi, Sv 19–20 ve 62–63'teki gizli çarpan sıçramalarının yumuşatılması. Yapay büyücülere Can puanı verilmesi de bu listede.
-16. **Üç önerinin denemesi (28 Aralık):** 17 silahın 100 kat az düşmesi, 15 setinin Sv 16’ya yayılması ve ilk bölge bosslarının güçlenmesi (kaptan ×2,25, Kurtadam ×1,5) yalnız test kopyasında denendi. Hangileri oyuna girsin, hangi sayılarla? Silahlar nadirleşirse Sur Bekçisi Sv 30–47 arasında iki kat yeniliyor; bunun çözümü henüz yok. Ayrıntı 11. bölümün başında. **Kullanıcı karar vermeden uygulama.**
+16. **Sur Bekçisi Sv 30-36 arasında zorlanıyor.** 17 silah nadirleşince Sv 20-45 arasındaki yenilgisi karakter başına yaklaşık 6’dan 13’e çıktı. Araya bir mızrak ya da kalkan eklemek denendi, kullanıcı mızrağı istemedi (29 Aralık). **Yeni silah ya da kalkan ekleme.** Kullanıcı yetenekleri düzenlerken ona biraz hasar vermek isteyebilir; ölçülmedi. Ayrıntı 11. bölümün başında.

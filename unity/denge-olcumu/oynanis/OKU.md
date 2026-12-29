@@ -1,6 +1,10 @@
 # 1'den 65'e oynanış koşuları
 
-**En yeni ilerleme raporu: `1den65e_gorev_setleri.md`** (aynı metin `.html`, 28 Aralık 2026). 32 setli ve 32 setsiz karakter, sekiz ara silah ve görev setleri oyundayken, evcil hayvansız, düşük riskli Örs. Savaş ve etkinlik denemesi içermez.
+**En yeni rapor: `1den65e_son_hal.md`** (aynı metin `.html`, 29 Aralık 2026). Oyunun bugünkü kodu: 15 seti yayılı, 17 silah 100 kat nadir, ara mızrak yok. 32 karakter, evcil hayvansız. Ham veri `ham_son_hal.tar.xz`, araçlar `arac/oneriler/`.
+
+**Bu iki kararın denemeleri: `1den65e_oneriler.md`** (28 Aralık) ve `ham_sur_bekcisi.tar` (29 Aralık).
+
+**Bir önceki ilerleme raporu: `1den65e_gorev_setleri.md`** (aynı metin `.html`, 28 Aralık 2026). 32 setli ve 32 setsiz karakter, sekiz ara silah ve görev setleri oyundayken, evcil hayvansız, düşük riskli Örs. Savaş ve etkinlik denemesi içermez.
 
 - Ham veri: `ham_gorev_setleri.tar.xz` (`setli/`, `setsiz/`). Araçlar: `arac/gorev-setleri/` (yapay oyuncu `Politika.cs`, `Oyn.cs`, `Cekirdek.cs`; tablolar `coz.py`, `sinif.py`, `tablo_gs.py`; rapor `rapor_gs.py`, `html_gs.py`). Yollar o oturumun geçici klasörüne bakar.
 
