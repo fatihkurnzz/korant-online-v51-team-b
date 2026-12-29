@@ -73,6 +73,7 @@
     - Savaş kuralı sürümü yükseltilmedi (94). Güncelleme anında yarım kalmış eski bir savaş sonuçta doğrulanmayabilir; oyuncu "savaştan çekil" ile çıkar.
     - Testler: `BeceriKararlariTestleri.cs` (43 test). Kayıtlı savaş özeti (`Sunucu/test-veri/temel_ozet.tsv`) yeni motorla yeniden üretildi; iki üretim birebir aynı. Yetenek değişikliğinden hemen önceki motorla karşılaştırıldı: 110 savaşın 2'sinde derece değişti (Anıt büyücü B → A, Nöbet suikastçı B → A).
     - Gizli çarpanlar (`Veri_battle_A55_SKILL_DAMAGE_1`) ve denge sayıları değişmedi.
+39. **Kullanıcının istediği oynanış koşusu yapıldı (29 Aralık): Sv 50'ye kadar yükseltme yok, sonra en çok +7, her gün keşif.** 8 uzmanlık × 4 karakter; ayrıca hiç yükseltmeyen ve baştan yükselten 16'şar karakter. Hepsi Sv 65'e 19–20. günde vardı, Çetin'i ve Yaman'ı yenilmeden bitirdi; yükseltme yaklaşık %29 güç katıyor ama gerekli değil. 108 yenilginin 104'ü Sv 21–38 arasında, Sv 65'te ~6 milyon akçe boşta. Ana görev `m05` bir Örs denemesi istediği için karakter başına tek basış yapıldı. Rapor, araç ve ham veri: `../denge-olcumu/oynanis/1den65e_biriktir.md`, `arac/biriktir/`, `ham_biriktir.tar.xz`. **Oyunda hiçbir şey değişmedi;** rapordaki gözlemler (bölüm seviye şartı, 45 setinin artısı, Çetin/Yaman gücü) kullanıcı kararı bekler.
 
 ## Henüz oyuna işlenmeyenler
 Yok. 29 Aralık'taki 70 kaydın hepsi oyunda (38. madde). Yukarıdaki eski maddelerde geçen "toplu işlenecek" ya da "yalnız sayfa kaydında" sözleri artık geçmişte kaldı. Sayfada yeni değişiklik yapılırsa `Kurallar_beceriKararlari.cs` ile karşılaştırılır.
