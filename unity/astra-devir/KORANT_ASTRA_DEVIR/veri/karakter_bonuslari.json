@@ -1113,5 +1113,31 @@
   "jetonKaynagi": "günlük görev bonusu",
   "jetonAdet": 1,
   "jetonTavani": 5
+ },
+ "kesif": {
+  "gundeEnCokDakika": 480,
+  "sureler": [
+   {
+    "dakika": 15,
+    "verim": 1.6
+   },
+   {
+    "dakika": 60,
+    "verim": 1.3
+   },
+   {
+    "dakika": 240,
+    "verim": 1.0
+   },
+   {
+    "dakika": 480,
+    "verim": 0.8
+   }
+  ],
+  "premiumOdulCarpani": 2,
+  "akcePayi": 0.25,
+  "deneyimPayi": 0.02,
+  "kural": "süre keşfe çıkılan günden düşer, 00.00 TSİ yenilenir; erken dönen ödül almaz, aynı günse süresi geri verilir; keşif sürerken savaşa girilmez, enerji harcanmaz",
+  "odul": "pay = (dakika x 60000 / enerji dolma süresi ms) x verim / aşama enerjisi; akçe = pay x akcePayi x aşamanın savaş akçesi; deneyim = pay x deneyimPayi x aşamanın tekrar deneyimi; aşama = geçilen en ileri olağan aşama"
  }
 }

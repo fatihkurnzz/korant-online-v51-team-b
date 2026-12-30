@@ -1,0 +1,15 @@
+import sys; sys.path.insert(0,'/tmp/claude-0/s/333146627877/scratchpad/oynanis/kesif8')
+sys.argv=['x']; src=open('yaz_k8.py').read().split("if __name__=='__main__':")[0]
+src=src.replace("A,H,F=[okuk(k,YENI) for k in('birik','hic','serbest')]; EA,EH,EF=[okuk(k,ESKI) for k in('birik','hic','serbest')]","A=okuk('birik',YENI);EA=okuk('birik',ESKI);H=F=EH=EF=[]").replace("assert [len(x) for x in(A,H,F,EA,EH,EF)]==[32,16,16]*2; ","")
+exec(src)
+for y in Y:
+    print('\n##',AD[y]); print(kart_(y)); R=g(A,y); L=[int(x[1]) for r in R for x in r['sefer'] if x[5]=='0']; print('yenilgi Sv:',sorted(L)); print('karakter başına',[yen(r,1,66) for r in R],'takılı kay',[son65(r)['kay'][0] for r in R],'meydan',md(R),'yaman tur/can',yb(R)); print('45 silah/65 silah eski:',esya(g(EA,y),65,'wr'))
+tum=[int(x[1]) for r in A for x in r['sefer'] if x[5]=='0']; print('\ntoplam yenilgi',len(tum),'min-max',min(tum),max(tum),'21-38',sum(20<v<39 for v in tum))
+print('seri yenilgi',sum(d['s'].get('seri',[0,0])[0]-d['s'].get('seri',[0,0])[1] for r in A for d in r['gun']),'sefer100',all(d['sefer']==100 for r in A for d in r['gun'][:-1]))
+en=lambda n:med([r['gun'][n-1]['enerji'] for r in A if len(r['gun'])>=n]); print('enerji',en(7),en(14),en(19))
+bek=[x for r in A for x in r['olay'] if x[2]=='tekbasis']; print('tek basış',len(bek),sum('takılı' in x[3] for x in bek))
+print(gelirt); print('gider',[(k,round(v/1000)) for k,v in HH.most_common(8)],'eski',[(k,round(v/1000)) for k,v in HE.most_common(8)]); print(farkt()); print(orst())
+print('para65 ort',mn([sv(r,65)['akce'] for r in A]),mn([sv(r,65)['akce'] for r in EA])); print('100 bölüm',ar(b100(A)[0]),ar(b100(A)[1])); print('köz',sum(r['gun'][-1]['kozAl'] for r in A)); print('kesif toplam/gün',kes(A))
+P=[(sv(r,65)['akce']-sv(e,65)['akce'])/1e3 for r in A for e in EA if (r['y'],r['t'])==(e['y'],e['t'])]; import statistics as S_; print('eşli para farkı bin ort',mn(P),'ss',S_.stdev(P),'se',S_.stdev(P)/32**.5); P=[sv(r,65)['guc']-sv(e,65)['guc'] for r in A for e in EA if (r['y'],r['t'])==(e['y'],e['t'])]; print('eşli güç farkı',yz(mn(P),0),'se',S_.stdev(P)/32**.5/2)
+P=[(sv(r,49)['akce']-sv(e,49)['akce'])/1e3 for r in A for e in EA if (r['y'],r['t'])==(e['y'],e['t'])]; print('para49 fark',mn(P),S_.stdev(P)/32**.5)
+print('gun65 dağılım',collections.Counter(sv(r,65)['gun'] for r in A),collections.Counter(sv(r,65)['gun'] for r in EA))

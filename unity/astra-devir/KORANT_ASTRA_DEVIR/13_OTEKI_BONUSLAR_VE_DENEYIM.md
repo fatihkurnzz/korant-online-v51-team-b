@@ -165,3 +165,18 @@ Sınır 120. 1 enerji 205,714 saniyede dolar, boştan doluya 6 saat 51 dakika. G
 
 ## 13.11 Hızlı Av
 Öğretici bitince açılır. Yalnız açık olan son olağan aşamada (Olağan tur) savaşı kendiliğinden oynar; enerjisi ve ödülü o aşamanınkidir. Önce 5 deneme savaşı yapılır, biri bile kazanılamazsa kullanılamaz. Zaferden sonra 5 dakika beklenir ve bu sürede bölge aşamasına girilemez. Beklemeyi 1 jeton ya da Premium'un günde 3 ücretsiz hakkı kaldırır. Jeton günlük görev bonusuyla gelir (1 tane, en çok 5 birikir).
+
+## 13.12 Keşif
+Seviye şartı yok. Oyuncu bir süre seçer; Kristal Nöbeti’ne kayıtlıyken keşfe çıkılamaz. Karakter o süre boyunca savaşa giremez, enerji harcanmaz, dönüşte yalnız akçe ve deneyim alır.
+
+| Süre | Saatlik verim | Toplam (15 dakika = 1) |
+|---|---|---|
+| 15 dakika | x1,6 | 1 |
+| 1 saat | x1,3 | 3,2 |
+| 4 saat | x1 | 10 |
+| 8 saat | x0,8 | 16 |
+
+- **Günde en çok 8 saat** (kullanıcı kararı, 30 Aralık). Süre, keşfe çıkılan günün hesabına yazılır; gün 00.00 TSİ'de yenilenir. Kalan süreye sığmayan keşif başlatılamaz. Gece yarısını aşan keşfin ödülü ertesi gün alınır, süresi başladığı günden düşer.
+- Erken dönen ödül alamaz; aynı gün içindeyse süresi geri verilir.
+- 24 saatlik Premium keşfi bu sınıra sığmadığı için kaldırıldı. Premium'da kalan karşılığı, keşif ödülünün x2 olmasıdır; çarpan keşfe çıkıldığı andaki üyeliğe göre sabitlenir.
+- Ödül, geçilen en ileri olağan (boss olmayan) aşamaya göre hesaplanır. Pay = keşif süresinin dolduracağı enerji (205,714 saniyede 1) x verim / aşamanın enerji bedeli. Akçe = pay x 0,25 x o aşamanın savaş akçesi; deneyim = pay x 0,02 x o aşamanın tekrar deneyimi.

@@ -657,7 +657,7 @@ Akçe 2.400 + 180 x kat. Her 10. katta 15 yakut ve 1 rastgele Nadir eşya. Yarat
 - **Zafer Anıtı**: kazanan halka 1.200 akçe, 25 enerji ve 24 saat +%5 deneyim, +%5 akçe; kaybedene 500 akçe ve 15 enerji.
 - **Akın** (günde 3): puanın yirmide biri kadar Şan; 300 puanda 1 İnce taş. **Sancak** (40. seviye): 10 Şan + alınan nokta başına 20. **Hisar** (40. seviye): geçilen dalga başına 15 Şan. **Oba Avı** savaşı 20, **Dünya Baskını** savaşı 15 Şan verir; ikisinde akçe beye verilen hasara göredir.
 - **Günün Üstün Irkı:** o gün Meydan’da en az bir kez dövüşen oyuncuya ertesi gün. Kazanan halk 15 yakut ve 60 Şan, berabere 10 ve 40, öteki halk 5 ve 20.
-- **Keşif:** karakter bir süre başka savaşa girmeden bekler, dönüşte akçe ve deneyim alır. Eşya ve taş vermez.
+- **Keşif:** karakter bir süre başka savaşa girmeden bekler, dönüşte akçe ve deneyim alır; günde en çok 8 saat. Eşya ve taş vermez. Kuralı `13_OTEKI_BONUSLAR_VE_DENEYIM.md` 13.12.
 
 Zindan savaşlarına günün eki gelir:
 
