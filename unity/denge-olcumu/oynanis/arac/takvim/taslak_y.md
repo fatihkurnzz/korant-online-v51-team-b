@@ -20,7 +20,16 @@ Tablolarda `önce → sonra` yazar; aksi yazmadıkça 8 karakterin ortalamasıd�
 | Kızıl Bahar Meydanı | 35 | 37 | 40 | 43 | 46 |
 | Sisli Çukur | 50 | 53 | 56 | 58 | 62 |
 
-Dördüncü bölgenin Sv 55’te açıldığı başka bir takvim de günde 4 giriş yapan 8 karakterle denendi. Sonuç çok benzerdi: 65’e 20,6. günde varıldı (seçilen takvimde 20,1), yine hiç yenilgi yoktu. Sv 50 seçildi, çünkü oyundaki bir görev oyuncuya “Seviyeni 50’ye çıkar; buyruk seni Sisli Çukur’a yollar” diyor.
+Daha geç açılan ikinci bir takvim de günde 4 giriş yapan 8 karakterle denendi: 2. bölge 16/20/24/28/31, 3. bölge 35/38/42/46/50, 4. bölge 55/57/59/61/63.
+
+| Günde 4 giriş | Seçilen takvim | Geç takvim |
+|---|---|---|
+| 65’e varış | 20,1. gün | 20,6. gün |
+| 25 seti tamam | Sv 28 | Sv 31 |
+| 45 seti tamam | Sv 46 | Sv 50 |
+| Yenilgi | 0 | 0 |
+
+Seçilen takvim setleri kendi seviyelerine daha yakın tamamlatıyor. Ayrıca oyundaki bir görev oyuncuya “Seviyeni 50’ye çıkar; buyruk seni Sisli Çukur’a yollar” diyor.
 
 ## Seviye hızı (kaçıncı günde)
 
@@ -40,7 +49,7 @@ Bölümün seviyesi, ilk geçildiği anda oyuncudan kaç seviye yukarıdaydı:
 
 @T4@
 
-45 setinin eldiveni, çizmesi ve omuzluğu Sisli Çukur görevlerinden Kızıl Bahar görevlerine taşındı. Taşınmasaydı bu üç parça Sv 50-53’ten önce gelmezdi. Parça sayısı ve değerleri değişmedi.
+45 setinin eldiveni, çizmesi ve omuzluğu Sisli Çukur görevlerinden Kızıl Bahar görevlerine taşındı. Taşınmasaydı bu üç parça Sv 50-53’ten önce gelmezdi. Parça sayısı ve değerleri değişmedi. 25 setinde hiçbir parça taşınmadı; bu yüzden çok oynayanda Sv 25 yerine Sv 28’de tamamlanıyor.
 
 Bu tablo ortalama değil **ortancadır**, çünkü günde 20 dakika oynayanda tek bir yan görev çok geç bitebiliyor: önceki koşuda bir karakter 45 setinin son parçasını 38. günde aldı, iki karakter koşu bittiğinde alamamıştı; yeni koşuda en geç alan 40. günde aldı, eksik kalan yok.
 
