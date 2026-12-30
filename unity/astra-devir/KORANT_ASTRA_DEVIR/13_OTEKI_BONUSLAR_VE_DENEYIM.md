@@ -167,7 +167,7 @@ Sınır 120. 1 enerji 205,714 saniyede dolar, boştan doluya 6 saat 51 dakika. G
 Öğretici bitince açılır. Yalnız açık olan son olağan aşamada (Olağan tur) savaşı kendiliğinden oynar; enerjisi ve ödülü o aşamanınkidir. Önce 5 deneme savaşı yapılır, biri bile kazanılamazsa kullanılamaz. Zaferden sonra 5 dakika beklenir ve bu sürede bölge aşamasına girilemez. Beklemeyi 1 jeton ya da Premium'un günde 3 ücretsiz hakkı kaldırır. Jeton günlük görev bonusuyla gelir (1 tane, en çok 5 birikir).
 
 ## 13.12 Keşif
-Seviye şartı yok. Oyuncu bir süre seçer; Kristal Nöbeti’ne kayıtlıyken keşfe çıkılamaz. Karakter o süre boyunca savaşa giremez, enerji harcanmaz, dönüşte yalnız akçe ve deneyim alır.
+Seviye şartı yok; oyunda günlük görevden keşfe geçiş öğretici bitince açılır (keşfe çıkma kuralının kendisi öğreticiye bakmaz). Oyuncu bir süre seçer; Kristal Nöbeti’ne kayıtlıyken keşfe çıkılamaz. Karakter o süre boyunca savaşa giremez, enerji harcanmaz, dönüşte yalnız akçe ve deneyim alır.
 
 | Süre | Saatlik verim | Toplam (15 dakika = 1) |
 |---|---|---|

@@ -6077,10 +6077,10 @@ index 0000000..d941c7f
 \ No newline at end of file
 diff --git a/Assets/Tests/Savas/KesifTestleri.cs b/Assets/Tests/Savas/KesifTestleri.cs
 new file mode 100644
-index 0000000..651650a
+index 0000000..2d8ad26
 --- /dev/null
 +++ b/Assets/Tests/Savas/KesifTestleri.cs
-@@ -0,0 +1,150 @@
+@@ -0,0 +1,160 @@
 +using System;
 +using System.Collections.Generic;
 +using System.Globalization;
@@ -6126,6 +6126,16 @@ index 0000000..651650a
 +            for(int n=1;n<100000 && id==0;n++) { try { if(dunya.OyuncuJson(n)?.Contains("\"name\":\"Kesifci\"")==true) id=n; } catch { } }
 +            Olsun("{\"type\":\"dev.tut\"}");
 +            Olsun("{\"type\":\"dev.seviye\",\"lvl\":40}");
++        }
++
++        // Seviye şartı yok; öğreticiyi bitirmemiş 1. seviye karakterin durumu da belgelidir.
++        [Test] public void Yeni_karakter_kesfe_cikabilir()
++        {
++            var r=dunya.HesapIslemi("yeni","char.create","{\"name\":\"Acemi\",\"race\":\"ocak\",\"cls\":\"warrior\",\"gender\":\"m\"}",ortam);
++            Assert.That(r.Tamam,Is.True,r.Kod+" "+r.Mesaj); int eski=id; id=0;
++            for(int n=1;n<100000 && id==0;n++) { if(n==eski) continue; try { if(dunya.OyuncuJson(n)?.Contains("\"name\":\"Acemi\"")==true) id=n; } catch { } }
++            Assert.That(Sayi("lvl"),Is.EqualTo(1));
++            Tamamla("k15",15*Dakika);
 +        }
 +
 +        [Test] public void Bir_gunde_en_cok_sekiz_saat()

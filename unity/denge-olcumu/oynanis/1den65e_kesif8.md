@@ -45,7 +45,7 @@ Her uzmanlıktan 4 karakter, toplam 32. Bir önceki koşuyla aynı kurallar:
 
 - **Sv 50’ye kadar** yükseltme yok, eşya alışverişi yok, para birikiyor. Tek istisna, “Örs’ün Sesi” ana görevinin istediği bir deneme.
 - **Sv 50’den sonra** yalnız işe yarayacaksa ve risk düşükse yükseltme. En çok +7.
-- **Keşif her gün:** günde iki kez 4 saat. 697 günün 682 tanesinde 8 saatin tamamı kullanıldı. Kalan 15 günde savaşlar uzun sürdüğü için ikinci 4 saat araya sığmadı, o günler 7 saatte kaldı.
+- **Keşif her gün:** günde iki kez 4 saat. Toplam 697 günün 681 tanesinde 8 saatin tamamı kullanıldı. Kalan 16 günde savaşlar uzun sürdüğü için ikinci 4 saat araya sığmadı, o günler 7 saatte kaldı.
 - Günde 4 kez oyuna giriliyor, günlük 100 bölüm hakkı her gün bitiriliyor.
 
 ## Bütün sınıflar tek tabloda

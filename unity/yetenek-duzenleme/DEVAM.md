@@ -77,7 +77,7 @@
 40. **Keşif günde en çok 8 saat (30 Aralık, kullanıcı kararı), koda işlendi; aynı oynanış testi yeniden koşuldu.**
     - Kural: `_kesif_KESIF.gunDk` = 480 (`Kurallar_kesif.cs`), sayaç `daily.kesifDk`, denetim `kesif.start` içinde (`Kurallar_kesifops.cs`, hata kodu `kesif-gun`). Süre keşfe çıkarken düşer ve o günün hesabına yazılır; `kesif.cancel` aynı gün içindeyse geri verir. Eski kayıtta sayaç yoksa sıfır sayılır.
     - 24 saatlik Premium keşfi (`k24`) 8 saate sığmadığı için kaldırıldı; iki kat keşif ödülü duruyor. Kayıtta süren eski bir `k24` keşfi bitince ödülü alınır.
-    - Ekranlar: keşif sayfasında "Bugün kalan" ve satır kilitleri ("Günlük süre yetmez", "Bugünlük doldu"), Premium sayfası ve oyun içi rehber metinleri. Test: `KesifTestleri.cs` (10 test).
+    - Ekranlar: keşif sayfasında "Bugün kalan" ve satır kilitleri ("Günlük süre yetmez", "Bugünlük doldu"), Premium sayfası ve oyun içi rehber metinleri. Test: `KesifTestleri.cs` (11 test).
     - Sonuç: 32 karakterin hepsi yine Sv 65'e 19-20. günde vardı. Keşif parası 531 binden 237 bine indi, Sv 65 parası ortalama 5,8 milyondan 5,5 milyona; ilerleme ve yenilgi yeri değişmedi. Rapor, araç ve ham veri: `../denge-olcumu/oynanis/1den65e_kesif8.md`, `arac/kesif8/`, `ham_kesif8.tar.xz`.
     - Astra paketi yenilendi: 12 (keşif satırı), 13 (13.12) ve `veri/karakter_bonuslari.json` (`kesif`).
 
@@ -88,6 +88,6 @@ Yok. 29 Aralık'taki 70 kaydın hepsi oyunda (38. madde). Yukarıdaki eski madde
 1. Telefon paketi: yalnız kullanıcı isteyince, tek seferde. Unity düzenleyicisinin lisansı yeniden açılmalı.
 2. Denge ayarı ve açık sorular (82 kaynaksız eşya, köz fiyatları, gizli çarpanlar) kullanıcının kararı; kendiliğinden değiştirilmez.
 
-Son test (30 Aralık, 40. maddeden sonra): savaş 281 geçti; arayüz 280 geçti, 6 atlandı; sunucu 22 geçti. Unity derleyicisiyle 14 montajın hepsi hatasız. Paket alınmadı, telefonda denenmedi.
-Telefonda bakılacak: yeni yeteneklerin simgesi, efekti ve açıklaması; Ateş ve Rün Mührü ağaçlarının 16 yetenekle rahat kayması; eski karakterde yuvaların düzelmesi; uzun takı adları (en uzunu 34 harf, "Onarılmış Draki Kolyesi (Çeviklik)"; önceki en uzun ad 24) çanta, Örs ve pazar kartlarına sığıyor mu; "Görev eşyası, yükseltilemez, pazara konamaz" yazısı ve görev ödül satırları sığıyor mu; benzer takıların resmi görünüyor mu.
+Son test (30 Aralık, 40. maddeden sonra): savaş 282 geçti; arayüz 280 geçti, 6 atlandı; sunucu 22 geçti. Unity derleyicisiyle 14 montajın hepsi hatasız. Paket alınmadı, telefonda denenmedi.
+Telefonda bakılacak: keşif sayfasında "Bugün kalan" satırı ve kilitli süre satırları, Premium sayfasının keşif satırı; yeni yeteneklerin simgesi, efekti ve açıklaması; Ateş ve Rün Mührü ağaçlarının 16 yetenekle rahat kayması; eski karakterde yuvaların düzelmesi; uzun takı adları (en uzunu 34 harf, "Onarılmış Draki Kolyesi (Çeviklik)"; önceki en uzun ad 24) çanta, Örs ve pazar kartlarına sığıyor mu; "Görev eşyası, yükseltilemez, pazara konamaz" yazısı ve görev ödül satırları sığıyor mu; benzer takıların resmi görünüyor mu.
 Bilinen yan etki: eşya kitabı ve koleksiyon toplamı 349'dan 483'e çıktı (başlangıç eşyaları ve sekiz ara silah dahil). Zayıf takıların 48'i yalnız görev ödülü olarak gelir ve koleksiyona sayılmaz, 78'i hiçbir yerden gelmez; bu yüzden 126 zayıf takı koleksiyonda toplanamaz. Koleksiyon ödüllerinin sayıları değişmedi.

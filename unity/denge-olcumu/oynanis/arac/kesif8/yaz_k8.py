@@ -47,7 +47,7 @@ tum=[int(x[1]) for r in A for x in r['sefer'] if x[5]=='0']; tumE=[int(x[1]) for
 sri=sum(d['s'].get('seri',[0,0])[0]-d['s'].get('seri',[0,0])[1] for r in A for d in r['gun']); assert all(d['sefer']==100 for r in A for d in r['gun'][:-1])
 G65=lambda Z:collections.Counter(sv(r,65)['gun'] for r in Z); hd=[son65(r) for r in A]; harc=mn([d['oh'][0] for d in hd])/1000; kzo=mn([d['ohKoz'] for d in hd])/1000; pz=lambda R:mn([son65(r)['oh'][1] for r in R])/1000
 y7=[r for r in H if any(v[1]>=6 for v in r['gun'][-1]['esya'].values())]; hyen=sum(yen(r,50,66) for r in H); hbit=sum(r['gun'][-1]['sinir']=='bitti' for r in H)
-EN50=min(d['akce'] for r in A for d in r['gun'] if d['sv']>=50); NG=sum(len(r['gun'][-1]['kesGun']) for r in A); EK=kesgun(A)[1]; assert {e[4] for e in EK}<={420}
+EN50=min(d['akce'] for r in A for d in r['gun'] if d['sv']>=50); NG=sum(len(r['gun'][-1]['kesGun']) for r in A); EK=[v for r in A for v in r['gun'][-1]['kesGun'].values() if v<480]; assert set(EK)<={420}
 def ks(q,h): return tuple(sum(r['gun'][-1][q].get(str(h),[0,0])[i] for r in A+F) for i in(1,0))
 k6,k7=ks('ors',6),ks('ors',7)
 assert hbit==16 and hyen==0 and all(max(v[1] for v in r['gun'][-1]['esya'].values())==7 for r in y7)
