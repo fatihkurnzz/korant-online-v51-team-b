@@ -41,7 +41,7 @@ E65={a:[son65(r) for r in HAM[a]] for a in HAM}; YN=lambda a: f(mn([yen(r,1,66) 
 N3=[r for a in T3 for r in HAM[a]]; _y=sorted(int(x[1]) for r in N3 for x in r['sefer'] if x[5]=='0' and x[2][0] not in 'CY')
 FARK1=mn([gs(r,65) for r in HAM['bir']])-mn([gs(r,65) for r in HAM['yog']]); YS={a:mn([kbit(r,'Y')-gs(r,65) for r in HAM[a]]) for a in T3}
 PARA={a:mn([sv(r,65)['akce'] for r in HAM[a]])/1e6 for a in T3}; ENAZ=min(d['akce'] for r in N3 for d in r['gun'] if d['sv']>=50)/1e6; KOZ=mn([son65(r)['kozAl'] for r in N3]); YAN=mn([son65(r)['kay'][0] for r in N3])
-_e=[next(d['sv'] for d in r['gun'] if sum(d['enK'].values())) for r in HAM['bir']]; ENSV=ar(_e); ZOR_='21–38'
+_e=[next(d['sv'] for d in r['gun'] if sum(d['enK'].values())) for r in HAM['bir']]; ENSV=ar(_e); ENY=mn([-d['df'].get('shop.buy',[0]*4)[3] for d in E65['bir']]); ZOR_='21–38'
 if __name__=='__main__':
     print('yenilgi toplam',len(_y),'21-38 arası',sum(21<=v<=38 for v in _y),'dışı',[v for v in _y if not 21<=v<=38],file=sys.stderr); assert all(kbit(r,'Y') for r in N3) and len(N3)==64
     m=open('taslak_p.md').read() if len(sys.argv)<2 else '@V@'

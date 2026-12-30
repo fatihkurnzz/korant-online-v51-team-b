@@ -5,7 +5,7 @@
 ## Kısaca
 
 - **Premium’suz oyuncu oyun sonuna rahat varıyor.** Günde 4 kez giren 19–20. günde, günde tek 20 dakika giren 20–27. günde Sv 65 oluyor. 64 karakterin 64’ü de Çetin’i ve Yaman’ı bitirdi.
-- **Savaş zorluğu Sv 21–38 arasındaki bosslarda.** Ondan sonra hiçbir karakter bölüm savaşı kaybetmedi.
+- **Savaş zorluğu Sv 21–38 arasındaki bosslarda.** 107 yenilginin 99’u bu arada, kalanı Sv 9–16’da. 38’den sonra hiçbir karakter bölüm savaşı kaybetmedi.
 - **Asıl engel beklemek.** Günde 100 savaş hakkı var; 50’den sonra her 5 seviye 3,5–5 gün sürüyor, çok oynamak bunu kısaltmıyor.
 - **Premium 65’i 2–3 gün öne çekiyor,** güç vermiyor. Yenilgi sayısı aynı.
 - **Parasız oyuncu da Premium alabiliyor.** Premium 500 yakut; çok oynayan bu yakutu ilk gün, az oynayan 3–5. günde topluyor.
@@ -76,12 +76,12 @@ Pay tablosu günde 4 kez girenlerindir. Keşif, deneyimin yüzde birinden azın�
 
 - Tablo 64 Premium’suz karakterin toplamıdır.
 - Yenilgilerin 98’i bölüm bosslarına karşıydı; bunların 87’sinde oyuncu bosstan 13–32 seviye aşağıdaydı. Bölümlerde seviye şartı olmadığı için oyuncu erken varıyor.
-- **Az oynayan daha az yeniliyor:** günde 4 kez girenler karakter başına 3,1, günde tek girenler 0,2 kez yenildi. Az oynayan bossa vardığında seviyesi daha yüksek.
+- **Az oynayan daha az yeniliyor:** günde 4 kez girenler karakter başına 3,1, günde tek girenler 0,2 kez yenildi. Çünkü bossa daha yüksek seviyede varıyor: Mantikor’a ilk kez günde 4 giren Sv 30’da, tek giren Sv 39’da çıktı.
 
 ### Bekleme
 
 - Günlük 100 savaş hakkı, 65’e kadar günlerin %100 kadarında (4 giriş) ve %88 kadarında (1 giriş) tamamen bitti. Hız sınırı bu.
-- Enerji uzun süre dert değil, çünkü her seviye 120 enerji veriyor ve bu birikiyor. Günde tek girenin biriken enerjisi Sv 56–63 arasında bitiyor. Sonra çorba, tomar ve bedava yakutla enerji alıyor.
+- Enerji uzun süre dert değil, çünkü her seviye 120 enerji veriyor ve bu birikiyor. Günde tek girenin biriken enerjisi Sv 56–63 arasında bitiyor. Sonra çorba, tomar ve yakutla enerji alıyor; 65’e kadar buna ortalama 542 yakut harcadı.
 
 ### Para ve yükseltme
 
@@ -132,7 +132,7 @@ Kaçıncı günde vardı:
 
 ## Premium olsaydı?
 
-Aynı karakterler, kazandıkları yakutla Premium aldı (500 yakut, 30 gün, bitince yenilendi).
+Aynı karakterler, kazandıkları yakutla Premium aldı (500 yakut, 30 gün, bitince yenilendi). 4 girişte 16, tek girişte 8 karakter karşılaştırıldı; bu yüzden ortalamalar yukarıdaki tablodan biraz farklı.
 
 | Konu | 4 giriş, Premium yok | 4 giriş, Premium | 1 giriş, Premium yok | 1 giriş, Premium |
 |---|---|---|---|---|
@@ -145,7 +145,8 @@ Aynı karakterler, kazandıkları yakutla Premium aldı (500 yakut, 30 gün, bit
 
 - **Fark yalnız hız ve kazanç:** ilk hafta savaş başına %13, sonra %16 fazla deneyim, iki kat keşif ödülü. Günde 4 girende 16 karakterin 16’sı, tek girende 8 karakterin 8’i 65’e 2–3 gün erken vardı.
 - **Zorluk değişmiyor:** yenilgi aynı. Sv 65’teki ortalama güç, Premium’la 4 girişte %1 yüksek, 1 girişte %4 düşük çıktı. Karakterler arasında fark %17 düşükten %31 yükseğe kadar değiştiği için bu, Örs şansından geliyor; Premium’un güç verdiği görülmüyor.
-- **Yakut nereden geliyor:** ilk gün çoğu bossları ilk kez yenmekten. Sv 65’te elde ortalama 3.200–4.150 yakut var. Bunun 500 kadarı haftalık Meydan birinciliği; test dünyasında gerçek rakip olmadığı için geldi, gerçek oyunda herkes alamaz. Yalnız günlük, haftalık ve takvim ödülleri bile 30 günde yaklaşık 1.500 yakut hızında geliyor, yani Premium’un üç katı.
+- **Yakut nereden geliyor:** ilk gün çoğu bossları ilk kez yenmekten. Sv 65’te elde ortalama 3.200–4.150 yakut var. Bunun 500 kadarı 28 günde bir verilen Meydan sezonu birinciliği; test dünyasında gerçek rakip olmadığı için geldi, gerçek oyunda herkes alamaz.
+- **Sonra da geliyor:** günlük, haftalık ve takvim ödülleri 65’ten önce günde 51–53, 65’ten sonra günde 47 yakut getirdi. Bu hızla 500 yakut 10–11 günde toplanıyor, Premium ise 30 gün sürüyor.
 - Yani “Premium’suz” oyuncu, parası olmayan değil, yakutunu başka şeye harcayan oyuncu demek. Bu bir karar konusu, oyunda bir şey değiştirmedim.
 
 ## Sınırlar
