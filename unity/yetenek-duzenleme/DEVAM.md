@@ -6,8 +6,8 @@
 ## Klasör
 - `sayfa/` düzenleme sayfasının kaynağı.
 - `duzenlemeler.json` kullanıcının sayfada yaptığı yetenek değişiklikleri (koleksiyon `beceriler`; `sil:true` = silinecek).
-- `oyun/degisiklik.patch` Unity projesine işlenen 142 dosyalık değişiklik. Taban: Korant 1.4.0 (15), Unity Cloud `/main/devam-22aralik`, sürüm 69. Proje kökünde `git apply degisiklik.patch` (resimler de içinde).
-- `oyun/degisen_dosyalar.tar.xz` aynı 142 dosyanın son hâli; `oyun/dosyalar.json` önceki ve sonraki SHA-256 değerleri.
+- `oyun/degisiklik.patch` Unity projesine işlenen 158 dosyalık değişiklik. Taban: Korant 1.4.0 (15), Unity Cloud `/main/devam-22aralik`, sürüm 69. Proje kökünde `git apply degisiklik.patch` (resimler de içinde).
+- `oyun/degisen_dosyalar.tar.xz` aynı 158 dosyanın son hâli; `oyun/dosyalar.json` önceki ve sonraki SHA-256 değerleri.
 - `arac/` döküm, savaş ölçümü ve sayfa denetimi. Geçici klasör yolları içerir, yeni ortamda düzeltilir.
 
 ## Oyuna işlenenler
@@ -84,6 +84,15 @@
     - 64 Premium’suz karakterin hepsi Sv 65 oldu, Çetin’i ve Yaman’ı bitirdi: günde 4 girişle 19-20., 2×20 dakikayla 19-22., 1×20 dakikayla 20-27. günde.
     - Yenilgilerin 99/107’si Sv 21-38 arasında. Premium 65’i 2-3 gün öne çekiyor, güç vermiyor. 500 yakutluk Premium bedava yakutla ilk 1-5 günde alınabiliyor; karar kullanıcıda, bir şey değiştirilmedi.
     - Rapor, araç ve ham veri: `../denge-olcumu/oynanis/1den65e_premiumsuz.md`, `arac/premiumsuz/`, `ham_premiumsuz.tar.xz`.
+42. **Oyuncuyu bağlayan üç öneri (30 Aralık, kullanıcı kararı: "1 - 3 - 6'yı uygula"), koda işlendi.**
+    - **Bölümler seviyeye yayıldı.** `Kurallar_BolumSeviyesi.cs`: olağan zorlukta her bölgenin 25 aşaması beşer beşer açılır. 2. bölge Sv 16/19/22/25/28, 3. bölge 35/37/40/43/46, 4. bölge 50/53/56/58/62. Kapı `stageOpen` içindedir (`Kurallar_calc.cs`). Geçilmiş aşama kapanmaz; kuraldan önce ilerlemiş kayıt kaldığı bölgeyi bitirir (`p.bolumMuaf`). 4. bölge 55 yerine 50'de açılıyor, çünkü `m44` görevi "Seviyeni 50'ye çıkar; buyruk seni Sisli Çukur'a yollar" diyor.
+    - 45 setinin eldiveni `m45`→`m33`, çizmesi `m46`→`m35`, omuzluğu `m48`→`m40`; eski görevden parçasını almış oyuncuya ikinci kez verilmez (`GorevSetiTasi`).
+    - **65'ten sonra Ustalık.** `Kurallar_Ustalik.cs`: 250.000 deneyim = 1 Ustalık, üst sınır yok. Toplam Ustalık'ın 4 kalıcı unvanı (25, 100, 250, 500), 28 günlük Meydan sezonuyla sıfırlanan sezon Ustalığının 3 unvanı (10, 25, 45) var. Güç, akçe, yakut, eşya vermez. Kayıt `p.ust`. Deneyim çubuğu 65'te Ustalığı gösterir.
+    - **Dönüş kazancı.** `Kurallar_Donus.cs`: Sv 10'dan başlayarak 3-6 gün girmeyen 24 saat, 7 gün ve üstü 72 saat %50 fazla deneyim alır. Kayıt `p.donus`.
+    - Ölçüm (24 karakter, Premium’suz): hikâye 1,5–7. gün yerine 18–22. günde, Sv 63’te bitiyor; 65’e varış 0,7–1,2 gün gecikti; bölüm yenilgisi toplam 27’den 0’a indi. Günde tek 20 dakika oynayan 65’ten sonraki ilk 28 günde 20–48 Ustalık alıyor.
+    - "Görünüm" ödülü eklenmedi: yeni çizim ister. Yeni görsel yok; 6 ekran dosyasında yalnız yazı değişti.
+    - Yeni testler `BolumSeviyesiTestleri.cs` (26). Ölçüm: `../denge-olcumu/oynanis/1den65e_takvim.md`.
+    - 2., 5. ve 7. öneri için yalnız yöntem önerildi, kod yazılmadı; karar kullanıcıda. 4. öneri seçilmedi.
 
 ## Henüz oyuna işlenmeyenler
 Yok. 29 Aralık'taki 70 kaydın hepsi oyunda (38. madde). Yukarıdaki eski maddelerde geçen "toplu işlenecek" ya da "yalnız sayfa kaydında" sözleri artık geçmişte kaldı. Sayfada yeni değişiklik yapılırsa `Kurallar_beceriKararlari.cs` ile karşılaştırılır.
@@ -92,6 +101,6 @@ Yok. 29 Aralık'taki 70 kaydın hepsi oyunda (38. madde). Yukarıdaki eski madde
 1. Telefon paketi: yalnız kullanıcı isteyince, tek seferde. Unity düzenleyicisinin lisansı yeniden açılmalı.
 2. Denge ayarı ve açık sorular (82 kaynaksız eşya, köz fiyatları, gizli çarpanlar) kullanıcının kararı; kendiliğinden değiştirilmez.
 
-Son test (30 Aralık, 40. maddeden sonra): savaş 282 geçti; arayüz 280 geçti, 6 atlandı; sunucu 22 geçti. Unity derleyicisiyle 14 montajın hepsi hatasız. Paket alınmadı, telefonda denenmedi.
-Telefonda bakılacak: keşif sayfasında "Bugün kalan" satırı ve kilitli süre satırları, Premium sayfasının keşif satırı; yeni yeteneklerin simgesi, efekti ve açıklaması; Ateş ve Rün Mührü ağaçlarının 16 yetenekle rahat kayması; eski karakterde yuvaların düzelmesi; uzun takı adları (en uzunu 34 harf, "Onarılmış Draki Kolyesi (Çeviklik)"; önceki en uzun ad 24) çanta, Örs ve pazar kartlarına sığıyor mu; "Görev eşyası, yükseltilemez, pazara konamaz" yazısı ve görev ödül satırları sığıyor mu; benzer takıların resmi görünüyor mu.
+Son test (30 Aralık, 42. maddeden sonra): savaş 308 geçti; arayüz 280 geçti, 6 atlandı; sunucu 22 geçti. Unity derleyicisiyle 14 montajın hepsi hatasız. Paket alınmadı, telefonda denenmedi.
+Telefonda bakılacak: sefer yolunda ve bölge kartında "Sv. N gerekli" yazısı, profilde "Ustalık N · %x", unvan sayfasının yeni satırları, görev sayfasında "Dönüş kazancı" satırı; keşif sayfasında "Bugün kalan" satırı ve kilitli süre satırları, Premium sayfasının keşif satırı; yeni yeteneklerin simgesi, efekti ve açıklaması; Ateş ve Rün Mührü ağaçlarının 16 yetenekle rahat kayması; eski karakterde yuvaların düzelmesi; uzun takı adları (en uzunu 34 harf, "Onarılmış Draki Kolyesi (Çeviklik)"; önceki en uzun ad 24) çanta, Örs ve pazar kartlarına sığıyor mu; "Görev eşyası, yükseltilemez, pazara konamaz" yazısı ve görev ödül satırları sığıyor mu; benzer takıların resmi görünüyor mu.
 Bilinen yan etki: eşya kitabı ve koleksiyon toplamı 349'dan 483'e çıktı (başlangıç eşyaları ve sekiz ara silah dahil). Zayıf takıların 48'i yalnız görev ödülü olarak gelir ve koleksiyona sayılmaz, 78'i hiçbir yerden gelmez; bu yüzden 126 zayıf takı koleksiyonda toplanamaz. Koleksiyon ödüllerinin sayıları değişmedi.

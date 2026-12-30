@@ -1036,7 +1036,7 @@
    "tur": "zorunlu (ana hat)",
    "kosul": "Kül Geçidi’ni bitir: 2. bölgenin son Boss’unu yen.",
    "gerekenSayi": 1,
-   "enAzSeviye": 1,
+   "enAzSeviye": 28,
    "onKosul": [
     "m12"
    ],
@@ -1122,7 +1122,7 @@
    "tur": "zorunlu (ana hat)",
    "kosul": "Sınır karakolunun izcileri gri cübbeli gölgeler görmüş. Kül Geçidi’nin 5. aşamasına ulaş.",
    "gerekenSayi": 1,
-   "enAzSeviye": 1,
+   "enAzSeviye": 16,
    "onKosul": [
     "m12",
     "m13"
@@ -1257,7 +1257,7 @@
    "tur": "zorunlu (ana hat)",
    "kosul": "Kül Geçidi’nin 15. aşamasını geç; cübbelilerin izini sür.",
    "gerekenSayi": 1,
-   "enAzSeviye": 1,
+   "enAzSeviye": 22,
    "onKosul": [
     "m25",
     "m26",
@@ -1549,7 +1549,7 @@
    "tur": "zorunlu (ana hat)",
    "kosul": "İki ordunun çarpıştığı meydana gir: Kızıl Bahar Meydanı’nın 1. aşamasını geç.",
    "gerekenSayi": 1,
-   "enAzSeviye": 1,
+   "enAzSeviye": 35,
    "onKosul": [
     "m24"
    ],
@@ -1559,7 +1559,44 @@
      "ad": "Akçe",
      "adet": 6000
     }
-   ]
+   ],
+   "gorevSeti": {
+    "set": 45,
+    "sinifaGore": {
+     "warrior": [
+      {
+       "kimlik": "a:warrior:4:gloves",
+       "ad": "Tam Levha Eldiven",
+       "derece": "Eşsiz",
+       "arti": 5
+      }
+     ],
+     "rogue": [
+      {
+       "kimlik": "a:rogue:4:gloves",
+       "ad": "Pul Gölge Eldiven",
+       "derece": "Eşsiz",
+       "arti": 5
+      }
+     ],
+     "priest": [
+      {
+       "kimlik": "a:priest:4:gloves",
+       "ad": "Levha Otacı Eldiven",
+       "derece": "Eşsiz",
+       "arti": 5
+      }
+     ],
+     "mage": [
+      {
+       "kimlik": "a:mage:4:gloves",
+       "ad": "Gümüş Kâhin Eldiven",
+       "derece": "Eşsiz",
+       "arti": 5
+      }
+     ]
+    }
+   }
   },
   {
    "kimlik": "m34",
@@ -1636,7 +1673,44 @@
      "ad": "Akçe",
      "adet": 5000
     }
-   ]
+   ],
+   "gorevSeti": {
+    "set": 45,
+    "sinifaGore": {
+     "warrior": [
+      {
+       "kimlik": "a:warrior:4:boots",
+       "ad": "Tam Levha Çizme",
+       "derece": "Eşsiz",
+       "arti": 5
+      }
+     ],
+     "rogue": [
+      {
+       "kimlik": "a:rogue:4:boots",
+       "ad": "Pul Gölge Çizme",
+       "derece": "Eşsiz",
+       "arti": 5
+      }
+     ],
+     "priest": [
+      {
+       "kimlik": "a:priest:4:boots",
+       "ad": "Levha Otacı Çizme",
+       "derece": "Eşsiz",
+       "arti": 5
+      }
+     ],
+     "mage": [
+      {
+       "kimlik": "a:mage:4:boots",
+       "ad": "Gümüş Kâhin Çizme",
+       "derece": "Eşsiz",
+       "arti": 5
+      }
+     ]
+    }
+   }
   },
   {
    "kimlik": "m36",
@@ -1646,7 +1720,7 @@
    "tur": "zorunlu (ana hat)",
    "kosul": "Kızıl Bahar Meydanı’nın 10. aşamasını geç.",
    "gerekenSayi": 1,
-   "enAzSeviye": 1,
+   "enAzSeviye": 37,
    "onKosul": [
     "m33"
    ],
@@ -1873,7 +1947,7 @@
    "tur": "zorunlu (ana hat)",
    "kosul": "Kızıl Bahar Meydanı’nın 20. aşamasını geç.",
    "gerekenSayi": 1,
-   "enAzSeviye": 1,
+   "enAzSeviye": 43,
    "onKosul": [
     "m36"
    ],
@@ -1893,6 +1967,12 @@
        "ad": "Onarılmış Kurukafa Dizisi",
        "derece": "Eşsiz",
        "arti": 3
+      },
+      {
+       "kimlik": "a:warrior:4:legs",
+       "ad": "Tam Levha Omuzluk",
+       "derece": "Eşsiz",
+       "arti": 5
       }
      ],
      "rogue": [
@@ -1901,6 +1981,12 @@
        "ad": "Onarılmış Elf Kemeri",
        "derece": "Eşsiz",
        "arti": 3
+      },
+      {
+       "kimlik": "a:rogue:4:legs",
+       "ad": "Pul Gölge Omuzluk",
+       "derece": "Eşsiz",
+       "arti": 5
       }
      ],
      "priest": [
@@ -1909,6 +1995,12 @@
        "ad": "Onarılmış Cam Kemer",
        "derece": "Eşsiz",
        "arti": 3
+      },
+      {
+       "kimlik": "a:priest:4:legs",
+       "ad": "Levha Otacı Omuzluk",
+       "derece": "Eşsiz",
+       "arti": 5
       }
      ],
      "mage": [
@@ -1917,6 +2009,12 @@
        "ad": "Onarılmış Işıklı Yaşam Kemeri",
        "derece": "Eşsiz",
        "arti": 3
+      },
+      {
+       "kimlik": "a:mage:4:legs",
+       "ad": "Gümüş Kâhin Omuzluk",
+       "derece": "Eşsiz",
+       "arti": 5
       }
      ]
     }
@@ -1930,7 +2028,7 @@
    "tur": "zorunlu (ana hat)",
    "kosul": "Kral seni huzuruna çağırıyor: Kızıl Bahar Meydanı’nı bitir.",
    "gerekenSayi": 1,
-   "enAzSeviye": 1,
+   "enAzSeviye": 46,
    "onKosul": [
     "m40"
    ],
@@ -2108,7 +2206,7 @@
    "tur": "zorunlu (ana hat)",
    "kosul": "Sisli Çukur’un 1. aşamasını geç.",
    "gerekenSayi": 1,
-   "enAzSeviye": 1,
+   "enAzSeviye": 50,
    "onKosul": [
     "m41"
    ],
@@ -2118,44 +2216,7 @@
      "ad": "Akçe",
      "adet": 12000
     }
-   ],
-   "gorevSeti": {
-    "set": 45,
-    "sinifaGore": {
-     "warrior": [
-      {
-       "kimlik": "a:warrior:4:gloves",
-       "ad": "Tam Levha Eldiven",
-       "derece": "Eşsiz",
-       "arti": 5
-      }
-     ],
-     "rogue": [
-      {
-       "kimlik": "a:rogue:4:gloves",
-       "ad": "Pul Gölge Eldiven",
-       "derece": "Eşsiz",
-       "arti": 5
-      }
-     ],
-     "priest": [
-      {
-       "kimlik": "a:priest:4:gloves",
-       "ad": "Levha Otacı Eldiven",
-       "derece": "Eşsiz",
-       "arti": 5
-      }
-     ],
-     "mage": [
-      {
-       "kimlik": "a:mage:4:gloves",
-       "ad": "Gümüş Kâhin Eldiven",
-       "derece": "Eşsiz",
-       "arti": 5
-      }
-     ]
-    }
-   }
+   ]
   },
   {
    "kimlik": "m46",
@@ -2175,44 +2236,7 @@
      "ad": "Enerji",
      "adet": 60
     }
-   ],
-   "gorevSeti": {
-    "set": 45,
-    "sinifaGore": {
-     "warrior": [
-      {
-       "kimlik": "a:warrior:4:boots",
-       "ad": "Tam Levha Çizme",
-       "derece": "Eşsiz",
-       "arti": 5
-      }
-     ],
-     "rogue": [
-      {
-       "kimlik": "a:rogue:4:boots",
-       "ad": "Pul Gölge Çizme",
-       "derece": "Eşsiz",
-       "arti": 5
-      }
-     ],
-     "priest": [
-      {
-       "kimlik": "a:priest:4:boots",
-       "ad": "Levha Otacı Çizme",
-       "derece": "Eşsiz",
-       "arti": 5
-      }
-     ],
-     "mage": [
-      {
-       "kimlik": "a:mage:4:boots",
-       "ad": "Gümüş Kâhin Çizme",
-       "derece": "Eşsiz",
-       "arti": 5
-      }
-     ]
-    }
-   }
+   ]
   },
   {
    "kimlik": "m47",
@@ -2242,7 +2266,7 @@
    "tur": "zorunlu (ana hat)",
    "kosul": "Sisli Çukur’un 8. aşamasını geç.",
    "gerekenSayi": 1,
-   "enAzSeviye": 1,
+   "enAzSeviye": 53,
    "onKosul": [
     "m45",
     "m46"
@@ -2253,44 +2277,7 @@
      "ad": "Yakut",
      "adet": 70
     }
-   ],
-   "gorevSeti": {
-    "set": 45,
-    "sinifaGore": {
-     "warrior": [
-      {
-       "kimlik": "a:warrior:4:legs",
-       "ad": "Tam Levha Omuzluk",
-       "derece": "Eşsiz",
-       "arti": 5
-      }
-     ],
-     "rogue": [
-      {
-       "kimlik": "a:rogue:4:legs",
-       "ad": "Pul Gölge Omuzluk",
-       "derece": "Eşsiz",
-       "arti": 5
-      }
-     ],
-     "priest": [
-      {
-       "kimlik": "a:priest:4:legs",
-       "ad": "Levha Otacı Omuzluk",
-       "derece": "Eşsiz",
-       "arti": 5
-      }
-     ],
-     "mage": [
-      {
-       "kimlik": "a:mage:4:legs",
-       "ad": "Gümüş Kâhin Omuzluk",
-       "derece": "Eşsiz",
-       "arti": 5
-      }
-     ]
-    }
-   }
+   ]
   },
   {
    "kimlik": "m49",
@@ -2320,7 +2307,7 @@
    "tur": "zorunlu (ana hat)",
    "kosul": "Sisli Çukur’un 14. aşamasını geç.",
    "gerekenSayi": 1,
-   "enAzSeviye": 1,
+   "enAzSeviye": 56,
    "onKosul": [
     "m48"
    ],
@@ -2360,7 +2347,7 @@
    "tur": "zorunlu (ana hat)",
    "kosul": "Sisli Çukur’un 20. aşamasını geç.",
    "gerekenSayi": 1,
-   "enAzSeviye": 1,
+   "enAzSeviye": 58,
    "onKosul": [
     "m50"
    ],
@@ -2440,7 +2427,7 @@
    "tur": "zorunlu (ana hat)",
    "kosul": "Sisli Çukur’u bitir: 25. aşamadaki Adsız karşılaşmasını kazan.",
    "gerekenSayi": 1,
-   "enAzSeviye": 1,
+   "enAzSeviye": 62,
    "onKosul": [
     "m52",
     "m05",

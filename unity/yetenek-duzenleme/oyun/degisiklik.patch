@@ -553,8 +553,127 @@ index bddc478..c5cabbc 100644
  u:korasa | staff | 39 | * | atk 85 89 93 97 101 105 111 120 | fire 8 16 24 32 40 48 56 64
  w:staff:7:1 | staff | 43 | - | atk 66 69 72 74 77 80 84 90
  w:staff:7 | staff | 47 | * | atk 95 99 103 107 111 115 121 130 | fire 10 15 20 25 30 35 40 45 | int 10 12 14 16 18 20 22 24 | rFire 8 12 16 20 24 28 32 36
+diff --git a/Assets/Scripts/Motor/Kurallar_BolumSeviyesi.cs b/Assets/Scripts/Motor/Kurallar_BolumSeviyesi.cs
+new file mode 100644
+index 0000000..90471cd
+--- /dev/null
++++ b/Assets/Scripts/Motor/Kurallar_BolumSeviyesi.cs
+@@ -0,0 +1,105 @@
++using System;
++using System.Collections.Generic;
++
++namespace Korant.Motor
++{
++    // Bölümler seviyeye yayılır (kullanıcı kararı, 30.12): olağan zorlukta her bölgenin 25 aşaması beşerli beş basamaktır
++    // ve her basamağın açıldığı bir seviye vardır. Hikâye böylece ilk günlerde bitmez, 65. seviyeye yakın sona erer.
++    // Geçilmiş aşama hiçbir zaman kapanmaz. Çetin ve Yaman'ın kendi şartı (65. seviye) değişmez.
++    sealed partial class Kurallar
++    {
++        internal const int BasamakBoyu=5;
++
++        /// <summary>Basamakların açıldığı seviye: satır bölge, sütun 1–5, 6–10, 11–15, 16–20 ve 21–25. aşamalar.</summary>
++        internal static readonly int[][] BolumSeviyeleri={
++            new[]{1,1,1,1,1},
++            new[]{16,19,22,25,28},
++            new[]{35,37,40,43,46},
++            new[]{50,53,56,58,62}};
++
++        internal static int AsamaSeviyesi(int bolge,int asama)
++        {
++            if(bolge<1 || bolge>BolumSeviyeleri.Length || asama<1) return 1;
++            int[] s=BolumSeviyeleri[bolge-1];
++            return s[Math.Min((asama-1)/BasamakBoyu,s.Length-1)];
++        }
++
++        static bool AsamaNo(string kimlik,out int bolge,out int asama)
++        {
++            bolge=asama=0;
++            string[] a=kimlik.Split('-');
++            return a.Length==2 && int.TryParse(a[0],out bolge) && int.TryParse(a[1],out asama);
++        }
++        bool AsamaGecildi(V p,int bolge,int asama) => Olur(DeOku(Cagir(_pvp_starsOf,p,D(0d)),Cagir(_zones_stageId,D(bolge),D(asama))));
++
++        /// <summary>Aşamanın bugün beklettiği seviye; beklemiyorsa 0. Geçilmiş aşama, muaf bölge ve öteki zorluklar beklemez.</summary>
++        internal int AsamaSeviyeKilidi(V p,V bolge,V asama,V tier)
++        {
++            if(Olur(tier)) return 0;
++            int z=(int)DeSayi(bolge),n=(int)DeSayi(asama),gerek=AsamaSeviyesi(z,n);
++            if(DeSayi(DeOku(p,"lvl"))>=gerek || z<=DeSayi(DeOku(p,"bolumMuaf"))) return 0;
++            return AsamaGecildi(p,z,n) ? 0 : gerek;
++        }
++        internal int AsamaSeviyeKilidi(V p,V kimlik,V tier) =>
++            AsamaNo(DeYazi(kimlik),out int z,out int n) ? AsamaSeviyeKilidi(p,D(z),D(n),tier) : 0;
++
++        /// <summary>Kapalı aşama ve bölgenin satır yazısı: bekleten seviyeyse seviye, değilse "Kilitli".</summary>
++        internal V KilitYazisi(V p,V kimlik,V tier)
++        {
++            int g=AsamaSeviyeKilidi(p,kimlik,tier);
++            return D(g>0?"Sv. "+g+" gerekli":"Kilitli");
++        }
++
++        /// <summary>Olağan yolda sıradaki (henüz geçilmemiş ilk) aşama; yol bittiyse 0,0.</summary>
++        (int bolge,int asama) SiradakiAsama(V p)
++        {
++            int bolge=(int)DeSayi(DeOku(_zones_ZONES,"length")),boy=(int)DeSayi(_zones_STAGES_PER_ZONE);
++            for(int z=1;z<=bolge;z++) for(int n=1;n<=boy;n++) if(!AsamaGecildi(p,z,n)) return (z,n);
++            return (0,0);
++        }
++
++        /// <summary>Ana yoldaki sıradaki aşamayı yalnız seviye bekletiyorsa o seviye, yoksa 0.</summary>
++        internal int SeferKilidi(V p)
++        {
++            var (z,n)=SiradakiAsama(p);
++            return z==0?0:AsamaSeviyeKilidi(p,D(z),D(n),D(0d));
++        }
++
++        /// <summary>Bu aşama ana yolda en son geçilen aşama mı; eski aşamayı tekrar kazanınca kilit yazısı çıkmaz.</summary>
++        bool SonGecilenMi(V p,V kimlik)
++        {
++            var (z,n)=SiradakiAsama(p);
++            if(z==0 || !AsamaNo(DeYazi(kimlik),out int az,out int an)) return false;
++            return n>1 ? az==z && an==n-1 : az==z-1 && an==(int)DeSayi(_zones_STAGES_PER_ZONE);
++        }
++
++        /// <summary>Seviye atlanınca, ana yolda bekleyen basamak açıldıysa bildirim listesine yazar.</summary>
++        void BolumBildir(V p,int eskiSv)
++        {
++            var (z,n)=SiradakiAsama(p);
++            if(z==0 || z<=DeSayi(DeOku(p,"bolumMuaf"))) return;
++            int g=AsamaSeviyesi(z,n);
++            if(g<=eskiSv || g>DeSayi(DeOku(p,"lvl"))) return;
++            int ilk=(n-1)/BasamakBoyu*BasamakBoyu+1;
++            BildirimYaz(p,"asama",DeYazi(DeOku(DeOku(_zones_ZONES,D(z-1d)),"name"))+" "+ilk+"–"+(ilk+BasamakBoyu-1)+". aşamalar açıldı.");
++        }
++
++        /// <summary>Hedefi ana yoldaki bir aşama olan ana görevler; öteki savaş görevleri eski aşamalarda da yürür.</summary>
++        static readonly HashSet<string> asamaGorevi=new(){"m04","m12","m24","m25","m28","m33","m36","m40","m41","m45","m48","m50","m52","m56"};
++        internal int GorevSeferKilidi(V p,V gorev) => asamaGorevi.Contains(DeYazi(DeOku(gorev,"id")))?SeferKilidi(p):0;
++
++        /// <summary>
++        /// Kural gelmeden önce seviyesinin ilerisine geçmiş kayıt yarı yolda durdurulmaz: kaldığı bölgeyi eski kuralla bitirir.
++        /// Bir kez hesaplanır; yeni karakterde 0'dır.
++        /// </summary>
++        void BolumMuafiyeti(V p)
++        {
++            if(!DeOku(p,"bolumMuaf").BosMu) return;
++            double sv=DeSayi(DeOku(p,"lvl"));
++            var (z,n)=SiradakiAsama(p);
++            int gecilenZ=n>1?z:z-1,gecilenN=n>1?n-1:(int)DeSayi(_zones_STAGES_PER_ZONE);
++            bool ileride=z>0 && gecilenZ>0 && AsamaSeviyesi(gecilenZ,gecilenN)>sv;
++            Yaz(p,"bolumMuaf",D(ileride?z:0d));
++        }
++    }
++}
+diff --git a/Assets/Scripts/Motor/Kurallar_BolumSeviyesi.cs.meta b/Assets/Scripts/Motor/Kurallar_BolumSeviyesi.cs.meta
+new file mode 100644
+index 0000000..2a9c508
+--- /dev/null
++++ b/Assets/Scripts/Motor/Kurallar_BolumSeviyesi.cs.meta
+@@ -0,0 +1,2 @@
++fileFormatVersion: 2
++guid: 79870d45b09b58ada0fdceda339d9ee9
 diff --git a/Assets/Scripts/Motor/Kurallar_DiyarGorsel.cs b/Assets/Scripts/Motor/Kurallar_DiyarGorsel.cs
-index 688e41c..16a6e3e 100644
+index 688e41c..90e88bf 100644
 --- a/Assets/Scripts/Motor/Kurallar_DiyarGorsel.cs
 +++ b/Assets/Scripts/Motor/Kurallar_DiyarGorsel.cs
 @@ -56,10 +56,10 @@ namespace Korant.Motor
@@ -586,7 +705,34 @@ index 688e41c..16a6e3e 100644
          }
  
          // Teknik destek talepleri (ticket.list) ya da açılan tek talep (ticket.get).
-@@ -376,7 +377,7 @@ namespace Korant.Motor
+@@ -122,7 +123,7 @@ namespace Korant.Motor
+                     }
+                     toplam+=y; azami+=adet*3;
+                     V lv=DeOku(z,"lv");
+-                    Yontem(bolgeler,"push",Kayit("id",DeOku(z,"id"),"ad",DeOku(z,"name"),"acik",bAcik,"yildiz",y,"azami",adet*3,"gecilen",gecilen,"adet",adet,"yol",yol,
++                    Yontem(bolgeler,"push",Kayit("id",DeOku(z,"id"),"ad",DeOku(z,"name"),"acik",bAcik,"yildiz",y,"azami",adet*3,"gecilen",gecilen,"adet",adet,"yol",yol,"kilit",bAcik?D(""):KilitYazisi(p,Cagir(_zones_stageId,DeOku(z,"id"),1d),id),
+                         "seviye",Metin("Sv. ",DeOku(lv,0d),"–",DeOku(lv,1d))));
+                 }
+                 string engel="";
+@@ -155,7 +156,7 @@ namespace Korant.Motor
+                 bool acik=Olur(Yontem(_tablo_calc,"stageOpen",p,aid,t));
+                 Yontem(cikti,"push",Kayit("no",DeOku(d,"n"),"ad",DeOku(d,"name"),"tur",tur=="boss"?2d:tur=="gate"?1d:0d,
+                     "kimlik",DeYazi(Olur(DeOku(d,"gate"))?DeOku(d,"gate"):DeOku(d,"mob")),"sv",DeOku(d,"lvl"),"dalga",DeOku(DeOku(d,"waves"),"length"),
+-                    "enerji",DeOku(d,"energy"),"yildiz",DeSayi(DeOku(yildizlar,aid)),"acik",acik,
++                    "enerji",DeOku(d,"energy"),"yildiz",DeSayi(DeOku(yildizlar,aid)),"acik",acik,"kilit",acik?D(""):KilitYazisi(p,aid,t),
+                     "bitti",tur=="boss" && !Olur(Yontem(_tablo_calc,"bossAvailable",p,aid,t)),
+                     "dusman",DeDusmanlar(d),"ganimet",DeAsamaGanimeti(aid,t)));
+             }
+@@ -223,6 +224,8 @@ namespace Korant.Motor
+                 if(Olur(Cagir(_realm_zoneBonusFor,p,DeOku(z,"id"),now)))
+                     Ekle("h_bolge",Metin("Bölge hâkimiyeti: ",DeOku(z,"name")),Metin(Cagir(_realm_zoneBonusText,DeOku(z,"id"))," (o bölgenin aşamalarında)"));
+             if(DeSayi(DeOku(DeOku(p,"war"),"buffUntil"))>DeSayi(now)) Ekle("sancak",DeOku(_content_WAR_BONUS,"name"),Metin("Eşya düşme oranı +%",DeOku(_content_WAR_BONUS,"drop")));
++            double donus=DonusKalan(p,DeSayi(now));
++            if(donus>0) Ekle("a_seviye",D("Dönüş kazancı"),Metin("Deneyim +%",DonusYuzde," · ",V2Kalan(donus)," kaldı"));
+             V uye=Cagir(_state_perks,p,now);
+             if(DeSayi(Cagir(_state_premTier,p,now))>0)
+                 Ekle("tac",DeOku(uye,"name"),Metin("Deneyim +%",Math.Round(DeSayi(DeOku(uye,"xp"))*100)," · Akçe +%",Math.Round(DeSayi(DeOku(uye,"akce"))*100)," · Eşya +%",Math.Round(DeSayi(DeOku(uye,"drop"))*100)));
+@@ -376,7 +379,7 @@ namespace Korant.Motor
                  V l=Dizi();
                  foreach(V x in Gez(DeOku(c,"give")))
                  {
@@ -595,6 +741,53 @@ index 688e41c..16a6e3e 100644
                      Yontem(l,"push",Kayit("ikon",t=="stone"?"stone"+DeYazi(DeOku(x,"g")):t,"deger",DeSayi(DeOku(x,"n")),
                          "ad",t=="akce"?"Akçe":t=="yakut"?"Yakut":t=="ember"?"Tav Közü":t=="seal"?"Mühür Taşı":t=="stone"?DeYazi(DeOku(DeOku(_items_STONES,DeOku(x,"g")),"name")):t));
                  }
+diff --git a/Assets/Scripts/Motor/Kurallar_Donus.cs b/Assets/Scripts/Motor/Kurallar_Donus.cs
+new file mode 100644
+index 0000000..fe2cf49
+--- /dev/null
++++ b/Assets/Scripts/Motor/Kurallar_Donus.cs
+@@ -0,0 +1,33 @@
++using System;
++
++namespace Korant.Motor
++{
++    // Geri dönen oyuncu (kullanıcı kararı, 30.12): en az üç gün girmeyen, girdiği günden başlayarak kısa süre fazla deneyim alır.
++    // Kazanç, kaçırılan günlerin deneyiminden hep azdır; ara vererek öne geçilmez. Bu yüzden bekleme süresi yoktur.
++    // Kayıt: p.donus = { son: bitiş anı, gun: girilmeyen gün }.
++    sealed partial class Kurallar
++    {
++        internal const double DonusYuzde=50,DonusEnAzSeviye=10;
++        /// <summary>Girilmeyen tam gün sayısı ve ona karşılık kazancın süresi (saat); büyük basamak önce.</summary>
++        internal static readonly (int gun,int saat)[] DonusBasamaklari={(7,72),(3,24)};
++
++        /// <summary>Günlük haklar yenilenmeden hemen önce çağrılır: eski gün ile yeni gün arasında hiç girilmeyen günleri sayar.</summary>
++        void DonusBak(V p,V eskiGun,V yeniGun,V now)
++        {
++            double eski=DeSayi(eskiGun),bos=DeSayi(yeniGun)-eski-1;
++            if(eski<=0 || DeSayi(DeOku(p,"lvl"))<DonusEnAzSeviye) return;
++            foreach(var (gun,saat) in DonusBasamaklari)
++            {
++                if(bos<gun) continue;
++                Yaz(p,"donus",Kayit("son",D(DeSayi(now)+saat*3600000d),"gun",D(bos)));
++                BildirimYaz(p,"donus","Hoş geldin. "+(saat>=48?saat/24+" gün":saat+" saat")+" boyunca bütün deneyim kazançların %"+DonusYuzde+" fazla.");
++                return;
++            }
++        }
++
++        /// <summary>Kazancın kalan süresi (ms); sürmüyorsa 0.</summary>
++        internal double DonusKalan(V p,double an) => Math.Max(0,DeSayi(DeOku(DeOku(p,"donus"),"son"))-an);
++
++        V DonusDeneyimi(V p,V xp) => DeSayi(xp)>0 && DonusKalan(p,adimAni)>0 ? D(Math.Floor(DeSayi(xp)*(100+DonusYuzde)/100+.5)) : xp;
++    }
++}
+diff --git a/Assets/Scripts/Motor/Kurallar_Donus.cs.meta b/Assets/Scripts/Motor/Kurallar_Donus.cs.meta
+new file mode 100644
+index 0000000..c7ffda3
+--- /dev/null
++++ b/Assets/Scripts/Motor/Kurallar_Donus.cs.meta
+@@ -0,0 +1,2 @@
++fileFormatVersion: 2
++guid: 21d07634a0105cb79b14b04ddeb9f0a9
 diff --git a/Assets/Scripts/Motor/Kurallar_Duzenleyici.cs b/Assets/Scripts/Motor/Kurallar_Duzenleyici.cs
 index 2e67ad1..6567efe 100644
 --- a/Assets/Scripts/Motor/Kurallar_Duzenleyici.cs
@@ -629,10 +822,10 @@ index 2e67ad1..6567efe 100644
      }
 diff --git a/Assets/Scripts/Motor/Kurallar_GorevSeti.cs b/Assets/Scripts/Motor/Kurallar_GorevSeti.cs
 new file mode 100644
-index 0000000..a6e6477
+index 0000000..e0e508a
 --- /dev/null
 +++ b/Assets/Scripts/Motor/Kurallar_GorevSeti.cs
-@@ -0,0 +1,129 @@
+@@ -0,0 +1,147 @@
 +using System;
 +using System.Collections.Generic;
 +
@@ -656,8 +849,25 @@ index 0000000..a6e6477
 +            ("m12",25,"boots"),("m20",25,"yuzuk"),("m25",25,"helm"),("m26",25,"legs"),("m28",25,"gloves"),("m30",25,"kupe"),
 +            ("m30",25,"kupe"),("m24",25,"chest"),("m24",25,"kolye"),("m29",25,"silah"),("m31",25,"yuzuk"),("m19",25,"kemer"),
 +
-+            ("m36",45,"yuzuk"),("m39",45,"yuzuk"),("m40",45,"kemer"),("m34",45,"kolye"),("m41",45,"helm"),("m45",45,"gloves"),
-+            ("m46",45,"boots"),("m48",45,"legs"),("m37",45,"chest"),("m37",45,"silah"),("m43",45,"kupe"),("m43",45,"kupe")};
++            // 45 seti Kızıl Bahar'da tamamlanır (30.12): bölümler seviyeye yayılınca Sisli Çukur 50. seviyede açılıyor;
++            // oradaki üç zırh parçası (m45, m46, m48) 3. bölgenin görevlerine alındı.
++            ("m33",45,"gloves"),("m36",45,"yuzuk"),("m39",45,"yuzuk"),("m40",45,"kemer"),("m40",45,"legs"),("m34",45,"kolye"),
++            ("m35",45,"boots"),("m41",45,"helm"),("m37",45,"chest"),("m37",45,"silah"),("m43",45,"kupe"),("m43",45,"kupe")};
++
++        // Yeri değişen parçalar: eski görev, yeni görev ve yeni görevde o parçayla birlikte verilmiş sayılan adet.
++        static readonly (string eski,string yeni,int adet)[] gorevTasinan={("m45","m33",1),("m46","m35",1),("m48","m40",2)};
++
++        /// <summary>Parçayı eski görevinden almış kayıt, yeni görevinden ikinci kez almaz. Kayıt başına bir kez çalışır.</summary>
++        void GorevSetiTasi(V p)
++        {
++            V mq=Oku(p,"mq");
++            if(!Olur(mq) || Olur(DeOku(mq,"gsd"))) return;
++            Yaz(mq,"gsd",D(1d));
++            V gs=DeOku(mq,"gs");
++            if(!Olur(gs)) return;
++            foreach(var x in gorevTasinan)
++                if(DeSayi(DeOku(gs,x.eski))>0 && DeSayi(DeOku(gs,x.yeni))<x.adet) Yaz(gs,x.yeni,D((double)x.adet));
++        }
 +
 +        // Takının ailesi sınıfa, kademesi takıma göredir: 15 Kırık, 25 Eski, 45 Onarılmış.
 +        static readonly Dictionary<string,(string kolye,string kemer,string kupe,string yuzuk)> gorevTakisi=new Dictionary<string,(string,string,string,string)>(StringComparer.Ordinal){
@@ -725,6 +935,7 @@ index 0000000..a6e6477
 +        {
 +            V bitti=Varsa(Oku(p,"mq"),x=>Oku(x,"done"));
 +            if(!Olur(bitti) || !Olur(Oku(p,"items"))) return;
++            GorevSetiTasi(p);
 +            string son=null;
 +            foreach(var x in GorevSetiDagilimi)
 +            {
@@ -749,7 +960,7 @@ index 0000000..a6e6477
 +        /// <summary>Ödül almadan önce: takım parçaları çantaya sığmıyorsa ödül verilmez, görev açık kalır.</summary>
 +        void GorevSetiYeri(V p,V gorev)
 +        {
-+            int n=GorevSetiParcalari(p,gorev).Liste.Count;
++            int n=GorevSetiParcalari(p,gorev).Liste.Count-(int)DeSayi(DeOku(DeOku(DeOku(p,"mq"),"gs"),gorev));
 +            if(n>0 && Oku(Oku(p,"items"),"length").Sayi+n>_content_BAG_LIMIT.Sayi)
 +                Cagir(_util_fail,D("bag-full"),D("Çanta dolu. Bu ödül için "+n+" boş yer aç."));
 +        }
@@ -822,7 +1033,7 @@ index 4dc8440..ab91b5d 100644
                      break;
                  }
 diff --git a/Assets/Scripts/Motor/Kurallar_OyunDunyasi.cs b/Assets/Scripts/Motor/Kurallar_OyunDunyasi.cs
-index a6ea7c7..5d773f0 100644
+index a6ea7c7..02f82b5 100644
 --- a/Assets/Scripts/Motor/Kurallar_OyunDunyasi.cs
 +++ b/Assets/Scripts/Motor/Kurallar_OyunDunyasi.cs
 @@ -393,7 +393,7 @@ namespace Korant.Motor
@@ -959,6 +1170,15 @@ index a6ea7c7..5d773f0 100644
              return Yok;
          }
  
+@@ -4591,7 +4612,7 @@ namespace Korant.Motor
+                 {
+                     Yurut(Cagir(z1034_row, ((((Oku(z1069_r, "from") + D(1d)) + D(". kattan ")) + Oku(z1069_r, "floor")) + D(". kata inildi."))));
+                 }
+-                Yurut(Cagir(z1034_row, (((((D("+") + Oku(z1069_r, "akce")) + D(" Akçe · +")) + Oku(z1069_r, "xp")) + D(" XP")) + (Olur(Oku(z1069_r, "levels")) ? ((D(" · +") + Oku(z1069_r, "levels")) + D(" seviye")) : D("")))));
++                Yurut(Cagir(z1034_row, (((((D("+") + Oku(z1069_r, "akce")) + D(" Akçe · +")) + Oku(z1069_r, "xp")) + D(" XP")) + (Olur(Oku(z1069_r, "levels")) ? ((D(" · +") + Oku(z1069_r, "levels")) + D(" seviye")) : UstalikYazisi(z1069_r)))));
+                 Yurut(Cagir(z1034_row, ((((Oku(z1069_r, "runs") * Oku(_pvp_CLIMB, "energy")) + D(" enerji harcandı · ")) + Oku(z1030_p, "energy")) + D(" kaldı"))));
+                 if (Olur(Kucuk(Oku(z1069_r, "wins"), Oku(z1069_r, "runs"))))
+                 {
 @@ -6677,7 +6698,7 @@ namespace Korant.Motor
                              {
                                  V z1600_g = Yok;
@@ -968,7 +1188,37 @@ index a6ea7c7..5d773f0 100644
                              })), "join", D("")));
                              Yurut(Cagir(z1503_row, (((((((((Olur(Ayni(Oku(z1592_q, "per"), D("day"))) ? D("Günlük") : D("Haftalık")) + D(" · ")) + Oku(z1592_q, "name")) + D(" · ")) + Oku(z1591_x, "have")) + D("/")) + Oku(z1592_q, "need")) + D(" · ")) + z1594_odul), (z1593_kilit || D("Al")), (Olur(z1593_kilit) ? Bos : Kayit("type", D("clan.quest"), "id", Oku(z1591_x, "id")))));
                          }
-@@ -7182,7 +7203,7 @@ namespace Korant.Motor
+@@ -6788,7 +6809,7 @@ namespace Korant.Motor
+             V z1621_etkin = Yok;
+             z1620_id = Varsa(Oku(z1618_p, "ach"), z1622_varsa => Oku(z1622_varsa, "title"));
+             z1621_etkin = (z1620_id && (Olur(Cagir(_pvp_seasonTitle, z1620_id)) ? Yontem(Cagir(_pvp_markTitles, Varsa(Oku(z1618_p, "arena"), z1623_varsa => Oku(z1623_varsa, "mark")), z1619_now), "includes", z1620_id) : Buyuk(Cagir(_meta_achHeld, z1618_p, z1620_id), D(0d))));
+-            return ((z1621_etkin && Cagir(_meta_achTitle, z1620_id)) || D(""));
++            return (((z1621_etkin || D(UstalikUnvaniVar(z1618_p, z1620_id))) && Cagir(_meta_achTitle, z1620_id)) || D(""));
+             return Yok;
+         }
+ 
+@@ -6930,7 +6951,7 @@ namespace Korant.Motor
+                     z1674_bonus = Cagir(_realm_zoneBonusText, Oku(z1668_z, "id"));
+                     z1675_hedef = (Olur(z1670_acik) ? (((D("asama:") + z1656_tier) + D(":")) + Oku(z1668_z, "id")) : D(""));
+                     Yurut(Yontem(z1657_bolgeler, "push", Kayit("id", Oku(z1668_z, "id"), "ad", z1671_ad, "sahip", z1672_sahip, "durum", z1673_durum, "bonus", z1674_bonus, "hedef", z1675_hedef)));
+-                    Yurut(Cagir(z1652_row, ((((z1671_ad + D(" · ")) + z1673_durum) + D("\n")) + z1674_bonus), (Olur(z1670_acik) ? D("Gir") : D("Kilitli")), Bos, z1675_hedef));
++                    Yurut(Cagir(z1652_row, ((((z1671_ad + D(" · ")) + z1673_durum) + D("\n")) + z1674_bonus), (Olur(z1670_acik) ? D("Gir") : KilitYazisi(z1648_p, Cagir(_zones_stageId, Oku(z1668_z, "id"), D(1d)), z1656_tier)), Bos, z1675_hedef));
+                 }
+             }
+             Yurut(Cagir(z1653_link, D("Bölge hâkimiyeti"), D("diyarDurum")));
+@@ -6961,6 +6982,11 @@ namespace Korant.Motor
+             }
+             if (Olur(Ayni(Oku(z1685_n, "go"), D("gate"))))
+             {
++                // Sıradaki aşamayı seviye bekletiyorsa gidilecek yer yoktur; görev sayfası seviyeyi yazar.
++                if (GorevSeferKilidi(z1684_p, z1685_n) > 0)
++                {
++                    return D("");
++                }
+                 V z1686_z = Yok;
+                 z1686_z = Oku(Kayit("m04", D(1d),
+                             "m12", D(1d),
+@@ -7182,7 +7208,7 @@ namespace Korant.Motor
                  z1760_x = Girdi(z1759_girdi, 0);
                  return Ayni(Oku(z1760_x, "id"), Oku(z1705_n, "ch"));
              }));
@@ -977,7 +1227,7 @@ index a6ea7c7..5d773f0 100644
              Yurut(Cagir(z1698_row, ((Cagir(z1702_bolum, z1708_ch) + D(" · ")) + Oku(z1707_gruplar, Oku(z1705_n, "group"))), (Olur(Ayni(z1706_st, D("done"))) ? D("Alındı") : (Olur(Ayni(z1706_st, D("locked"))) ? D("Kilitli") : ((Cagir(_anagorev_mqProg, z1696_p, z1705_n) + D("/")) + Oku(z1705_n, "need"))))));
              if (Olur(Ayni(Oku(z1705_n, "id"), D("m03"))))
              {
-@@ -7199,7 +7220,7 @@ namespace Korant.Motor
+@@ -7199,7 +7225,7 @@ namespace Korant.Motor
              {
                  Yurut(Cagir(z1698_row, Yontem(Oku(z1705_n, "acik"), "replace", D("Kapı → Zindanlar"), D("Zindanlar"))));
              }
@@ -986,7 +1236,44 @@ index a6ea7c7..5d773f0 100644
              if (Olur(Ayni(z1706_st, D("done"))))
              {
                  V z1761_sonra = Yok;
-@@ -8458,7 +8479,7 @@ namespace Korant.Motor
+@@ -7238,6 +7264,10 @@ namespace Korant.Motor
+                 {
+                     Yurut(Cagir(z1698_row, ((D("Görev hedefi ") + Cagir(_anagorev_mqMinLevel, z1705_n)) + D(". seviyede açılır."))));
+                 }
++                else if (GorevSeferKilidi(z1696_p, z1705_n) is int seferSv && seferSv > 0)
++                {
++                    Yurut(Cagir(z1698_row, D("Sıradaki aşama " + seferSv + ". seviyede açılır.")));
++                }
+                 else if (Olur(Ayni(Oku(z1705_n, "go"), D("destan"))))
+                 {
+                     Yurut(Cagir(z1698_row, D("Önceki Destan bölümlerini bitir.")));
+@@ -7529,7 +7559,7 @@ namespace Korant.Motor
+                                     }
+                                 }
+                             }
+-                            Yurut(Cagir(z1824_row, ((((Oku(z1846_x, "name") + D(" · ")) + z1849_n) + D("/")) + _zones_STAGES_PER_ZONE), (Olur(z1847_acik) ? D("Gir") : D("Kilitli")), Bos, (Olur(z1847_acik) ? (((D("asama:") + z1830_tier) + D(":")) + Oku(z1846_x, "id")) : D(""))));
++                            Yurut(Cagir(z1824_row, ((((Oku(z1846_x, "name") + D(" · ")) + z1849_n) + D("/")) + _zones_STAGES_PER_ZONE), (Olur(z1847_acik) ? D("Gir") : KilitYazisi(z1821_p, Cagir(_zones_stageId, Oku(z1846_x, "id"), D(1d)), z1830_tier)), Bos, (Olur(z1847_acik) ? (((D("asama:") + z1830_tier) + D(":")) + Oku(z1846_x, "id")) : D(""))));
+                         }
+                     }
+                     return (Oku(Oku(_pvp_STAGE_TIERS, z1830_tier), "name") + D(" · Bölgeler"));
+@@ -7571,7 +7601,7 @@ namespace Korant.Motor
+                                 {
+                                     V z1865_takas = Yok;
+                                     z1865_takas = ((z1861_acik && BuyukEsit((Oku(Oku(z1821_p, "marks"), Oku(z1858_d, "gate")) || D(0d)), _content_BOSS_PITY)) && Varsa(Oku(_zones_MOBS, Oku(z1858_d, "gate")), z1866_varsa => Varsa(Oku(z1866_varsa, "uniques"), z1867_varsa => Oku(z1867_varsa, "length"))));
+-                                    Yurut(Cagir(z1824_row, z1864_ad, (Olur(Degil(z1861_acik)) ? D("Kilitli") : (Olur(z1865_takas) ? D("İz Takası") : D("Hak bitti"))), Bos, (Olur(z1865_takas) ? (((D("vs:") + z1830_tier) + D(":")) + Oku(z1858_d, "id")) : D(""))));
++                                    Yurut(Cagir(z1824_row, z1864_ad, (Olur(Degil(z1861_acik)) ? KilitYazisi(z1821_p, Oku(z1858_d, "id"), z1830_tier) : (Olur(z1865_takas) ? D("İz Takası") : D("Hak bitti"))), Bos, (Olur(z1865_takas) ? (((D("vs:") + z1830_tier) + D(":")) + Oku(z1858_d, "id")) : D(""))));
+                                     continue;
+                                 }
+                                 Yurut(Cagir(z1824_row, z1864_ad, D("Karşılaş"), Bos, (((D("vs:") + z1830_tier) + D(":")) + Oku(z1858_d, "id"))));
+@@ -7815,6 +7845,7 @@ namespace Korant.Motor
+                                 Yurut(Cagir(z1824_row, (Cagir(_pvp_seasonTitle, z1894_id) + D(" · Bu sezon")), (Olur(z1896_aktif) ? D("Kaldır") : D("Seç")), Kayit("type", D("season.title"), "id", (Olur(z1896_aktif) ? Bos : z1894_id))));
+                             }
+                         }
++                        UstalikUnvanSatirlari(z1821_p, z1823_now, z1824_row);
+                         z1892_acik = Yontem(_meta_ACH, "filter", Islev((V z1898_kendi, V[] z1899_girdi) =>
+                         {
+                             V z1900_x = Yok;
+@@ -8458,7 +8489,7 @@ namespace Korant.Motor
              {
                  V z2120_it = Yok;
                  z2120_it = Girdi(z2119_girdi, 0);
@@ -995,7 +1282,7 @@ index a6ea7c7..5d773f0 100644
              }));
              if (Olur(Farkli(Oku(z2097_secili, "length"), Oku(z2095_ids, "length"))))
              {
-@@ -8475,7 +8496,7 @@ namespace Korant.Motor
+@@ -8475,7 +8506,7 @@ namespace Korant.Motor
                  {
                      V z2126_it = Yok;
                      z2126_it = Girdi(z2125_girdi, 0);
@@ -1004,7 +1291,7 @@ index a6ea7c7..5d773f0 100644
                  })), "length");
                  z2123_uyari = (Olur(z2122_ozel) ? ((D("\n") + z2122_ozel) + D(" gelişmiş veya değerli eşya seçildi.")) : D(""));
                  Yurut(Cagir(z2088_row, z2121_ozet, D("Sat"), Kayit("type", D("npc.sell"), "ids", z2095_ids), D(""), ((z2121_ozet + z2123_uyari) + D("\nSatış geri alınamaz. Onaylıyor musun?"))));
-@@ -8727,6 +8748,17 @@ namespace Korant.Motor
+@@ -8727,6 +8758,17 @@ namespace Korant.Motor
                      Yurut((z2186_sayac = D("Nöbet")));
                  }
              }
@@ -1022,7 +1309,7 @@ index a6ea7c7..5d773f0 100644
              foreach (V z2192_oge in Gez(Yontem(Temel_Object, "entries", Oku(_kesif_KESIF, "durs"))))
              {
                  V z2195_ayir = z2192_oge;
-@@ -8738,18 +8770,13 @@ namespace Korant.Motor
+@@ -8738,18 +8780,13 @@ namespace Korant.Motor
                      V z2198_odul = Yok;
                      V z2199_ad = Yok;
                      z2196_sure = (Olur(Kucuk(Oku(z2194_x, "ms"), D(3600000d))) ? ((Oku(z2194_x, "ms") / D(60000d)) + D(" dakika")) : ((Oku(z2194_x, "ms") / D(3600000d)) + D(" saat")));
@@ -1043,7 +1330,16 @@ index a6ea7c7..5d773f0 100644
              Yurut(Cagir(z2178_link, D("Hızlı Av"), D("hizliAv")));
              return Kayit("baslik", z2180_baslik, "yenile", z2185_yenile, "sayac", z2186_sayac);
              return Yok;
-@@ -9004,7 +9031,6 @@ namespace Korant.Motor
+@@ -8886,7 +8923,7 @@ namespace Korant.Motor
+                 return D("Hızlı Av");
+             }
+             Yurut(Cagir(z2232_row, ((Oku(z2231_r, "stage") + D(" · ")) + Oku(z2231_r, "title")), (Olur(Oku(z2231_r, "win")) ? (Oku(z2231_r, "stars") + D(" yıldız")) : D("Yenilgi"))));
+-            Yurut(Cagir(z2232_row, (((((D("+") + Oku(z2231_r, "akce")) + D(" Akçe · +")) + Oku(z2231_r, "xp")) + D(" XP")) + (Olur(Oku(z2231_r, "levels")) ? ((D(" · +") + Oku(z2231_r, "levels")) + D(" seviye")) : D("")))));
++            Yurut(Cagir(z2232_row, (((((D("+") + Oku(z2231_r, "akce")) + D(" Akçe · +")) + Oku(z2231_r, "xp")) + D(" XP")) + (Olur(Oku(z2231_r, "levels")) ? ((D(" · +") + Oku(z2231_r, "levels")) + D(" seviye")) : UstalikYazisi(z2231_r)))));
+             Yurut(Cagir(z2232_row, (Oku(z2230_p, "energy") + D(" enerji kaldı."))));
+             if (Olur(Oku(z2231_r, "win")))
+             {
+@@ -9004,7 +9041,6 @@ namespace Korant.Motor
              V z2303_k = Yok;
              Yurut(Cagir(z2302_row, ((((D("Cumartesi ve pazar · Sv. ") + Oku(_baskin_BASKIN, "lvl")) + D(" ve üzeri · Günde ")) + Oku(_baskin_BASKIN, "tries")) + D(" saldırı"))));
              Yurut(Cagir(z2302_row, ((D("En fazla ") + Oku(_baskin_BASKIN, "turns")) + D(" tur savaş. Düşsen bile verdiğin hasar iki halkın ortak havuzuna eklenir."))));
@@ -1051,7 +1347,7 @@ index a6ea7c7..5d773f0 100644
              z2303_k = Cagir(_baskin_baskinOfke, Oku(z2301_p, "lvl"));
              if (Olur(z2303_k))
              {
-@@ -9045,19 +9071,8 @@ namespace Korant.Motor
+@@ -9045,19 +9081,8 @@ namespace Korant.Motor
              }
              if (Olur(z2309_k))
              {
@@ -1071,7 +1367,20 @@ index a6ea7c7..5d773f0 100644
              }
              return D("Baskın katkısı");
              return Yok;
-@@ -10092,7 +10107,7 @@ namespace Korant.Motor
+@@ -9459,10 +9484,10 @@ namespace Korant.Motor
+             {
+                 return D("Seri savaş");
+             }
+-            z2455_yuzde = ((D(100d) * Oku(z2452_r, "xp")) / Yontem(Temel_Math, "max", D(1d), Cagir(_content_xpNeed, (Oku(z2451_p, "lvl") - Oku(z2452_r, "levels")))));
++            z2455_yuzde = ((D(100d) * Oku(z2452_r, "xp")) / Yontem(Temel_Math, "max", D(1d), (Olur(Oku(z2452_r, "levels")) ? Cagir(_content_xpNeed, (Oku(z2451_p, "lvl") - Oku(z2452_r, "levels"))) : CubukHedefi(z2451_p))));
+             z2456_xp = (Olur(BuyukEsit(z2455_yuzde, D(10d))) ? Yontem(Temel_Math, "floor", z2455_yuzde) : Yontem(Yontem(z2455_yuzde, "toFixed", (Olur(BuyukEsit(z2455_yuzde, D(1d))) ? D(1d) : D(2d))), "replace", D("."), D(",")));
+             Yurut(Cagir(z2454_row, (((((Oku(z2452_r, "wins") + D(" zafer · ")) + (Oku(z2452_r, "runs") - Oku(z2452_r, "wins"))) + D(" yenilgi · ")) + Oku(z2451_p, "energy")) + D(" enerji kaldı"))));
+-            Yurut(Cagir(z2454_row, (((((D("+") + Oku(z2452_r, "akce")) + D(" Akçe · +%")) + z2456_xp) + D(" XP")) + (Olur(Oku(z2452_r, "levels")) ? ((D(" · +") + Oku(z2452_r, "levels")) + D(" seviye")) : D("")))));
++            Yurut(Cagir(z2454_row, (((((D("+") + Oku(z2452_r, "akce")) + D(" Akçe · +%")) + z2456_xp) + D(" XP")) + (Olur(Oku(z2452_r, "levels")) ? ((D(" · +") + Oku(z2452_r, "levels")) + D(" seviye")) : UstalikYazisi(z2452_r)))));
+             if (Olur(Oku(z2452_r, "dailyCap")))
+             {
+                 Yurut(Cagir(z2454_row, D("Günlük sefer hakkın bitti.")));
+@@ -10092,7 +10117,7 @@ namespace Korant.Motor
              V z2655_k = Yok;
              V z2656_ad = Yok;
              z2655_k = Oku(z2654_x, "key");
@@ -1080,7 +1389,7 @@ index a6ea7c7..5d773f0 100644
              return ((((z2656_ad || D("Bilinmeyen ganimet")) + D(" · ")) + Cagir(_OyunDunyasi_kitapOran, Oku(z2654_x, "rate"))) + (Olur(Es(Oku(z2654_x, "got"), Bos)) ? D("") : ((D(" · ") + Oku(z2654_x, "got")) + D(" kez düştü"))));
              return Yok;
          }
-@@ -10953,7 +10968,7 @@ namespace Korant.Motor
+@@ -10953,7 +10978,7 @@ namespace Korant.Motor
              V z2990_ad = Yok;
              V z2991_satirlar = Yok;
              z2990_ad = Kayit("dust", D("Toz"),
@@ -1089,7 +1398,7 @@ index a6ea7c7..5d773f0 100644
                          "ember", D("Köz"),
                          "akce", D("Akçe"),
                          "yakut", D("Yakut"),
-@@ -10989,7 +11004,7 @@ namespace Korant.Motor
+@@ -10989,7 +11014,7 @@ namespace Korant.Motor
                      {
                          return (Oku(z2994_x, "dusted") + D(" Toz (çanta dolu)"));
                      }
@@ -1098,7 +1407,7 @@ index a6ea7c7..5d773f0 100644
                  }
                  z2995_isim = (Olur(Ayni(Oku(z2994_x, "t"), D("stone"))) ? Varsa(Oku(_items_STONES, Oku(z2994_x, "g")), z3001_varsa => Oku(z3001_varsa, "name")) : ((Olur(Ayni(Oku(z2994_x, "t"), D("shard"))) ? Oku(_content_SHARDS, Oku(z2994_x, "k")) : Yok) || Oku(z2990_ad, Oku(z2994_x, "t"))));
                  return (((z2995_isim || D("Ödül")) + D(" ×")) + Yedek(Oku(z2994_x, "n"), ()=>D(1d)));
-@@ -11057,7 +11072,6 @@ namespace Korant.Motor
+@@ -11057,7 +11082,6 @@ namespace Korant.Motor
              V z3027_n = Yok;
              V z3028_fee = Yok;
              V z3029_fog = Yok;
@@ -1106,7 +1415,7 @@ index a6ea7c7..5d773f0 100644
              V z3031_koz = Yok;
              V z3032_tas = Yok;
              V z3033_eksik = Yok;
-@@ -11068,7 +11082,6 @@ namespace Korant.Motor
+@@ -11068,7 +11092,6 @@ namespace Korant.Motor
              z3027_n = Oku(_items_UP_STONES, Oku(z3021_it, "p"));
              z3028_fee = Cagir(_items_upFee, z3021_it, z3020_p);
              z3029_fog = Cagir(_realm_fogNow, z3023_now);
@@ -1114,7 +1423,7 @@ index a6ea7c7..5d773f0 100644
              z3031_koz = (Oku(z3020_p, "embers") || D(0d));
              z3032_tas = Oku(Oku(z3020_p, "stones"), z3026_g);
              z3033_eksik = (Olur(Kucuk(Oku(z3020_p, "lvl"), Oku(_content_UNLOCK, "anvil"))) ? ((D("Örs Sv. ") + Oku(_content_UNLOCK, "anvil")) + D(" ile açılır.")) : (Olur(Kucuk(z3032_tas, z3027_n)) ? ((((z3027_n - z3032_tas) + D(" ")) + Oku(Oku(_items_STONES, z3026_g), "name")) + D(" eksik.")) : (Olur(Kucuk(Oku(z3020_p, "akce"), z3028_fee)) ? ((z3028_fee - Oku(z3020_p, "akce")) + D(" Akçe eksik.")) : D(""))));
-@@ -11080,38 +11093,25 @@ namespace Korant.Motor
+@@ -11080,38 +11103,25 @@ namespace Korant.Motor
                  z3039_x = Girdi(z3038_girdi, 0);
                  return (D("%") + Yontem(Cagir(Temel_String, (Yontem(Temel_Math, "round", (z3039_x * D(10000d))) / D(100d))), "replace", D("."), D(",")));
              });
@@ -1168,7 +1477,7 @@ index a6ea7c7..5d773f0 100644
              return Yok;
          }
  
-@@ -11491,7 +11491,7 @@ namespace Korant.Motor
+@@ -11491,7 +11501,7 @@ namespace Korant.Motor
                      {
                          continue;
                      }
@@ -1177,7 +1486,18 @@ index a6ea7c7..5d773f0 100644
                      {
                          V z3202_esik = Yok;
                          z3202_esik = Girdi(z3201_girdi, 0);
-@@ -12239,21 +12239,21 @@ namespace Korant.Motor
+@@ -11770,6 +11780,10 @@ namespace Korant.Motor
+             z3293_ad = ((Oku(z3291_r, "stage") + D(" · ")) + Oku(Oku(_pvp_STAGE_TIERS, Oku(z3291_r, "tier")), "name"));
+             if (Olur(Ayni(Oku(z3291_r, "win"), Dogru)))
+             {
++                if (!Olur(Oku(z3291_r, "tier")) && SeferKilidi(z3290_p) is int siradakiSv && siradakiSv > 0 && SonGecilenMi(z3290_p, Oku(z3291_r, "stage")))
++                {
++                    return Kayit("ayrinti", (z3293_ad + D("   /   Sıradaki aşama " + siradakiSv + ". seviyede açılır")));
++                }
+                 V z3301_bonus = Yok;
+                 if (Olur((((Degil(Yontem(Temel_Number, "isInteger", Oku(z3291_r, "levels"))) || Degil(Yontem(Temel_Number, "isInteger", Oku(z3290_p, "lvl")))) || Kucuk(Oku(z3291_r, "levels"), D(1d))) || BuyukEsit(Oku(z3291_r, "levels"), Oku(z3290_p, "lvl")))))
+                 {
+@@ -12239,21 +12253,21 @@ namespace Korant.Motor
                  return (Olur(Ayni(z3477_c, D("priest"))) ? Oku(_content_PRIEST_NAME, Oku(z3441_p, "faction")) : Oku(Oku(_content_CLASSES, z3477_c), "name"));
              })), "join", D(" / ")) : D("Tüm sınıflar"));
              z3455_takili = Yontem(Yontem(Temel_Object, "values", Oku(Cagir(_roster_mainHero, z3441_p), "eq")), "includes", z3442_id);
@@ -1204,7 +1524,7 @@ index a6ea7c7..5d773f0 100644
                          "satirlar", z3452_satirlar,
                          "orsFarki", Yontem(z3453_farklar, "join", D(" · ")));
              return Yok;
-@@ -12278,7 +12278,7 @@ namespace Korant.Motor
+@@ -12278,7 +12292,7 @@ namespace Korant.Motor
              z3484_pasif = Ayni(Oku(z3482_s, "type"), D("passive"));
              z3485_aktif = Ayni(Oku(z3482_s, "type"), D("active"));
              z3486_tur = (Olur(z3484_pasif) ? D("Pasif") : (Olur(z3485_aktif) ? D("Aktif") : D("Temel saldırı")));
@@ -1213,7 +1533,24 @@ index a6ea7c7..5d773f0 100644
              z3488_agac = (Olur(Oku(z3482_s, "path")) ? Oku(Oku(_paths_PATHS, Oku(z3482_s, "path")), "tree") : Oku(z3482_s, "tree"));
              if (Olur(z3488_agac))
              {
-@@ -12831,7 +12831,7 @@ namespace Korant.Motor
+@@ -12638,7 +12652,7 @@ namespace Korant.Motor
+                 case 14:
+                 {
+                     Yurut((z3501_baslik = ((Oku(z3492_p, "name") + D(" · Sv. ")) + Oku(z3492_p, "lvl"))));
+-                    Yurut(Cagir(z3506_row, (((((D("Güç ") + Cagir(_hero_partyPower, z3492_p)) + D(" · Deneyim ")) + Oku(z3492_p, "xp")) + D(" / ")) + Cagir(_content_xpNeed, Oku(z3492_p, "lvl"))), D("Profil"), Bos, D("profil")));
++                    Yurut(Cagir(z3506_row, (((((D("Güç ") + Cagir(_hero_partyPower, z3492_p)) + D(UstalikAcik(z3492_p) ? " · Ustalık " + UstalikSeviyesi(z3492_p) + " · " : " · Deneyim ")) + CubukDeneyimi(z3492_p)) + D(" / ")) + CubukHedefi(z3492_p)), D("Profil"), Bos, D("profil")));
+                     Yurut(Cagir(z3507_link, D("Nitelikler"), D("nitelik")));
+                     Yurut(Cagir(z3507_link, D("Yetenekler"), D("skills")));
+                     Yurut(Cagir(z3507_link, D("Eşya Çantası"), D("canta")));
+@@ -12689,6 +12703,7 @@ namespace Korant.Motor
+                         Yurut(Cagir(z3506_row, (((D("Örs · ") + Oku(z3562_st, "upOk")) + D(" / ")) + (Oku(z3562_st, "upOk") + Oku(z3562_st, "upFail"))), Cagir(z3564_oran, Oku(z3562_st, "upOk"), (Oku(z3562_st, "upOk") + Oku(z3562_st, "upFail")))));
+                         Yurut(Cagir(z3506_row, D("Başarım kademeleri"), ((z3565_kademe + D(" / ")) + z3566_toplam), Bos, D("unvan")));
+                         Yurut(Cagir(z3506_row, D("Çanta"), ((Oku(Oku(z3492_p, "items"), "length") + D(" / ")) + _content_BAG_LIMIT), Bos, D("canta")));
++                        UstalikKariyerSatiri(z3492_p, z3494_now, z3506_row);
+                         break;
+                     }
+                     goto case 16;
+@@ -12831,7 +12846,7 @@ namespace Korant.Motor
                                  }
                                  else if (Olur(BuyukEsit(Oku(z3612_it, "p"), Cagir(_items_maxPlusOf, z3612_it))))
                                  {
@@ -1222,7 +1559,7 @@ index a6ea7c7..5d773f0 100644
                                  }
                                  else 
                                  {
-@@ -12852,7 +12852,7 @@ namespace Korant.Motor
+@@ -12852,7 +12867,7 @@ namespace Korant.Motor
                                      if (Olur(Oku(z3495_data, "toplu")))
                                      {
                                          V z3623_hazir = Yok;
@@ -1231,7 +1568,7 @@ index a6ea7c7..5d773f0 100644
                                          Yurut(Yaz(z3615_secim, "coklu", Kayit("id", Oku(z3612_it, "id"), "sira", Yontem(Oku(z3492_p, "items"), "indexOf", z3612_it), "grup", (Olur(z3623_hazir) ? (Oku(z3612_it, "g") + D(1d)) : D(0d)), "akce", Cagir(_items_sellPrice, z3612_it), "bedel", Cagir(_OyunDunyasi_parcalaTeklifi, z3612_it))));
                                      }
                                      else if (Olur(Oku(z3612_it, "nt")))
-@@ -12869,7 +12869,7 @@ namespace Korant.Motor
+@@ -12869,7 +12884,7 @@ namespace Korant.Motor
                                      Yurut(Yaz(z3615_secim, "akce", Cagir(_items_sellPrice, z3612_it)));
                                      Yurut(Yaz(z3615_secim, "parcalaBedeli", Cagir(_OyunDunyasi_parcalaTeklifi, z3612_it)));
                                  }
@@ -1240,7 +1577,7 @@ index a6ea7c7..5d773f0 100644
                                  z3617_taban = Cagir(_items_itemBase, Oku(z3612_it, "b"));
                                  if (Olur((Ayni(z3493_key, D("canta")) && Degil(Oku(z3495_data, "toplu")))))
                                  {
-@@ -12890,7 +12890,7 @@ namespace Korant.Motor
+@@ -12890,7 +12905,7 @@ namespace Korant.Motor
                                  Yurut(Yontem(Temel_Object, "assign", z3615_secim, Kayit("ikon", Yontem(Oku(z3612_it, "b"), "replace", Desen(":", "g"), D("_")),
                                              "takili", Yontem(z3597_equipped, "has", Oku(z3612_it, "id")),
                                              "esyaId", Oku(z3612_it, "id"),
@@ -1249,7 +1586,7 @@ index a6ea7c7..5d773f0 100644
                                              "etkisiz", (Degil(Degil(z3613_slot)) && Degil(Cagir(_items_meetsRq, z3612_it, z3598_toplam))),
                                              "bagli", Degil(Degil(Oku(z3612_it, "nt"))),
                                              "setParcasi", Degil(Degil(Cagir(_OyunDunyasi_zirhSeti, z3617_taban))),
-@@ -13148,7 +13148,7 @@ namespace Korant.Motor
+@@ -13148,7 +13163,7 @@ namespace Korant.Motor
                              break;
                          }
                          Yurut((z3501_baslik = D("Öğreticiyi tamamladın")));
@@ -1258,7 +1595,19 @@ index a6ea7c7..5d773f0 100644
                          z3669_oduller = Yontem(Oku(z3495_data, "loot"), "map", Islev((V z3686_kendi, V[] z3687_girdi) =>
                          {
                              V z3688_x = Yok;
-@@ -13443,7 +13443,7 @@ namespace Korant.Motor
+@@ -13400,8 +13415,9 @@ namespace Korant.Motor
+                         "ad", Oku(z3492_p, "name"),
+                         "seviye", Oku(z3492_p, "lvl"),
+                         "guc", Cagir(_hero_partyPower, z3492_p),
+-                        "xp", Oku(z3492_p, "xp"),
+-                        "hedef", Cagir(_content_xpNeed, Oku(z3492_p, "lvl")),
++                        "xp", CubukDeneyimi(z3492_p),
++                        "hedef", CubukHedefi(z3492_p),
++                        "ustalik", D((double)UstalikSeviyesi(z3492_p)),
+                         "akce", Oku(z3492_p, "akce"),
+                         "enerji", Oku(z3492_p, "energy"),
+                         "azami", Oku(_content_ENERGY, "max"),
+@@ -13443,7 +13459,7 @@ namespace Korant.Motor
                          "sayac", z3511_sayac,
                          "cantaHepsi", z3499_cantaHepsi,
                          "ogreticiEsya", z3500_ogreticiEsya,
@@ -1267,7 +1616,7 @@ index a6ea7c7..5d773f0 100644
                          "okunmamis", (Olur((Ayni(z3493_key, D("bildirimler")) || Ayni(z3493_key, D("haberler")))) ? Oku(z3495_data, "unread") : Yok),
                          "bolgeler", Varsa(z3497_etkinlik, z3709_varsa => Oku(z3709_varsa, "bolgeler")),
                          "ek", DiyarEki(z3493_key, z3492_p, z3494_now, z3495_data),
-@@ -13454,7 +13454,7 @@ namespace Korant.Motor
+@@ -13454,7 +13470,7 @@ namespace Korant.Motor
          }
          V Veri_OyunDunyasi_bildirimYollari_1() => JsonOku("{\"gate\":\"sefer\",\"mine\":\"mine\",\"mail\":\"posta\",\"deflog\":\"savunmalar\",\"clan\":\"klan\",\"weekly\":\"weekly\",\"calendar\":\"takvim\",\"quests\":\"quests\",\"ach\":\"unvan\",\"friends\":\"arkadas\",\"otag\":\"otag\",\"irk\":\"sohbet:f\",\"map\":\"diyarHarita\",\"paycard\":\"yakutKarti\",\"bakim\":\"bakim\",\"kesif\":\"kesif\",\"yol\":\"uzman\",\"arena\":\"arena\",\"rift\":\"rift\"}");
  
@@ -1276,8 +1625,159 @@ index a6ea7c7..5d773f0 100644
  
          V Veri_OyunDunyasi_turkceSetAdlari_3() => JsonOku("{\"warrior|Linen\":\"Keten Savaşçı\",\"warrior|Leather\":\"Deri Savaşçı\",\"warrior|Chain\":\"Zincir Savaşçı\",\"warrior|Half Plate\":\"Yarım Levha\",\"warrior|Plate\":\"Tam Levha\",\"warrior|Heavy Plate\":\"Ağır Levha\",\"warrior|Chitin\":\"Kitin Savaşçı\",\"warrior|Shell\":\"Kabuk Savaşçı\",\"rogue|Cloth\":\"Bez Gölge\",\"rogue|Leather\":\"Deri Gölge\",\"rogue|Studded\":\"Zımbalı Gölge\",\"rogue|Ring Mail\":\"Halka Gölge\",\"rogue|Scale\":\"Pul Gölge\",\"rogue|Shadow Plate\":\"Levha Gölge\",\"rogue|Chitin\":\"Kitin Gölge\",\"rogue|Shell\":\"Kabuk Gölge\",\"priest|Fabric\":\"Bez Otacı\",\"priest|Padded\":\"Kapitone Otacı\",\"priest|Scale\":\"Pul Otacı\",\"priest|Lamellar\":\"Lamel Otacı\",\"priest|Priest Plate\":\"Levha Otacı\",\"priest|Heavy Plate\":\"Ağır Otacı\",\"priest|Chitin\":\"Kitin Otacı\",\"priest|Shell\":\"Kabuk Otacı\",\"mage|Cotton\":\"Pamuk Kâhin\",\"mage|Silk\":\"İpek Kâhin\",\"mage|Velvet\":\"Kadife Kâhin\",\"mage|Rune Robe\":\"Rünlü Kâhin\",\"mage|Silver Robe\":\"Gümüş Kâhin\",\"mage|Crystal\":\"Kristal Kâhin\",\"mage|Chitin\":\"Kitin Kâhin\",\"mage|Shell\":\"Kabuk Kâhin\"}");
      }
+diff --git a/Assets/Scripts/Motor/Kurallar_Ustalik.cs b/Assets/Scripts/Motor/Kurallar_Ustalik.cs
+new file mode 100644
+index 0000000..cc7ad8a
+--- /dev/null
++++ b/Assets/Scripts/Motor/Kurallar_Ustalik.cs
+@@ -0,0 +1,137 @@
++using System;
++using System.Collections.Generic;
++
++namespace Korant.Motor
++{
++    // Ustalık (kullanıcı kararı, 30.12): 65. seviyeden sonra kazanılan deneyim boşa gitmez, Ustalık seviyesine yazılır.
++    // Toplam Ustalık hiç sıfırlanmaz. Sezon Ustalığı, Meydan'ın 28 günlük sezonuyla birlikte sıfırdan başlar ve o sezonun
++    // üç unvanını açar; kazanılan unvan kalıcıdır. Ustalık güç, akçe, yakut ya da eşya vermez.
++    // Kayıt: p.ust = { x: toplam deneyim, s: sezon, sx: sezon deneyimi, u: { sezon unvanı: 1 } }.
++    sealed partial class Kurallar
++    {
++        internal const double UstalikAdimi=250000;
++
++        /// <summary>Kalıcı unvanlar: toplam Ustalık seviyesi, kimlik, ad.</summary>
++        internal static readonly (int seviye,string id,string ad)[] UstalikUnvanlari={
++            (25,"u25","Usta Cenkçi"),(100,"u100","Bozkır Ustası"),(250,"u250","Vahran Ustası"),(500,"u500","Destan Ustası")};
++
++        /// <summary>Sezonların adı sırayla döner; altı sezonda 18 ayrı unvan vardır.</summary>
++        internal static readonly string[] UstalikSezonlari={"Kül","Demir","Kurt","Sis","Kor","Şafak"};
++        internal static readonly (int seviye,string ad)[] UstalikBasamaklari={(10,"Yolcusu"),(25,"Yiğidi"),(45,"Beyi")};
++
++        /// <summary>Son takvim adımının anı: deneyim işlevi zamanı girdi olarak almaz, her işlemden önce burada durur.</summary>
++        double adimAni;
++
++        internal static int UstalikSezonu(double sezonNo)
++        {
++            int n=UstalikSezonlari.Length;
++            return (int)(((sezonNo%n)+n)%n);
++        }
++        internal static string SezonUnvani(int sezon,int basamak) => UstalikSezonlari[sezon]+" "+UstalikBasamaklari[basamak].ad;
++        static string SezonUnvanKimligi(int sezon,int basamak) => "us"+sezon+"-"+basamak;
++        double UstalikSezonNo(double sezon) => DeSayi(Cagir(_pvp_seasonNo,D(sezon)));
++
++        internal int UstalikSeviyesi(V p) => (int)Math.Floor(DeSayi(DeOku(DeOku(p,"ust"),"x"))/UstalikAdimi);
++        internal int SezonUstaligi(V p,V now)
++        {
++            V u=DeOku(p,"ust");
++            return Olur(u) && DeSayi(DeOku(u,"s"))==DeSayi(Cagir(_pvp_seasonOf,now)) ? (int)Math.Floor(DeSayi(DeOku(u,"sx"))/UstalikAdimi) : 0;
++        }
++        /// <summary>Ustalık yalnız en yüksek seviyede işler ve görünür.</summary>
++        bool UstalikAcik(V p) => DeSayi(DeOku(p,"lvl"))>=DeSayi(DeOku(_content_GAME,"maxLevel"));
++
++        /// <summary>Her takvim adımında: sezon değiştiyse sezon Ustalığı sıfırdan başlar.</summary>
++        void UstalikAdimAt(V p,V now)
++        {
++            adimAni=DeSayi(now);
++            double sezon=DeSayi(Cagir(_pvp_seasonOf,now));
++            V u=DeOku(p,"ust");
++            if(!Olur(u)) { Yaz(p,"ust",Kayit("x",D(0d),"s",D(sezon),"sx",D(0d),"u",Kayit())); return; }
++            if(DeSayi(DeOku(u,"s"))==sezon) return;
++            Yaz(u,"s",D(sezon)); Yaz(u,"sx",D(0d));
++        }
++
++        /// <summary>En yüksek seviyedeki deneyimi Ustalığa yazar; atlanan Ustalık seviyesini döndürür.</summary>
++        int UstalikEkle(V p,double xp)
++        {
++            if(!(xp>0) || !(adimAni>0)) return 0;
++            // Deneyimi başkasının işlemiyle kazanan oyuncunun sezonu da bu anda güncellenir.
++            UstalikAdimAt(p,D(adimAni));
++            V u=DeOku(p,"ust");
++            int once=UstalikSeviyesi(p);
++            Yaz(u,"x",D(DeSayi(DeOku(u,"x"))+xp));
++            Yaz(u,"sx",D(DeSayi(DeOku(u,"sx"))+xp));
++            int simdi=UstalikSeviyesi(p),sezonSv=(int)Math.Floor(DeSayi(DeOku(u,"sx"))/UstalikAdimi),sezon=UstalikSezonu(UstalikSezonNo(DeSayi(DeOku(u,"s"))));
++            if(!Olur(DeOku(u,"u"))) Yaz(u,"u",Kayit());
++            for(int i=0;i<UstalikBasamaklari.Length;i++)
++            {
++                string id=SezonUnvanKimligi(sezon,i);
++                if(sezonSv<UstalikBasamaklari[i].seviye || Olur(DeOku(DeOku(u,"u"),id))) continue;
++                Yaz(DeOku(u,"u"),id,D(1d));
++                BildirimYaz(p,"ust","Bu sezon "+UstalikBasamaklari[i].seviye+". Ustalık seviyesine ulaştın. "+SezonUnvani(sezon,i)+" unvanı senin.");
++            }
++            foreach(var x in UstalikUnvanlari)
++                if(once<x.seviye && simdi>=x.seviye) BildirimYaz(p,"ust","Toplam "+x.seviye+". Ustalık seviyesine ulaştın. "+x.ad+" unvanı senin.");
++            return simdi-once;
++        }
++
++        /// <summary>Ustalık unvanının adı; kimlik Ustalık unvanı değilse boş.</summary>
++        internal string UstalikUnvanAdi(V kimlik)
++        {
++            string id=kimlik.IsString()?kimlik.AsString():"";
++            foreach(var x in UstalikUnvanlari) if(x.id==id) return x.ad;
++            for(int s=0;s<UstalikSezonlari.Length;s++) for(int i=0;i<UstalikBasamaklari.Length;i++)
++                if(SezonUnvanKimligi(s,i)==id) return SezonUnvani(s,i);
++            return "";
++        }
++        internal bool UstalikUnvaniVar(V p,V kimlik)
++        {
++            string id=kimlik.IsString()?kimlik.AsString():"";
++            foreach(var x in UstalikUnvanlari) if(x.id==id) return UstalikSeviyesi(p)>=x.seviye;
++            return UstalikUnvanAdi(kimlik).Length>0 && Olur(DeOku(DeOku(DeOku(p,"ust"),"u"),id));
++        }
++
++        /// <summary>Unvan sayfasının satırları: bu sezonun üç unvanı, kalıcı unvanlar, sonra eski sezonlardan kazanılanlar.</summary>
++        void UstalikUnvanSatirlari(V p,V now,V row)
++        {
++            if(!UstalikAcik(p)) return;
++            string takili=DeYazi(DeOku(DeOku(p,"ach"),"title"));
++            int toplam=UstalikSeviyesi(p),sezonSv=SezonUstaligi(p,now),sezon=UstalikSezonu(UstalikSezonNo(DeSayi(Cagir(_pvp_seasonOf,now))));
++            void Satir(string id,string ad,string alt)
++            {
++                bool var_=UstalikUnvaniVar(p,D(id)),tak=id==takili;
++                Cagir(row,D(ad+" · "+alt),D(!var_?"Kilitli":tak?"Kaldır":"Seç"),var_?Kayit("type",D("title.set"),"id",tak?Bos:D(id)):Yok);
++            }
++            for(int i=0;i<UstalikBasamaklari.Length;i++)
++                Satir(SezonUnvanKimligi(sezon,i),SezonUnvani(sezon,i),"Bu sezon Ustalık "+Math.Min(sezonSv,UstalikBasamaklari[i].seviye)+"/"+UstalikBasamaklari[i].seviye);
++            foreach(var x in UstalikUnvanlari) Satir(x.id,x.ad,"Toplam Ustalık "+Math.Min(toplam,x.seviye)+"/"+x.seviye);
++            for(int s=0;s<UstalikSezonlari.Length;s++)
++                if(s!=sezon) for(int i=0;i<UstalikBasamaklari.Length;i++)
++                    if(UstalikUnvaniVar(p,D(SezonUnvanKimligi(s,i)))) Satir(SezonUnvanKimligi(s,i),SezonUnvani(s,i),"Geçmiş sezon");
++        }
++
++        /// <summary>Kariyer sayfasındaki satır: toplam seviye, bu sezonun seviyesi ve sezonun bitişi.</summary>
++        void UstalikKariyerSatiri(V p,V now,V row)
++        {
++            if(!UstalikAcik(p)) return;
++            int gun=(int)Math.Ceiling((DeSayi(Cagir(_pvp_seasonEndAt,now))-DeSayi(now))/86400000d);
++            Cagir(row,D("Ustalık · "+UstalikSeviyesi(p)),D("Bu sezon "+SezonUstaligi(p,now)+" · "+gun+" gün kaldı"),Bos,D("unvan"));
++        }
++
++        /// <summary>Deneyim çubuğu: en yüksek seviyede Ustalık'ın ilerlemesini gösterir.</summary>
++        V CubukDeneyimi(V p) => UstalikAcik(p) ? D(Math.Floor(DeSayi(DeOku(DeOku(p,"ust"),"x"))%UstalikAdimi)) : Oku(p,"xp");
++        V CubukHedefi(V p) => UstalikAcik(p) ? D(UstalikAdimi) : Cagir(_content_xpNeed,Oku(p,"lvl"));
++
++        /// <summary>Sonuç satırının sonu: " · +1 Ustalık" ya da boş.</summary>
++        static V UstalikYazisi(V sonuc) => D(DeSayi(DeOku(sonuc,"ust"))>0?" · +"+DeSayi(DeOku(sonuc,"ust"))+" Ustalık":"");
++
++        /// <summary>Kaydın bildirim listesine yazar; tür _meta_NOTIF_KIND içinde tanımlıdır.</summary>
++        void BildirimYaz(V p,string tur,string metin)
++        {
++            V l=DeOku(Cagir(_metaops_notifState,p),"list");
++            Yontem(l,"push",Kayit("k",D(tur),"metin",D(metin),"at",D(adimAni)));
++            double fazla=DeSayi(DeOku(l,"length"))-DeSayi(_metaops_INBOX_MAX);
++            if(fazla>0) Yontem(l,"splice",D(0d),D(fazla));
++        }
++    }
++}
+diff --git a/Assets/Scripts/Motor/Kurallar_Ustalik.cs.meta b/Assets/Scripts/Motor/Kurallar_Ustalik.cs.meta
+new file mode 100644
+index 0000000..29c9c7b
+--- /dev/null
++++ b/Assets/Scripts/Motor/Kurallar_Ustalik.cs.meta
+@@ -0,0 +1,2 @@
++fileFormatVersion: 2
++guid: fc7c10c7291d5ff59eb79a065299cc74
 diff --git a/Assets/Scripts/Motor/Kurallar_V2Gorev.cs b/Assets/Scripts/Motor/Kurallar_V2Gorev.cs
-index bdda8f7..e4285a8 100644
+index bdda8f7..f6b69ad 100644
 --- a/Assets/Scripts/Motor/Kurallar_V2Gorev.cs
 +++ b/Assets/Scripts/Motor/Kurallar_V2Gorev.cs
 @@ -109,7 +109,7 @@ namespace Korant.Motor
@@ -1289,6 +1789,15 @@ index bdda8f7..e4285a8 100644
              double cd=DeSayi(Cagir(_kesif_havCd,p,now));
              Satir("Hızlı Av",(cd>0?"Bekleme "+V2Kalan(cd):"Bekleme yok")+" · Jeton: "+DeSayi(DeOku(p,"avTok"))
                  +(ty>0?" · Premium hakkı "+DeSayi(Cagir(_kesif_havFreeLeft,p,ty))+"/"+DeSayi(DeOku(_kesif_HAV,"premFree")):""),"hizliAv");
+@@ -121,6 +121,8 @@ namespace Korant.Motor
+                 V w=DeOku(_zafer_ZAFER,"win");
+                 Satir(DeYazi(DeOku(w,"name")),"Deneyim +%"+DeSayi(DeOku(w,"xpPct"))+" · Akçe +%"+DeSayi(DeOku(w,"akcePct"))+" · "+V2Kalan(DeSayi(DeOku(DeOku(p,"zafer"),"buffUntil"))-an)+" kaldı","zaferAniti");
+             }
++            double donus=DonusKalan(p,an);
++            if(donus>0) Satir("Dönüş kazancı","Deneyim +%"+DonusYuzde+" · "+V2Kalan(donus)+" kaldı","sefer");
+             double sefer=DeSayi(DeOku(DeOku(p,"war"),"buffUntil"));
+             if(sefer>an) Satir(DeYazi(DeOku(_content_WAR_BONUS,"name")),"Eşya düşme oranı +%"+DeSayi(DeOku(_content_WAR_BONUS,"drop"))+" · "+V2Kalan(sefer-an)+" kaldı","halkYarisi");
+         }
 diff --git a/Assets/Scripts/Motor/Kurallar_V2Savas.cs b/Assets/Scripts/Motor/Kurallar_V2Savas.cs
 index 72fbd0a..ac816a5 100644
 --- a/Assets/Scripts/Motor/Kurallar_V2Savas.cs
@@ -1684,6 +2193,21 @@ index 0000000..4e0f88e
 +fileFormatVersion: 2
 +guid: 42b9286841445bb58c734d0789232933
 \ No newline at end of file
+diff --git a/Assets/Scripts/Motor/Kurallar_calc.cs b/Assets/Scripts/Motor/Kurallar_calc.cs
+index 8bca93a..c73b712 100644
+--- a/Assets/Scripts/Motor/Kurallar_calc.cs
++++ b/Assets/Scripts/Motor/Kurallar_calc.cs
+@@ -44,6 +44,10 @@ namespace Korant.Motor
+                 V z10_ayir = Yontem(Yontem(z4_id, "split", D("-")), "map", Temel_Number);
+                 z6_z = Oku(z10_ayir, 0);
+                 z7_n = Oku(z10_ayir, 1);
++                if (AsamaSeviyeKilidi(z3_p, z6_z, z7_n, z5_tier) > 0)
++                {
++                    return Yanlis;
++                }
+                 z8_st = Cagir(_pvp_starsOf, z3_p, z5_tier);
+                 if (Olur(Buyuk(z7_n, D(1d))))
+                 {
 diff --git a/Assets/Scripts/Motor/Kurallar_clan.cs b/Assets/Scripts/Motor/Kurallar_clan.cs
 index 552aa38..b8da213 100644
 --- a/Assets/Scripts/Motor/Kurallar_clan.cs
@@ -2891,7 +3415,7 @@ index 0000000..ac788bc
 +guid: 2d7d4757a8004e91a28173d819d39ddb
 \ No newline at end of file
 diff --git a/Assets/Scripts/Motor/Kurallar_meta.cs b/Assets/Scripts/Motor/Kurallar_meta.cs
-index c3d7324..82838e1 100644
+index c3d7324..dcee0f2 100644
 --- a/Assets/Scripts/Motor/Kurallar_meta.cs
 +++ b/Assets/Scripts/Motor/Kurallar_meta.cs
 @@ -152,7 +152,7 @@ namespace Korant.Motor
@@ -2912,6 +3436,15 @@ index c3d7324..82838e1 100644
              // meta · 50
              _meta_monthlyProgress = Islev((V z48_kendi, V[] z49_girdi) =>
              {
+@@ -1383,7 +1383,7 @@ namespace Korant.Motor
+             {
+                 V z560_id = Yok;
+                 z560_id = Girdi(z559_girdi, 0);
+-                return ((Varsa(Cagir(_meta_achOf, z560_id), z561_varsa => Oku(z561_varsa, "title")) || Cagir(_pvp_seasonTitle, z560_id)) || Bos);
++                return ((Varsa(Cagir(_meta_achOf, z560_id), z561_varsa => Oku(z561_varsa, "title")) || Cagir(_pvp_seasonTitle, z560_id)) || D(UstalikUnvanAdi(z560_id)) || Bos);
+             });
+             // meta · 262
+             _meta_TUT_STEPS = Dizi(D("story"), D("battle"), D("bar"), D("hunt"), D("carsi"), D("merchant"), D("equip"), D("child"), D("worm"), D("rescue"), D("skills"), D("quests"), D("chat"));
 @@ -1449,7 +1449,7 @@ namespace Korant.Motor
                  return Kayit("t", D("item"), "b", Metin("a:", ((Varsa(Oku(z590_p, "char"), z591_varsa => Oku(z591_varsa, "cls")) || Varsa(Oku(z590_p, "heroes"), z592_varsa => Varsa(Oku(z592_varsa, "h0"), z593_varsa => Oku(z593_varsa, "cls")))) || D("warrior")), ":0:helm"), "g", D(1d));
              });
@@ -2921,7 +3454,7 @@ index c3d7324..82838e1 100644
              // meta · 279
              _meta_tutActive = Islev((V z594_kendi, V[] z595_girdi) =>
              {
-@@ -1796,17 +1796,17 @@ namespace Korant.Motor
+@@ -1796,21 +1796,21 @@ namespace Korant.Motor
              return z646_out;
              return Yok;
          }
@@ -2944,11 +3477,54 @@ index c3d7324..82838e1 100644
  
          V Veri_meta_NOTIF_CATS_7() => JsonOku("{\"energy\":{\"name\":\"Enerji\",\"note\":\"Enerji tamamen dolunca\"},\"stock\":{\"name\":\"Maden ve Bakım\",\"note\":\"Maden deposu dolunca, Bakım süresi bitince\"},\"market\":{\"name\":\"Pazar ve posta\",\"note\":\"Eşyan satılınca, postana bir şey düşünce\"},\"arena\":{\"name\":\"Meydan\",\"note\":\"Savunmana saldırılınca\"},\"clan\":{\"name\":\"Klan\",\"note\":\"Katılan, ayrılan, rütbe ve seviye değişimi, açılan sandık\"},\"reset\":{\"name\":\"Yenilenme ve takvim\",\"note\":\"Günlük ve haftalık görevler yenilenince, takvim ödülü hazır olunca\"},\"ach\":{\"name\":\"Başarımlar\",\"note\":\"Yeni başarım ve unvan kazanınca\"},\"social\":{\"name\":\"Arkadaşlar\",\"note\":\"Arkadaşlık isteği gelince\"},\"kesif\":{\"name\":\"Keşif\",\"note\":\"Keşif tamamlanıp ödülü hazır olunca\"},\"event\":{\"name\":\"Etkinlik hatırlatması\",\"note\":\"Gök Yarığı hafta sonu açılınca ve Meydan sezonu bitmeden bir gün önce. Yalnız cihaz bildirimi; sen açmadıkça kapalıdır\",\"opt\":1},\"realm\":{\"name\":\"Irk ve diyar\",\"note\":\"Yeni Kral seçilince, ferman yazılınca, ulufe gelince, bölgeler el değiştirince\"}}");
  
+-        V Veri_meta_NOTIF_KIND_8() => JsonOku("{\"energy\":{\"cat\":\"energy\",\"go\":\"gate\",\"head\":\"Enerji doldu\"},\"mine\":{\"cat\":\"stock\",\"go\":\"mine\",\"head\":\"Maden deposu doldu\"},\"sale\":{\"cat\":\"market\",\"go\":\"mail\",\"head\":\"Eşyan satıldı\"},\"mail\":{\"cat\":\"market\",\"go\":\"mail\",\"head\":\"Postan var\"},\"arena\":{\"cat\":\"arena\",\"go\":\"deflog\",\"head\":\"Meydanda sınandın\"},\"clan\":{\"cat\":\"clan\",\"go\":\"clan\",\"head\":\"Klan haberi\"},\"week\":{\"cat\":\"reset\",\"go\":\"weekly\",\"head\":\"Haftalık görevler yenilendi\"},\"cal\":{\"cat\":\"reset\",\"go\":\"calendar\",\"head\":\"Takvim ödülün hazır\"},\"daily\":{\"cat\":\"reset\",\"go\":\"quests\",\"head\":\"Günlük görevler yenilendi\"},\"ach\":{\"cat\":\"ach\",\"go\":\"ach\",\"head\":\"Yeni başarım\"},\"friend\":{\"cat\":\"social\",\"go\":\"friends\",\"head\":\"Arkadaşlık isteği\"},\"card\":{\"cat\":\"reset\",\"go\":\"paycard\",\"head\":\"Yakut Kartı payın hazır\"},\"ruler\":{\"cat\":\"realm\",\"go\":\"otag\",\"head\":\"Yeni Kral\"},\"ferman\":{\"cat\":\"realm\",\"go\":\"irk\",\"head\":\"Kral fermanı\"},\"grant\":{\"cat\":\"realm\",\"go\":\"mail\",\"head\":\"Ulufe geldi\"},\"terr\":{\"cat\":\"realm\",\"go\":\"map\",\"head\":\"Bölgeler paylaşıldı\"},\"upkeep\":{\"cat\":\"stock\",\"go\":\"bakim\",\"head\":\"Bakım süresi doldu\"},\"kesif\":{\"cat\":\"kesif\",\"go\":\"kesif\",\"head\":\"Keşif tamamlandı\"},\"season\":{\"cat\":\"event\",\"go\":\"arena\",\"head\":\"Meydan sezonu yarın bitiyor\"},\"rift\":{\"cat\":\"event\",\"go\":\"rift\",\"head\":\"Gök Yarığı açıldı\"},\"path\":{\"cat\":\"ach\",\"go\":\"yol\",\"head\":\"Uzmanlık yolu açıldı\"}}");
++        V Veri_meta_NOTIF_KIND_8() => JsonOku("{\"energy\":{\"cat\":\"energy\",\"go\":\"gate\",\"head\":\"Enerji doldu\"},\"mine\":{\"cat\":\"stock\",\"go\":\"mine\",\"head\":\"Maden deposu doldu\"},\"sale\":{\"cat\":\"market\",\"go\":\"mail\",\"head\":\"Eşyan satıldı\"},\"mail\":{\"cat\":\"market\",\"go\":\"mail\",\"head\":\"Postan var\"},\"arena\":{\"cat\":\"arena\",\"go\":\"deflog\",\"head\":\"Meydanda sınandın\"},\"clan\":{\"cat\":\"clan\",\"go\":\"clan\",\"head\":\"Klan haberi\"},\"week\":{\"cat\":\"reset\",\"go\":\"weekly\",\"head\":\"Haftalık görevler yenilendi\"},\"cal\":{\"cat\":\"reset\",\"go\":\"calendar\",\"head\":\"Takvim ödülün hazır\"},\"daily\":{\"cat\":\"reset\",\"go\":\"quests\",\"head\":\"Günlük görevler yenilendi\"},\"ach\":{\"cat\":\"ach\",\"go\":\"ach\",\"head\":\"Yeni başarım\"},\"ust\":{\"cat\":\"ach\",\"go\":\"ach\",\"head\":\"Ustalık\"},\"donus\":{\"cat\":\"event\",\"go\":\"gate\",\"head\":\"Tekrar hoş geldin\"},\"asama\":{\"cat\":\"ach\",\"go\":\"gate\",\"head\":\"Yeni aşamalar açıldı\"},\"friend\":{\"cat\":\"social\",\"go\":\"friends\",\"head\":\"Arkadaşlık isteği\"},\"card\":{\"cat\":\"reset\",\"go\":\"paycard\",\"head\":\"Yakut Kartı payın hazır\"},\"ruler\":{\"cat\":\"realm\",\"go\":\"otag\",\"head\":\"Yeni Kral\"},\"ferman\":{\"cat\":\"realm\",\"go\":\"irk\",\"head\":\"Kral fermanı\"},\"grant\":{\"cat\":\"realm\",\"go\":\"mail\",\"head\":\"Ulufe geldi\"},\"terr\":{\"cat\":\"realm\",\"go\":\"map\",\"head\":\"Bölgeler paylaşıldı\"},\"upkeep\":{\"cat\":\"stock\",\"go\":\"bakim\",\"head\":\"Bakım süresi doldu\"},\"kesif\":{\"cat\":\"kesif\",\"go\":\"kesif\",\"head\":\"Keşif tamamlandı\"},\"season\":{\"cat\":\"event\",\"go\":\"arena\",\"head\":\"Meydan sezonu yarın bitiyor\"},\"rift\":{\"cat\":\"event\",\"go\":\"rift\",\"head\":\"Gök Yarığı açıldı\"},\"path\":{\"cat\":\"ach\",\"go\":\"yol\",\"head\":\"Uzmanlık yolu açıldı\"}}");
+ 
+         V Veri_meta_HYPE_9() => JsonOku("{\"energy\":{\"any\":[\"Soluk tamam. Kapı açık, yol senin.\",\"Enerji doldu. Boşa akmasın, sefere çık.\"],\"ocak\":[\"Ocak harlandı. Demir tavında, vur.\"],\"sancak\":[\"Rüzgâr arkanda. Sancağı kaldır.\"],\"warrior\":[\"Savaşçı, kalkanın hazır. Ön saf seni bekliyor.\"],\"rogue\":[\"Suikastçı, hançerler bilendi. Gölgeler seni soruyor.\"],\"priest\":[\"Şifacı, ellerin dinlendi. Yol seni bekliyor.\"],\"mage\":[\"Büyücü, zihnin berrak. Kıvılcım parmak ucunda.\"]},\"mine\":{\"any\":[\"Maden deposu doldu. Kazmalar boş beklemesin.\",\"Cevher taşmak üzere. Bir uğra, yükü al.\"],\"ocak\":[\"Kragmir’in körükleri cevher bekliyor. Depo dolu.\"],\"sancak\":[\"Kervan yükünü bekliyor. Maden deposu dolu.\"],\"warrior\":[\"Savaşçı, yeni zırhın cevheri hazır. Depoyu boşalt.\"],\"rogue\":[\"Suikastçı, parıltıyı senden iyi kim sezer? Depo dolu.\"],\"priest\":[\"Şifacı, madenciler mola istiyor. Depoyu boşalt.\"],\"mage\":[\"Büyücü, damarlar ışıldıyor. Cevher seni bekliyor.\"]},\"sale\":{\"any\":[\"Malın alıcısını buldu. Akçe postada.\",\"Pazarda el sıkışıldı. Kesen ağırlaşacak.\"],\"ocak\":[\"Ork işi mal kapış kapış. Akçen postada.\"],\"sancak\":[\"Kervan yolu bereketli. Satışın akçesi postada.\"],\"warrior\":[\"Savaşçı, tezgâhın boşaldı. Akçen postada bekliyor.\"],\"rogue\":[\"Suikastçı, bu kez alnının akıyla kazandın. Akçe postada.\"],\"priest\":[\"Şifacı, pazar yüzüne güldü. Akçen postada.\"],\"mage\":[\"Büyücü, hesap tuttu. Satışın akçesi postada.\"]},\"mail\":{\"any\":[\"Ulak kapıda. Postanda seni bekleyen var.\",\"Postana yeni bir kese düştü.\"],\"ocak\":[\"Kragmir’den haber var. Postanı aç.\"],\"sancak\":[\"İnsan ulağı geldi. Postanı aç.\"],\"warrior\":[\"Savaşçı, ulak seni arıyor. Postana bak.\"],\"rogue\":[\"Suikastçı, adına mühürlü bir paket var.\"],\"priest\":[\"Şifacı, postanda bir emanet bekliyor.\"],\"mage\":[\"Büyücü, ulak mektubunu bıraktı.\"]},\"arena\":{\"any\":[\"Meydanda adın geçti. Savunman sınandı.\",\"Biri kapını çaldı. Meydan seni soruyor.\"],\"ocak\":[\"Kragmir’e el uzatan oldu. Karşılığını meydanda ver.\"],\"sancak\":[\"Elentha’ya meydan okundu. Cevabı sen ver.\"],\"warrior\":[\"Savaşçı, kalkanına vuran oldu. Sıra sende.\"],\"rogue\":[\"Suikastçı, izini süren biri var. Önce sen bul.\"],\"priest\":[\"Şifacı, gücün meydanda sınandı. Safları sıklaştır.\"],\"mage\":[\"Büyücü, biri ateşinle oynadı. Meydanda görüş.\"]},\"clan\":{\"any\":[\"Obada hareket var. Klanına bir uğra.\",\"Klan ateşinin başında yeni haber var.\"],\"ocak\":[\"Ork ateşi başı kalabalıklaştı. Klanına bak.\"],\"sancak\":[\"Elentha’nın bayrağı altında yeni haber var. Klanına bak.\"],\"warrior\":[\"Savaşçı, klanın omuz omuza. Yerini al.\"],\"rogue\":[\"Suikastçı, obada fısıltı dolaşıyor. Kulak ver.\"],\"priest\":[\"Şifacı, klanın seni soruyor.\"],\"mage\":[\"Büyücü, klan meclisinde söz sende.\"]},\"week\":{\"any\":[\"Yeni hafta, yeni av. Haftalık görevler yenilendi.\",\"Sayfa çevrildi. Bu hafta kimin adı anılacak?\"],\"ocak\":[\"Kragmir yeni haftaya harlı giriyor. Görevler yenilendi.\"],\"sancak\":[\"Elentha yeni haftaya dalgalanarak giriyor. Görevler yenilendi.\"],\"warrior\":[\"Savaşçı, hafta yeni başladı. İlk darbe senden.\"],\"rogue\":[\"Suikastçı, yeni hafta yeni ganimet demek.\"],\"priest\":[\"Şifacı, önümüzde uzun bir hafta var. Diyar sana güveniyor.\"],\"mage\":[\"Büyücü, haftanın ilk kıvılcımını sen çak.\"]},\"cal\":{\"any\":[\"Bugünkü takvim ödülün hazır. Almadan geçme.\",\"Takvimde bugünün kutusu seni bekliyor.\"],\"ocak\":[\"Kragmir’in payı ayrıldı. Takvim ödülünü al.\"],\"sancak\":[\"Elentha’nın payı ayrıldı. Takvim ödülünü al.\"],\"warrior\":[\"Savaşçı, bugünün payı hazır. Uzan ve al.\"],\"rogue\":[\"Suikastçı, bedava ganimeti kaçırma. Takvime bak.\"],\"priest\":[\"Şifacı, bugünün armağanı seni bekliyor.\"],\"mage\":[\"Büyücü, takvimde bugünün kutusu açıldı.\"]},\"daily\":{\"any\":[\"Gün döndü. Görevler ve haklar yenilendi.\",\"Yeni gün, taze haklar. Vahran Sınırı seni bekliyor.\"],\"ocak\":[\"Kragmir bugün de yanıyor. Günlük görevler yenilendi.\"],\"sancak\":[\"Gün ağardı, sancak göklerde. Görevler yenilendi.\"],\"warrior\":[\"Savaşçı, yeni gün yeni cenk. Görevler hazır.\"],\"rogue\":[\"Suikastçı, günün ilk avı seni bekliyor.\"],\"priest\":[\"Şifacı, sefer hazırlığı başladı. Günlük görevler yenilendi.\"],\"mage\":[\"Büyücü, bugünün sınavları hazır.\"]},\"ach\":{\"any\":[\"Adın Vahran Sınırı’nda dilden dile. Yeni başarım!\",\"Bu iş destan olur. Yeni başarım kazandın.\"],\"ocak\":[\"Kragmir seninle övünüyor. Yeni başarım!\"],\"sancak\":[\"Elentha senin için dalgalanıyor. Yeni başarım!\"],\"warrior\":[\"Savaşçı, bu zafer senin omuzlarında. Yeni başarım!\"],\"rogue\":[\"Suikastçı, bu kez herkes gördü. Yeni başarım!\"],\"priest\":[\"Şifacı, emeğin karşılığını buldu. Yeni başarım!\"],\"mage\":[\"Büyücü, adın kitaplara geçti. Yeni başarım!\"]},\"friend\":{\"any\":[\"Biri seninle omuz omuza yürümek istiyor.\",\"Kapında bir yoldaş adayı var. İsteğe bak.\"],\"ocak\":[\"Ork ateşi başına bir konuk geldi. İsteğine bak.\"],\"sancak\":[\"Elentha’nın bayrağı altına bir yoldaş geldi. İsteğine bak.\"],\"warrior\":[\"Savaşçı, yanında dövüşmek isteyen biri var.\"],\"rogue\":[\"Suikastçı, bu kez seni arayan dost eli.\"],\"priest\":[\"Şifacı, seninle yola çıkmak isteyen biri var.\"],\"mage\":[\"Büyücü, adını duyan biri dostluk istiyor.\"]},\"card\":{\"any\":[\"Yakut Kartı bugünün payını ayırdı. Al.\",\"Kartının günlük yakutu hazır. Yanmasın.\"],\"ocak\":[\"Kragmir’in kesesi açık. Kart payını al.\"],\"sancak\":[\"Elentha’nın hazinesi payını ayırdı. Kartına bak.\"],\"warrior\":[\"Savaşçı, bugünün yakutu seni bekliyor.\"],\"rogue\":[\"Suikastçı, hazır yakut kaçmaz ama yanar. Al.\"],\"priest\":[\"Şifacı, kartının bugünkü payı bekliyor.\"],\"mage\":[\"Büyücü, kartın bugünün yakutunu ayırdı.\"]},\"ruler\":{\"any\":[\"Otağ kuruldu. Irkın yeni Kralını seçti.\",\"Oylar sayıldı, tuğ dikildi. Taht sahibini buldu.\"],\"ocak\":[\"Kragmir’in başında yeni bir Kral oturuyor.\"],\"sancak\":[\"Elentha’yı bu hafta yeni bir Kral taşıyor.\"],\"warrior\":[\"Savaşçı, Kral belli oldu. Saf tutma vakti.\"],\"rogue\":[\"Suikastçı, otağda yeni bir ses var. Kulak kabart.\"],\"priest\":[\"Şifacı, ırkın önderini seçti. Otağa bir uğra.\"],\"mage\":[\"Büyücü, taht el değiştirdi. Otağda söz sırası sende.\"]},\"ferman\":{\"any\":[\"Otağdan ferman çıktı. Irk sohbetine bak.\",\"Kral seslendi. Sözü ırk sohbetinde asılı.\"],\"ocak\":[\"Kragmir’in Kralı ferman yazdı. Oku.\"],\"sancak\":[\"Elentha’nın Kralı ferman yazdı. Oku.\"],\"warrior\":[\"Savaşçı, Kralın buyruğu var. Bir göz at.\"],\"rogue\":[\"Suikastçı, fermanı okumadan yola çıkma.\"],\"priest\":[\"Şifacı, Kral ırka seslendi. Sözünü dinle.\"],\"mage\":[\"Büyücü, otağdan yeni bir ferman geldi.\"]},\"grant\":{\"any\":[\"Hazineden payına ulufe düştü. Postana bak.\",\"Kral seni unutmadı. Ulufen postada.\"],\"ocak\":[\"Kragmir’in hazinesi sana açıldı. Ulufeni al.\"],\"sancak\":[\"Elentha’nın hazinesi sana açıldı. Ulufeni al.\"],\"warrior\":[\"Savaşçı, kılıcının hakkı geldi. Ulufen postada.\"],\"rogue\":[\"Suikastçı, bu akçe alın teri. Ulufeni al.\"],\"priest\":[\"Şifacı, emeğin görüldü. Ulufen postada.\"],\"mage\":[\"Büyücü, hazine sana pay ayırdı. Postana bak.\"]},\"terr\":{\"any\":[\"Sınırlar yeniden çizildi. Haritaya bir bak.\",\"Yeni hafta, yeni sınır. Bölgeler paylaşıldı.\"],\"ocak\":[\"Kragmir’in tuğları dikildi. Hangi bölge bizde, bak.\"],\"sancak\":[\"Elentha’nın sancakları dikildi. Hangi bölge bizde, bak.\"],\"warrior\":[\"Savaşçı, sınır boyu seni çağırıyor. Haritaya bak.\"],\"rogue\":[\"Suikastçı, hangi yol bizim? Haritaya göz at.\"],\"priest\":[\"Şifacı, bölgeler el değiştirdi. Haritaya bak.\"],\"mage\":[\"Büyücü, harita yeniden çizildi. Bir incele.\"]},\"upkeep\":{\"any\":[\"Bakımın süresi doldu. Örs seni bekliyor.\",\"Yağ kurudu, ağızlar köreldi. Bakım bitti.\"],\"ocak\":[\"Kragmir’in ustaları boşta. Bakım süresi doldu.\"],\"sancak\":[\"Kervan ustası hazır. Bakım süresi doldu.\"],\"warrior\":[\"Savaşçı, kılıcın bileği istiyor. Bakım bitti.\"],\"rogue\":[\"Suikastçı, hançerlerin köreldi. Bakım bitti.\"],\"priest\":[\"Şifacı, topuzun perçini gevşedi. Bakım bitti.\"],\"mage\":[\"Büyücü, asanın bağları gevşedi. Bakım bitti.\"]},\"kesif\":{\"any\":[\"Keşif kolu döndü. Ganimet seni bekliyor.\",\"Keşif tamamlandı. Ödülünü al, yeni yola çık.\"],\"ocak\":[\"Kragmir’in izcileri döndü. Heybeler dolu.\"],\"sancak\":[\"Elentha’nı" +
+             "n öncüleri döndü. Heybeler dolu.\"],\"warrior\":[\"Savaşçı, keşif kolun döndü. Ganimeti teslim al.\"],\"rogue\":[\"Suikastçı, izciler iz sürdü. Ganimet hazır.\"],\"priest\":[\"Şifacı, keşif kolu sağ salim döndü. Ödül hazır.\"],\"mage\":[\"Büyücü, keşif kolu döndü. Bulduklarına bir bak.\"]},\"season\":{\"any\":[\"Meydan sezonu yarın kapanıyor. Ligini son kez sına.\",\"Sezonun bitmesine bir gün kaldı. Meydan seni bekliyor.\"],\"ocak\":[\"Kragmir’in adı meydanda anılsın. Sezon yarın bitiyor.\"],\"sancak\":[\"Elentha’nın sancağı meydanda dalgalansın. Sezon yarın bitiyor.\"],\"warrior\":[\"Savaşçı, sezon yarın bitiyor. Son bir meydan okuma?\"],\"rogue\":[\"Suikastçı, sezon yarın bitiyor. Son hamleni yap.\"],\"priest\":[\"Şifacı, sezon yarın bitiyor. Meydan seni soruyor.\"],\"mage\":[\"Büyücü, sezon yarın bitiyor. Son bir sınama kaldı.\"]},\"rift\":{\"any\":[\"Gök Yarığı açıldı. Çark parçaları seni bekliyor.\",\"Hafta sonu geldi: Gök Yarığı açık.\"],\"ocak\":[\"Kragmir’in ustaları Gök Yarığı’nı gözlüyor. Yarık açık.\"],\"sancak\":[\"Elentha’nın bilgeleri Gök Yarığı’nı gözlüyor. Yarık açık.\"],\"warrior\":[\"Savaşçı, Gök Yarığı açıldı. Parçaları topla.\"],\"rogue\":[\"Suikastçı, yarık açık. Parçalar gölgede değil.\"],\"priest\":[\"Şifacı, Gök Yarığı açıldı. Yoldaşların seni bekliyor.\"],\"mage\":[\"Büyücü, yarığın ışığı göründü. Parçaları topla.\"]},\"path\":{\"any\":[\"Yol ikiye ayrılıyor. Uzmanlığını seç.\",\"Ustalar seni bekliyor: bir uzmanlık yolu seç.\"],\"ocak\":[\"Kragmir’in ustaları iki yol gösteriyor. Birini seç.\"],\"sancak\":[\"Elentha’nın bilgeleri iki yol gösteriyor. Birini seç.\"],\"warrior\":[\"Savaşçı, sur mu olacaksın, zırh yaran mı? Yolunu seç.\"],\"rogue\":[\"Suikastçı, ağu mu, keskin nişan mı? Yolunu seç.\"],\"priest\":[\"Şifacı, otacı mı olacaksın, büyübozan mı? Yolunu seç.\"],\"mage\":[\"Büyücü, alaz mı, boran mı? Yolunu seç.\"]}}");
+diff --git a/Assets/Scripts/Motor/Kurallar_metaops.cs b/Assets/Scripts/Motor/Kurallar_metaops.cs
+index bf705bd..5fd1644 100644
+--- a/Assets/Scripts/Motor/Kurallar_metaops.cs
++++ b/Assets/Scripts/Motor/Kurallar_metaops.cs
+@@ -412,6 +412,11 @@ namespace Korant.Motor
+                     Yurut(Yaz(z119_A, "title", Bos));
+                     return Kayit("title", Bos);
+                 }
++                if (UstalikUnvaniVar(z116_p, z117_id))
++                {
++                    Yurut(Yaz(z119_A, "title", z117_id));
++                    return Kayit("title", z117_id);
++                }
+                 z120_def = Cagir(_meta_achOf, z117_id);
+                 if (Olur((Degil(z120_def) || Kucuk(Cagir(_meta_achHeld, z116_p, Oku(z120_def, "id")), D(1d)))))
+                 {
+@@ -873,6 +878,10 @@ namespace Korant.Motor
+                 {
+                     V z189_A = Yok;
+                     z189_A = (Olur(Ayni(Oku(z188_e, "k"), D("ach"))) ? Cagir(_meta_achOf, Oku(z188_e, "a")) : Bos);
++                    if (Olur(DeOku(z188_e, "metin")))
++                    {
++                        Yurut(Yontem(z172_out, "push", Kayit("id", Metin(Oku(z188_e, "k"), ":", Oku(z188_e, "at"), ":", DeOku(DeOku(z188_e, "metin"), "length")), "k", Oku(z188_e, "k"), "at", Oku(z188_e, "at"), "text", Oku(z188_e, "metin"))));
++                    }
+                     if (Olur(z189_A))
+                     {
+                         Yurut(Yontem(z172_out, "push", Kayit("id", Metin("ach:", Oku(z188_e, "a"), ":", Oku(z188_e, "n"), ""), "k", D("ach"), "at", Oku(z188_e, "at"), "text", Metin("", Oku(z189_A, "name"), ": ", Yontem(z189_A, "text", Oku(Oku(z189_A, "tiers"), (Oku(z188_e, "n") - D(1d)))), ".", (Olur(Ayni(Oku(z188_e, "n"), D(1d))) ? Metin(" Unvan: ", Oku(z189_A, "title"), ".") : D("")), ""))));
 diff --git a/Assets/Scripts/Motor/Kurallar_modes.cs b/Assets/Scripts/Motor/Kurallar_modes.cs
-index 3a0b96d..840483a 100644
+index 3a0b96d..47b2039 100644
 --- a/Assets/Scripts/Motor/Kurallar_modes.cs
 +++ b/Assets/Scripts/Motor/Kurallar_modes.cs
-@@ -1381,21 +1381,8 @@ namespace Korant.Motor
+@@ -372,6 +372,10 @@ namespace Korant.Motor
+                 {
+                     Yurut(Cagir(_util_fail, D("stage-locked"), D("Üst kademe 65. seviyede açılır.")));
+                 }
++                if (AsamaSeviyeKilidi(z208_p, Oku(z213_def, "id"), z210_tier) is int asamaSv && asamaSv > 0)
++                {
++                    Yurut(Cagir(_util_fail, D("stage-locked"), D("Bu aşama " + asamaSv + ". seviyede açılır.")));
++                }
+                 if (Olur(Degil(Cagir(_calc_stageOpen, z208_p, Oku(z213_def, "id"), z210_tier))))
+                 {
+                     Yurut(Cagir(_util_fail, D("stage-locked"), (Olur((z210_tier && Ayni(Oku(z213_def, "id"), D("1-1")))) ? Metin("", Oku(Oku(_pvp_STAGE_TIERS, z210_tier), "name"), " kademe, ", Oku(Oku(_pvp_STAGE_TIERS, (z210_tier - D(1d))), "name"), " kademenin son Boss’u geçilince açılır.") : D("Önce bir önceki aşama geçilmeli."))));
+@@ -1381,21 +1385,8 @@ namespace Korant.Motor
                  Yurut(Cagir(_util_grant, z529_p, Oku(z534_out, "loot"), Kayit("t", D("san"), "n", D(15d))));
                  if (Olur((Ayni(Varsa(Oku(z530_b, "opts"), z536_varsa => Oku(z536_varsa, "kz")), D(1d)) && z533_kat)))
                  {
@@ -2972,7 +3548,7 @@ index 3a0b96d..840483a 100644
                  }
                  Yurut(Yaz(z534_out, "win", Dogru));
                  Yurut(Yaz(z534_out, "stars", D(0d)));
-@@ -1714,10 +1701,6 @@ namespace Korant.Motor
+@@ -1714,10 +1705,6 @@ namespace Korant.Motor
                  {
                      Yurut(Cagir(_util_grant, z655_p, Oku(z659_out, "loot"), Kayit("t", D("stone"), "g", D(1d), "n", D(1d))));
                  }
@@ -2983,6 +3559,33 @@ index 3a0b96d..840483a 100644
                  Yurut(Yaz(z659_out, "win", Buyuk(Oku(z659_out, "score"), D(0d))));
                  Yurut(Yaz(z659_out, "stars", (Olur(BuyukEsit(Oku(z659_out, "score"), D(500d))) ? D(3d) : (Olur(BuyukEsit(Oku(z659_out, "score"), D(300d))) ? D(2d) : D(1d)))));
                  Yurut(Yaz(Oku(z655_p, "pend"), "war", (Oku(Oku(z655_p, "pend"), "war") + Yontem(Temel_Math, "floor", (Oku(z659_out, "score") / D(100d))))));
+@@ -1974,6 +1961,7 @@ namespace Korant.Motor
+                 Yurut((z76_xp = Yontem(Temel_Math, "round", ((z76_xp * (D(100d) + Oku(_modes_P28, "xpPct"))) / D(100d)))));
+             }
+             Yurut((z76_xp = Cagir(_nufus_blessXp, z75_p, z76_xp)));
++            z76_xp = DonusDeneyimi(z75_p, z76_xp);
+             Yurut(Yaz(z75_p, "xp", (Oku(z75_p, "xp") + z76_xp)));
+             Yurut(Yaz(z77_out, "xp", ((Oku(z77_out, "xp") || D(0d)) + z76_xp)));
+             z78_n = D(0d);
+@@ -1986,10 +1974,17 @@ namespace Korant.Motor
+             }
+             if (Olur(BuyukEsit(Oku(z75_p, "lvl"), Oku(_content_GAME, "maxLevel"))))
+             {
+-                Yurut(Yaz(z75_p, "xp", Yontem(Temel_Math, "min", Oku(z75_p, "xp"), Cagir(_content_xpNeed, Oku(z75_p, "lvl")))));
++                // En yüksek seviyede deneyim Ustalığa yazılır; seviye çubuğunda birikmez.
++                int ustalik = UstalikEkle(z75_p, DeSayi(Oku(z75_p, "xp")));
++                Yurut(Yaz(z75_p, "xp", D(0d)));
++                if (ustalik > 0)
++                {
++                    Yaz(z77_out, "ust", D(DeSayi(DeOku(z77_out, "ust")) + ustalik));
++                }
+             }
+             if (Olur(z78_n))
+             {
++                BolumBildir(z75_p, (int)(DeSayi(Oku(z75_p, "lvl")) - DeSayi(z78_n)));
+                 foreach (V z80_oge in Gez(Cagir(_roster_heroIds, z75_p)))
+                 {
+                     V z81_id = z80_oge;
 diff --git a/Assets/Scripts/Motor/Kurallar_nobet.cs b/Assets/Scripts/Motor/Kurallar_nobet.cs
 index 4c37205..108c5c6 100644
 --- a/Assets/Scripts/Motor/Kurallar_nobet.cs
@@ -3626,7 +4229,7 @@ index cb305c8..8a1860e 100644
                      l.Add((Kayit("ad",Cagir(_OyunDunyasi_esyaAdi,Oku(it,"b")),"ikon",EsyaIkonu(Oku(it,"b")),"arti",D(arti),"derece",derece,"benim",t),t,TeSay(derece),arti,TeSay(Oku(b,"req"))));
                  }
 diff --git a/Assets/Scripts/Motor/Kurallar_state.cs b/Assets/Scripts/Motor/Kurallar_state.cs
-index a702f5f..fd78c15 100644
+index a702f5f..b40c977 100644
 --- a/Assets/Scripts/Motor/Kurallar_state.cs
 +++ b/Assets/Scripts/Motor/Kurallar_state.cs
 @@ -170,6 +170,12 @@ namespace Korant.Motor
@@ -3674,15 +4277,22 @@ index a702f5f..fd78c15 100644
                          "energy", Oku(_content_ENERGY, "max"),
                          "energyAt", z65_now,
                          "heroes", Kayit(),
-@@ -605,6 +612,8 @@ namespace Korant.Motor
+@@ -605,10 +612,15 @@ namespace Korant.Motor
              Yurut(Cagir(_state_regen, z125_p, z126_now));
              Yurut(Cagir(_meta_migratePeriodPolicy, z125_p));
              Yurut(Cagir(_collection_ensureCollection, z125_p));
++            UstalikAdimAt(z125_p, z126_now);
++            BolumMuafiyeti(z125_p);
 +            // Görev setleri: çantada yer olmadığı için bekleyen ya da eski kayıtta verilmemiş parçalar.
 +            GorevSetiVer(z125_p, Yok);
              z127_d = Cagir(_content_dayKey, z126_now);
              z128_w = Cagir(_content_weekKey, z126_now);
              if (Olur(Farkli(Oku(Oku(z125_p, "daily"), "day"), z127_d)))
+             {
++                DonusBak(z125_p, Oku(Oku(z125_p, "daily"), "day"), z127_d, z126_now);
+                 Yurut(Yaz(z125_p, "daily", Kayit("day", z127_d, "q", Kayit(), "qdone", Kayit(), "boss", Kayit())));
+                 Yurut(Cagir(_meta_snapshotPeriod, z125_p, D("daily")));
+             }
 diff --git a/Assets/Scripts/Motor/Kurallar_taki.cs b/Assets/Scripts/Motor/Kurallar_taki.cs
 index 1381157..26c712a 100644
 --- a/Assets/Scripts/Motor/Kurallar_taki.cs
@@ -4111,6 +4721,40 @@ index 7bf3ac2..2e178cd 100644
              else if(b is "pazar" or "ilan" or "sat" or "benim") SayacYaz(SAkce);
              else if(b=="canta") SayacYaz(SAkce);
              else if(Bas("anvil","ekipman")) SayacYaz(SAkce,SCevher,SCanta);
+diff --git a/Assets/Scripts/Sahne/YerelGiris.EkranDiyar.cs b/Assets/Scripts/Sahne/YerelGiris.EkranDiyar.cs
+index 33876ee..980eae3 100644
+--- a/Assets/Scripts/Sahne/YerelGiris.EkranDiyar.cs
++++ b/Assets/Scripts/Sahne/YerelGiris.EkranDiyar.cs
+@@ -10,14 +10,14 @@ namespace Korant.Sahne
+     // Sayfa bilgisi motorun satırlarından ve "ek" alanından gelir; burada kural, ödül ya da süre hesabı yoktur.
+     public sealed partial class YerelGiris
+     {
+-        [Serializable] class DyBolgeYolu { public int id,yildiz,azami,gecilen,adet; public string ad,yol,seviye; public bool acik; }
++        [Serializable] class DyBolgeYolu { public int id,yildiz,azami,gecilen,adet; public string ad,yol,seviye,kilit; public bool acik; }
+         [Serializable] class DyKademe { public int id,yildiz,azami; public string ad,engel; public bool acik; public DyBolgeYolu[] bolge; }
+         [Serializable] class DyBolge { public int id; public string ad,sahip,bonus; public bool bizim; }
+         [Serializable] class DyBonus { public string simge,ad,alt; }
+         [Serializable] class DyHava { public string k,ad,kisa,kazanc,bedel,aralik; public bool yarin,simdi; }
+         [Serializable] class DyDuzen { public string ad,etki,kazanc,ikon,ganimet; public long bitis; }
+         [Serializable] class DyZindan { public string kod,alt,boss; public int seviye,kullanilan,gunluk,dalga,yer,kat,enerji,rekor,bossHer; public bool kilitli,acik; public Dusus[] ganimet; }
+-        [Serializable] class DyAsama { public int no,tur,sv,dalga,enerji,yildiz; public string ad,kimlik; public bool acik,bitti; public string[] dusman; public Dusus[] ganimet; }
++        [Serializable] class DyAsama { public int no,tur,sv,dalga,enerji,yildiz; public string ad,kimlik,kilit; public bool acik,bitti; public string[] dusman; public Dusus[] ganimet; }
+         [Serializable] class DyRakip { public string ad,halk,halkAdi,sinif,yuz; public int sv,puan,v; public double guc; }
+         [Serializable] class DyUrun { public string ad,aciklama,ikon; public int adet,derece,alinan,azami,bedel; }
+         [Serializable] class DyDivan { public string kod,ad; public int sv,azami,simdi,sonra,bedel; }
+diff --git a/Assets/Scripts/Sahne/YerelGiris.EkranDiyar2.cs b/Assets/Scripts/Sahne/YerelGiris.EkranDiyar2.cs
+index dd0ec08..358bda3 100644
+--- a/Assets/Scripts/Sahne/YerelGiris.EkranDiyar2.cs
++++ b/Assets/Scripts/Sahne/YerelGiris.EkranDiyar2.cs
+@@ -73,7 +73,7 @@ namespace Korant.Sahne
+                     KMetin(kutu.transform,b.yildiz+"/"+b.azami,8,1,92,38,24,TextAnchor.MiddleRight,true,KorantTema.Krem);
+                     KResim(kutu.transform,KorantTema.Simge("yildiz"),106,7,27,27);
+                 }
+-                else KBedel(kutu.transform,"kilit","Kilitli",6,2,132,38,21,KorantTema.Soluk[halk]);
++                else KBedel(kutu.transform,"kilit",(b.kilit is null or ""?"Kilitli":b.kilit).Replace(" gerekli",""),6,2,132,38,21,KorantTema.Soluk[halk]);
+                 string yol1="asama:"+kd.id+":"+b.id;
+                 DyAlan(govde,b.ad+" bölgesi",sx-boy*.5f,ust1,boy,ly+92-ust1,()=>Calistir(()=>HedefAc(yol1))).interactable=b.acik;
+             }
 diff --git a/Assets/Scripts/Sahne/YerelGiris.EkranKesif.cs b/Assets/Scripts/Sahne/YerelGiris.EkranKesif.cs
 index fb995bd..84e18b2 100644
 --- a/Assets/Scripts/Sahne/YerelGiris.EkranKesif.cs
@@ -4438,6 +5082,20 @@ index f474122..76de88d 100644
                  var d=KorantTema.Simge(simge)??SatirDoku("KorantEsya/"+simge)??KorantTema.Simge("sandik");
                  float gx=14+i*gw,sb=Mathf.Min(46,h*.52f);
                  KResim(k,d,gx+(gw-sb)*.5f-22,(h-sb)*.5f-9,sb,sb);
+diff --git a/Assets/Scripts/Sahne/YerelGiris.EkranSefer.cs b/Assets/Scripts/Sahne/YerelGiris.EkranSefer.cs
+index b9cccbd..2886abe 100644
+--- a/Assets/Scripts/Sahne/YerelGiris.EkranSefer.cs
++++ b/Assets/Scripts/Sahne/YerelGiris.EkranSefer.cs
+@@ -120,7 +120,8 @@ namespace Korant.Sahne
+                 KZemin(kok,"aralik",ox-aw*.5f,ly+lh-11*o,aw,(k?43:40)*o);
+                 KMetin(kok,s.no+"–"+a[bit-1].no,ox-aw*.5f+4,ly+lh-9*o,aw-8,(k?38:36)*o,Mathf.RoundToInt(22*o),TextAnchor.MiddleCenter,true,acik?new Color(.96f,.86f,.66f):KorantTema.Soluk[halk]);
+                 var levha=KZemin(kok,"adplaka",ox-lw*.5f,ly,lw,lh);
+-                var ad=KMetin(kok,s.ad,ox-lw*.5f+22*o,ly,lw-44*o,lh-3,ap,TextAnchor.MiddleCenter,true,acik?KorantTema.Krem:KorantTema.Soluk[halk]);
++                // Seviyenin beklettiği basamakta aşama adı yerine istenen seviye yazar.
++                var ad=KMetin(kok,!acik && s.kilit?.StartsWith("Sv.",StringComparison.Ordinal)==true?s.kilit:s.ad,ox-lw*.5f+22*o,ly,lw-44*o,lh-3,ap,TextAnchor.MiddleCenter,true,acik?KorantTema.Krem:KorantTema.Soluk[halk]);
+                 float gerek=YaziEni(ad); if(gerek>lw-74*o) { float yeni=Mathf.Min(gerek+80*o,318*o); Tasi(levha.rectTransform,ox-yeni*.5f,ly,yeni,lh); Tasi(ad.rectTransform,ox-yeni*.5f+22*o,ly,yeni-44*o,lh-3); }
+                 var alan=DyAlan(kok,s.ad+" "+s.no+"–"+a[bit-1].no,0,0,252*o,440*o,()=>GrupAc(n));
+                 alan.interactable=acik;
 diff --git a/Assets/Scripts/Sahne/YerelGiris.EkranTopluluk.cs b/Assets/Scripts/Sahne/YerelGiris.EkranTopluluk.cs
 index 66652ea..e5b0e79 100644
 --- a/Assets/Scripts/Sahne/YerelGiris.EkranTopluluk.cs
@@ -4451,6 +5109,19 @@ index 66652ea..e5b0e79 100644
              ("Akçe","akce"),("Yakut","yakut"),("Enerji","enerji"),("Şan","san"),("ühür","muhur"),("işan","madalya"),("İz","madalya"),("Kart","takvim"),("andık","sandik"),("XP","yildiz"),("Jeton","saat"),("jeton","saat"),("cevher","maden")};
          Texture2D TOdulResmi(string s)
          {
+diff --git a/Assets/Scripts/Sahne/YerelGiris.EkranTopluluk4.cs b/Assets/Scripts/Sahne/YerelGiris.EkranTopluluk4.cs
+index 3eb3d9a..1a9cb1e 100644
+--- a/Assets/Scripts/Sahne/YerelGiris.EkranTopluluk4.cs
++++ b/Assets/Scripts/Sahne/YerelGiris.EkranTopluluk4.cs
+@@ -223,7 +223,7 @@ namespace Korant.Sahne
+                 bool var1=!string.IsNullOrEmpty(s.komut),kul=s.etiket=="Kaldır";
+                 if(var1) acik++;
+                 if(kul) secili=i;
+-                liste.Add(new TKayit{no=i,bas=ad,alt=a!=null?a.ad+"  ·  "+kat:"Kademe "+kat,resim=KorantTema.Simge(BasarimSimgesi(a?.tur)),secili=kul,soluk=!var1 && !kul,
++                liste.Add(new TKayit{no=i,bas=ad,alt=a!=null?a.ad+"  ·  "+kat:kat.Length>0 && char.IsDigit(kat[0])?"Kademe "+kat:kat,resim=KorantTema.Simge(BasarimSimgesi(a?.tur)),secili=kul,soluk=!var1 && !kul,
+                     dugme=s.etiket,tur=kul?TusTuru.Etkin:var1?TusTuru.Ana:TusTuru.Ikincil,dugmeKapali=!SatirAcik(s),is1=SatirIslemi(i),
+                     islem=a!=null?()=>BasarimHedefi(a.id):null});
+             }
 diff --git a/Assets/Scripts/Sahne/YerelGiris.EsyaAyrinti.cs b/Assets/Scripts/Sahne/YerelGiris.EsyaAyrinti.cs
 index 546a18f..6d4dd08 100644
 --- a/Assets/Scripts/Sahne/YerelGiris.EsyaAyrinti.cs
@@ -4640,6 +5311,19 @@ index c865369..60feaff 100644
          }
  
          void PremiumPaketTusu(Transform p,MekanBilgi m,int i,float x,float y,float w,float h,bool uzun=false)
+diff --git a/Assets/Scripts/Sahne/YerelGiris.Sehir.cs b/Assets/Scripts/Sahne/YerelGiris.Sehir.cs
+index b00ff00..09f764c 100644
+--- a/Assets/Scripts/Sahne/YerelGiris.Sehir.cs
++++ b/Assets/Scripts/Sahne/YerelGiris.Sehir.cs
+@@ -18,7 +18,7 @@ namespace Korant.Sahne
+             public string ad,portre,kaplama,sezon;
+             public long sezonSon,uyelikSon,zaferSon;
+             public int kademe;
+-            public int seviye,guc,enerji,azami,gorevHazir;
++            public int seviye,guc,enerji,azami,gorevHazir,ustalik;
+             public long akce,yakut,xp,hedef;
+             public bool klan;
+             public TakipBilgisi takip;
 diff --git a/Assets/Scripts/Sahne/YerelGiris.TestPaneli.cs b/Assets/Scripts/Sahne/YerelGiris.TestPaneli.cs
 index 2bdd718..d750166 100644
 --- a/Assets/Scripts/Sahne/YerelGiris.TestPaneli.cs
@@ -4730,6 +5414,19 @@ index 48b5544..48cfbae 100644
  
          /// <summary>Bir ekran parçasının, başka bir kökün sol üstten ölçülen kutusundaki yeri.</summary>
          static readonly Vector3[] kose4=new Vector3[4];
+diff --git a/Assets/Scripts/Sahne/YerelGiris.V2Profil.cs b/Assets/Scripts/Sahne/YerelGiris.V2Profil.cs
+index 0298025..16b5bfa 100644
+--- a/Assets/Scripts/Sahne/YerelGiris.V2Profil.cs
++++ b/Assets/Scripts/Sahne/YerelGiris.V2Profil.cs
+@@ -34,7 +34,7 @@ namespace Korant.Sahne
+             var rt=KarSatir("Şan"); string rutbe=rt!=null?SatirAyir(rt.ad).bas:"";
+             var xk=P(48,680,s1-20,713); KRenk(govde,"XP dolgusu",xk.x+3,xk.y+3,(xk.width-6)*oran,xk.height-6,halk==1?new Color(.46f,.13f,.10f,.85f):new Color(.12f,.30f,.52f,.85f));
+             var xz=MZemin(govde,"ince",xk,.4f); xz.IcBos=true;
+-            Kalin(MYazi(govde,(son?"En yüksek seviye":"XP %"+Mathf.FloorToInt(oran*100))+(rutbe.Length>0?" · "+rutbe:""),xk,18.5f,TextAnchor.MiddleCenter,false,KrkDuz));
++            Kalin(MYazi(govde,(son?"En yüksek seviye":(s.seviye>=65?"Ustalık "+s.ustalik+" · %":"XP %")+Mathf.FloorToInt(oran*100))+(rutbe.Length>0?" · "+rutbe:""),xk,18.5f,TextAnchor.MiddleCenter,false,KrkDuz));
+ 
+             // Ekipman
+             float x0=438+e*.24f,x1=1310+e;
 diff --git a/Assets/Scripts/Sahne/YerelGiris.V2Takvim.cs b/Assets/Scripts/Sahne/YerelGiris.V2Takvim.cs
 index 81aa841..a8d0a7c 100644
 --- a/Assets/Scripts/Sahne/YerelGiris.V2Takvim.cs
@@ -5765,6 +6462,353 @@ index 0000000..2a00d8d
 +fileFormatVersion: 2
 +guid: f9149cc602b55a45bd7627bf301f944d
 \ No newline at end of file
+diff --git a/Assets/Tests/Savas/BolumSeviyesiTestleri.cs b/Assets/Tests/Savas/BolumSeviyesiTestleri.cs
+new file mode 100644
+index 0000000..78592ee
+--- /dev/null
++++ b/Assets/Tests/Savas/BolumSeviyesiTestleri.cs
+@@ -0,0 +1,333 @@
++using System;
++using System.Collections.Generic;
++using System.IO;
++using System.Linq;
++using System.Reflection;
++using System.Text.RegularExpressions;
++using Korant.Motor;
++using NUnit.Framework;
++
++namespace Korant.Savas.Testler
++{
++    // Kullanıcı kararları (30.12): bölümler seviyeye yayılır (1), 65'ten sonra Ustalık (3), geri dönene kısa süreli ek deneyim (6).
++    // Üçü de kaydın üstünde çalışır; testler oyunun kendi karakterini açar, yalnız gereken alanı değiştirir.
++    public abstract class IlerlemeTesti
++    {
++        protected const long Saat=3600000,Gun=24*Saat;
++        static IReadOnlyDictionary<string,string> tablo;
++        static Kurallar motor;
++        protected DunyaMotoru dunya;
++        protected DunyaOrtami ortam;
++        protected int id;
++
++        static string Veri(string ad)
++        {
++            string kok=Environment.GetEnvironmentVariable("KORANT_VERI");
++            return File.ReadAllText(Path.Combine(string.IsNullOrEmpty(kok)?Path.Combine("Assets","StreamingAssets","Korant"):kok,ad));
++        }
++        internal static Kurallar M { get {
++            if(motor!=null) return motor;
++            var a=KuralVerisi.Arsiv(tablo); motor=new Kurallar(a.EtkinJson,BeceriAdlari.Turkce){Surumler=a}; motor.Dunya(); return motor; } }
++        protected string Durum => dunya.OyuncuJson(id);
++        protected DunyaSonucu Yap(string json) { ortam.Tohum=unchecked(ortam.Tohum*1664525u+1013904223u); ortam.Simdi+=1500; return dunya.Gonder(id,json,ortam); }
++        protected DunyaSonucu Olsun(string json) { var r=Yap(json); Assert.That(r.Tamam,Is.True,json+" → "+r.Kod+" "+r.Mesaj); return r; }
++        protected DunyaSonucu Olmaz(string json,string kod) { var r=Yap(json); Assert.That(r.Tamam,Is.False,json); Assert.That(r.Kod,Is.EqualTo(kod),json+" "+r.Mesaj); return r; }
++
++        protected void Karakter(int seviye)
++        {
++            tablo??=KuralVerisi.TeslimTablosu(Veri("denge.json"),Veri("denge-arsivi.json"));
++            ortam=new DunyaOrtami{Simdi=1798100000000,Tohum=91,Gelistirici=true};
++            dunya=DunyaMotoru.Olustur(tablo);
++            var r=dunya.HesapIslemi("local","char.create","{\"name\":\"Deneme\",\"race\":\"ocak\",\"cls\":\"warrior\",\"gender\":\"m\"}",ortam);
++            Assert.That(r.Tamam,Is.True,r.Kod+" "+r.Mesaj);
++            id=int.Parse(Regex.Match(dunya.DepoJson(),"\"players\":\\[\\{\"id\":([0-9]+)").Groups[1].Value);
++            Olsun("{\"type\":\"dev.tut\"}");
++            Olsun("{\"type\":\"dev.seviye\",\"lvl\":"+seviye+"}");
++        }
++        // Kaydı kapatır, oyuncunun kaydında yalnız verilen değişikliği yapar ve yeniden açar.
++        internal void Degistir(Func<string,string> f)
++        {
++            string d=dunya.DepoJson(),k=Durum,y=f(k);
++            Assert.That(y,Is.Not.EqualTo(k),"kayıt değişmedi");
++            string Kac(string s) => s.Replace("\\","\\\\").Replace("\"","\\\"");
++            string ham=Ara(d,k,Kac(k),out bool kacis);
++            dunya=DunyaMotoru.Olustur(tablo,d.Replace(ham,kacis?Kac(y):y));
++        }
++        static string Ara(string d,string k,string kk,out bool kacis)
++        {
++            kacis=false; if(d.Contains(k)) return k;
++            kacis=true; if(d.Contains(kk)) return kk;
++            Assert.Fail("oyuncu kaydı depoda bulunamadı"); return null;
++        }
++        protected static string AlanYaz(string kayit,string alan,string deger)
++        {
++            // Yalnız en üst düzeydeki alan: ayraç derinliği sayılır.
++            int derin=0; bool yazi=false; string ara="\""+alan+"\":";
++            for(int i=0;i<kayit.Length;i++)
++            {
++                char c=kayit[i];
++                if(yazi) { if(c=='\\') i++; else if(c=='"') yazi=false; continue; }
++                if(derin==1 && string.CompareOrdinal(kayit,i,ara,0,ara.Length)==0)
++                {
++                    int b=i+ara.Length,s=b,d=0; bool y=false;
++                    for(;s<kayit.Length;s++)
++                    {
++                        char e=kayit[s];
++                        if(y) { if(e=='\\') s++; else if(e=='"') y=false; continue; }
++                        if(e=='"') y=true; else if(e=='{' || e=='[') d++; else if(e=='}' || e==']') { if(d==0) break; d--; } else if(e==',' && d==0) break;
++                    }
++                    return deger==null ? kayit.Remove(i,s-i+(kayit[s]==','?1:0)) : kayit.Substring(0,b)+deger+kayit.Substring(s);
++                }
++                if(c=='"') yazi=true; else if(c=='{' || c=='[') derin++; else if(c=='}' || c==']') derin--;
++            }
++            return deger==null ? kayit : "{"+ara+deger+","+kayit.Substring(1);
++        }
++        protected static string Yildizlar(int bolge,int asama)
++        {
++            var l=new List<string>();
++            for(int z=1;z<=bolge;z++) for(int n=1;n<=(z==bolge?asama:25);n++) l.Add("\""+z+"-"+n+"\":3");
++            return "{"+string.Join(",",l)+"}";
++        }
++        internal static V P(string kayit) => Kurallar.JsonOku(kayit);
++        internal static V Kural(string ad,params V[] g)
++        {
++            try { return (V)typeof(Kurallar).GetMethod(ad,BindingFlags.Instance|BindingFlags.NonPublic).Invoke(M,new object[]{default(V),g}); }
++            catch(TargetInvocationException e) { throw e.InnerException; }
++        }
++        internal static double No(V o,string alan) { var v=Kurallar.Oku(o,alan); return v.BosMu?0:v.Sayi; }
++        internal static string Json(V v) => Kurallar.JsonYaz(v);
++        protected string Sayfa(string ad) => dunya.Menu(Durum,ad,ortam.Simdi);
++    }
++
++    public sealed class BolumSeviyesiTestleri : IlerlemeTesti
++    {
++        [Test] public void Tablo_aSirali_vePlanlaAyni()
++        {
++            var t=Kurallar.BolumSeviyeleri;
++            Assert.That(t.Length,Is.EqualTo(4)); Assert.That(t.All(x=>x.Length==5),Is.True);
++            var duz=t.SelectMany(x=>x).ToArray();
++            Assert.That(duz,Is.Ordered);
++            Assert.That(t[0].All(x=>x==1),Is.True,"ilk bölge serbest");
++            Assert.That(duz.Last(),Is.LessThan(65));
++            Assert.That(Kurallar.AsamaSeviyesi(3,1),Is.EqualTo(t[2][0])); Assert.That(Kurallar.AsamaSeviyesi(3,5),Is.EqualTo(t[2][0]));
++            Assert.That(Kurallar.AsamaSeviyesi(3,6),Is.EqualTo(t[2][1])); Assert.That(Kurallar.AsamaSeviyesi(4,25),Is.EqualTo(t[3][4]));
++        }
++
++        [Test] public void Seviye_yetmeyince_asama_kapali_yetince_acik()
++        {
++            int g=Kurallar.AsamaSeviyesi(3,1);
++            Karakter(g-1); Degistir(k=>AlanYaz(k,"stages",Yildizlar(2,25)));
++            Olsun("{\"type\":\"ping\"}");
++            var r=Olmaz("{\"type\":\"battle.start\",\"stage\":\"3-1\"}","stage-locked");
++            Assert.That(r.Mesaj,Is.EqualTo("Bu aşama "+g+". seviyede açılır."));
++            Olsun("{\"type\":\"dev.seviye\",\"lvl\":"+g+"}");
++            Olsun("{\"type\":\"battle.start\",\"stage\":\"3-1\"}");
++        }
++
++        [Test] public void Seviye_yetse_de_onceki_asama_sarti_surer()
++        {
++            Karakter(65); var r=Olmaz("{\"type\":\"battle.start\",\"stage\":\"2-3\"}","stage-locked");
++            Assert.That(r.Mesaj,Does.Not.Contain("seviyede"));
++        }
++
++        [Test] public void Gecilmis_asama_kapanmaz()
++        {
++            Karakter(20); Degistir(k=>AlanYaz(AlanYaz(k,"stages",Yildizlar(3,2)),"bolumMuaf","0"));
++            Olsun("{\"type\":\"battle.start\",\"stage\":\"3-2\"}");
++        }
++
++        // Kural gelmeden önce ilerlemiş kayıt: kaldığı bölgeyi bitirir, sonraki bölge seviyesini bekler.
++        [Test] public void Eski_kayit_bolgesini_bitirir()
++        {
++            Karakter(28); Degistir(k=>AlanYaz(AlanYaz(k,"stages",Yildizlar(3,10)),"bolumMuaf",null));
++            Olsun("{\"type\":\"ping\"}");
++            Assert.That(No(P(Durum),"bolumMuaf"),Is.EqualTo(3));
++            Assert.That(M.AsamaSeviyeKilidi(P(Durum),"3-11",0d),Is.EqualTo(0));
++            Assert.That(M.AsamaSeviyeKilidi(P(Durum),"4-1",0d),Is.EqualTo(Kurallar.AsamaSeviyesi(4,1)));
++            Olsun("{\"type\":\"battle.start\",\"stage\":\"3-11\"}");
++        }
++        [Test] public void Seviyesinde_olan_eski_kayit_ve_yeni_karakter_muaf_degil()
++        {
++            Karakter(30); Assert.That(No(P(Durum),"bolumMuaf"),Is.EqualTo(0));
++            Degistir(k=>AlanYaz(AlanYaz(k,"stages",Yildizlar(2,25)),"bolumMuaf",null));
++            Olsun("{\"type\":\"ping\"}");
++            Assert.That(No(P(Durum),"bolumMuaf"),Is.EqualTo(0));
++            Assert.That(M.AsamaSeviyeKilidi(P(Durum),"3-1",0d),Is.EqualTo(Kurallar.AsamaSeviyesi(3,1)));
++        }
++
++        [Test] public void Ekranlar_istenen_seviyeyi_yazar()
++        {
++            int g=Kurallar.AsamaSeviyesi(3,1); string soz="Sv. "+g+" gerekli";
++            Karakter(g-1); Degistir(k=>AlanYaz(k,"stages",Yildizlar(2,25))); Olsun("{\"type\":\"ping\"}");
++            Assert.That(Sayfa("sefer"),Does.Contain(soz));
++            Assert.That(Sayfa("asama:0:3"),Does.Contain("\"kilit\":\""+soz+"\""));
++            Assert.That(M.KilitYazisi(P(Durum),"3-1",0d).AsString(),Is.EqualTo(soz));
++            Assert.That(M.KilitYazisi(P(Durum),"3-2",0d).AsString(),Is.EqualTo(soz));
++            Assert.That(M.KilitYazisi(P(Durum),"2-1",1d).AsString(),Is.EqualTo("Kilitli"),"zor kademenin şartı ayrı");
++        }
++
++        [Test] public void Asama_isteyen_gorev_seviyeyi_yazar_oteki_yazmaz()
++        {
++            int g=Kurallar.AsamaSeviyesi(3,1);
++            Karakter(g-1); Degistir(k=>AlanYaz(k,"stages",Yildizlar(2,25))); var p=P(Durum);
++            Assert.That(M.GorevSeferKilidi(p,Kurallar.JsonOku("{\"id\":\"m33\",\"go\":\"gate\"}")),Is.EqualTo(g));
++            Assert.That(M.GorevSeferKilidi(p,Kurallar.JsonOku("{\"id\":\"m01\",\"go\":\"gate\"}")),Is.EqualTo(0));
++            // Görevin kendisi de sırada olmalı: önceki adımlar bitmiş sayılır.
++            Degistir(k=>AlanYaz(k,"mq","{\"done\":{"+string.Join(",",Enumerable.Range(1,32).Select(n=>"\"m"+n.ToString("00")+"\":1"))+"}}"));
++            Assert.That(Sayfa("anaAdim:m33"),Does.Contain("Sıradaki aşama "+g+". seviyede açılır."));
++        }
++
++        // 45 setinin eldiven, çizme ve pantolonu 4. bölgeden 3. bölgeye taşındı: eski görevinden alan ikinci kez almaz, yolu yarıda olan hemen alır.
++        static string Mq(string[] biten,string gs) => "{\"done\":{"+string.Join(",",biten.Select(x=>"\""+x+"\":1"))+"},\"gs\":{"+gs+"}}";
++        int Parca45(string yuva) => Regex.Matches(Durum,"\"b\":\"a:warrior:4:"+yuva+"\"").Count;
++        [Test] public void Tasinan_set_parcasi_iki_kez_verilmez()
++        {
++            Karakter(60);
++            string[] biten={"m33","m35","m36","m40","m41","m45","m46","m48"};
++            Degistir(k=>AlanYaz(k,"mq",Mq(biten,"\"m36\":1,\"m40\":1,\"m41\":1,\"m45\":1,\"m46\":1,\"m48\":1")));
++            Olsun("{\"type\":\"ping\"}"); Olsun("{\"type\":\"ping\"}");
++            foreach(string y in new[]{"gloves","boots","legs"}) Assert.That(Parca45(y),Is.EqualTo(0),y);
++        }
++        [Test] public void Tasinan_set_parcasi_yolu_yarida_olana_verilir()
++        {
++            Karakter(46);
++            Degistir(k=>AlanYaz(k,"mq",Mq(new[]{"m33","m35","m36","m40"},"\"m36\":1,\"m40\":1")));
++            Olsun("{\"type\":\"ping\"}"); Olsun("{\"type\":\"ping\"}");
++            foreach(string y in new[]{"gloves","boots","legs"}) Assert.That(Parca45(y),Is.EqualTo(1),y);
++        }
++
++        [Test] public void Seviye_atlayinca_acilan_asamalar_bir_kez_bildirilir()
++        {
++            int g=Kurallar.AsamaSeviyesi(3,1);
++            Karakter(g-1); Degistir(k=>AlanYaz(k,"stages",Yildizlar(2,25))); Olsun("{\"type\":\"ping\"}");
++            var p=P(Durum); Kural("Kural_state_tick",p,(double)ortam.Simdi);
++            Kural("Kural_modes_addXp",p,1e6,Kurallar.JsonOku("{}"));
++            Assert.That(No(p,"lvl"),Is.GreaterThanOrEqualTo(g));
++            Assert.That(Regex.Matches(Json(p),"\"k\":\"asama\"").Count,Is.EqualTo(1),Json(Kurallar.Oku(p,"notif")));
++            Assert.That(Json(p),Does.Contain("Kızıl Bahar Meydanı 1–5. aşamalar açıldı."));
++            Kural("Kural_modes_addXp",p,1e6,Kurallar.JsonOku("{}"));
++            Assert.That(Regex.Matches(Json(p),"\"k\":\"asama\"").Count,Is.EqualTo(1));
++        }
++    }
++
++    public sealed class UstalikTestleri : IlerlemeTesti
++    {
++        // Oyuncu en yüksek seviyede; deneyim işlevi oyunun kendi işlevidir, _P28 günlük yüzdesi de içindedir.
++        V Kazan(V p,double xp) { var r=Kurallar.JsonOku("{}"); Kural("Kural_modes_addXp",p,xp,r); return r; }
++        V Usta(int seviye=65) { Karakter(seviye); Olsun("{\"type\":\"ping\"}"); var p=P(Durum); Kural("Kural_state_tick",p,(double)ortam.Simdi); return p; }
++
++        [Test] public void Altmis_beste_deneyim_ustaliga_yazilir()
++        {
++            var p=Usta(); var r=Kazan(p,Kurallar.UstalikAdimi*2.5); double gelen=No(r,"xp");
++            Assert.That(gelen,Is.GreaterThan(0));
++            Assert.That(No(p,"xp"),Is.EqualTo(0)); Assert.That(No(p,"lvl"),Is.EqualTo(65));
++            Assert.That(No(Kurallar.Oku(p,"ust"),"x"),Is.EqualTo(gelen)); Assert.That(No(Kurallar.Oku(p,"ust"),"sx"),Is.EqualTo(gelen));
++            Assert.That(M.UstalikSeviyesi(p),Is.EqualTo((int)(gelen/Kurallar.UstalikAdimi)));
++            Assert.That(No(r,"ust"),Is.EqualTo(M.UstalikSeviyesi(p)));
++        }
++        [Test] public void Altmis_dortten_tasan_deneyim_ustaliga_gecer_oncesi_gecmez()
++        {
++            var p=Usta(64); Kazan(p,1000);
++            Assert.That(M.UstalikSeviyesi(p),Is.EqualTo(0)); Assert.That(No(Kurallar.Oku(p,"ust"),"x"),Is.EqualTo(0));
++            var r=Kazan(p,1e6);
++            Assert.That(No(p,"lvl"),Is.EqualTo(65)); Assert.That(No(p,"xp"),Is.EqualTo(0));
++            Assert.That(No(Kurallar.Oku(p,"ust"),"x"),Is.GreaterThan(0).And.LessThan(No(r,"xp")));
++        }
++        [Test] public void Eski_dolu_cubuk_kaybolmaz()
++        {
++            Karakter(65); Degistir(k=>AlanYaz(AlanYaz(k,"xp","300000"),"ust",null)); Olsun("{\"type\":\"ping\"}");
++            var p=P(Durum); Kural("Kural_state_tick",p,(double)ortam.Simdi); var r=Kazan(p,1000);
++            Assert.That(No(Kurallar.Oku(p,"ust"),"x"),Is.EqualTo(300000+No(r,"xp"))); Assert.That(No(p,"xp"),Is.EqualTo(0));
++        }
++        [Test] public void Sezon_bitince_sezon_ustaligi_sifirlanir_toplam_ve_unvan_kalir()
++        {
++            var p=Usta(); Kazan(p,Kurallar.UstalikAdimi*26);
++            int toplam=M.UstalikSeviyesi(p); Assert.That(M.SezonUstaligi(p,(double)ortam.Simdi),Is.EqualTo(toplam));
++            string u=Json(Kurallar.Oku(Kurallar.Oku(p,"ust"),"u")); Assert.That(Regex.Matches(u,"\"us[0-5]-[01]\":1").Count,Is.EqualTo(2),u);
++            double sonra=ortam.Simdi+28.0*Gun; Kural("Kural_state_tick",p,sonra);
++            Assert.That(M.SezonUstaligi(p,sonra),Is.EqualTo(0)); Assert.That(M.UstalikSeviyesi(p),Is.EqualTo(toplam));
++            Assert.That(Json(Kurallar.Oku(Kurallar.Oku(p,"ust"),"u")),Is.EqualTo(u));
++            Assert.That(M.UstalikUnvaniVar(p,Regex.Match(u,"us[0-5]-0").Value),Is.True,"kazanılan sezon unvanı kalıcı");
++            Assert.That(M.UstalikUnvaniVar(p,"u25"),Is.True); Assert.That(M.UstalikUnvaniVar(p,"u100"),Is.False);
++        }
++        [Test] public void Unvan_kazanilmadan_takilamaz_kazanilinca_takilir_ve_gorunur()
++        {
++            Karakter(65); Olmaz("{\"type\":\"title.set\",\"id\":\"u25\"}","title-locked");
++            Degistir(k=>Regex.Replace(k,"\"ust\":\\{\"x\":[0-9]+","\"ust\":{\"x\":"+(long)(Kurallar.UstalikAdimi*25)));
++            string s=Sayfa("unvan");
++            Assert.That(s,Does.Contain("Usta Cenkçi · Toplam Ustalık 25/25")); Assert.That(s,Does.Contain("Bozkır Ustası · Toplam Ustalık 25/100"));
++            Olsun("{\"type\":\"title.set\",\"id\":\"u25\"}");
++            Assert.That(Kural("Kural_OyunDunyasi_gorunenUnvan",P(Durum),(double)ortam.Simdi).AsString(),Is.EqualTo("Usta Cenkçi"));
++            Assert.That(Sayfa("kariyer"),Does.Contain("Ustalık · 25"));
++            Olsun("{\"type\":\"title.set\",\"id\":null}");
++            Assert.That(Kural("Kural_OyunDunyasi_gorunenUnvan",P(Durum),(double)ortam.Simdi).AsString(),Is.EqualTo(""));
++        }
++        [Test] public void Altmis_besten_once_ekranda_ustalik_yok()
++        {
++            Karakter(64); Assert.That(Sayfa("unvan"),Does.Not.Contain("Ustalık")); Assert.That(Sayfa("kariyer"),Does.Not.Contain("Ustalık"));
++        }
++        static double Guc(V p) => ((V)typeof(Kurallar).GetMethod("Cagir",BindingFlags.Static|BindingFlags.NonPublic,null,new[]{typeof(V),typeof(V[])},null)
++            .Invoke(null,new object[]{typeof(Kurallar).GetField("_hero_partyPower",BindingFlags.Instance|BindingFlags.NonPublic).GetValue(M),new[]{p}})).Sayi;
++        [Test] public void Ustalik_guc_ve_para_vermez()
++        {
++            var p=Usta(); string once=Json(p); double guc=Guc(p);
++            Kazan(p,Kurallar.UstalikAdimi*60);
++            foreach(string a in new[]{"akce","yakut","san","energy"}) Assert.That(No(p,a),Is.EqualTo(No(P(once),a)),a);
++            Assert.That(Guc(p),Is.EqualTo(guc)); Assert.That(guc,Is.GreaterThan(0));
++        }
++        [Test] public void Unvan_adlari_ve_kimlikleri_tekil()
++        {
++            var ad=new List<string>(); for(int s=0;s<Kurallar.UstalikSezonlari.Length;s++) for(int i=0;i<Kurallar.UstalikBasamaklari.Length;i++) ad.Add(Kurallar.SezonUnvani(s,i));
++            ad.AddRange(Kurallar.UstalikUnvanlari.Select(x=>x.ad)); Assert.That(ad.Distinct().Count(),Is.EqualTo(22));
++            foreach(int no in new[]{-7,-1,0,5,6,13}) Assert.That(Kurallar.UstalikSezonu(no),Is.InRange(0,5));
++        }
++        [Test] public void Bildirim_metni_okunur()
++        {
++            var p=Usta(); Kazan(p,Kurallar.UstalikAdimi*11);
++            Assert.That(Json(Kurallar.Oku(p,"notif")),Does.Contain("Bu sezon 10. Ustalık seviyesine ulaştın."));
++        }
++    }
++
++    public sealed class DonusTestleri : IlerlemeTesti
++    {
++        void Bekle(double gun) => ortam.Simdi+=(long)(gun*Gun);
++        double Kalan => M.DonusKalan(P(Durum),ortam.Simdi);
++        void Gir() => Olsun("{\"type\":\"ping\"}");
++
++        [Test] public void Her_gun_giren_ve_iki_gun_girmeyen_almaz()
++        {
++            Karakter(40); Gir(); Bekle(1); Gir(); Assert.That(Kalan,Is.EqualTo(0));
++            Bekle(3); Gir(); Assert.That(Kalan,Is.EqualTo(0),"arada iki tam gün");
++        }
++        [Test] public void Uc_gun_girmeyen_bir_gun_yedi_gun_girmeyen_uc_gun_alir()
++        {
++            Karakter(40); Gir(); Bekle(4); Gir(); Assert.That(Kalan,Is.EqualTo(24.0*Saat));
++            Bekle(1.01); Gir(); Assert.That(Kalan,Is.EqualTo(0),"süre bitti");
++            Bekle(8); Gir(); Assert.That(Kalan,Is.EqualTo(72.0*Saat));
++            Assert.That(Json(Kurallar.Oku(P(Durum),"notif")),Does.Contain("Hoş geldin. 3 gün boyunca bütün deneyim kazançların %50 fazla."));
++        }
++        [Test] public void Deneyim_yuzde_elli_artar_sure_bitince_artmaz()
++        {
++            Karakter(40); Gir(); double Ver(string kayit) { var p=P(kayit); Kural("Kural_state_tick",p,(double)ortam.Simdi); var r=Kurallar.JsonOku("{}"); Kural("Kural_modes_addXp",p,10000d,r); return No(r,"xp"); }
++            double once=Ver(Durum); Bekle(4); Gir();
++            Assert.That(Ver(Durum),Is.EqualTo(Math.Floor(once*1.5+.5)));
++            Bekle(1.01); Assert.That(Ver(Durum),Is.EqualTo(once));
++        }
++        [Test] public void Dusuk_seviye_ve_yeni_hesap_almaz()
++        {
++            Karakter(9); Gir(); Bekle(10); Gir(); Assert.That(Kalan,Is.EqualTo(0));
++            Karakter(40); Gir(); Assert.That(Kalan,Is.EqualTo(0));
++        }
++        [Test] public void Saat_geri_alinirsa_verilmez()
++        {
++            Karakter(40); Gir(); Bekle(-20); Yap("{\"type\":\"ping\"}"); Assert.That(Kalan,Is.EqualTo(0));
++        }
++        [Test] public void Kalan_sure_ekranda_yazar()
++        {
++            Karakter(40); Gir(); Assert.That(Sayfa("diyarDurum"),Does.Not.Contain("Dönüş kazancı"));
++            Bekle(8); Gir();
++            Assert.That(Sayfa("diyarDurum"),Does.Contain("\"ad\":\"Dönüş kazancı\",\"alt\":\"Deneyim +%50 · 3 gün"));
++            Assert.That(Sayfa("premium"),Does.Contain("Dönüş kazancı"));
++        }
++    }
++}
+diff --git a/Assets/Tests/Savas/BolumSeviyesiTestleri.cs.meta b/Assets/Tests/Savas/BolumSeviyesiTestleri.cs.meta
+new file mode 100644
+index 0000000..4008ede
+--- /dev/null
++++ b/Assets/Tests/Savas/BolumSeviyesiTestleri.cs.meta
+@@ -0,0 +1,2 @@
++fileFormatVersion: 2
++guid: 854add0d732c153052cf89bff7975954
 diff --git a/Assets/Tests/Savas/GorevSetiTestleri.cs b/Assets/Tests/Savas/GorevSetiTestleri.cs
 new file mode 100644
 index 0000000..0b34e28

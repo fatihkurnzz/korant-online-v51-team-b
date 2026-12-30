@@ -53,6 +53,8 @@ Sonra `veri/` klasöründeki JSON dosyalarını oyununun veri kaynağı yap. De�
 17. **Görevden gelen eşya** alındığı an takılabilir, yükseltilmez, takas edilmez. Görev sayaçları baştan beri yapılanı sayar.
 18. **Ganimet havuzu** yaratıkta yaratığın, ödülde oyuncunun seviyesine bakar. Düşme çarpanları (halk, Premium) yalnız olağan eşyayı etkiler; bey eşsizini ve taşı etkilemez.
 19. Açıklama metni ile `etkiler` alanı çelişirse `etkiler` doğrudur.
+20. **Bölge aşamaları seviyeyle açılır:** önceki aşamayı geçmek yetmez, `veri/bolumler.json` içindeki `acilmaSeviyesi` de gerekir (`05_YARATIKLAR_BOLGELER.md` 5.4). Geçilmiş aşama kapanmaz.
+21. **65. seviyede kazanılan deneyim boşa gitmez**, Ustalığa yazılır; Ustalık güç vermez (`13_OTEKI_BONUSLAR_VE_DENEYIM.md` 13.13).
 
 ## Yapım sırası
 1. Veriyi yükle, sayıları `veri/SAYIM.json` ile karşılaştır.

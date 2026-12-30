@@ -6652,7 +6652,7 @@
    "kaynak": {
     "gorev": [
      {
-      "gorev": "m48",
+      "gorev": "m40",
       "set": 45,
       "siniflar": [
        "warrior"
@@ -6681,7 +6681,7 @@
     }
    },
    "ozet": [
-    "ana görev: m48 Ateşsiz Kazanın Kokusu (45 seti, Savaşçı)",
+    "ana görev: m40 Barışın Bekçisi (45 seti, Savaşçı)",
     "olağan ganimet: Sv 40-49 yaratıkların hepsi",
     "en yüksek şans %0,483871 (azılı Kara Ağaç Hayaleti, bölüm 2-25)",
     "tüccar: oyuncu Sv 40-49, 300 akçe (her gün rafta olmayabilir)"
@@ -6700,7 +6700,7 @@
    "kaynak": {
     "gorev": [
      {
-      "gorev": "m45",
+      "gorev": "m33",
       "set": 45,
       "siniflar": [
        "warrior"
@@ -6729,7 +6729,7 @@
     }
    },
    "ozet": [
-    "ana görev: m45 Sisin Eşiği (45 seti, Savaşçı)",
+    "ana görev: m33 Kızıl Bahar’a Adım (45 seti, Savaşçı)",
     "olağan ganimet: Sv 40-49 yaratıkların hepsi",
     "en yüksek şans %0,483871 (azılı Kara Ağaç Hayaleti, bölüm 2-25)",
     "tüccar: oyuncu Sv 40-49, 190 akçe (her gün rafta olmayabilir)"
@@ -6748,7 +6748,7 @@
    "kaynak": {
     "gorev": [
      {
-      "gorev": "m46",
+      "gorev": "m35",
       "set": 45,
       "siniflar": [
        "warrior"
@@ -6777,7 +6777,7 @@
     }
    },
    "ozet": [
-    "ana görev: m46 Kemik Yığını (45 seti, Savaşçı)",
+    "ana görev: m35 Kırık Mızraklar (45 seti, Savaşçı)",
     "olağan ganimet: Sv 40-49 yaratıkların hepsi",
     "en yüksek şans %0,483871 (azılı Kara Ağaç Hayaleti, bölüm 2-25)",
     "tüccar: oyuncu Sv 40-49, 190 akçe (her gün rafta olmayabilir)"
@@ -6892,7 +6892,7 @@
    "kaynak": {
     "gorev": [
      {
-      "gorev": "m48",
+      "gorev": "m40",
       "set": 45,
       "siniflar": [
        "rogue"
@@ -6921,7 +6921,7 @@
     }
    },
    "ozet": [
-    "ana görev: m48 Ateşsiz Kazanın Kokusu (45 seti, Suikastçı)",
+    "ana görev: m40 Barışın Bekçisi (45 seti, Suikastçı)",
     "olağan ganimet: Sv 40-49 yaratıkların hepsi",
     "en yüksek şans %0,483871 (azılı Kara Ağaç Hayaleti, bölüm 2-25)",
     "tüccar: oyuncu Sv 40-49, 300 akçe (her gün rafta olmayabilir)"
@@ -6940,7 +6940,7 @@
    "kaynak": {
     "gorev": [
      {
-      "gorev": "m45",
+      "gorev": "m33",
       "set": 45,
       "siniflar": [
        "rogue"
@@ -6969,7 +6969,7 @@
     }
    },
    "ozet": [
-    "ana görev: m45 Sisin Eşiği (45 seti, Suikastçı)",
+    "ana görev: m33 Kızıl Bahar’a Adım (45 seti, Suikastçı)",
     "olağan ganimet: Sv 40-49 yaratıkların hepsi",
     "en yüksek şans %0,483871 (azılı Kara Ağaç Hayaleti, bölüm 2-25)",
     "tüccar: oyuncu Sv 40-49, 190 akçe (her gün rafta olmayabilir)"
@@ -6988,7 +6988,7 @@
    "kaynak": {
     "gorev": [
      {
-      "gorev": "m46",
+      "gorev": "m35",
       "set": 45,
       "siniflar": [
        "rogue"
@@ -7017,7 +7017,7 @@
     }
    },
    "ozet": [
-    "ana görev: m46 Kemik Yığını (45 seti, Suikastçı)",
+    "ana görev: m35 Kırık Mızraklar (45 seti, Suikastçı)",
     "olağan ganimet: Sv 40-49 yaratıkların hepsi",
     "en yüksek şans %0,483871 (azılı Kara Ağaç Hayaleti, bölüm 2-25)",
     "tüccar: oyuncu Sv 40-49, 190 akçe (her gün rafta olmayabilir)"
@@ -7132,7 +7132,7 @@
    "kaynak": {
     "gorev": [
      {
-      "gorev": "m48",
+      "gorev": "m40",
       "set": 45,
       "siniflar": [
        "priest"
@@ -7161,7 +7161,7 @@
     }
    },
    "ozet": [
-    "ana görev: m48 Ateşsiz Kazanın Kokusu (45 seti, Şifacı)",
+    "ana görev: m40 Barışın Bekçisi (45 seti, Şifacı)",
     "olağan ganimet: Sv 40-49 yaratıkların hepsi",
     "en yüksek şans %0,483871 (azılı Kara Ağaç Hayaleti, bölüm 2-25)",
     "tüccar: oyuncu Sv 40-49, 300 akçe (her gün rafta olmayabilir)"
@@ -7180,7 +7180,7 @@
    "kaynak": {
     "gorev": [
      {
-      "gorev": "m45",
+      "gorev": "m33",
       "set": 45,
       "siniflar": [
        "priest"
@@ -7209,7 +7209,7 @@
     }
    },
    "ozet": [
-    "ana görev: m45 Sisin Eşiği (45 seti, Şifacı)",
+    "ana görev: m33 Kızıl Bahar’a Adım (45 seti, Şifacı)",
     "olağan ganimet: Sv 40-49 yaratıkların hepsi",
     "en yüksek şans %0,483871 (azılı Kara Ağaç Hayaleti, bölüm 2-25)",
     "tüccar: oyuncu Sv 40-49, 190 akçe (her gün rafta olmayabilir)"
@@ -7228,7 +7228,7 @@
    "kaynak": {
     "gorev": [
      {
-      "gorev": "m46",
+      "gorev": "m35",
       "set": 45,
       "siniflar": [
        "priest"
@@ -7257,7 +7257,7 @@
     }
    },
    "ozet": [
-    "ana görev: m46 Kemik Yığını (45 seti, Şifacı)",
+    "ana görev: m35 Kırık Mızraklar (45 seti, Şifacı)",
     "olağan ganimet: Sv 40-49 yaratıkların hepsi",
     "en yüksek şans %0,483871 (azılı Kara Ağaç Hayaleti, bölüm 2-25)",
     "tüccar: oyuncu Sv 40-49, 190 akçe (her gün rafta olmayabilir)"
@@ -7372,7 +7372,7 @@
    "kaynak": {
     "gorev": [
      {
-      "gorev": "m48",
+      "gorev": "m40",
       "set": 45,
       "siniflar": [
        "mage"
@@ -7401,7 +7401,7 @@
     }
    },
    "ozet": [
-    "ana görev: m48 Ateşsiz Kazanın Kokusu (45 seti, Büyücü)",
+    "ana görev: m40 Barışın Bekçisi (45 seti, Büyücü)",
     "olağan ganimet: Sv 40-49 yaratıkların hepsi",
     "en yüksek şans %0,483871 (azılı Kara Ağaç Hayaleti, bölüm 2-25)",
     "tüccar: oyuncu Sv 40-49, 300 akçe (her gün rafta olmayabilir)"
@@ -7420,7 +7420,7 @@
    "kaynak": {
     "gorev": [
      {
-      "gorev": "m45",
+      "gorev": "m33",
       "set": 45,
       "siniflar": [
        "mage"
@@ -7449,7 +7449,7 @@
     }
    },
    "ozet": [
-    "ana görev: m45 Sisin Eşiği (45 seti, Büyücü)",
+    "ana görev: m33 Kızıl Bahar’a Adım (45 seti, Büyücü)",
     "olağan ganimet: Sv 40-49 yaratıkların hepsi",
     "en yüksek şans %0,483871 (azılı Kara Ağaç Hayaleti, bölüm 2-25)",
     "tüccar: oyuncu Sv 40-49, 190 akçe (her gün rafta olmayabilir)"
@@ -7468,7 +7468,7 @@
    "kaynak": {
     "gorev": [
      {
-      "gorev": "m46",
+      "gorev": "m35",
       "set": 45,
       "siniflar": [
        "mage"
@@ -7497,7 +7497,7 @@
     }
    },
    "ozet": [
-    "ana görev: m46 Kemik Yığını (45 seti, Büyücü)",
+    "ana görev: m35 Kırık Mızraklar (45 seti, Büyücü)",
     "olağan ganimet: Sv 40-49 yaratıkların hepsi",
     "en yüksek şans %0,483871 (azılı Kara Ağaç Hayaleti, bölüm 2-25)",
     "tüccar: oyuncu Sv 40-49, 190 akçe (her gün rafta olmayabilir)"

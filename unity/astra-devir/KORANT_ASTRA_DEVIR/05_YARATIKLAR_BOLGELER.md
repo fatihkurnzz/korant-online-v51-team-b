@@ -51,6 +51,16 @@ Bu çarpanlar **denge ayarıdır**. Kullanıcı dengeyi yeniden yapacağını s�
 
 ## 5.4 Bölümler
 - 4 bölge x 25 = 100 bölüm. Her 5 bölümde bir kapı (yüzbaşı) ya da bey vardır.
+- **Bölümler seviyeye yayılır (kullanıcı kararı, 30 Aralık).** Olağan zorlukta her bölgenin 25 bölümü beşerli açılır; bir bölüm için hem önceki bölümü geçmek hem de şu seviyeye gelmek gerekir (`veri/bolumler.json` → `acilmaSeviyesi`):
+
+  | Bölge | 1-5 | 6-10 | 11-15 | 16-20 | 21-25 |
+  |---|---|---|---|---|---|
+  | Vahran Ovası | Sv 1 | Sv 1 | Sv 1 | Sv 1 | Sv 1 |
+  | Kül Geçidi | Sv 16 | Sv 19 | Sv 22 | Sv 25 | Sv 28 |
+  | Kızıl Bahar Meydanı | Sv 35 | Sv 37 | Sv 40 | Sv 43 | Sv 46 |
+  | Sisli Çukur | Sv 50 | Sv 53 | Sv 56 | Sv 58 | Sv 62 |
+
+  Geçilmiş bölüm kapanmaz. Çetin ve Yaman ayrı bir şarta bakar: ikisi de 65. seviyede açılır. Kural gelmeden önce kendi seviyesinin ilerisine geçmiş kayıt, kaldığı bölgeyi eski kuralla bitirir. Seviye bekleten bölümde "Sv. N gerekli" yazar, yeni basamak açılınca oyuncuya bildirim gider.
 - Enerji: olağan bölüm 6, kapı 8, bey 0. Çetin'de 8 ve 10, Yaman'da 10 ve 12; bey yine 0.
 - **Kesilen her yaratığın ödülü** (ödül payı: olağan 1, azılı 3, yüzbaşı 8, bey 30):
   - deneyim = yuvarla((6 + 3 x Sv) x ödül payı)

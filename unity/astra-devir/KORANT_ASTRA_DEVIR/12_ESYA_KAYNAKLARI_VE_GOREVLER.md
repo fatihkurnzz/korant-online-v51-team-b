@@ -36,7 +36,7 @@ Bir eşyanın birden çok kaynağı olabilir.
 - Bir görev, ön koşulundaki görevlerin hepsinin **ödülü alınınca** açılır.
 - Sayaç görev açılınca sıfırlanmaz: karakterin baştan beri yaptığı sayılır.
 - Ödülü oyuncu elle alır. Görevden gelen hiçbir eşya takas edilemez.
-- "En az Sv", koşulun gerektirdiği özelliğin açıldığı seviyedir. 1 yazıyorsa ayrı bir seviye kilidi yoktur; koşulun kendisi yine seviye isteyebilir (ör. `m09`, `m29`).
+- "En az Sv", koşulun gerektirdiği özelliğin ya da bölge aşamasının açıldığı seviyedir. 1 yazıyorsa ayrı bir seviye kilidi yoktur; koşulun kendisi yine seviye isteyebilir (ör. `m09`, `m29`).
 - Set görevleri temel ödülün **yanında**, oyuncunun sınıfına göre eşya verir. Bu eşyalar alındığı an takılabilir; +5 (takıda +3) kalır, yükseltilmez. Ayrıntı `03_ESYALAR.md` 3.16.
 
 ### 1. bölüm: Çıraklık
@@ -91,16 +91,16 @@ Bir eşyanın birden çok kaynağı olabilir.
 | `m21` Uzmanlık Yolu | Uzmanlık yolunu seç (10. seviyede açılır). | 10 | m09 | yol gösteren | 30 Yakut | 15 seti parçası |
 | `m22` Mühür Kıran | Mühürlü Oda’yı bir kez kazan (30. seviye). | 30 | m12 | isteğe bağlı | 1 Usta Bileği Taşı | - |
 | `m23` Sözünün Eri | Bir gün bütün günlük görevleri bitir ve sandığı aç. | 1 | m12 | isteğe bağlı | 30 Yakut | - |
-| `m24` Kül Geçidi | Kül Geçidi’ni bitir: 2. bölgenin son Boss’unu yen. | 1 | m12 | zorunlu (ana hat) | 60 Yakut, 2 Usta Bileği Taşı | 25 seti parçası |
+| `m24` Kül Geçidi | Kül Geçidi’ni bitir: 2. bölgenin son Boss’unu yen. | 28 | m12 | zorunlu (ana hat) | 60 Yakut, 2 Usta Bileği Taşı | 25 seti parçası |
 
 ### 7. bölüm: Külün İzi
 
 | Görev | Koşul | En az Sv | Ön koşul | Tür | Temel ödül | Eşya |
 |---|---|---|---|---|---|---|
-| `m25` Küldeki Ayak İzleri | Sınır karakolunun izcileri gri cübbeli gölgeler görmüş. Kül Geçidi’nin 5. aşamasına ulaş. | 1 | m12, m13 | zorunlu (ana hat) | 3.000 Akçe | 25 seti parçası |
+| `m25` Küldeki Ayak İzleri | Sınır karakolunun izcileri gri cübbeli gölgeler görmüş. Kül Geçidi’nin 5. aşamasına ulaş. | 16 | m12, m13 | zorunlu (ana hat) | 3.000 Akçe | 25 seti parçası |
 | `m26` Sessiz Kılıçlar | Gölgelerin peşindeki yaratıkları sustur: toplam 100 düşman devir. | 1 | m25 | zorunlu (ana hat) | 40 Enerji | 25 seti parçası |
 | `m27` Demiri Bile | Gölgelere karşı silahın keskin olsun: bir eşyayı +6 yap. | 1 | m25 | isteğe bağlı | 2 İnce Bileği Taşı | - |
-| `m28` Cübbenin Sahibi | Kül Geçidi’nin 15. aşamasını geç; cübbelilerin izini sür. | 1 | m25, m26, m17 | zorunlu (ana hat) | 25 Yakut | 25 seti parçası |
+| `m28` Cübbenin Sahibi | Kül Geçidi’nin 15. aşamasını geç; cübbelilerin izini sür. | 22 | m25, m26, m17 | zorunlu (ana hat) | 25 Yakut | 25 seti parçası |
 
 ### 8. bölüm: Yashka’nın Kehaneti
 
@@ -115,10 +115,10 @@ Bir eşyanın birden çok kaynağı olabilir.
 
 | Görev | Koşul | En az Sv | Ön koşul | Tür | Temel ödül | Eşya |
 |---|---|---|---|---|---|---|
-| `m33` Kızıl Bahar’a Adım | İki ordunun çarpıştığı meydana gir: Kızıl Bahar Meydanı’nın 1. aşamasını geç. | 1 | m24 | zorunlu (ana hat) | 6.000 Akçe | - |
+| `m33` Kızıl Bahar’a Adım | İki ordunun çarpıştığı meydana gir: Kızıl Bahar Meydanı’nın 1. aşamasını geç. | 35 | m24 | zorunlu (ana hat) | 6.000 Akçe | 45 seti parçası |
 | `m34` Meydanın Tozu | Meydan’da 10 zafer kazan; ordunun gözü sende. | 12 | m33 | isteğe bağlı | 200 Şan | 45 seti parçası |
-| `m35` Kırık Mızraklar | Toplam 20 eşya parçala ya da sat. | 1 | m33 | isteğe bağlı | 5.000 Akçe | - |
-| `m36` Bahar Komutanı | Kızıl Bahar Meydanı’nın 10. aşamasını geç. | 1 | m33 | zorunlu (ana hat) | 40 Yakut | 45 seti parçası |
+| `m35` Kırık Mızraklar | Toplam 20 eşya parçala ya da sat. | 1 | m33 | isteğe bağlı | 5.000 Akçe | 45 seti parçası |
+| `m36` Bahar Komutanı | Kızıl Bahar Meydanı’nın 10. aşamasını geç. | 37 | m33 | zorunlu (ana hat) | 40 Yakut | 45 seti parçası |
 
 ### 10. bölüm: Taş Yemini
 
@@ -127,13 +127,13 @@ Bir eşyanın birden çok kaynağı olabilir.
 | `m37` Çatlak Dikilitaş | Kızıl Ay gecesi yarılan Taş Yemini’nin sırrı seni bekliyor: seviyeni 40’a çıkar. | 1 | m24 | yol gösteren | 8.000 Akçe | 45 seti parçası |
 | `m38` Yemin Pazarı’nda Fısıltı | Pazar’da 5 eşya sat; tüccarlar söylentileri satar. | 1 | m36 | isteğe bağlı | 50 Enerji | - |
 | `m39` Mühürlerin Ardı | Mühürlü Oda’yı 3 kez kazan. | 30 | m36 | isteğe bağlı | 1 Usta Bileği Taşı | 45 seti parçası |
-| `m40` Barışın Bekçisi | Kızıl Bahar Meydanı’nın 20. aşamasını geç. | 1 | m36 | zorunlu (ana hat) | 50 Yakut | 45 seti parçası |
+| `m40` Barışın Bekçisi | Kızıl Bahar Meydanı’nın 20. aşamasını geç. | 43 | m36 | zorunlu (ana hat) | 50 Yakut | 45 seti parçası |
 
 ### 11. bölüm: Kralın Buyruğu
 
 | Görev | Koşul | En az Sv | Ön koşul | Tür | Temel ödül | Eşya |
 |---|---|---|---|---|---|---|
-| `m41` Taht Salonu | Kral seni huzuruna çağırıyor: Kızıl Bahar Meydanı’nı bitir. | 1 | m40 | zorunlu (ana hat) | 60 Yakut | 45 seti parçası |
+| `m41` Taht Salonu | Kral seni huzuruna çağırıyor: Kızıl Bahar Meydanı’nı bitir. | 46 | m40 | zorunlu (ana hat) | 60 Yakut | 45 seti parçası |
 | `m42` Kralın Kılıcı | Krala layık ol: bir eşyayı +7 yap. | 1 | m41 | isteğe bağlı | 1 Usta Bileği Taşı | - |
 | `m43` Kızıl Bahar’ın Ardından | Destan VI — Kızıl Bahar bölümünü tamamla. | 40 | m41 | Destan bağlantısı | 10.000 Akçe | 45 seti parçası |
 | `m44` Buyruk | Seviyeni 50’ye çıkar; buyruk seni Sisli Çukur’a yollar. | 1 | m41 | yol gösteren | 60 Yakut | - |
@@ -142,19 +142,19 @@ Bir eşyanın birden çok kaynağı olabilir.
 
 | Görev | Koşul | En az Sv | Ön koşul | Tür | Temel ödül | Eşya |
 |---|---|---|---|---|---|---|
-| `m45` Sisin Eşiği | Sisli Çukur’un 1. aşamasını geç. | 1 | m41 | zorunlu (ana hat) | 12.000 Akçe | 45 seti parçası |
-| `m46` Kemik Yığını | Toplam 250 düşman devir; çukur dolu. | 1 | m45 | zorunlu (ana hat) | 60 Enerji | 45 seti parçası |
+| `m45` Sisin Eşiği | Sisli Çukur’un 1. aşamasını geç. | 50 | m41 | zorunlu (ana hat) | 12.000 Akçe | - |
+| `m46` Kemik Yığını | Toplam 250 düşman devir; çukur dolu. | 1 | m45 | zorunlu (ana hat) | 60 Enerji | - |
 | `m47` Yerin Dibi | Yeraltı Ocağı’nda 25. kata in. | 30 | m45 | isteğe bağlı | 2 Usta Bileği Taşı | - |
-| `m48` Ateşsiz Kazanın Kokusu | Sisli Çukur’un 8. aşamasını geç. | 1 | m45, m46 | zorunlu (ana hat) | 70 Yakut | 45 seti parçası |
+| `m48` Ateşsiz Kazanın Kokusu | Sisli Çukur’un 8. aşamasını geç. | 53 | m45, m46 | zorunlu (ana hat) | 70 Yakut | - |
 
 ### 13. bölüm: Ateşsiz Kazan
 
 | Görev | Koşul | En az Sv | Ön koşul | Tür | Temel ödül | Eşya |
 |---|---|---|---|---|---|---|
 | `m49` Tarikatın Kapısı | Seviyeni 58’e çıkar; tarikat güçlüye kapı açar. | 1 | m41 | yol gösteren | 15.000 Akçe | - |
-| `m50` Gri Cübbeler | Sisli Çukur’un 14. aşamasını geç. | 1 | m48 | zorunlu (ana hat) | 70 Yakut | - |
+| `m50` Gri Cübbeler | Sisli Çukur’un 14. aşamasını geç. | 56 | m48 | zorunlu (ana hat) | 70 Yakut | - |
 | `m51` Nadide Sandık | Bir Eşsiz eşyaya sahip ol. | 1 | m48 | isteğe bağlı | 2 Usta Bileği Taşı | - |
-| `m52` Kazanın Bekçisi | Sisli Çukur’un 20. aşamasını geç. | 1 | m50 | zorunlu (ana hat) | 80 Yakut | - |
+| `m52` Kazanın Bekçisi | Sisli Çukur’un 20. aşamasını geç. | 58 | m50 | zorunlu (ana hat) | 80 Yakut | - |
 
 ### 14. bölüm: Mareşalin Düşüşü
 
@@ -163,7 +163,7 @@ Bir eşyanın birden çok kaynağı olabilir.
 | `m53` Mareşalin Gölgesi | Seviyeni 62’ye çıkar. | 1 | m52 | yol gösteren | 20.000 Akçe | - |
 | `m54` Usta Demirci | Bir eşyayı +8 yap. | 1 | m52 | isteğe bağlı | 3 Usta Bileği Taşı | - |
 | `m55` Meydan Ustası | Meydan’da 50 zafer kazan. | 12 | m52 | isteğe bağlı | 400 Şan | - |
-| `m56` Adsız | Sisli Çukur’u bitir: 25. aşamadaki Adsız karşılaşmasını kazan. | 1 | m52, m05, m13, m17, m26, m46 | zorunlu (ana hat) | 120 Yakut | - |
+| `m56` Adsız | Sisli Çukur’u bitir: 25. aşamadaki Adsız karşılaşmasını kazan. | 62 | m52, m05, m13, m17, m26, m46 | zorunlu (ana hat) | 120 Yakut | - |
 
 ### 15. bölüm: Külden Doğan
 
@@ -210,16 +210,15 @@ Bir eşyanın birden çok kaynağı olabilir.
 | `m29` Şamanın Çağrısı | 25 | 2 × Süvari Kılıcı +5 | Arbalet +5 + Gölge Hançeri +5 | Hacı Asası +5 + Badem Kalkan +5 | Simya Asası +5 |
 | `m30` Kemik Fal | 25 | 2 × Eski Savaşçı Küpesi +3 | 2 × Eski Kokatris Küpesi +3 | 2 × Eski Rahip Küpesi +3 | 2 × Eski Ölü Kral Küpesi +3 |
 | `m31` Derinden Gelen Ses | 25 | Eski Cesaret Yüzüğü +3 | Eski Yaşam Yüzüğü +3 | Eski Felankor Yüzüğü +3 | Eski Büyü Yüzüğü +3 |
+| `m33` Kızıl Bahar’a Adım | 45 | Tam Levha Eldiven +5 | Pul Gölge Eldiven +5 | Levha Otacı Eldiven +5 | Gümüş Kâhin Eldiven +5 |
 | `m34` Meydanın Tozu | 45 | Onarılmış Savaşçı Kolyesi +3 | Onarılmış Çeviklik Tılsımı +3 | Onarılmış Rahip Kolyesi +3 | Onarılmış Element Kolyesi +3 |
+| `m35` Kırık Mızraklar | 45 | Tam Levha Çizme +5 | Pul Gölge Çizme +5 | Levha Otacı Çizme +5 | Gümüş Kâhin Çizme +5 |
 | `m36` Bahar Komutanı | 45 | Onarılmış Cesaret Yüzüğü +3 | Onarılmış Yaşam Yüzüğü +3 | Onarılmış Felankor Yüzüğü +3 | Onarılmış Büyü Yüzüğü +3 |
 | `m37` Çatlak Dikilitaş | 45 | Tam Levha Gövdelik +5 + Kemik Satırı +5 | Pul Gölge Gövdelik +5 + Avcı Yayı +5 + Sürgün Hançeri +5 | Levha Otacı Gövdelik +5 + Kemik Ezen Topuz +5 + Büyük Badem Kalkan +5 | Gümüş Kâhin Cübbe +5 + Vaha Asası +5 |
 | `m39` Mühürlerin Ardı | 45 | Onarılmış Cesaret Yüzüğü +3 | Onarılmış Yaşam Yüzüğü +3 | Onarılmış Felankor Yüzüğü +3 | Onarılmış Büyü Yüzüğü +3 |
-| `m40` Barışın Bekçisi | 45 | Onarılmış Kurukafa Dizisi +3 | Onarılmış Elf Kemeri +3 | Onarılmış Cam Kemer +3 | Onarılmış Işıklı Yaşam Kemeri +3 |
+| `m40` Barışın Bekçisi | 45 | Onarılmış Kurukafa Dizisi +3 + Tam Levha Omuzluk +5 | Onarılmış Elf Kemeri +3 + Pul Gölge Omuzluk +5 | Onarılmış Cam Kemer +3 + Levha Otacı Omuzluk +5 | Onarılmış Işıklı Yaşam Kemeri +3 + Gümüş Kâhin Omuzluk +5 |
 | `m41` Taht Salonu | 45 | Tam Levha Miğfer +5 | Pul Gölge Miğfer +5 | Levha Otacı Miğfer +5 | Gümüş Kâhin Başlık +5 |
 | `m43` Kızıl Bahar’ın Ardından | 45 | 2 × Onarılmış Savaşçı Küpesi +3 | 2 × Onarılmış Kokatris Küpesi +3 | 2 × Onarılmış Rahip Küpesi +3 | 2 × Onarılmış Ölü Kral Küpesi +3 |
-| `m45` Sisin Eşiği | 45 | Tam Levha Eldiven +5 | Pul Gölge Eldiven +5 | Levha Otacı Eldiven +5 | Gümüş Kâhin Eldiven +5 |
-| `m46` Kemik Yığını | 45 | Tam Levha Çizme +5 | Pul Gölge Çizme +5 | Levha Otacı Çizme +5 | Gümüş Kâhin Çizme +5 |
-| `m48` Ateşsiz Kazanın Kokusu | 45 | Tam Levha Omuzluk +5 | Pul Gölge Omuzluk +5 | Levha Otacı Omuzluk +5 | Gümüş Kâhin Omuzluk +5 |
 
 ### Destan
 Ayrı bir hikâye yoludur. Her bölümün ödülü bir kez alınır, eşya vermez.

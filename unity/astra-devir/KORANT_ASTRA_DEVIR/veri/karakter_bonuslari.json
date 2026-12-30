@@ -1114,6 +1114,158 @@
   "jetonAdet": 1,
   "jetonTavani": 5
  },
+ "ustalik": {
+  "seviyeBasinaDeneyim": 250000,
+  "baslangic": "65. seviye",
+  "kural": "65. seviyede kazanılan deneyim toplam Ustalığa ve sezon Ustalığına ayrı ayrı yazılır; toplam sıfırlanmaz, sezon Ustalığı 28 günlük Meydan sezonuyla sıfırdan başlar. Güç, akçe, yakut ya da eşya vermez.",
+  "kaliciUnvanlar": [
+   {
+    "seviye": 25,
+    "id": "u25",
+    "ad": "Usta Cenkçi"
+   },
+   {
+    "seviye": 100,
+    "id": "u100",
+    "ad": "Bozkır Ustası"
+   },
+   {
+    "seviye": 250,
+    "id": "u250",
+    "ad": "Vahran Ustası"
+   },
+   {
+    "seviye": 500,
+    "id": "u500",
+    "ad": "Destan Ustası"
+   }
+  ],
+  "sezonlukUnvanlar": [
+   {
+    "sezon": 0,
+    "seviye": 10,
+    "id": "us0-0",
+    "ad": "Kül Yolcusu"
+   },
+   {
+    "sezon": 0,
+    "seviye": 25,
+    "id": "us0-1",
+    "ad": "Kül Yiğidi"
+   },
+   {
+    "sezon": 0,
+    "seviye": 45,
+    "id": "us0-2",
+    "ad": "Kül Beyi"
+   },
+   {
+    "sezon": 1,
+    "seviye": 10,
+    "id": "us1-0",
+    "ad": "Demir Yolcusu"
+   },
+   {
+    "sezon": 1,
+    "seviye": 25,
+    "id": "us1-1",
+    "ad": "Demir Yiğidi"
+   },
+   {
+    "sezon": 1,
+    "seviye": 45,
+    "id": "us1-2",
+    "ad": "Demir Beyi"
+   },
+   {
+    "sezon": 2,
+    "seviye": 10,
+    "id": "us2-0",
+    "ad": "Kurt Yolcusu"
+   },
+   {
+    "sezon": 2,
+    "seviye": 25,
+    "id": "us2-1",
+    "ad": "Kurt Yiğidi"
+   },
+   {
+    "sezon": 2,
+    "seviye": 45,
+    "id": "us2-2",
+    "ad": "Kurt Beyi"
+   },
+   {
+    "sezon": 3,
+    "seviye": 10,
+    "id": "us3-0",
+    "ad": "Sis Yolcusu"
+   },
+   {
+    "sezon": 3,
+    "seviye": 25,
+    "id": "us3-1",
+    "ad": "Sis Yiğidi"
+   },
+   {
+    "sezon": 3,
+    "seviye": 45,
+    "id": "us3-2",
+    "ad": "Sis Beyi"
+   },
+   {
+    "sezon": 4,
+    "seviye": 10,
+    "id": "us4-0",
+    "ad": "Kor Yolcusu"
+   },
+   {
+    "sezon": 4,
+    "seviye": 25,
+    "id": "us4-1",
+    "ad": "Kor Yiğidi"
+   },
+   {
+    "sezon": 4,
+    "seviye": 45,
+    "id": "us4-2",
+    "ad": "Kor Beyi"
+   },
+   {
+    "sezon": 5,
+    "seviye": 10,
+    "id": "us5-0",
+    "ad": "Şafak Yolcusu"
+   },
+   {
+    "sezon": 5,
+    "seviye": 25,
+    "id": "us5-1",
+    "ad": "Şafak Yiğidi"
+   },
+   {
+    "sezon": 5,
+    "seviye": 45,
+    "id": "us5-2",
+    "ad": "Şafak Beyi"
+   }
+  ]
+ },
+ "donusKazanci": {
+  "deneyimYuzde": 50,
+  "enAzSeviye": 10,
+  "basamaklar": [
+   {
+    "girilmeyenTamGun": 7,
+    "sureSaat": 72
+   },
+   {
+    "girilmeyenTamGun": 3,
+    "sureSaat": 24
+   }
+  ],
+  "kural": "girilen anda başlar, bütün deneyim kazançlarına uygulanır, bekleme süresi yoktur"
+ },
  "kesif": {
   "gundeEnCokDakika": 480,
   "sureler": [

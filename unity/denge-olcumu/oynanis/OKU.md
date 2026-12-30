@@ -1,6 +1,8 @@
 # 1'den 65'e oynanış koşuları
 
-**En yeni rapor: `1den65e_premiumsuz.md`** (aynı metin `.html`, 30 Aralık 2026). Premium’suz karakterler: günde 4 giriş, 2×20 dakika ve 1×20 dakika oynayanlar; Premium’lu karşılaştırma. Ham veri `ham_premiumsuz.tar.xz` (`iki` 16, `bir` 16, `prem4` 16, `prem1` 8 karakter), araçlar `arac/premiumsuz/` (`arac/kesif8/` üstüne kurulur). Günde 4 girenler `ham_kesif8.tar.xz` içindeki `birik` karakterleridir.
+**En yeni rapor: `1den65e_takvim.md`** (aynı metin `.html`, 30 Aralık 2026). Bölümlerin seviyeye yayılması, 65’ten sonra Ustalık; önce ve sonra yan yana. Ham veri `ham_takvim.tar.xz` (`son-birik`, `son-iki`, `son-bir` 8’er karakter; `bir28` 65’ten sonra 28 gün; `A-birik` ve `B-birik` iki takvim denemesi), araçlar `arac/takvim/`. “Önce” sütunu `ham_premiumsuz.tar.xz` ve `ham_kesif8.tar.xz` içindeki karakterlerden gelir.
+
+**Bir önceki rapor: `1den65e_premiumsuz.md`** (aynı metin `.html`, 30 Aralık 2026). Premium’suz karakterler: günde 4 giriş, 2×20 dakika ve 1×20 dakika oynayanlar; Premium’lu karşılaştırma. Ham veri `ham_premiumsuz.tar.xz` (`iki` 16, `bir` 16, `prem4` 16, `prem1` 8 karakter), araçlar `arac/premiumsuz/` (`arac/kesif8/` üstüne kurulur). Günde 4 girenler `ham_kesif8.tar.xz` içindeki `birik` karakterleridir.
 
 **Bir önceki rapor: `1den65e_kesif8.md`** (aynı metin `.html`, 30 Aralık 2026). Keşif günde en çok 8 saat kuralıyla, bir önceki koşunun aynısı; eski ve yeni kural yan yana. Ham veri `ham_kesif8.tar.xz` (`birik` 32, `hic` 16, `serbest` 16 karakter), araçlar `arac/kesif8/` (`arac/biriktir/` üstüne kurulur).
 

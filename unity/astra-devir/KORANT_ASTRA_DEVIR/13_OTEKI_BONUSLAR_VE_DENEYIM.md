@@ -102,7 +102,7 @@ Güç vermez, kazancı artırır. Paketler: **Premium** 500 yakut, 30 gün; **Pr
 **Premium Market:** yakut dükkânındaki fiyatla, ürün başına günde 1 ek alım: Enerji Erzağı (1. seviye, 30 yakut), Meydan Bileti (2. seviye, 20 yakut), Mühür Taşı (6. seviye, 50 yakut), Usta Bileği Taşı (8. seviye, 60 yakut).
 
 ## 13.7 Seviye ve deneyim
-- En yüksek seviye 65. 1'den 65'e toplam 6.876.043 deneyim gerekir.
+- En yüksek seviye 65. 65'te kazanılan deneyim Ustalığa yazılır (13.13). 1'den 65'e toplam 6.876.043 deneyim gerekir.
 - Her seviye 3 nitelik puanı, 10. seviyeden başlayarak 2 yetenek puanı verir (`04_SINIFLAR_VE_YETENEKLER.md`).
 - Seviye atlayınca 120 enerji eklenir.
 
@@ -180,3 +180,40 @@ Seviye şartı yok; oyunda günlük görevden keşfe geçiş öğretici bitince 
 - Erken dönen ödül alamaz; aynı gün içindeyse süresi geri verilir.
 - 24 saatlik Premium keşfi bu sınıra sığmadığı için kaldırıldı. Premium'da kalan karşılığı, keşif ödülünün x2 olmasıdır; çarpan keşfe çıkıldığı andaki üyeliğe göre sabitlenir.
 - Ödül, geçilen en ileri olağan (boss olmayan) aşamaya göre hesaplanır. Pay = keşif süresinin dolduracağı enerji (205,714 saniyede 1) x verim / aşamanın enerji bedeli. Akçe = pay x 0,25 x o aşamanın savaş akçesi; deneyim = pay x 0,02 x o aşamanın tekrar deneyimi.
+
+## 13.13 Ustalık (65. seviyeden sonra)
+Kullanıcı kararı, 30 Aralık. **Güç, akçe, yakut ya da eşya vermez;** yalnız seviye ve unvan verir.
+
+- 65. seviyede kazanılan her deneyim iki sayaca birden yazılır: toplam Ustalık ve sezon Ustalığı. Her 250.000 deneyim 1 seviyedir; üst sınırı yoktur.
+- Toplam Ustalık hiç sıfırlanmaz. Sezon Ustalığı, Meydan'ın 28 günlük sezonuyla birlikte sıfırdan başlar. Kazanılan unvan oyuncuda kalır.
+- Unvanlar, başarım unvanlarıyla aynı sayfada ve aynı tek yuvadadır: oyuncu bir unvan takar, adının yanında görünür.
+
+| Toplam Ustalık | Kalıcı unvan |
+|---|---|
+| 25 | Usta Cenkçi |
+| 100 | Bozkır Ustası |
+| 250 | Vahran Ustası |
+| 500 | Destan Ustası |
+
+Sezon adları sırayla döner; altı sezonda 18 ayrı unvan vardır. Yedinci sezon birinci sıranın adlarını kullanır; unvanı önceden kazanan oyuncu yenisini almaz.
+
+| Sezon | 10. Ustalık | 25. Ustalık | 45. Ustalık |
+|---|---|---|---|
+| 1 | Kül Yolcusu | Kül Yiğidi | Kül Beyi |
+| 2 | Demir Yolcusu | Demir Yiğidi | Demir Beyi |
+| 3 | Kurt Yolcusu | Kurt Yiğidi | Kurt Beyi |
+| 4 | Sis Yolcusu | Sis Yiğidi | Sis Beyi |
+| 5 | Kor Yolcusu | Kor Yiğidi | Kor Beyi |
+| 6 | Şafak Yolcusu | Şafak Yiğidi | Şafak Beyi |
+
+## 13.14 Dönüş kazancı
+Kullanıcı kararı, 30 Aralık. 10. seviyeden başlayarak, oyuna birkaç gün girmeyen oyuncu girdiği anda kısa süre %50 fazla deneyim alır:
+
+| Hiç girilmeyen tam gün | Süre |
+|---|---|
+| 7 ya da daha çok | 72 saat |
+| 3-6 | 24 saat |
+
+- Savaş, görev, keşif ve öteki bütün deneyim kazançlarına uygulanır; 65. seviyede Ustalığa yazılan deneyim de buna dahildir.
+- Girmenin kendisi başlatır, ayrıca bir düğme yoktur. Süre görev sayfasında görünür.
+- Bekleme süresi yoktur: kazanılan ek deneyim, kaçırılan günlerde kazanılacak olandan azdır. Ara vererek öne geçilmez.

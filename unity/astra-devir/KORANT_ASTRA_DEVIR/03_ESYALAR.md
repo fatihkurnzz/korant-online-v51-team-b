@@ -339,14 +339,13 @@ Ana görevler her karaktere 15, 25 ve 45. seviye için birer tam takım verir. K
 | `m29` Şamanın Çağrısı | Yashka seni bekliyor: seviyeni 25’e çıkar. | 25 | **Silah** |
 | `m31` Derinden Gelen Ses | Avcı Seferi’nde 10 adımı tamamla; ses aşağıdan geliyor. | 25 | Yüzük |
 | `m19` Avcı Seferi | Avcı Seferi’nde 5 adım ilerle (25. seviye, Kapı → Zindanlar). | 25 | Kemer |
+| `m33` Kızıl Bahar’a Adım | İki ordunun çarpıştığı meydana gir: Kızıl Bahar Meydanı’nın 1. aşamasını geç. | 45 | Eldiven |
 | `m36` Bahar Komutanı | Kızıl Bahar Meydanı’nın 10. aşamasını geç. | 45 | Yüzük |
 | `m39` Mühürlerin Ardı | Mühürlü Oda’yı 3 kez kazan. | 45 | Yüzük |
-| `m40` Barışın Bekçisi | Kızıl Bahar Meydanı’nın 20. aşamasını geç. | 45 | Kemer |
+| `m40` Barışın Bekçisi | Kızıl Bahar Meydanı’nın 20. aşamasını geç. | 45 | Kemer, Omuzluk |
 | `m34` Meydanın Tozu | Meydan’da 10 zafer kazan; ordunun gözü sende. | 45 | Kolye |
+| `m35` Kırık Mızraklar | Toplam 20 eşya parçala ya da sat. | 45 | Çizme |
 | `m41` Taht Salonu | Kral seni huzuruna çağırıyor: Kızıl Bahar Meydanı’nı bitir. | 45 | Miğfer |
-| `m45` Sisin Eşiği | Sisli Çukur’un 1. aşamasını geç. | 45 | Eldiven |
-| `m46` Kemik Yığını | Toplam 250 düşman devir; çukur dolu. | 45 | Çizme |
-| `m48` Ateşsiz Kazanın Kokusu | Sisli Çukur’un 8. aşamasını geç. | 45 | Omuzluk |
 | `m37` Çatlak Dikilitaş | Kızıl Ay gecesi yarılan Taş Yemini’nin sırrı seni bekliyor: seviyeni 40’a çıkar. | 45 | Gövdelik, **Silah** |
 | `m43` Kızıl Bahar’ın Ardından | Destan VI — Kızıl Bahar bölümünü tamamla. | 45 | 2 Küpe |
 

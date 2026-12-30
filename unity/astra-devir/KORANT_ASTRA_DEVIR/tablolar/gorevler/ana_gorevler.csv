@@ -22,39 +22,39 @@ m20;5;Şan ve Talih;Kader Çeviren;isteğe bağlı;Kader Çarkı’nı bir kez �
 m21;6;Usta Yolu;Uzmanlık Yolu;yol gösteren;Uzmanlık yolunu seç (10. seviyede açılır).;1;10;m09;30 Yakut;15;İkiz Balta +5;Nişancı Arbaleti +5 + İnce Hançer +5;Dikenli Gürz +5 + Yuvarlak Kalkan +5;Büyücü Asası +5
 m22;6;Usta Yolu;Mühür Kıran;isteğe bağlı;Mühürlü Oda’yı bir kez kazan (30. seviye).;1;30;m12;1 Usta Bileği Taşı;;;;;
 m23;6;Usta Yolu;Sözünün Eri;isteğe bağlı;Bir gün bütün günlük görevleri bitir ve sandığı aç.;1;1;m12;30 Yakut;;;;;
-m24;6;Usta Yolu;Kül Geçidi;zorunlu (ana hat);Kül Geçidi’ni bitir: 2. bölgenin son Boss’unu yen.;1;1;m12;60 Yakut, 2 Usta Bileği Taşı;25;Zincir Savaşçı Gövdelik +5 + Eski Savaşçı Kolyesi +3;Zımbalı Gölge Gövdelik +5 + Eski Çeviklik Tılsımı +3;Pul Otacı Gövdelik +5 + Eski Rahip Kolyesi +3;Kadife Kâhin Cübbe +5 + Eski Element Kolyesi +3
-m25;7;Külün İzi;Küldeki Ayak İzleri;zorunlu (ana hat);Sınır karakolunun izcileri gri cübbeli gölgeler görmüş. Kül Geçidi’nin 5. aşamasına ulaş.;1;1;m12 m13;3.000 Akçe;25;Zincir Savaşçı Miğfer +5;Zımbalı Gölge Miğfer +5;Pul Otacı Miğfer +5;Kadife Kâhin Başlık +5
+m24;6;Usta Yolu;Kül Geçidi;zorunlu (ana hat);Kül Geçidi’ni bitir: 2. bölgenin son Boss’unu yen.;1;28;m12;60 Yakut, 2 Usta Bileği Taşı;25;Zincir Savaşçı Gövdelik +5 + Eski Savaşçı Kolyesi +3;Zımbalı Gölge Gövdelik +5 + Eski Çeviklik Tılsımı +3;Pul Otacı Gövdelik +5 + Eski Rahip Kolyesi +3;Kadife Kâhin Cübbe +5 + Eski Element Kolyesi +3
+m25;7;Külün İzi;Küldeki Ayak İzleri;zorunlu (ana hat);Sınır karakolunun izcileri gri cübbeli gölgeler görmüş. Kül Geçidi’nin 5. aşamasına ulaş.;1;16;m12 m13;3.000 Akçe;25;Zincir Savaşçı Miğfer +5;Zımbalı Gölge Miğfer +5;Pul Otacı Miğfer +5;Kadife Kâhin Başlık +5
 m26;7;Külün İzi;Sessiz Kılıçlar;zorunlu (ana hat);Gölgelerin peşindeki yaratıkları sustur: toplam 100 düşman devir.;100;1;m25;40 Enerji;25;Zincir Savaşçı Omuzluk +5;Zımbalı Gölge Omuzluk +5;Pul Otacı Omuzluk +5;Kadife Kâhin Omuzluk +5
 m27;7;Külün İzi;Demiri Bile;isteğe bağlı;Gölgelere karşı silahın keskin olsun: bir eşyayı +6 yap.;6;1;m25;2 İnce Bileği Taşı;;;;;
-m28;7;Külün İzi;Cübbenin Sahibi;zorunlu (ana hat);"Kül Geçidi’nin 15. aşamasını geç; cübbelilerin izini sür.";1;1;m25 m26 m17;25 Yakut;25;Zincir Savaşçı Eldiven +5;Zımbalı Gölge Eldiven +5;Pul Otacı Eldiven +5;Kadife Kâhin Eldiven +5
+m28;7;Külün İzi;Cübbenin Sahibi;zorunlu (ana hat);"Kül Geçidi’nin 15. aşamasını geç; cübbelilerin izini sür.";1;22;m25 m26 m17;25 Yakut;25;Zincir Savaşçı Eldiven +5;Zımbalı Gölge Eldiven +5;Pul Otacı Eldiven +5;Kadife Kâhin Eldiven +5
 m29;8;Yashka’nın Kehaneti;Şamanın Çağrısı;yol gösteren;Yashka seni bekliyor: seviyeni 25’e çıkar.;25;1;m25;4.000 Akçe;25;2 × Süvari Kılıcı +5;Arbalet +5 + Gölge Hançeri +5;Hacı Asası +5 + Badem Kalkan +5;Simya Asası +5
 m30;8;Yashka’nın Kehaneti;Kemik Fal;isteğe bağlı;Yashka’nın falı için 3 farklı Boss türü yen.;3;1;m25;2 İnce Bileği Taşı;25;2 × Eski Savaşçı Küpesi +3;2 × Eski Kokatris Küpesi +3;2 × Eski Rahip Küpesi +3;2 × Eski Ölü Kral Küpesi +3
 m31;8;Yashka’nın Kehaneti;Derinden Gelen Ses;isteğe bağlı;"Avcı Seferi’nde 10 adımı tamamla; ses aşağıdan geliyor.";10;25;m25;50 Enerji;25;Eski Cesaret Yüzüğü +3;Eski Yaşam Yüzüğü +3;Eski Felankor Yüzüğü +3;Eski Büyü Yüzüğü +3
 m32;8;Yashka’nın Kehaneti;Kehanetin Kapısı;Destan bağlantısı;Destan IV — Sözün Bedeli bölümünü tamamla.;1;25;m24;40 Yakut;;;;;
-m33;9;Kızıl Bahar;Kızıl Bahar’a Adım;zorunlu (ana hat);İki ordunun çarpıştığı meydana gir: Kızıl Bahar Meydanı’nın 1. aşamasını geç.;1;1;m24;6.000 Akçe;;;;;
+m33;9;Kızıl Bahar;Kızıl Bahar’a Adım;zorunlu (ana hat);İki ordunun çarpıştığı meydana gir: Kızıl Bahar Meydanı’nın 1. aşamasını geç.;1;35;m24;6.000 Akçe;45;Tam Levha Eldiven +5;Pul Gölge Eldiven +5;Levha Otacı Eldiven +5;Gümüş Kâhin Eldiven +5
 m34;9;Kızıl Bahar;Meydanın Tozu;isteğe bağlı;"Meydan’da 10 zafer kazan; ordunun gözü sende.";10;12;m33;200 Şan;45;Onarılmış Savaşçı Kolyesi +3;Onarılmış Çeviklik Tılsımı +3;Onarılmış Rahip Kolyesi +3;Onarılmış Element Kolyesi +3
-m35;9;Kızıl Bahar;Kırık Mızraklar;isteğe bağlı;Toplam 20 eşya parçala ya da sat.;20;1;m33;5.000 Akçe;;;;;
-m36;9;Kızıl Bahar;Bahar Komutanı;zorunlu (ana hat);Kızıl Bahar Meydanı’nın 10. aşamasını geç.;1;1;m33;40 Yakut;45;Onarılmış Cesaret Yüzüğü +3;Onarılmış Yaşam Yüzüğü +3;Onarılmış Felankor Yüzüğü +3;Onarılmış Büyü Yüzüğü +3
+m35;9;Kızıl Bahar;Kırık Mızraklar;isteğe bağlı;Toplam 20 eşya parçala ya da sat.;20;1;m33;5.000 Akçe;45;Tam Levha Çizme +5;Pul Gölge Çizme +5;Levha Otacı Çizme +5;Gümüş Kâhin Çizme +5
+m36;9;Kızıl Bahar;Bahar Komutanı;zorunlu (ana hat);Kızıl Bahar Meydanı’nın 10. aşamasını geç.;1;37;m33;40 Yakut;45;Onarılmış Cesaret Yüzüğü +3;Onarılmış Yaşam Yüzüğü +3;Onarılmış Felankor Yüzüğü +3;Onarılmış Büyü Yüzüğü +3
 m37;10;Taş Yemini;Çatlak Dikilitaş;yol gösteren;Kızıl Ay gecesi yarılan Taş Yemini’nin sırrı seni bekliyor: seviyeni 40’a çıkar.;40;1;m24;8.000 Akçe;45;Tam Levha Gövdelik +5 + Kemik Satırı +5;Pul Gölge Gövdelik +5 + Avcı Yayı +5 + Sürgün Hançeri +5;Levha Otacı Gövdelik +5 + Kemik Ezen Topuz +5 + Büyük Badem Kalkan +5;Gümüş Kâhin Cübbe +5 + Vaha Asası +5
 m38;10;Taş Yemini;Yemin Pazarı’nda Fısıltı;isteğe bağlı;"Pazar’da 5 eşya sat; tüccarlar söylentileri satar.";5;1;m36;50 Enerji;;;;;
 m39;10;Taş Yemini;Mühürlerin Ardı;isteğe bağlı;Mühürlü Oda’yı 3 kez kazan.;3;30;m36;1 Usta Bileği Taşı;45;Onarılmış Cesaret Yüzüğü +3;Onarılmış Yaşam Yüzüğü +3;Onarılmış Felankor Yüzüğü +3;Onarılmış Büyü Yüzüğü +3
-m40;10;Taş Yemini;Barışın Bekçisi;zorunlu (ana hat);Kızıl Bahar Meydanı’nın 20. aşamasını geç.;1;1;m36;50 Yakut;45;Onarılmış Kurukafa Dizisi +3;Onarılmış Elf Kemeri +3;Onarılmış Cam Kemer +3;Onarılmış Işıklı Yaşam Kemeri +3
-m41;11;Kralın Buyruğu;Taht Salonu;zorunlu (ana hat);Kral seni huzuruna çağırıyor: Kızıl Bahar Meydanı’nı bitir.;1;1;m40;60 Yakut;45;Tam Levha Miğfer +5;Pul Gölge Miğfer +5;Levha Otacı Miğfer +5;Gümüş Kâhin Başlık +5
+m40;10;Taş Yemini;Barışın Bekçisi;zorunlu (ana hat);Kızıl Bahar Meydanı’nın 20. aşamasını geç.;1;43;m36;50 Yakut;45;Onarılmış Kurukafa Dizisi +3 + Tam Levha Omuzluk +5;Onarılmış Elf Kemeri +3 + Pul Gölge Omuzluk +5;Onarılmış Cam Kemer +3 + Levha Otacı Omuzluk +5;Onarılmış Işıklı Yaşam Kemeri +3 + Gümüş Kâhin Omuzluk +5
+m41;11;Kralın Buyruğu;Taht Salonu;zorunlu (ana hat);Kral seni huzuruna çağırıyor: Kızıl Bahar Meydanı’nı bitir.;1;46;m40;60 Yakut;45;Tam Levha Miğfer +5;Pul Gölge Miğfer +5;Levha Otacı Miğfer +5;Gümüş Kâhin Başlık +5
 m42;11;Kralın Buyruğu;Kralın Kılıcı;isteğe bağlı;Krala layık ol: bir eşyayı +7 yap.;7;1;m41;1 Usta Bileği Taşı;;;;;
 m43;11;Kralın Buyruğu;Kızıl Bahar’ın Ardından;Destan bağlantısı;Destan VI — Kızıl Bahar bölümünü tamamla.;1;40;m41;10.000 Akçe;45;2 × Onarılmış Savaşçı Küpesi +3;2 × Onarılmış Kokatris Küpesi +3;2 × Onarılmış Rahip Küpesi +3;2 × Onarılmış Ölü Kral Küpesi +3
 m44;11;Kralın Buyruğu;Buyruk;yol gösteren;"Seviyeni 50’ye çıkar; buyruk seni Sisli Çukur’a yollar.";50;1;m41;60 Yakut;;;;;
-m45;12;Sisli Çukur;Sisin Eşiği;zorunlu (ana hat);Sisli Çukur’un 1. aşamasını geç.;1;1;m41;12.000 Akçe;45;Tam Levha Eldiven +5;Pul Gölge Eldiven +5;Levha Otacı Eldiven +5;Gümüş Kâhin Eldiven +5
-m46;12;Sisli Çukur;Kemik Yığını;zorunlu (ana hat);"Toplam 250 düşman devir; çukur dolu.";250;1;m45;60 Enerji;45;Tam Levha Çizme +5;Pul Gölge Çizme +5;Levha Otacı Çizme +5;Gümüş Kâhin Çizme +5
+m45;12;Sisli Çukur;Sisin Eşiği;zorunlu (ana hat);Sisli Çukur’un 1. aşamasını geç.;1;50;m41;12.000 Akçe;;;;;
+m46;12;Sisli Çukur;Kemik Yığını;zorunlu (ana hat);"Toplam 250 düşman devir; çukur dolu.";250;1;m45;60 Enerji;;;;;
 m47;12;Sisli Çukur;Yerin Dibi;isteğe bağlı;Yeraltı Ocağı’nda 25. kata in.;25;30;m45;2 Usta Bileği Taşı;;;;;
-m48;12;Sisli Çukur;Ateşsiz Kazanın Kokusu;zorunlu (ana hat);Sisli Çukur’un 8. aşamasını geç.;1;1;m45 m46;70 Yakut;45;Tam Levha Omuzluk +5;Pul Gölge Omuzluk +5;Levha Otacı Omuzluk +5;Gümüş Kâhin Omuzluk +5
+m48;12;Sisli Çukur;Ateşsiz Kazanın Kokusu;zorunlu (ana hat);Sisli Çukur’un 8. aşamasını geç.;1;53;m45 m46;70 Yakut;;;;;
 m49;13;Ateşsiz Kazan;Tarikatın Kapısı;yol gösteren;"Seviyeni 58’e çıkar; tarikat güçlüye kapı açar.";58;1;m41;15.000 Akçe;;;;;
-m50;13;Ateşsiz Kazan;Gri Cübbeler;zorunlu (ana hat);Sisli Çukur’un 14. aşamasını geç.;1;1;m48;70 Yakut;;;;;
+m50;13;Ateşsiz Kazan;Gri Cübbeler;zorunlu (ana hat);Sisli Çukur’un 14. aşamasını geç.;1;56;m48;70 Yakut;;;;;
 m51;13;Ateşsiz Kazan;Nadide Sandık;isteğe bağlı;Bir Eşsiz eşyaya sahip ol.;1;1;m48;2 Usta Bileği Taşı;;;;;
-m52;13;Ateşsiz Kazan;Kazanın Bekçisi;zorunlu (ana hat);Sisli Çukur’un 20. aşamasını geç.;1;1;m50;80 Yakut;;;;;
+m52;13;Ateşsiz Kazan;Kazanın Bekçisi;zorunlu (ana hat);Sisli Çukur’un 20. aşamasını geç.;1;58;m50;80 Yakut;;;;;
 m53;14;Mareşalin Düşüşü;Mareşalin Gölgesi;yol gösteren;Seviyeni 62’ye çıkar.;62;1;m52;20.000 Akçe;;;;;
 m54;14;Mareşalin Düşüşü;Usta Demirci;isteğe bağlı;Bir eşyayı +8 yap.;8;1;m52;3 Usta Bileği Taşı;;;;;
 m55;14;Mareşalin Düşüşü;Meydan Ustası;isteğe bağlı;Meydan’da 50 zafer kazan.;50;12;m52;400 Şan;;;;;
-m56;14;Mareşalin Düşüşü;Adsız;zorunlu (ana hat);Sisli Çukur’u bitir: 25. aşamadaki Adsız karşılaşmasını kazan.;1;1;m52 m05 m13 m17 m26 m46;120 Yakut;;;;;
+m56;14;Mareşalin Düşüşü;Adsız;zorunlu (ana hat);Sisli Çukur’u bitir: 25. aşamadaki Adsız karşılaşmasını kazan.;1;62;m52 m05 m13 m17 m26 m46;120 Yakut;;;;;
 m57;15;Külden Doğan;Külden Doğan;yol gösteren;Azami seviyeye (65) ulaş.;65;1;m52;100 Yakut;;;;;
 m58;15;Külden Doğan;Mühür Efendisi;isteğe bağlı;Mühürlü Oda’yı 10 kez kazan.;10;30;m56;3 Usta Bileği Taşı;;;;;
 m59;15;Külden Doğan;Bilge Gezgin;isteğe bağlı;Ansiklopedide 25 kayıt aç.;25;1;m56;30.000 Akçe;;;;;

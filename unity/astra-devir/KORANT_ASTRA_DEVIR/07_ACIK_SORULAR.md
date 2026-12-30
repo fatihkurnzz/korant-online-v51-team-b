@@ -22,6 +22,9 @@ Bunlar veride **olduğu gibi** bırakıldı. Kendiliğinden düzeltme; kullanıc
 - **Sur Bekçisi’ne canavara özel saldırı eklendi** (29 Aralık): Omuz Darbesi (`yeni_omuzdarbesi`), Siper ağacında 30 puan, saldırı × 1,8, bekleme 3 tur. Yalnız canavara ve hikâyenin yönettiği rakiplere işler; oyuncuya açma. Öteki yetenek düzenlemeleriyle birlikte 29 Aralık’ta oyunun koduna işlendi. Adı geçicidir, kullanıcı değiştirebilir.
 - **15 seti görevlere yayıldı** (29 Aralık). Yaklaşık Sv 16’da tamamlanır; 25 setinin görevleri de kaydı. Tablo `03_ESYALAR.md` 3.16.
 - **İlk bölge bosslarının güçlendirilmesi uygulanmadı** (29 Aralık). Değerleri aynı.
+- **Bölümler seviyeye yayıldı** (30 Aralık): 2. bölge Sv 16-28, 3. bölge Sv 35-46, 4. bölge Sv 50-62 arasında beşer beşer açılır. 45 setinin eldiveni, çizmesi ve omuzluğu bu yüzden `m33`, `m35` ve `m40`'a taşındı. Tablo `05_YARATIKLAR_BOLGELER.md` 5.4.
+- **65'ten sonra Ustalık** (30 Aralık): güç vermeyen seviye, 28 günlük sezon ve unvanlar. Kural `13_OTEKI_BONUSLAR_VE_DENEYIM.md` 13.13.
+- **Dönüş kazancı** (30 Aralık): birkaç gün girmeyene kısa süreli ek deneyim. Kural 13.14.
 
 ## Sorulacaklar
 
