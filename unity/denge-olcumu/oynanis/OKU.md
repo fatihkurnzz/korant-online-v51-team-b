@@ -1,6 +1,8 @@
 # 1'den 65'e oynanış koşuları
 
-**En yeni rapor: `1den65e_kesif8.md`** (aynı metin `.html`, 30 Aralık 2026). Keşif günde en çok 8 saat kuralıyla, bir önceki koşunun aynısı; eski ve yeni kural yan yana. Ham veri `ham_kesif8.tar.xz` (`birik` 32, `hic` 16, `serbest` 16 karakter), araçlar `arac/kesif8/` (`arac/biriktir/` üstüne kurulur).
+**En yeni rapor: `1den65e_premiumsuz.md`** (aynı metin `.html`, 30 Aralık 2026). Premium’suz karakterler: günde 4 giriş, 2×20 dakika ve 1×20 dakika oynayanlar; Premium’lu karşılaştırma. Ham veri `ham_premiumsuz.tar.xz` (`iki` 16, `bir` 16, `prem4` 16, `prem1` 8 karakter), araçlar `arac/premiumsuz/` (`arac/kesif8/` üstüne kurulur). Günde 4 girenler `ham_kesif8.tar.xz` içindeki `birik` karakterleridir.
+
+**Bir önceki rapor: `1den65e_kesif8.md`** (aynı metin `.html`, 30 Aralık 2026). Keşif günde en çok 8 saat kuralıyla, bir önceki koşunun aynısı; eski ve yeni kural yan yana. Ham veri `ham_kesif8.tar.xz` (`birik` 32, `hic` 16, `serbest` 16 karakter), araçlar `arac/kesif8/` (`arac/biriktir/` üstüne kurulur).
 
 **Bir önceki rapor, eski keşif kuralıyla: `1den65e_biriktir.md`** (aynı metin `.html`, 29 Aralık 2026 akşamı). Oyunun bugünkü kodu, 70 yetenek kaydı dahil. Sv 50'ye kadar yükseltme ve alışveriş yok, sonra düşük riskli ve en çok +7, her arada keşif, 65'ten sonra Çetin ve Yaman. Ham veri `ham_biriktir.tar.xz` (`birik`: istenen 32 karakter, `hic`: hiç yükseltmeyen 16, `serbest`: baştan yükselten 16). Araçlar `arac/biriktir/`: `kur_b.sh` ölçüm kopyasını kurar, `kos_b.sh` karakter koşturur, `yaz_b.py` raporu üretir; `oyuncu/` koşuda kullanılan yapay oyuncunun yamalanmış hâli. Kural bekçisi Sv 50 altında yükseltmeyi ve +7 üstünü görürse koşuyu durdurur.
 

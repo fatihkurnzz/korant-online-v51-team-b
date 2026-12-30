@@ -80,6 +80,10 @@
     - Ekranlar: keşif sayfasında "Bugün kalan" ve satır kilitleri ("Günlük süre yetmez", "Bugünlük doldu"), Premium sayfası ve oyun içi rehber metinleri. Test: `KesifTestleri.cs` (11 test).
     - Sonuç: 32 karakterin hepsi yine Sv 65'e 19-20. günde vardı. Keşif parası 531 binden 237 bine indi, Sv 65 parası ortalama 5,8 milyondan 5,5 milyona; ilerleme ve yenilgi yeri değişmedi. Rapor, araç ve ham veri: `../denge-olcumu/oynanis/1den65e_kesif8.md`, `arac/kesif8/`, `ham_kesif8.tar.xz`.
     - Astra paketi yenilendi: 12 (keşif satırı), 13 (13.12) ve `veri/karakter_bonuslari.json` (`kesif`).
+41. **Premium’suz oyuncu testi (30 Aralık, kullanıcı isteği). Oyunun kodu değişmedi.**
+    - 64 Premium’suz karakterin hepsi Sv 65 oldu, Çetin’i ve Yaman’ı bitirdi: günde 4 girişle 19-20., 2×20 dakikayla 19-22., 1×20 dakikayla 20-27. günde.
+    - Yenilgilerin 99/107’si Sv 21-38 arasında. Premium 65’i 2-3 gün öne çekiyor, güç vermiyor. 500 yakutluk Premium bedava yakutla ilk 1-5 günde alınabiliyor; karar kullanıcıda, bir şey değiştirilmedi.
+    - Rapor, araç ve ham veri: `../denge-olcumu/oynanis/1den65e_premiumsuz.md`, `arac/premiumsuz/`, `ham_premiumsuz.tar.xz`.
 
 ## Henüz oyuna işlenmeyenler
 Yok. 29 Aralık'taki 70 kaydın hepsi oyunda (38. madde). Yukarıdaki eski maddelerde geçen "toplu işlenecek" ya da "yalnız sayfa kaydında" sözleri artık geçmişte kaldı. Sayfada yeni değişiklik yapılırsa `Kurallar_beceriKararlari.cs` ile karşılaştırılır.
