@@ -94,6 +94,14 @@
     - Yeni testler `BolumSeviyesiTestleri.cs` (26). Ölçüm: `../denge-olcumu/oynanis/1den65e_takvim.md`.
     - 2., 5. ve 7. öneri için yalnız yöntem önerildi, kod yazılmadı; karar kullanıcıda. 4. öneri seçilmedi.
 
+43. **Zırh ve silahların 3B modelleri kullanıcıya gönderildi (31 Aralık, kullanıcı isteği: Astra'da düzenleyecek). Oyunun dosyaları değişmedi.**
+    - Üç paket, dalda değil yalnız kullanıcıda: `KORANT_3B_SILAHLAR.zip` (121 GLB, oyundakinin aynısı), `KORANT_3B_ZIRHLAR.zip` (34 takım, 40 GLB), `KORANT_3B_ORTAK_YUZEY.zip` (DonatiA, DonatiB). Notlar, liste, özetler ve betikler `3b-devir/` klasöründe.
+    - SHA-256: silahlar `524dec09d4334683287ce60c2506cb6ac628fc3d9dab871c1e1dec4be340e9ee`, zırhlar `5622558244eb58fab6572f288cfaba2bca2f69d602c16e7a5b341d499681d06c`, yüzey `d37d16bc17d2f93bee33b7eb04e430e4fa39919a4c0a659db22a4c2ae6512b89`.
+    - Zırhlara yalnız düğüm konumu (`translation`) eklendi, takım ayakta açılsın diye. İkili bölüm oyundakiyle aynı. `OzgunZirh.Otur` konum, dönüş ve ölçeği kendi yazdığı için oyunda etkisi beklenmez; bu koddan okundu, Unity'de denenmedi.
+    - Hiçbir eşyanın kullanmadığı beş dosya alınmadı: chitin_shield, cleaver_dagger, dread_shield, giga_hammer, hell_breaker.
+    - Geri gelen dosyada bakılacak: dosya, düğüm, kemik ve malzeme adları (`.001` eki olmasın), `COLOR_0` alfası, UV, yayların tek şekil hedefi ve 0,37 m kiriş yolu, arbaletin ayrı `Kol` düğümü. Boy ya da uç değiştiyse `DonatiTablo`, `SilahEfekti.Yol`, `OzgunZirh.Yer` ve eşya simgeleri yenilenir.
+    - Bu gönderim, "görsel gönderme" kuralının kullanıcının kendi istediği tek istisnasıdır: yalnız zırh ve silah 3B modelleri ve bunların iki yüzey dokusu. Astra ayar paketi görselsiz kalır.
+
 ## Henüz oyuna işlenmeyenler
 Yok. 29 Aralık'taki 70 kaydın hepsi oyunda (38. madde). Yukarıdaki eski maddelerde geçen "toplu işlenecek" ya da "yalnız sayfa kaydında" sözleri artık geçmişte kaldı. Sayfada yeni değişiklik yapılırsa `Kurallar_beceriKararlari.cs` ile karşılaştırılır.
 

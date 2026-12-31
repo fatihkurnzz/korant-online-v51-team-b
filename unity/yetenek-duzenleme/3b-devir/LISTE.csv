@@ -1,0 +1,300 @@
+﻿Dosya;Oyundaki adı;Kaynak adı;Tür;Sınıf;Kuşanma seviyesi;Halk;Not;Dosyadaki üçgen;Yüzey;Eşya kimliği
+Silah/wood_staff.glb;Meşe Asa;Oak Staff;Asa;Büyücü;1;;;3856;ortak yüzey;w:staff:0
+Silah/staff_1.glb;Kâhin Asası;Wizard Staff;Asa;Büyücü;4;;;1008;ortak yüzey;w:staff:1
+Silah/kahraman_asa.glb;Kahraman Asası;Hero Staff;Asa;Büyücü;5;;;1388;ortak yüzey;s:asa
+Silah/staff_2.glb;Kemik Asa;Bone Staff;Asa;Büyücü;8;;;1464;ortak yüzey;w:staff:2
+Silah/staff_3.glb;Büyücü Asası;Mage Staff;Asa;Büyücü;11;;modelini başka eşyayla paylaşır;906;ortak yüzey;w:staff:3
+Silah/garp.glb;Fırtına Asası;Storm Staff;Asa;Büyücü;15;;;2128;ortak yüzey;u:garp
+Silah/staff_4.glb;Simya Asası;Alchemy Staff;Asa;Büyücü;18;;modelini başka eşyayla paylaşır;1678;ortak yüzey;w:staff:4
+Silah/staff_5.glb;Öz Asası;Essence Staff;Asa;Büyücü;21;;;1372;ortak yüzey;w:staff:5
+Silah/lycaonstaff.glb;Yalvaç Kurt Asası;Elder Wolf Staff;Asa;Büyücü;25;;;2194;ortak yüzey;u:lycaonstaff
+Silah/staff_3.glb;Ardıç Asa;Juniper Staff;Asa;Büyücü;26;;modelini başka eşyayla paylaşır;906;ortak yüzey;w:staff:4:1
+Silah/kanatli_asa.glb;Kızıl Ocak Asası;Crimson Hearth Staff;Asa;Büyücü;29;;;5274;kendi dokusu;u:kanasa
+Silah/erenion.glb;Buzul Taç Asası;Glacial Crown Staff;Asa;Büyücü;32;;;1716;ortak yüzey;u:erenion
+Silah/staff_6.glb;Kor Kertenkele;Ember Newt Staff;Asa;Büyücü;35;;;1982;ortak yüzey;w:staff:6
+Silah/staff_4.glb;Rün Asası;Rune Staff;Asa;Büyücü;35;;modelini başka eşyayla paylaşır;1678;ortak yüzey;w:staff:4:2
+Silah/kor_asasi.glb;Kor Asası;Ember Staff;Asa;Büyücü;39;;;4738;kendi dokusu;u:korasa
+Silah/oasis_staff.glb;Vaha Asası;Desert Spring Staff;Asa;Büyücü;43;;;3140;ortak yüzey;w:staff:7:1
+Silah/elixir_staff.glb;İksir Rün Asası;Elixir Rune Staff;Asa;Büyücü;47;;;3252;ortak yüzey;w:staff:7
+Silah/axe1_0.glb;Taş Balta;Stone Axe;Tek el balta;Savaşçı;5;;;590;ortak yüzey;w:axe1:0
+Silah/axe1_1.glb;El Baltası;Hand Axe;Tek el balta;Savaşçı;9;;;674;ortak yüzey;w:axe1:1
+Silah/axe1_7.glb;Derin Yara Balta;Deepwound Axe;Tek el balta;Savaşçı;20;;;1498;ortak yüzey;w:axe1:7
+Silah/axe1_5.glb;Satır Balta;Cleaver Axe;Tek el balta;Savaşçı;20;;;956;ortak yüzey;w:axe1:5
+Silah/axe1_3.glb;Çift Yüz Balta;Bipennis;Tek el balta;Savaşçı;27;;;1384;ortak yüzey;w:axe1:3
+Silah/club1_0.glb;Meşe Sopa;Club;Tek el gürz;Savaşçı;3;;;374;ortak yüzey;w:club1:0
+Silah/club1_2.glb;Kabaralı Sopa;Studded Club;Tek el gürz;Savaşçı;16;;;596;ortak yüzey;w:club1:2
+Silah/club1_7.glb;Başbuğ Topuzu;Warlord's Club;Tek el gürz;Savaşçı;35;;;2152;ortak yüzey;w:club1:7
+Silah/club1_4.glb;Dilimli Topuz;Flanged Club;Tek el gürz;Savaşçı;37;;;1352;ortak yüzey;w:club1:4
+Silah/club1_6.glb;Kurukafa Topuz;Skull Club;Tek el gürz;Savaşçı;47;;;1668;ortak yüzey;w:club1:6
+Silah/sword_0.glb;Kısa Kılıç;Short Sword;Tek el kılıç;Savaşçı;1;;;852;ortak yüzey;w:sword:0
+Silah/hanguk.glb;Sancak Palası;Banner Saber;Tek el kılıç;Savaşçı;10;;;1324;ortak yüzey;u:hanguk
+Silah/egri_pala.glb;Eğri Pala;Scimitar;Tek el kılıç;Savaşçı;20;;;3554;kendi dokusu;w:sword:2
+Silah/sword_5.glb;Süvari Kılıcı;Cavalry Sword;Tek el kılıç;Savaşçı;21;;modelini başka eşyayla paylaşır;1298;ortak yüzey;w:sword:2:1
+Silah/kul_dilimi.glb;Kül Dilimi Kılıç;Ashcut Sword;Tek el kılıç;Savaşçı;24;;;2502;kendi dokusu;u:kuldilimi
+Silah/sword_5.glb;Hilal Kılıç;Crescent;Tek el kılıç;Savaşçı;43;;modelini başka eşyayla paylaşır;1298;ortak yüzey;w:sword:5
+Silah/gokyaran.glb;Gökyaran Kılıç;Skyrender Sword;Tek el kılıç;Savaşçı;47;;;1824;ortak yüzey;u:gokyaran
+Silah/spear1_0.glb;Kısa Mızrak;Short Spear;Tek el mızrak;Savaşçı;7;;;540;ortak yüzey;w:spear1:0
+Silah/spear1_2.glb;Av Mızrağı;Hunting Spear;Tek el mızrak;Savaşçı;13;;;760;ortak yüzey;w:spear1:2
+Silah/spear1_4.glb;Kanatlı Mızrak;Winged Spear;Tek el mızrak;Savaşçı;31;;;1064;ortak yüzey;w:spear1:4
+Silah/lugias.glb;Vahran Mızrağı;Vahran Spear;Tek el mızrak;Savaşçı;39;;;1740;ortak yüzey;u:lugias
+Silah/spear1_6.glb;Partizan Mızrak;Partisan;Tek el mızrak;Savaşçı;47;;;1372;ortak yüzey;w:spear1:6
+Silah/lance.glb;Demirdiş Kargı;Ironfang Lance;Uzun mızrak;Savaşçı;6;;;11408;ortak yüzey;w:lance:0
+Silah/karanlik_tirpan.glb;Karanlık Tırpan;Dark Scythe;Uzun mızrak;Savaşçı;54;;;4804;kendi dokusu;w:lance:4
+Silah/axe2_0.glb;Savaş Baltası;Battle Axe;Çift el balta (teber);Savaşçı;2;;;826;ortak yüzey;w:axe2:0
+Silah/axe2_1.glb;Kütük Baltası;Timber Axe;Çift el balta (teber);Savaşçı;8;;;698;ortak yüzey;w:axe2:1
+Silah/camuryaran.glb;Çamuryaran Balta;Mudsplitter Axe;Çift el balta (teber);Savaşçı;14;;;1398;ortak yüzey;u:camuryaran
+Silah/axe2_2.glb;İkiz Balta;Twin Axe;Çift el balta (teber);Savaşçı;15;;;1768;ortak yüzey;w:axe2:2
+Silah/axe2_3.glb;Büyük Balta;Great Axe;Çift el balta (teber);Savaşçı;19;;;1174;ortak yüzey;w:axe2:3
+Silah/axe2_4.glb;Yassı Balta;Broad Axe;Çift el balta (teber);Savaşçı;24;;;1410;ortak yüzey;w:axe2:4
+Silah/axe2_7.glb;Yalman Balta;Keen Axe;Çift el balta (teber);Savaşçı;27;;;1764;ortak yüzey;w:axe2:7
+Silah/axe2_5.glb;Kemik Balta;Bone Axe;Çift el balta (teber);Savaşçı;33;;;1048;ortak yüzey;w:axe2:5
+Silah/axe2_6.glb;Kemik Satırı;Bone Cleaver;Çift el balta (teber);Savaşçı;42;;;1270;ortak yüzey;w:axe2:6
+Silah/cig.glb;Çığ Baltası;Avalanche Axe;Çift el balta (teber);Savaşçı;49;;;1544;ortak yüzey;u:cig
+Silah/mace2_0.glb;Büyük Tokmak;Great Maul;Çift el gürz;Savaşçı;3;;;632;ortak yüzey;w:mace2:0
+Silah/mace2_1.glb;Savaş Tokmağı;Battle Mace;Çift el gürz;Savaşçı;9;;;1112;ortak yüzey;w:mace2:1
+Silah/mace2_2.glb;Harp Gürzü;War Club;Çift el gürz;Savaşçı;17;;;752;ortak yüzey;w:mace2:2
+Silah/mace2_3.glb;Büyük Gürz;Great Mace;Çift el gürz;Savaşçı;22;;;1548;ortak yüzey;w:mace2:3
+Silah/mace2_4.glb;Ağır Çekiç;Weight Hammer;Çift el gürz;Savaşçı;26;;;956;ortak yüzey;w:mace2:4
+Silah/ocak_yaran.glb;Ocak Yaran Gürz;Hearthsplitter Maul;Çift el gürz;Savaşçı;30;;;4100;kendi dokusu;w:mace2:7:1
+Silah/iron_impact.glb;Örs Darbesi;Anvil Strike;Çift el gürz;Savaşçı;35;;;6883;ortak yüzey;w:mace2:7
+Silah/mace2_5.glb;Ağır Kırıcı;Large Breaker;Çift el gürz;Savaşçı;37;;;1136;ortak yüzey;w:mace2:5
+Silah/mace2_6.glb;Ağır Yaran Gürz;Large Hacker;Çift el gürz;Savaşçı;44;;;1862;ortak yüzey;w:mace2:6
+Silah/dev_ors.glb;Dev Örs Çekici;Great Anvil Hammer;Çift el gürz;Savaşçı;46;;;3314;kendi dokusu;u:devcekic
+Silah/sword2_0.glb;İki Elli Kılıç;Bastard Sword;Çift el kılıç;Savaşçı;1;;;1072;ortak yüzey;w:sword2:0
+Silah/sword2_2.glb;Cenk Kılıcı;Battle Sword;Çift el kılıç;Savaşçı;11;;;1216;ortak yüzey;w:sword2:2
+Silah/sword2_4.glb;Kuzey Büyük Kılıç;Claymore;Çift el kılıç;Savaşçı;21;;;1568;ortak yüzey;w:sword2:4
+Silah/mirage_sword.glb;Serap Tığı;Phantom Point;Çift el kılıç;Savaşçı;30;;;4412;ortak yüzey;u:seraptigi
+Silah/sword2_6.glb;Çift Ağız Kılıç;Double Blade;Çift el kılıç;Savaşçı;40;;;2032;ortak yüzey;w:sword2:6
+Silah/spear_0.glb;Piyade Mızrağı;Spear;Çift el mızrak;Savaşçı;4;;;608;ortak yüzey;w:spear:0
+Silah/uzun_mizrak.glb;Uzun Mızrak;Long Spear;Çift el mızrak;Savaşçı;12;;;3390;kendi dokusu;w:spear:2
+Silah/spear_5.glb;Üç Dişli Mızrak;Trident;Çift el mızrak;Savaşçı;32;;;1728;ortak yüzey;w:spear:5
+Silah/shield_0.glb;Ahşap Kalkan;Wooden Shield;Kalkan;Savaşçı, Şifacı;1;;;1176;ortak yüzey;w:shield:0
+Silah/kabuk_siper.glb;Kabuk Siper;Shell Ward;Kalkan;Savaşçı, Şifacı;3;;;4888;kendi dokusu;u:kitinsiper
+Silah/kahraman_kalkan.glb;Yüzbaşı Muhafız Kalkanı;Captain's Guard Shield;Kalkan;Savaşçı, Şifacı;5;;;1810;ortak yüzey;s:kalkan
+Silah/shield_1.glb;Küçük Kalkan;Small Shield;Kalkan;Savaşçı, Şifacı;8;;;1556;ortak yüzey;w:shield:1
+Silah/shield_2.glb;Yuvarlak Kalkan;Round Shield;Kalkan;Savaşçı, Şifacı;10;;;1352;ortak yüzey;w:shield:2
+Silah/tungakalkani.glb;Tunga Kalkanı;Tunga Shield;Kalkan;Savaşçı, Şifacı;12;;;2452;ortak yüzey;u:tungakalkani
+Silah/shield_3.glb;Büyük Kalkan;Large Shield;Kalkan;Savaşçı, Şifacı;16;;;1736;ortak yüzey;w:shield:3
+Silah/beyler.glb;Beyler Siperi;Lords' Ward;Kalkan;Savaşçı, Şifacı;21;;;3416;kendi dokusu;u:beylersiperi
+Silah/shield_4.glb;Badem Kalkan;Kite Shield;Kalkan;Savaşçı, Şifacı;25;;;1664;ortak yüzey;w:shield:4
+Silah/shield_5.glb;Sekizgen Kalkan;Octagon Shield;Kalkan;Savaşçı, Şifacı;30;;;1610;ortak yüzey;w:shield:5
+Silah/shield_6.glb;Büyük Badem Kalkan;Large Kite Shield;Kalkan;Savaşçı, Şifacı;35;;;2250;ortak yüzey;w:shield:6
+Silah/sancak.glb;Sancak Muhafızı;Banner Guardian;Kalkan;Savaşçı, Şifacı;41;;;4076;kendi dokusu;w:shield:6:1
+Silah/shield_7.glb;Levha Kalkan;Plate Shield;Kalkan;Savaşçı, Şifacı;46;;;1806;ortak yüzey;w:shield:7
+Silah/shield_7_1.glb;Gizli Ak Kalkan;Hidden White Shield;Kalkan;Savaşçı, Şifacı;50;;;2792;ortak yüzey;w:shield:7:1
+Silah/xbow_1.glb;Hafif Arbalet;Light Crossbow;Arbalet;Suikastçı;8;;modelini başka eşyayla paylaşır;1066;ortak yüzey;w:xbow:1
+Silah/xbow_1.glb;Nişancı Arbaleti;Marksman Crossbow;Arbalet;Suikastçı;14;;modelini başka eşyayla paylaşır;1066;ortak yüzey;w:xbow:1:1
+Silah/xbow_5.glb;Boynuz Arbalet;Horn Crossbow;Arbalet;Suikastçı;15;;;1314;ortak yüzey;w:xbow:5
+Silah/xbow_3.glb;Arbalet;Crossbow;Arbalet;Suikastçı;21;;;1066;ortak yüzey;w:xbow:3
+Silah/xbow_7.glb;Çelik Arbalet;Steel Crossbow;Arbalet;Suikastçı;25;;;1488;ortak yüzey;w:xbow:7
+Silah/helenid.glb;Kartal Arbaleti;Eagle Crossbow;Arbalet;Suikastçı;52;;;1962;ortak yüzey;u:helenid
+Silah/dagger_0.glb;Kısa Hançer;Dagger;Hançer;Suikastçı;1;;;852;ortak yüzey;w:dagger:0
+Silah/kahraman_hancer.glb;Kahraman Bıçağı;Hero Knife;Hançer;Suikastçı;5;;;1196;ortak yüzey;s:hancer
+Silah/dagger_2.glb;İnce Hançer;Stiletto;Hançer;Suikastçı;10;;modelini başka eşyayla paylaşır;868;ortak yüzey;w:dagger:2
+Silah/dagger_3.glb;Gölge Hançeri;Shadow Dagger;Hançer;Suikastçı;18;;modelini başka eşyayla paylaşır;1088;ortak yüzey;w:dagger:3
+Silah/dark_vane.glb;Karakanat Hançer;Blackwing Dagger;Hançer;Suikastçı;24;;;1776;ortak yüzey;u:karakanat
+Silah/dagger_2.glb;Kemik Saplı Hançer;Bone-Hilt Dagger;Hançer;Suikastçı;26;;modelini başka eşyayla paylaşır;868;ortak yüzey;w:dagger:2:1
+Silah/dagger_1.glb;Av Bıçağı;Hunting Knife;Hançer;Suikastçı;29;;;1416;ortak yüzey;w:dagger:1
+Silah/ayaz_siperi.glb;Ayaz Siperi;Frostguard Dagger;Hançer;Suikastçı;31;;;1788;ortak yüzey;u:ayazsiperi
+Silah/kiymik.glb;Kıymık Hançer;Splinter Dagger;Hançer;Suikastçı;34;;;2076;kendi dokusu;w:dagger:7
+Silah/dagger_3.glb;Sürgün Hançeri;Exile's Dagger;Hançer;Suikastçı;35;;modelini başka eşyayla paylaşır;1088;ortak yüzey;w:dagger:5:1
+Silah/mirage_dagger.glb;Serap Hançeri;Phantom Dagger;Hançer;Suikastçı;41;;;5994;ortak yüzey;w:dagger:6
+Silah/egri_hancer.glb;Eğri Hançer;Curved Dagger;Hançer;Suikastçı;45;;;2106;kendi dokusu;w:dagger:5
+Silah/capulcu.glb;Çapulcu Dişi;Raider's Fang;Hançer;Suikastçı;55;;;2562;kendi dokusu;u:capulcudisi
+Silah/bow_0.glb;Talim Yayı;Training Bow;Yay;Suikastçı;1;;;740;ortak yüzey;w:bow:0
+Silah/bow_1.glb;Av Yayı;Bow;Yay;Suikastçı;5;;;852;ortak yüzey;w:bow:1
+Silah/bow_5.glb;Bileşik Yay;Composite Bow;Yay;Suikastçı;10;;;1576;ortak yüzey;w:bow:5
+Silah/boynuz_yay.glb;Boynuz Yay;Horn Bow;Yay;Suikastçı;15;;;3144;kendi dokusu;w:bow:6
+Silah/bow_2.glb;Kısa Yay;Short Bow;Yay;Suikastçı;18;;;852;ortak yüzey;w:bow:2
+Silah/bow_3.glb;Kamış Yay;Bamboo Bow;Yay;Suikastçı;29;;;1020;ortak yüzey;w:bow:3
+Silah/tolunyayi.glb;Tolun Yayı;Full Moon Bow;Yay;Suikastçı;33;;;1706;ortak yüzey;u:tolunyayi
+Silah/kabuk_yayi.glb;Kabuk Yayı;Shell Bow;Yay;Suikastçı;35;;;5110;kendi dokusu;u:kitinyayi
+Silah/bow_7.glb;Çelik Yay;Steel Bow;Yay;Suikastçı;40;;;1388;ortak yüzey;w:bow:7
+Silah/bow_4.glb;Avcı Yayı;Hunter's Bow;Yay;Suikastçı;44;;;1096;ortak yüzey;w:bow:4
+Silah/mace_0.glb;Ağaç Tokmak;Maul;Topuz;Şifacı;1;;;468;ortak yüzey;w:mace:0
+Silah/kahraman_tirpan.glb;Sert Tırpan;Harsh Scythe;Topuz;Şifacı;5;;;1464;ortak yüzey;s:tirpan
+Silah/dikenli_topuz.glb;Dikenli Gürz;Morning Star;Topuz;Şifacı;12;;modelini başka eşyayla paylaşır;3082;kendi dokusu;w:mace:2
+Silah/dikenli_topuz.glb;Yolcu Topuzu;Wayfarer's Mace;Topuz;Şifacı;18;;modelini başka eşyayla paylaşır;3082;kendi dokusu;w:mace:1
+Silah/dikenli_topuz.glb;Tapınak Tokmağı;Temple Maul;Topuz;Şifacı;34;;modelini başka eşyayla paylaşır;3082;kendi dokusu;w:mace:3
+Silah/kamtokmagi.glb;Kam Tokmağı;Shaman's Maul;Topuz;Şifacı;35;;;1632;ortak yüzey;u:kamtokmagi
+Silah/lobo_hammer.glb;Gök Kurt Çekici;Sky Wolf Hammer;Topuz;Şifacı;36;;;2920;ortak yüzey;u:lobocekici
+Silah/pstaff_0.glb;Çırak Asası;Acolyte Staff;Şifacı asası;Şifacı;3;;;592;ortak yüzey;w:pstaff:0
+Silah/kutsalasa.glb;Ak Yemin Asası;White Oath Staff;Şifacı asası;Şifacı;15;;;1948;ortak yüzey;u:kutsalasa
+Silah/pstaff_4.glb;Mabet Asası;Temple Staff;Şifacı asası;Şifacı;17;;;1248;ortak yüzey;w:pstaff:4
+Silah/pstaff_6.glb;Güneş Asası;Sun Staff;Şifacı asası;Şifacı;20;;;1352;ortak yüzey;w:pstaff:6
+Silah/pstaff_2.glb;Hacı Asası;Pilgrim Staff;Şifacı asası;Şifacı;24;;;1326;ortak yüzey;w:pstaff:2
+Silah/pclub_1.glb;Dikenli Topuz;Spiked Club;Şifacı gürzü;Şifacı;8;;;900;ortak yüzey;w:pclub:1
+Silah/pclub_3.glb;Demir Yıldız;Iron Star;Şifacı gürzü;Şifacı;29;;;1012;ortak yüzey;w:pclub:3
+Silah/kurtcekici.glb;Bozkurt Çekici;Grey Wolf Hammer;Şifacı gürzü;Şifacı;40;;;1508;ortak yüzey;u:kurtcekici
+Silah/pclub_5.glb;Kemik Ezen Topuz;Bone Crusher;Şifacı gürzü;Şifacı;45;;;1288;ortak yüzey;w:pclub:5
+Silah/pclub_7.glb;Sarsan Topuz;Quake Mace;Şifacı gürzü;Şifacı;55;;;1724;ortak yüzey;w:pclub:7
+Zirh/m1.glb;Pamuk Kâhin Çizme;Mage Cotton Boots;Ayak;Büyücü;1;iki halk;;15746;ortak yüzey;a:mage:0:boots
+Zirh/m2.glb;İpek Kâhin Çizme;Mage Silk Boots;Ayak;Büyücü;10;iki halk;;17190;ortak yüzey;a:mage:1:boots
+Zirh/m3.glb;Kadife Kâhin Çizme;Mage Velvet Boots;Ayak;Büyücü;20;iki halk;;18370;ortak yüzey;a:mage:2:boots
+Zirh/m4.glb;Rünlü Kâhin Çizme;Mage Rune Boots;Ayak;Büyücü;30;iki halk;;18962;ortak yüzey;a:mage:3:boots
+Zirh/m5.glb;Gümüş Kâhin Çizme;Mage Silver Boots;Ayak;Büyücü;40;iki halk;;27840;ortak yüzey;a:mage:4:boots
+Zirh/m6.glb;Kristal Kâhin Çizme;Mage Crystal Boots;Ayak;Büyücü;50;iki halk;;27984;ortak yüzey;a:mage:5:boots
+Zirh/kor_bilgesi.glb;Kitin Kâhin Çizme;Mage Chitin Boots;Ayak;Büyücü;55;iki halk;;50380;kendi dokusu;u:set7_m_boots
+Zirh/m8.glb;Kabuk Kâhin Çizme;Mage Shell Boots;Ayak;Büyücü;65;iki halk;;34132;ortak yüzey;u:set8_m_boots
+Zirh/m1.glb;Pamuk Kâhin Başlık;Mage Cotton Hood;Baş;Büyücü;1;iki halk;;15746;ortak yüzey;a:mage:0:helm
+Zirh/m2.glb;İpek Kâhin Başlık;Mage Silk Hood;Baş;Büyücü;10;iki halk;;17190;ortak yüzey;a:mage:1:helm
+Zirh/m3.glb;Kadife Kâhin Başlık;Mage Velvet Hood;Baş;Büyücü;20;iki halk;;18370;ortak yüzey;a:mage:2:helm
+Zirh/m4.glb;Rünlü Kâhin Başlık;Mage Rune Hood;Baş;Büyücü;30;iki halk;;18962;ortak yüzey;a:mage:3:helm
+Zirh/m5.glb;Gümüş Kâhin Başlık;Mage Silver Hood;Baş;Büyücü;40;iki halk;;27840;ortak yüzey;a:mage:4:helm
+Zirh/m6.glb;Kristal Kâhin Başlık;Mage Crystal Hood;Baş;Büyücü;50;iki halk;;27984;ortak yüzey;a:mage:5:helm
+Zirh/kor_bilgesi.glb;Kitin Kâhin Başlık;Mage Chitin Hood;Baş;Büyücü;55;iki halk;;50380;kendi dokusu;u:set7_m_helm
+Zirh/m8.glb;Kabuk Kâhin Başlık;Mage Shell Hood;Baş;Büyücü;65;iki halk;;34132;ortak yüzey;u:set8_m_helm
+Zirh/m1.glb;Pamuk Kâhin Eldiven;Mage Cotton Gloves;El;Büyücü;1;iki halk;;15746;ortak yüzey;a:mage:0:gloves
+Zirh/m2.glb;İpek Kâhin Eldiven;Mage Silk Gloves;El;Büyücü;10;iki halk;;17190;ortak yüzey;a:mage:1:gloves
+Zirh/m3.glb;Kadife Kâhin Eldiven;Mage Velvet Gloves;El;Büyücü;20;iki halk;;18370;ortak yüzey;a:mage:2:gloves
+Zirh/m4.glb;Rünlü Kâhin Eldiven;Mage Rune Gloves;El;Büyücü;30;iki halk;;18962;ortak yüzey;a:mage:3:gloves
+Zirh/m5.glb;Gümüş Kâhin Eldiven;Mage Silver Gloves;El;Büyücü;40;iki halk;;27840;ortak yüzey;a:mage:4:gloves
+Zirh/m6.glb;Kristal Kâhin Eldiven;Mage Crystal Gloves;El;Büyücü;50;iki halk;;27984;ortak yüzey;a:mage:5:gloves
+Zirh/kor_bilgesi.glb;Kitin Kâhin Eldiven;Mage Chitin Gloves;El;Büyücü;55;iki halk;;50380;kendi dokusu;u:set7_m_gloves
+Zirh/m8.glb;Kabuk Kâhin Eldiven;Mage Shell Gloves;El;Büyücü;65;iki halk;;34132;ortak yüzey;u:set8_m_gloves
+Zirh/m1.glb;Pamuk Kâhin Cübbe;Mage Cotton Robe;Gövde;Büyücü;1;iki halk;;15746;ortak yüzey;a:mage:0:chest
+Zirh/m2.glb;İpek Kâhin Cübbe;Mage Silk Robe;Gövde;Büyücü;10;iki halk;;17190;ortak yüzey;a:mage:1:chest
+Zirh/m3.glb;Kadife Kâhin Cübbe;Mage Velvet Robe;Gövde;Büyücü;20;iki halk;;18370;ortak yüzey;a:mage:2:chest
+Zirh/m4.glb;Rünlü Kâhin Cübbe;Mage Rune Robe;Gövde;Büyücü;30;iki halk;;18962;ortak yüzey;a:mage:3:chest
+Zirh/m5.glb;Gümüş Kâhin Cübbe;Mage Silver Robe;Gövde;Büyücü;40;iki halk;;27840;ortak yüzey;a:mage:4:chest
+Zirh/m6.glb;Kristal Kâhin Cübbe;Mage Crystal Robe;Gövde;Büyücü;50;iki halk;;27984;ortak yüzey;a:mage:5:chest
+Zirh/kor_bilgesi.glb;Kitin Kâhin Cübbe;Mage Chitin Robe;Gövde;Büyücü;55;iki halk;;50380;kendi dokusu;u:set7_m_chest
+Zirh/m8.glb;Kabuk Kâhin Cübbe;Mage Shell Robe;Gövde;Büyücü;65;iki halk;;34132;ortak yüzey;u:set8_m_chest
+Zirh/m1.glb;Pamuk Kâhin Omuzluk;Mage Cotton Pauldron;Omuz;Büyücü;1;iki halk;;15746;ortak yüzey;a:mage:0:legs
+Zirh/m2.glb;İpek Kâhin Omuzluk;Mage Silk Pauldron;Omuz;Büyücü;10;iki halk;;17190;ortak yüzey;a:mage:1:legs
+Zirh/m3.glb;Kadife Kâhin Omuzluk;Mage Velvet Pauldron;Omuz;Büyücü;20;iki halk;;18370;ortak yüzey;a:mage:2:legs
+Zirh/m4.glb;Rünlü Kâhin Omuzluk;Mage Rune Pauldron;Omuz;Büyücü;30;iki halk;;18962;ortak yüzey;a:mage:3:legs
+Zirh/m5.glb;Gümüş Kâhin Omuzluk;Mage Silver Pauldron;Omuz;Büyücü;40;iki halk;;27840;ortak yüzey;a:mage:4:legs
+Zirh/m6.glb;Kristal Kâhin Omuzluk;Mage Crystal Pauldron;Omuz;Büyücü;50;iki halk;;27984;ortak yüzey;a:mage:5:legs
+Zirh/kor_bilgesi.glb;Kitin Kâhin Omuzluk;Mage Chitin Pauldron;Omuz;Büyücü;55;iki halk;;50380;kendi dokusu;u:set7_m_legs
+Zirh/m8.glb;Kabuk Kâhin Omuzluk;Mage Shell Pauldron;Omuz;Büyücü;65;iki halk;;34132;ortak yüzey;u:set8_m_legs
+Zirh/w1.glb;Keten Savaşçı Çizme;Linen Boots;Ayak;Savaşçı;1;iki halk;;14982;ortak yüzey;a:warrior:0:boots
+Zirh/w2.glb;Deri Savaşçı Çizme;Leather Boots;Ayak;Savaşçı;10;iki halk;;20354;ortak yüzey;a:warrior:1:boots
+Zirh/w3.glb;Zincir Savaşçı Çizme;Chain Boots;Ayak;Savaşçı;20;iki halk;;15144;ortak yüzey;a:warrior:2:boots
+Zirh/w4.glb;Yarım Levha Çizme;Half Plate Boots;Ayak;Savaşçı;30;iki halk;;21950;ortak yüzey;a:warrior:3:boots
+Zirh/w5.glb;Tam Levha Çizme;Plate Boots;Ayak;Savaşçı;40;iki halk;;28534;ortak yüzey;a:warrior:4:boots
+Zirh/w6.glb;Ağır Levha Çizme;Heavy Plate Boots;Ayak;Savaşçı;50;iki halk;;33070;ortak yüzey;a:warrior:5:boots
+Zirh/kizil_ejder.glb;Kitin Savaşçı Çizme;Chitin Boots;Ayak;Savaşçı;55;iki halk;;35597;kendi dokusu;u:set7_w_boots
+Zirh/w8.glb;Kabuk Savaşçı Çizme;Shell Boots;Ayak;Savaşçı;65;iki halk;;35656;ortak yüzey;u:set8_w_boots
+Zirh/w1.glb;Keten Savaşçı Miğfer;Linen Helmet;Baş;Savaşçı;1;iki halk;;14982;ortak yüzey;a:warrior:0:helm
+Zirh/w2.glb;Deri Savaşçı Miğfer;Leather Helmet;Baş;Savaşçı;10;iki halk;;20354;ortak yüzey;a:warrior:1:helm
+Zirh/w3.glb;Zincir Savaşçı Miğfer;Chain Helmet;Baş;Savaşçı;20;iki halk;;15144;ortak yüzey;a:warrior:2:helm
+Zirh/w4.glb;Yarım Levha Miğfer;Half Plate Helmet;Baş;Savaşçı;30;iki halk;;21950;ortak yüzey;a:warrior:3:helm
+Zirh/w5.glb;Tam Levha Miğfer;Plate Helmet;Baş;Savaşçı;40;iki halk;;28534;ortak yüzey;a:warrior:4:helm
+Zirh/w6.glb;Ağır Levha Miğfer;Heavy Plate Helmet;Baş;Savaşçı;50;iki halk;;33070;ortak yüzey;a:warrior:5:helm
+Zirh/kizil_ejder.glb;Kitin Savaşçı Miğfer;Chitin Helmet;Baş;Savaşçı;55;iki halk;;35597;kendi dokusu;u:set7_w_helm
+Zirh/w8.glb;Kabuk Savaşçı Miğfer;Shell Helmet;Baş;Savaşçı;65;iki halk;;35656;ortak yüzey;u:set8_w_helm
+Zirh/w1.glb;Keten Savaşçı Eldiven;Linen Gauntlets;El;Savaşçı;1;iki halk;;14982;ortak yüzey;a:warrior:0:gloves
+Zirh/w2.glb;Deri Savaşçı Eldiven;Leather Gauntlets;El;Savaşçı;10;iki halk;;20354;ortak yüzey;a:warrior:1:gloves
+Zirh/w3.glb;Zincir Savaşçı Eldiven;Chain Gauntlets;El;Savaşçı;20;iki halk;;15144;ortak yüzey;a:warrior:2:gloves
+Zirh/w4.glb;Yarım Levha Eldiven;Half Plate Gauntlets;El;Savaşçı;30;iki halk;;21950;ortak yüzey;a:warrior:3:gloves
+Zirh/w5.glb;Tam Levha Eldiven;Plate Gauntlets;El;Savaşçı;40;iki halk;;28534;ortak yüzey;a:warrior:4:gloves
+Zirh/w6.glb;Ağır Levha Eldiven;Heavy Plate Gauntlets;El;Savaşçı;50;iki halk;;33070;ortak yüzey;a:warrior:5:gloves
+Zirh/kizil_ejder.glb;Kitin Savaşçı Eldiven;Chitin Gauntlets;El;Savaşçı;55;iki halk;;35597;kendi dokusu;u:set7_w_gloves
+Zirh/w8.glb;Kabuk Savaşçı Eldiven;Shell Gauntlets;El;Savaşçı;65;iki halk;;35656;ortak yüzey;u:set8_w_gloves
+Zirh/w1.glb;Keten Savaşçı Gövdelik;Linen Chest;Gövde;Savaşçı;1;iki halk;;14982;ortak yüzey;a:warrior:0:chest
+Zirh/w2.glb;Deri Savaşçı Gövdelik;Leather Chest;Gövde;Savaşçı;10;iki halk;;20354;ortak yüzey;a:warrior:1:chest
+Zirh/w3.glb;Zincir Savaşçı Gövdelik;Chain Chest;Gövde;Savaşçı;20;iki halk;;15144;ortak yüzey;a:warrior:2:chest
+Zirh/w4.glb;Yarım Levha Gövdelik;Half Plate Chest;Gövde;Savaşçı;30;iki halk;;21950;ortak yüzey;a:warrior:3:chest
+Zirh/w5.glb;Tam Levha Gövdelik;Plate Chest;Gövde;Savaşçı;40;iki halk;;28534;ortak yüzey;a:warrior:4:chest
+Zirh/w6.glb;Ağır Levha Gövdelik;Heavy Plate Chest;Gövde;Savaşçı;50;iki halk;;33070;ortak yüzey;a:warrior:5:chest
+Zirh/kizil_ejder.glb;Kitin Savaşçı Gövdelik;Chitin Chest;Gövde;Savaşçı;55;iki halk;;35597;kendi dokusu;u:set7_w_chest
+Zirh/w8.glb;Kabuk Savaşçı Gövdelik;Shell Chest;Gövde;Savaşçı;65;iki halk;;35656;ortak yüzey;u:set8_w_chest
+Zirh/w1.glb;Keten Savaşçı Omuzluk;Linen Pauldron;Omuz;Savaşçı;1;iki halk;;14982;ortak yüzey;a:warrior:0:legs
+Zirh/w2.glb;Deri Savaşçı Omuzluk;Leather Pauldron;Omuz;Savaşçı;10;iki halk;;20354;ortak yüzey;a:warrior:1:legs
+Zirh/w3.glb;Zincir Savaşçı Omuzluk;Chain Pauldron;Omuz;Savaşçı;20;iki halk;;15144;ortak yüzey;a:warrior:2:legs
+Zirh/w4.glb;Yarım Levha Omuzluk;Half Plate Pauldron;Omuz;Savaşçı;30;iki halk;;21950;ortak yüzey;a:warrior:3:legs
+Zirh/w5.glb;Tam Levha Omuzluk;Plate Pauldron;Omuz;Savaşçı;40;iki halk;;28534;ortak yüzey;a:warrior:4:legs
+Zirh/w6.glb;Ağır Levha Omuzluk;Heavy Plate Pauldron;Omuz;Savaşçı;50;iki halk;;33070;ortak yüzey;a:warrior:5:legs
+Zirh/kizil_ejder.glb;Kitin Savaşçı Omuzluk;Chitin Pauldron;Omuz;Savaşçı;55;iki halk;;35597;kendi dokusu;u:set7_w_legs
+Zirh/w8.glb;Kabuk Savaşçı Omuzluk;Shell Pauldron;Omuz;Savaşçı;65;iki halk;;35656;ortak yüzey;u:set8_w_legs
+Zirh/r1.glb;Bez Gölge Çizme;Rogue Cloth Boots;Ayak;Suikastçı;1;iki halk;;12064;ortak yüzey;a:rogue:0:boots
+Zirh/r2.glb;Deri Gölge Çizme;Rogue Leather Boots;Ayak;Suikastçı;10;iki halk;;18346;ortak yüzey;a:rogue:1:boots
+Zirh/r3.glb;Zımbalı Gölge Çizme;Rogue Studded Boots;Ayak;Suikastçı;20;iki halk;;22104;ortak yüzey;a:rogue:2:boots
+Zirh/r4.glb;Halka Gölge Çizme;Rogue Ring Mail Boots;Ayak;Suikastçı;30;iki halk;;21896;ortak yüzey;a:rogue:3:boots
+Zirh/r5.glb;Pul Gölge Çizme;Rogue Scale Boots;Ayak;Suikastçı;40;iki halk;;21390;ortak yüzey;a:rogue:4:boots
+Zirh/r6.glb;Levha Gölge Çizme;Rogue Shadow Plate Boots;Ayak;Suikastçı;50;iki halk;;27360;ortak yüzey;a:rogue:5:boots
+Zirh/r7.glb;Kitin Gölge Çizme;Rogue Chitin Boots;Ayak;Suikastçı;55;Elentha;;28414;ortak yüzey;u:set7_r_boots
+Zirh/aslan_yelesi.glb;Kitin Gölge Çizme;Rogue Chitin Boots;Ayak;Suikastçı;55;Kragmir;;36899;kendi dokusu;u:set7_r_boots
+Zirh/gece_muhafizi.glb;Kabuk Gölge Çizme;Rogue Shell Boots;Ayak;Suikastçı;65;Elentha;;36048;kendi dokusu;u:set8_r_boots
+Zirh/altin_pence.glb;Kabuk Gölge Çizme;Rogue Shell Boots;Ayak;Suikastçı;65;Kragmir;;54672;kendi dokusu;u:set8_r_boots
+Zirh/r1.glb;Bez Gölge Miğfer;Rogue Cloth Helmet;Baş;Suikastçı;1;iki halk;;12064;ortak yüzey;a:rogue:0:helm
+Zirh/r2.glb;Deri Gölge Miğfer;Rogue Leather Helmet;Baş;Suikastçı;10;iki halk;;18346;ortak yüzey;a:rogue:1:helm
+Zirh/r3.glb;Zımbalı Gölge Miğfer;Rogue Studded Helmet;Baş;Suikastçı;20;iki halk;;22104;ortak yüzey;a:rogue:2:helm
+Zirh/r4.glb;Halka Gölge Miğfer;Rogue Ring Mail Helmet;Baş;Suikastçı;30;iki halk;;21896;ortak yüzey;a:rogue:3:helm
+Zirh/r5.glb;Pul Gölge Miğfer;Rogue Scale Helmet;Baş;Suikastçı;40;iki halk;;21390;ortak yüzey;a:rogue:4:helm
+Zirh/r6.glb;Levha Gölge Miğfer;Rogue Shadow Plate Helmet;Baş;Suikastçı;50;iki halk;;27360;ortak yüzey;a:rogue:5:helm
+Zirh/r7.glb;Kitin Gölge Miğfer;Rogue Chitin Helmet;Baş;Suikastçı;55;Elentha;;28414;ortak yüzey;u:set7_r_helm
+Zirh/aslan_yelesi.glb;Kitin Gölge Miğfer;Rogue Chitin Helmet;Baş;Suikastçı;55;Kragmir;;36899;kendi dokusu;u:set7_r_helm
+Zirh/gece_muhafizi.glb;Kabuk Gölge Miğfer;Rogue Shell Helmet;Baş;Suikastçı;65;Elentha;;36048;kendi dokusu;u:set8_r_helm
+Zirh/altin_pence.glb;Kabuk Gölge Miğfer;Rogue Shell Helmet;Baş;Suikastçı;65;Kragmir;;54672;kendi dokusu;u:set8_r_helm
+Zirh/r1.glb;Bez Gölge Eldiven;Rogue Cloth Gloves;El;Suikastçı;1;iki halk;;12064;ortak yüzey;a:rogue:0:gloves
+Zirh/r2.glb;Deri Gölge Eldiven;Rogue Leather Gloves;El;Suikastçı;10;iki halk;;18346;ortak yüzey;a:rogue:1:gloves
+Zirh/r3.glb;Zımbalı Gölge Eldiven;Rogue Studded Gloves;El;Suikastçı;20;iki halk;;22104;ortak yüzey;a:rogue:2:gloves
+Zirh/r4.glb;Halka Gölge Eldiven;Rogue Ring Mail Gloves;El;Suikastçı;30;iki halk;;21896;ortak yüzey;a:rogue:3:gloves
+Zirh/r5.glb;Pul Gölge Eldiven;Rogue Scale Gloves;El;Suikastçı;40;iki halk;;21390;ortak yüzey;a:rogue:4:gloves
+Zirh/r6.glb;Levha Gölge Eldiven;Rogue Shadow Plate Gloves;El;Suikastçı;50;iki halk;;27360;ortak yüzey;a:rogue:5:gloves
+Zirh/r7.glb;Kitin Gölge Eldiven;Rogue Chitin Gauntlets;El;Suikastçı;55;Elentha;;28414;ortak yüzey;u:set7_r_gloves
+Zirh/aslan_yelesi.glb;Kitin Gölge Eldiven;Rogue Chitin Gauntlets;El;Suikastçı;55;Kragmir;;36899;kendi dokusu;u:set7_r_gloves
+Zirh/gece_muhafizi.glb;Kabuk Gölge Eldiven;Rogue Shell Gauntlets;El;Suikastçı;65;Elentha;;36048;kendi dokusu;u:set8_r_gloves
+Zirh/altin_pence.glb;Kabuk Gölge Eldiven;Rogue Shell Gauntlets;El;Suikastçı;65;Kragmir;;54672;kendi dokusu;u:set8_r_gloves
+Zirh/r1.glb;Bez Gölge Gövdelik;Rogue Cloth Chest;Gövde;Suikastçı;1;iki halk;;12064;ortak yüzey;a:rogue:0:chest
+Zirh/r2.glb;Deri Gölge Gövdelik;Rogue Leather Chest;Gövde;Suikastçı;10;iki halk;;18346;ortak yüzey;a:rogue:1:chest
+Zirh/r3.glb;Zımbalı Gölge Gövdelik;Rogue Studded Chest;Gövde;Suikastçı;20;iki halk;;22104;ortak yüzey;a:rogue:2:chest
+Zirh/r4.glb;Halka Gölge Gövdelik;Rogue Ring Mail Chest;Gövde;Suikastçı;30;iki halk;;21896;ortak yüzey;a:rogue:3:chest
+Zirh/r5.glb;Pul Gölge Gövdelik;Rogue Scale Chest;Gövde;Suikastçı;40;iki halk;;21390;ortak yüzey;a:rogue:4:chest
+Zirh/r6.glb;Levha Gölge Gövdelik;Rogue Shadow Plate Chest;Gövde;Suikastçı;50;iki halk;;27360;ortak yüzey;a:rogue:5:chest
+Zirh/r7.glb;Kitin Gölge Gövdelik;Rogue Chitin Chest;Gövde;Suikastçı;55;Elentha;;28414;ortak yüzey;u:set7_r_chest
+Zirh/aslan_yelesi.glb;Kitin Gölge Gövdelik;Rogue Chitin Chest;Gövde;Suikastçı;55;Kragmir;;36899;kendi dokusu;u:set7_r_chest
+Zirh/gece_muhafizi.glb;Kabuk Gölge Gövdelik;Rogue Shell Chest;Gövde;Suikastçı;65;Elentha;;36048;kendi dokusu;u:set8_r_chest
+Zirh/altin_pence.glb;Kabuk Gölge Gövdelik;Rogue Shell Chest;Gövde;Suikastçı;65;Kragmir;;54672;kendi dokusu;u:set8_r_chest
+Zirh/r1.glb;Bez Gölge Omuzluk;Rogue Cloth Pauldron;Omuz;Suikastçı;1;iki halk;;12064;ortak yüzey;a:rogue:0:legs
+Zirh/r2.glb;Deri Gölge Omuzluk;Rogue Leather Pauldron;Omuz;Suikastçı;10;iki halk;;18346;ortak yüzey;a:rogue:1:legs
+Zirh/r3.glb;Zımbalı Gölge Omuzluk;Rogue Studded Pauldron;Omuz;Suikastçı;20;iki halk;;22104;ortak yüzey;a:rogue:2:legs
+Zirh/r4.glb;Halka Gölge Omuzluk;Rogue Ring Mail Pauldron;Omuz;Suikastçı;30;iki halk;;21896;ortak yüzey;a:rogue:3:legs
+Zirh/r5.glb;Pul Gölge Omuzluk;Rogue Scale Pauldron;Omuz;Suikastçı;40;iki halk;;21390;ortak yüzey;a:rogue:4:legs
+Zirh/r6.glb;Levha Gölge Omuzluk;Rogue Shadow Plate Pauldron;Omuz;Suikastçı;50;iki halk;;27360;ortak yüzey;a:rogue:5:legs
+Zirh/r7.glb;Kitin Gölge Omuzluk;Rogue Chitin Pauldron;Omuz;Suikastçı;55;Elentha;;28414;ortak yüzey;u:set7_r_legs
+Zirh/aslan_yelesi.glb;Kitin Gölge Omuzluk;Rogue Chitin Pauldron;Omuz;Suikastçı;55;Kragmir;;36899;kendi dokusu;u:set7_r_legs
+Zirh/gece_muhafizi.glb;Kabuk Gölge Omuzluk;Rogue Shell Pauldron;Omuz;Suikastçı;65;Elentha;;36048;kendi dokusu;u:set8_r_legs
+Zirh/altin_pence.glb;Kabuk Gölge Omuzluk;Rogue Shell Pauldron;Omuz;Suikastçı;65;Kragmir;;54672;kendi dokusu;u:set8_r_legs
+Zirh/p1.glb;Bez Otacı Çizme;Priest Fabric Boots;Ayak;Şifacı;1;iki halk;;12778;ortak yüzey;a:priest:0:boots
+Zirh/p2.glb;Kapitone Otacı Çizme;Priest Padded Boots;Ayak;Şifacı;10;iki halk;;16194;ortak yüzey;a:priest:1:boots
+Zirh/p3.glb;Pul Otacı Çizme;Priest Scale Boots;Ayak;Şifacı;20;iki halk;;15232;ortak yüzey;a:priest:2:boots
+Zirh/p4.glb;Lamel Otacı Çizme;Priest Lamellar Boots;Ayak;Şifacı;30;iki halk;;25782;ortak yüzey;a:priest:3:boots
+Zirh/p5.glb;Levha Otacı Çizme;Priest Plate Boots;Ayak;Şifacı;40;iki halk;;27080;ortak yüzey;a:priest:4:boots
+Zirh/p6.glb;Ağır Otacı Çizme;Priest Heavy Plate Boots;Ayak;Şifacı;50;iki halk;;31438;ortak yüzey;a:priest:5:boots
+Zirh/ay_isigi.glb;Kitin Otacı Çizme;Priest Chitin Boots;Ayak;Şifacı;55;iki halk;;39536;kendi dokusu;u:set7_p_boots
+Zirh/p8.glb;Kabuk Otacı Çizme;Priest Shell Boots;Ayak;Şifacı;65;iki halk;;33602;ortak yüzey;u:set8_p_boots
+Zirh/p1.glb;Bez Otacı Miğfer;Priest Fabric Helmet;Baş;Şifacı;1;iki halk;;12778;ortak yüzey;a:priest:0:helm
+Zirh/p2.glb;Kapitone Otacı Miğfer;Priest Padded Helmet;Baş;Şifacı;10;iki halk;;16194;ortak yüzey;a:priest:1:helm
+Zirh/p3.glb;Pul Otacı Miğfer;Priest Scale Helmet;Baş;Şifacı;20;iki halk;;15232;ortak yüzey;a:priest:2:helm
+Zirh/p4.glb;Lamel Otacı Miğfer;Priest Lamellar Helmet;Baş;Şifacı;30;iki halk;;25782;ortak yüzey;a:priest:3:helm
+Zirh/p5.glb;Levha Otacı Miğfer;Priest Plate Helmet;Baş;Şifacı;40;iki halk;;27080;ortak yüzey;a:priest:4:helm
+Zirh/p6.glb;Ağır Otacı Miğfer;Priest Heavy Plate Helmet;Baş;Şifacı;50;iki halk;;31438;ortak yüzey;a:priest:5:helm
+Zirh/ay_isigi.glb;Kitin Otacı Miğfer;Priest Chitin Helmet;Baş;Şifacı;55;iki halk;;39536;kendi dokusu;u:set7_p_helm
+Zirh/p8.glb;Kabuk Otacı Miğfer;Priest Shell Helmet;Baş;Şifacı;65;iki halk;;33602;ortak yüzey;u:set8_p_helm
+Zirh/p1.glb;Bez Otacı Eldiven;Priest Fabric Gauntlets;El;Şifacı;1;iki halk;;12778;ortak yüzey;a:priest:0:gloves
+Zirh/p2.glb;Kapitone Otacı Eldiven;Priest Padded Gauntlets;El;Şifacı;10;iki halk;;16194;ortak yüzey;a:priest:1:gloves
+Zirh/p3.glb;Pul Otacı Eldiven;Priest Scale Gauntlets;El;Şifacı;20;iki halk;;15232;ortak yüzey;a:priest:2:gloves
+Zirh/p4.glb;Lamel Otacı Eldiven;Priest Lamellar Gauntlets;El;Şifacı;30;iki halk;;25782;ortak yüzey;a:priest:3:gloves
+Zirh/p5.glb;Levha Otacı Eldiven;Priest Plate Gauntlets;El;Şifacı;40;iki halk;;27080;ortak yüzey;a:priest:4:gloves
+Zirh/p6.glb;Ağır Otacı Eldiven;Priest Heavy Plate Gauntlets;El;Şifacı;50;iki halk;;31438;ortak yüzey;a:priest:5:gloves
+Zirh/ay_isigi.glb;Kitin Otacı Eldiven;Priest Chitin Gauntlets;El;Şifacı;55;iki halk;;39536;kendi dokusu;u:set7_p_gloves
+Zirh/p8.glb;Kabuk Otacı Eldiven;Priest Shell Gauntlets;El;Şifacı;65;iki halk;;33602;ortak yüzey;u:set8_p_gloves
+Zirh/p1.glb;Bez Otacı Gövdelik;Priest Fabric Chest;Gövde;Şifacı;1;iki halk;;12778;ortak yüzey;a:priest:0:chest
+Zirh/p2.glb;Kapitone Otacı Gövdelik;Priest Padded Chest;Gövde;Şifacı;10;iki halk;;16194;ortak yüzey;a:priest:1:chest
+Zirh/p3.glb;Pul Otacı Gövdelik;Priest Scale Chest;Gövde;Şifacı;20;iki halk;;15232;ortak yüzey;a:priest:2:chest
+Zirh/p4.glb;Lamel Otacı Gövdelik;Priest Lamellar Chest;Gövde;Şifacı;30;iki halk;;25782;ortak yüzey;a:priest:3:chest
+Zirh/p5.glb;Levha Otacı Gövdelik;Priest Plate Chest;Gövde;Şifacı;40;iki halk;;27080;ortak yüzey;a:priest:4:chest
+Zirh/p6.glb;Ağır Otacı Gövdelik;Priest Heavy Plate Chest;Gövde;Şifacı;50;iki halk;;31438;ortak yüzey;a:priest:5:chest
+Zirh/ay_isigi.glb;Kitin Otacı Gövdelik;Priest Chitin Chest;Gövde;Şifacı;55;iki halk;;39536;kendi dokusu;u:set7_p_chest
+Zirh/p8.glb;Kabuk Otacı Gövdelik;Priest Shell Chest;Gövde;Şifacı;65;iki halk;;33602;ortak yüzey;u:set8_p_chest
+Zirh/p1.glb;Bez Otacı Omuzluk;Priest Fabric Pauldron;Omuz;Şifacı;1;iki halk;;12778;ortak yüzey;a:priest:0:legs
+Zirh/p2.glb;Kapitone Otacı Omuzluk;Priest Padded Pauldron;Omuz;Şifacı;10;iki halk;;16194;ortak yüzey;a:priest:1:legs
+Zirh/p3.glb;Pul Otacı Omuzluk;Priest Scale Pauldron;Omuz;Şifacı;20;iki halk;;15232;ortak yüzey;a:priest:2:legs
+Zirh/p4.glb;Lamel Otacı Omuzluk;Priest Lamellar Pauldron;Omuz;Şifacı;30;iki halk;;25782;ortak yüzey;a:priest:3:legs
+Zirh/p5.glb;Levha Otacı Omuzluk;Priest Plate Pauldron;Omuz;Şifacı;40;iki halk;;27080;ortak yüzey;a:priest:4:legs
+Zirh/p6.glb;Ağır Otacı Omuzluk;Priest Heavy Plate Pauldron;Omuz;Şifacı;50;iki halk;;31438;ortak yüzey;a:priest:5:legs
+Zirh/ay_isigi.glb;Kitin Otacı Omuzluk;Priest Chitin Pauldron;Omuz;Şifacı;55;iki halk;;39536;kendi dokusu;u:set7_p_legs
+Zirh/p8.glb;Kabuk Otacı Omuzluk;Priest Shell Pauldron;Omuz;Şifacı;65;iki halk;;33602;ortak yüzey;u:set8_p_legs
